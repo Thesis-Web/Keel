@@ -28,7 +28,7 @@ B1.11 No worker carries the build in its context: the context of a worker can be
 
 B1.12 Keel is one of three components, with the Arch stack and the command center: Keel does its own job on its own, and so it could be a separate product.  ← R1.12 R1.11
 
-B1.13 Generally Keel connects to the Arch stack as it sits. To stand alone, an Arch reader can be part of the build: it takes the architecture documents of a user who is not using the Arch stack.  ← R8.11 R8.10 R2.19 (changed)
+B1.13 Generally Keel connects to the Arch stack as it sits. To stand alone, an Arch reader can be part of the build: it takes the architecture documents of a user who is not using the Arch stack.  ← R8.11 R8.10 R2.19
 
 B1.14 Without the Bridge, a build is started from the page of the build stack and stopped from it.  ← R8.8
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have".
@@ -137,7 +137,7 @@ Context · BOT WORDS, the reading of the seat: "the blueprint and the spec" of L
 B3.17 The code of Keel is written in TypeScript, strict. The web app part uses whatever is needed for it to fit in the ExNulla site.  ← R6.14 R2.1 R3.2
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "ts strict or rust for keel, and then what ever is needed for the web app part to fit in the web site." BOT WORDS, the choice of the seat between his two: TypeScript strict, because the web app, its page and the part on the machine of the user can then be one language, and the ExNulla site already has TypeScript in it. Rust is his other word; it is his to overrule.
 
-B3.18 The repo Keel holds: the web app with its page, the part of Keel on the machine of the user, the base handlers, one document for each role, and a copy of the arch-reader app.  ← R6.14 R2.1 R2.8 R2.19 (changed)
+B3.18 The repo Keel holds: the web app with its page, the part of Keel on the machine of the user, the base handlers, one document for each role, and a copy of the arch-reader app.  ← R6.14 R2.1 R2.8 R2.19
 Context · BOT WORDS: this is the file tree by its parts. No folder name or file name is given, so none is written here; the spec names them.
 
 B3.19 The Arch reader is called the arch-reader app, and it has a git repo of its own.  ← R2.19

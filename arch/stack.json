@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 43,
+ "rev": 44,
  "author": "Claude-arch",
- "action": "Blueprint: the answers of the owner of 12-20 02:30 carried into 2 lines",
- "stamp": "2026-12-20 14:31:22",
+ "action": "Blueprint: 2 lines read again against outline lines whose note changed, and saved unchanged",
+ "stamp": "2026-12-20 14:31:28",
  "rows": [
   {
    "id": "L1",
@@ -5423,8 +5423,7 @@
      "id": "R8.10"
     },
     {
-     "id": "R2.19",
-     "stale": true
+     "id": "R2.19"
     }
    ],
    "src": "Created by Claude-arch",
@@ -6181,8 +6180,7 @@
      "id": "R2.8"
     },
     {
-     "id": "R2.19",
-     "stale": true
+     "id": "R2.19"
     }
    ],
    "src": "Created by Claude-arch",
