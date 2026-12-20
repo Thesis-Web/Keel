@@ -113,7 +113,7 @@ B3.5 Blink: one full turn. A full blink and a blink are the same thing.  ← R3.
 
 B3.6 Hydrate: what a worker does when it starts its turn. It is how the worker gets on scope.  ← R3.10
 
-B3.7 Turn: for a builder, a hydration and an output; for an orch, hydrating the workers and seeing them through until that turn is done; for an observer, a section or 100,000 tokens.  ← R3.27 R3.18 R3.50 (changed)
+B3.7 Turn: for a builder, a hydration and an output; for an orch, hydrating the workers and seeing them through until that turn is done; for an observer, a section or 100,000 tokens.  ← R3.27 R3.18 R3.50
 
 B3.8 Block: whatever has to be built so that the judge has something to judge.  ← R6.8
 
