@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 4,
+ "rev": 5,
  "author": "Claude-arch",
- "action": "Deleted R0.1",
- "stamp": "2026-12-20 07:08:00",
+ "action": "outline: pins, notes and questions set on 68 lines; 135 importer lines removed",
+ "stamp": "2026-12-20 07:08:24",
  "rows": [
   {
    "id": "L1",
@@ -5767,3049 +5767,1486 @@
    }
   },
   {
-   "id": "R0.2",
-   "text": "2026-12-20 01:02 CST (clock read). Written by Claude-arch, the architect seat of the Keel stack. Nothing here is in Arch; the Keel stack is still r1 and empty.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 3",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 3,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.3",
-   "text": "- **What is whose.** The wording of every R line is BOT WORDS. Under each line, each pin names the prose line that justifies it, and the quoted text after it is OWNER WORDS as written in `Keel-Prose.md`. A note says OWNER WORDS or BOT WORDS at its start.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 5",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 5,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.4",
-   "text": "- **Counts.** 68 outline lines in 8 sections. All 32 prose statements and the title are covered. 23 lines carry an open question for the owner; they are in bold on the line they touch.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 6",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 6,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.5",
-   "text": "- **The questions are the gaps in the cut list.** Recording against `Downloads\\KEEL-PROSE-CUT-LIST-2026-12-19.md` answers them.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 7",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 7,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.6",
-   "text": "## R1 Purpose",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 9",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 9,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
    "id": "R1.1",
-   "text": "**R1.1** Keel is a build stack for Arch: it has the handlers, the two orchs and the observer.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 11",
+   "text": "Keel is a build stack for Arch: it has the handlers, the two orchs and the observer.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L74"
+    },
+    {
+     "id": "L76"
+    },
+    {
+     "id": "L77"
+    },
+    {
+     "id": "L78"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 11,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.7",
-   "text": "- pin: L1 \"Keel\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 13",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 13,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.8",
-   "text": "- pin: L3 \"Keel is a build stack, and it could be a separate product.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 14",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 14,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.9",
-   "text": "- pin: L4 \"Keel has the handlers, the two orchs and the observer.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 15",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 15,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.10",
-   "text": "- pin: L5 \"The handlers are for the audit, the judge, the builder and the rest, for Arch.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 16",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 16,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 0
   },
   {
    "id": "R1.2",
-   "text": "**R1.2** In a Keel build, Arch handles the state and the provenance, and the LLMs do only the cognition.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 18",
+   "text": "In a Keel build, Arch handles the state and the provenance, and the LLMs do only the cognition.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L81"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 18,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.11",
-   "text": "- pin: L8 \"Arch handles state and provenance for the build. The LLMs just do the cognition.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 20",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 20,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 0
   },
   {
    "id": "R1.3",
-   "text": "**R1.3** Keel could be a separate product.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 22",
+   "text": "Keel could be a separate product.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose says Keel 'could be' a separate product; it does not say whether the first version is yours alone or is for other users too. Checked: L3, L35, L36, L38 (those three speak of 'a user'). Options: (a) yours alone first, a product later; (b) a product from the first version. Blocked: nothing in the turn; only the parts made for users other than you (their creds, their own handlers).",
+   "pins": [
+    {
+     "id": "L76",
+     "quote": "it could be a separate product",
+     "start": 30
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 22,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.12",
-   "text": "- pin: L3 \"it could be a separate product\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 24",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 24,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.13",
-   "text": "- **Open question for the owner. Gap: the prose says Keel 'could be' a separate product; it does not say whether the first version is yours alone or is for other users too. Checked: L3, L35, L36, L38 (those three speak of 'a user'). Options: (a) yours alone first, a product later; (b) a product from the first version. Blocked: nothing in the turn; only the parts made for users other than you (their creds, their own handlers).**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 25",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 25,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 0
   },
   {
    "id": "R1.4",
-   "text": "**R1.4** Keel is to send its first build out once the owner's hand-done audit handlers are done with Pulse.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 27",
+   "text": "Keel is to send its first build out once the owner's hand-done audit handlers are done with Pulse.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not name the first build Keel sends out. Checked: L6. Options: (a) Pulse; (b) a small trial stack first, then Pulse. Blocked: nothing in the design; only the order of work.",
+   "pins": [
+    {
+     "id": "L79"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 27,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.14",
-   "text": "- pin: L6 \"When my hand-done audit handlers are done with Pulse, we can send the first build out.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 29",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 29,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.15",
-   "text": "- **Open question for the owner. Gap: the prose does not name the first build Keel sends out. Checked: L6. Options: (a) Pulse; (b) a small trial stack first, then Pulse. Blocked: nothing in the design; only the order of work.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 30",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 30,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.16",
-   "text": "## R2 Every piece, in build order",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 32",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 32,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 0
   },
   {
    "id": "R2.1",
-   "text": "**R2.1** The worker: a one-turn, headless instance of its own, not tied to an IDE.",
-   "pins": [],
+   "text": "The worker: a one-turn, headless instance of its own, not tied to an IDE.",
+   "note": "BOT WORDS: the order of this section is the seat's build order, each piece needing only the pieces above it. The prose gives no build order.",
    "review": "",
-   "src": "Keel-Outline.md · 34",
-   "note": "",
+   "pins": [
+    {
+     "id": "L83"
+    },
+    {
+     "id": "L84"
+    },
+    {
+     "id": "L85",
+     "quote": "headless",
+     "start": 205
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 34,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.17",
-   "text": "- pin: L10 \"Each claude -p is its own instance, not tied to an IDE.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 36",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 36,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.18",
-   "text": "- pin: L11 \"Basically we are spinning off workers. What we want is one-turn workers: a worker ends, and it does not accumulate tokens as a group, as an IDE worker does.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 37",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 37,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.19",
-   "text": "- pin: L12 \"headless\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 38",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 38,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.20",
-   "text": "- note: BOT WORDS: the order of this section is the seat's build order, each piece needing only the pieces above it. The prose gives no build order.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 39",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 39,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 1
   },
   {
    "id": "R2.2",
-   "text": "**R2.2** The handlers: for the audit, the judge, the builder and the rest; the orch is itself a handler.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 41",
+   "text": "The handlers: for the audit, the judge, the builder and the rest; the orch is itself a handler.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose ends the list of roles with 'and the rest'; it does not say whether there is any role besides the orch, the builder, the audit, the judge and the observer. Checked: L4, L5, L16, L19. Options: (a) those five and no more; (b) you name the others (for one: who answers a builder's question when the stack does not settle it). Blocked: a handler for any role not named.",
+   "pins": [
+    {
+     "id": "L78"
+    },
+    {
+     "id": "L89",
+     "quote": "The orch is the handler",
+     "start": 4
+    },
+    {
+     "id": "L80"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 41,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.21",
-   "text": "- pin: L5 \"The handlers are for the audit, the judge, the builder and the rest, for Arch.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 43",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 43,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.22",
-   "text": "- pin: L16 \"The orch is the handler\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 44",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 44,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.23",
-   "text": "- pin: L7 \"Keel is basically hydration and blink, just all LLM handlers.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 45",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 45,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.24",
-   "text": "- **Open question for the owner. Gap: the prose ends the list of roles with 'and the rest'; it does not say whether there is any role besides the orch, the builder, the audit, the judge and the observer. Checked: L4, L5, L16, L19. Options: (a) those five and no more; (b) you name the others (for one: who answers a builder's question when the stack does not settle it). Blocked: a handler for any role not named.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 46",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 46,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 1
   },
   {
    "id": "R2.3",
-   "text": "**R2.3** The hydration block: what a worker is pointed to, for the stack.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 48",
+   "text": "The hydration block: what a worker is pointed to, for the stack.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L91",
+     "quote": "its hydration block for the stack",
+     "start": 89
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 48,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.25",
-   "text": "- pin: L18 \"its hydration block for the stack\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 50",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 50,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 1
   },
   {
    "id": "R2.4",
-   "text": "**R2.4** The link to the user's git.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 52",
+   "text": "The link to the user's git.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L108"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 52,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.26",
-   "text": "- pin: L35 \"Keel has a direct link to git: not my GitHub, but the user's GitHub, git or GitLab.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 54",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 54,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 1
   },
   {
    "id": "R2.5",
-   "text": "**R2.5** The builder.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 56",
+   "text": "The builder.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L89",
+     "quote": "builder",
+     "start": 70
+    },
+    {
+     "id": "L95"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 56,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.27",
-   "text": "- pin: L16 \"builder\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 58",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 58,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.28",
-   "text": "- pin: L22 \"The builder builds and commits to git.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 59",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 59,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 1
   },
   {
    "id": "R2.6",
-   "text": "**R2.6** The audit.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 61",
+   "text": "The audit.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L89",
+     "quote": "audit",
+     "start": 79
+    },
+    {
+     "id": "L96"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 61,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.29",
-   "text": "- pin: L16 \"audit\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 63",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 63,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.30",
-   "text": "- pin: L23 \"The audit audits before the push, just to make sure it will pass the git.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 64",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 64,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 1
   },
   {
    "id": "R2.7",
-   "text": "**R2.7** The judge.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 66",
+   "text": "The judge.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L89",
+     "quote": "judge",
+     "start": 63
+    },
+    {
+     "id": "L97"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 66,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.31",
-   "text": "- pin: L16 \"judge\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 68",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 68,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.32",
-   "text": "- pin: L24 \"The judge judges after the push, live: does it do its expected output, is it wired and working live?\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 69",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 69,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 1
   },
   {
    "id": "R2.8",
-   "text": "**R2.8** The atomic pin.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 71",
+   "text": "The atomic pin.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L99",
+     "quote": "atomic pins",
+     "start": 18
+    },
+    {
+     "id": "L98",
+     "quote": "the pin in the Arch",
+     "start": 17
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 71,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.33",
-   "text": "- pin: L26 \"atomic pins\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 73",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 73,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.34",
-   "text": "- pin: L25 \"the pin in the Arch\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 74",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 74,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 1
   },
   {
    "id": "R2.9",
-   "text": "**R2.9** The two orchs: one doing its job, one hydrated and waiting.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 76",
+   "text": "The two orchs: one doing its job, one hydrated and waiting.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L88"
+    },
+    {
+     "id": "L90"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 76,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.35",
-   "text": "- pin: L15 \"There are always two claude -p alive inside the build stack.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 78",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 78,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.36",
-   "text": "- pin: L17 \"Why two: one is doing its job, and the other is hydrated, waiting a turn for its turn to do the same thing.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 79",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 79,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 1
   },
   {
    "id": "R2.10",
-   "text": "**R2.10** The observer, which is more like a watchdog.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 81",
+   "text": "The observer, which is more like a watchdog.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L77",
+     "quote": "the observer",
+     "start": 44
+    },
+    {
+     "id": "L102"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 81,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.37",
-   "text": "- pin: L4 \"the observer\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 83",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 83,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.38",
-   "text": "- pin: L29 \"It is called the observer, but it is more like a watchdog.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 84",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 84,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 1
   },
   {
    "id": "R2.11",
-   "text": "**R2.11** The building of more handlers.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 86",
+   "text": "The building of more handlers.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L111"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 86,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.39",
-   "text": "- pin: L38 \"Keel has the ability to build more handlers for larger agentic processes, and a user can add agentic handlers they want to have.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 88",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 88,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.40",
-   "text": "## R3 What each piece must do",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 90",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 90,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 1
   },
   {
    "id": "R3.1",
-   "text": "**R3.1** A worker ends after its one turn.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 92",
+   "text": "A worker ends after its one turn.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L84",
+     "quote": "one-turn workers: a worker ends",
+     "start": 59
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 92,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.41",
-   "text": "- pin: L11 \"one-turn workers: a worker ends\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 94",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 94,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.2",
-   "text": "**R3.2** A worker is headless and is able to use tooling to build with.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 96",
+   "text": "A worker is headless and is able to use tooling to build with.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L85",
+     "quote": "to be able to use tooling to build with but still be headless",
+     "start": 152
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 96,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.42",
-   "text": "- pin: L12 \"to be able to use tooling to build with but still be headless\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 98",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 98,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.3",
-   "text": "**R3.3** The tool a worker runs on is not fixed: claude -p may be the wrong tool, sys or daemons were used before, and daemons were needed for a worker to use tooling while headless.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 100",
-   "note": "",
+   "text": "The tool a worker runs on is not fixed: claude -p may be the wrong tool, sys or daemons were used before, and daemons were needed for a worker to use tooling while headless.",
+   "note": "BOT WORDS, seat 1's findings of 12-19, not tested by this seat: the installed claude has headless permission flags (--permission-mode, --allowedTools, --disallowedTools); a search of the systemd units on the hub, hp and hp2 found none that starts claude -p, so where the earlier daemon setup lived is not known.",
+   "review": "Open question for the owner. Gap: the prose names claude -p, sys and daemons and settles on none. Checked: L10, L12, L15. Options: (a) you name the tool; (b) the architect may choose it, so long as each worker is one turn, headless, able to use tooling, and gathers no tokens as a group. Blocked: any spec line that names the command that starts a worker.",
+   "pins": [
+    {
+     "id": "L85"
+    },
+    {
+     "id": "L83"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 100,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.43",
-   "text": "- pin: L12 \"Maybe claude -p is the wrong tool. We used sys to do it before, or maybe daemons. If I remember correctly, we had to use daemons to get the workers to be able to use tooling to build with but still be headless.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 102",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 102,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.44",
-   "text": "- pin: L10 \"Each claude -p is its own instance, not tied to an IDE.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 103",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 103,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.45",
-   "text": "- note: BOT WORDS, seat 1's findings of 12-19, not tested by this seat: the installed claude has headless permission flags (--permission-mode, --allowedTools, --disallowedTools); a search of the systemd units on the hub, hp and hp2 found none that starts claude -p, so where the earlier daemon setup lived is not known.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 104",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 104,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.46",
-   "text": "- **Open question for the owner. Gap: the prose names claude -p, sys and daemons and settles on none. Checked: L10, L12, L15. Options: (a) you name the tool; (b) the architect may choose it, so long as each worker is one turn, headless, able to use tooling, and gathers no tokens as a group. Blocked: any spec line that names the command that starts a worker.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 105",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 105,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.4",
-   "text": "**R3.4** A worker does not do a full blink.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 107",
+   "text": "A worker does not do a full blink.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose says not a full blink; it does not say which part of a blink a worker does do. Checked: L7, L13, L18. Options: (a) none: a worker gets its handler and its hydration block and nothing else; (b) you name the part. Blocked: what a worker writes back before it ends, beyond what L22 to L25 say.",
+   "pins": [
+    {
+     "id": "L86"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 107,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.47",
-   "text": "- pin: L13 \"The workers will not be doing a full blink.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 109",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 109,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.48",
-   "text": "- **Open question for the owner. Gap: the prose says not a full blink; it does not say which part of a blink a worker does do. Checked: L7, L13, L18. Options: (a) none: a worker gets its handler and its hydration block and nothing else; (b) you name the part. Blocked: what a worker writes back before it ends, beyond what L22 to L25 say.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 110",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 110,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.5",
-   "text": "**R3.5** An orch spins up the correct headless worker for each role, hands it its handler, and points it to its hydration block for the stack.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 112",
+   "text": "An orch spins up the correct headless worker for each role, hands it its handler, and points it to its hydration block for the stack.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L89"
+    },
+    {
+     "id": "L91"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 112,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.49",
-   "text": "- pin: L16 \"The orch is the handler that spins up the correct headless judge, builder, audit and the rest.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 114",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 114,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.50",
-   "text": "- pin: L18 \"The orch's job is spinning up a headless, handing it its handler, and pointing it to its hydration block for the stack.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 115",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 115,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.6",
-   "text": "**R3.6** Two orchs are always alive inside the build stack.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 117",
+   "text": "Two orchs are always alive inside the build stack.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not say whether 'always' means day and night or only while a build is on, nor on which machine Keel runs. Checked: L15, L17. Options: for 'always': (a) only while a build is on, started and stopped by you; (b) day and night. For the machine: you name it; the seat names no machine, host name or address. Blocked: how Keel is started and stopped, and every line that names where it runs.",
+   "pins": [
+    {
+     "id": "L88"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 117,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.51",
-   "text": "- pin: L15 \"There are always two claude -p alive inside the build stack.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 119",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 119,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.52",
-   "text": "- **Open question for the owner. Gap: the prose does not say whether 'always' means day and night or only while a build is on, nor on which machine Keel runs. Checked: L15, L17. Options: for 'always': (a) only while a build is on, started and stopped by you; (b) day and night. For the machine: you name it; the seat names no machine, host name or address. Blocked: how Keel is started and stopped, and every line that names where it runs.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 120",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 120,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.7",
-   "text": "**R3.7** One orch does its job while the other, hydrated, waits a turn for its turn to do the same thing.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 122",
+   "text": "One orch does its job while the other, hydrated, waits a turn for its turn to do the same thing.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L90"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 122,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.53",
-   "text": "- pin: L17 \"Why two: one is doing its job, and the other is hydrated, waiting a turn for its turn to do the same thing.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 124",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 124,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.8",
-   "text": "**R3.8** An orch taking its turn spins up the next orch first, then the next builder, to whom it hands the next block, then the next judge, the audit and so on.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 126",
+   "text": "An orch taking its turn spins up the next orch first, then the next builder, to whom it hands the next block, then the next judge, the audit and so on.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L92"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 126,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.54",
-   "text": "- pin: L19 \"The next orch spins up the next orch first. Then it spins up the next builder and hands him the next block, then spins up the next judge, the audit, and so on.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 128",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 128,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.9",
-   "text": "**R3.9** The promoted orch starts the next turn based on the outcome of the last.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 130",
+   "text": "The promoted orch starts the next turn based on the outcome of the last.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not say what the outcome of a turn is made of, or where the promoted orch reads it. Checked: L8, L20, L25. Options: (a) it reads it from Arch only, since Arch handles state; (b) it reads the handoff the dying orch gives it; (c) both. Blocked: the record of a turn.",
+   "pins": [
+    {
+     "id": "L93"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 130,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.55",
-   "text": "- pin: L20 \"The promoted orch starts the next turn based on the outcome of the last.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 132",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 132,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.56",
-   "text": "- **Open question for the owner. Gap: the prose does not say what the outcome of a turn is made of, or where the promoted orch reads it. Checked: L8, L20, L25. Options: (a) it reads it from Arch only, since Arch handles state; (b) it reads the handoff the dying orch gives it; (c) both. Blocked: the record of a turn.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 133",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 133,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.10",
-   "text": "**R3.10** The builder builds the block it was handed and commits to git.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 135",
+   "text": "The builder builds the block it was handed and commits to git.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not say what a block is. Checked: L19, L26, L32. Options: (a) one spec line of the Arch stack; (b) one section; (c) something else you name. Blocked: what one turn covers, and what the pin counts.",
+   "pins": [
+    {
+     "id": "L95"
+    },
+    {
+     "id": "L92",
+     "quote": "hands him the next block",
+     "start": 86
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 135,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.57",
-   "text": "- pin: L22 \"The builder builds and commits to git.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 137",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 137,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.58",
-   "text": "- pin: L19 \"hands him the next block\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 138",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 138,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.59",
-   "text": "- **Open question for the owner. Gap: the prose does not say what a block is. Checked: L19, L26, L32. Options: (a) one spec line of the Arch stack; (b) one section; (c) something else you name. Blocked: what one turn covers, and what the pin counts.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 139",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 139,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.11",
-   "text": "**R3.11** The builders reach the user's git with the creds the user set up, to commit, push, roll back files and so on.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 141",
+   "text": "The builders reach the user's git with the creds the user set up, to commit, push, roll back files and so on.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L109"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 141,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.60",
-   "text": "- pin: L36 \"A user can set up their creds so that the builders can get there to commit, push, roll back files and so on.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 143",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 143,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.12",
-   "text": "**R3.12** The audit audits before the push, to make sure the work will pass the git.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 145",
+   "text": "The audit audits before the push, to make sure the work will pass the git.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not say what 'pass the git' checks, or what happens when the audit says no. Checked: L23, L26. Options on a no: (a) the same builder mends it in the same turn; (b) the turn ends and the block is run again with a new builder. Blocked: the audit handler's checks, and the path after a no.",
+   "pins": [
+    {
+     "id": "L96"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 145,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.61",
-   "text": "- pin: L23 \"The audit audits before the push, just to make sure it will pass the git.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 147",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 147,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.62",
-   "text": "- **Open question for the owner. Gap: the prose does not say what 'pass the git' checks, or what happens when the audit says no. Checked: L23, L26. Options on a no: (a) the same builder mends it in the same turn; (b) the turn ends and the block is run again with a new builder. Blocked: the audit handler's checks, and the path after a no.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 148",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 148,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.13",
-   "text": "**R3.13** The judge judges after the push, live: whether the block does its expected output, and whether it is wired and working live.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 150",
+   "text": "The judge judges after the push, live: whether the block does its expected output, and whether it is wired and working live.",
    "note": "",
+   "review": "Open question for the owner. Gap: for a user's build the prose does not say where 'live' is, or how the judge knows the push has landed there before it judges. Checked: L24, L35, L36. Options: (a) the user gives Keel the live address and the way to tell a push has landed; (b) Keel puts the build live itself, in a way you name. Blocked: the judge handler's first step.",
+   "pins": [
+    {
+     "id": "L97"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 150,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.63",
-   "text": "- pin: L24 \"The judge judges after the push, live: does it do its expected output, is it wired and working live?\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 152",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 152,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.64",
-   "text": "- **Open question for the owner. Gap: for a user's build the prose does not say where 'live' is, or how the judge knows the push has landed there before it judges. Checked: L24, L35, L36. Options: (a) the user gives Keel the live address and the way to tell a push has landed; (b) Keel puts the build live itself, in a way you name. Blocked: the judge handler's first step.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 153",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 153,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.14",
-   "text": "**R3.14** On the judge's yes the pin is pushed in Arch, and the verdict and any provenance are written.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 155",
+   "text": "On the judge's yes the pin is pushed in Arch, and the verdict and any provenance are written.",
    "note": "",
+   "review": "Open question for the owner. Gap: L25 does not say who pushes the pin, the judge or the orch, or what the pin in Arch is. Checked: L24, L25, L26. Options for who: (a) the judge pushes the pin and writes its verdict, then the orch hands off; (b) the judge writes its verdict and the orch pushes the pin. Options for what: (a) the judge's verdict of pass on the block's line; (b) a mark on the line that names the commit that built it; (c) something else you name. Blocked: the write path into Arch.",
+   "pins": [
+    {
+     "id": "L98"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 155,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.65",
-   "text": "- pin: L25 \"If yes: push the pin in the Arch and hand off to the other orch, write its verdict and provenance if any, and die.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 157",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 157,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.66",
-   "text": "- **Open question for the owner. Gap: L25 does not say who pushes the pin, the judge or the orch, or what the pin in Arch is. Checked: L24, L25, L26. Options for who: (a) the judge pushes the pin and writes its verdict, then the orch hands off; (b) the judge writes its verdict and the orch pushes the pin. Options for what: (a) the judge's verdict of pass on the block's line; (b) a mark on the line that names the commit that built it; (c) something else you name. Blocked: the write path into Arch.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 158",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 158,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.15",
-   "text": "**R3.15** A pushed build that fails live testing has its pin moved back and its block run again.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 160",
+   "text": "A pushed build that fails live testing has its pin moved back and its block run again.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not say who moves the pin back, how many times a block is run again before Keel stops and calls a person, or what happens to data the block changed (moving a pin back puts code back, not data). Checked: L25, L26. Options: the count is a setting you set (the seat writes no number); for data, you say what a pin covers. Blocked: the path after a failed live test.",
+   "pins": [
+    {
+     "id": "L99"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 160,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.67",
-   "text": "- pin: L26 \"My builds use atomic pins, so a pushed build that fails live testing can just move the pin back and run the block again.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 162",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 162,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.68",
-   "text": "- **Open question for the owner. Gap: the prose does not say who moves the pin back, how many times a block is run again before Keel stops and calls a person, or what happens to data the block changed (moving a pin back puts code back, not data). Checked: L25, L26. Options: the count is a setting you set (the seat writes no number); for data, you say what a pin covers. Blocked: the path after a failed live test.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 163",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 163,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.16",
-   "text": "**R3.16** The observer watches the processes.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 165",
+   "text": "The observer watches the processes.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not say what the observer may read to watch the processes. Checked: L30, L32. Options: (a) what each worker was given and what it did; (b) the commits and the live result as well; (c) you name it. Blocked: the observer handler.",
+   "pins": [
+    {
+     "id": "L103",
+     "quote": "It watches the processes",
+     "start": 4
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 165,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.69",
-   "text": "- pin: L30 \"It watches the processes\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 167",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 167,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.70",
-   "text": "- **Open question for the owner. Gap: the prose does not say what the observer may read to watch the processes. Checked: L30, L32. Options: (a) what each worker was given and what it did; (b) the commits and the live result as well; (c) you name it. Blocked: the observer handler.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 168",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 168,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.17",
-   "text": "**R3.17** The observer says something when it sees something wrong that was not caught: a workaround, a passed turn that was wrong, anything cheated, not wired, or not observed live.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 170",
+   "text": "The observer says something when it sees something wrong that was not caught: a workaround, a passed turn that was wrong, anything cheated, not wired, or not observed live.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L103"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 170,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.71",
-   "text": "- pin: L30 \"It watches the processes and says something when it sees something wrong that something didn't catch: a workaround, a passed turn that was wrong, anything that is cheated, not wired, or not observed live.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 172",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 172,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.18",
-   "text": "**R3.18** The observer tells the judge and the audit that they have a problem, and they check it out.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 174",
+   "text": "The observer tells the judge and the audit that they have a problem, and they check it out.",
    "note": "",
+   "review": "Open question for the owner. Gap: the judge and audit of a turn are dead when the turn ends, so the prose does not say who receives a flag, whether building holds while it is checked, or who decides when the observer still disagrees. Checked: L27, L30, L31. Options for who receives it: (a) the orch spins up a fresh judge and audit and hands them the flag; (b) the flag waits for the next turn's judge and audit. Blocked: how a flag is delivered and closed.",
+   "pins": [
+    {
+     "id": "L104"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 174,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.72",
-   "text": "- pin: L31 \"It tells the judge and the audit that they have a problem here, it thinks. Then they check it out.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 176",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 176,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.73",
-   "text": "- **Open question for the owner. Gap: the judge and audit of a turn are dead when the turn ends, so the prose does not say who receives a flag, whether building holds while it is checked, or who decides when the observer still disagrees. Checked: L27, L30, L31. Options for who receives it: (a) the orch spins up a fresh judge and audit and hands them the flag; (b) the flag waits for the next turn's judge and audit. Blocked: how a flag is delivered and closed.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 177",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 177,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.19",
-   "text": "**R3.19** The observer watches for a full section or 100k tokens.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 179",
+   "text": "The observer watches for a full section or 100k tokens.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not say whether it is whichever comes first, or whose 100k tokens are counted. Checked: L32, L33. Options: (a) whichever comes first, counting the observer's own tokens; (b) whichever comes first, counting the tokens of the workers it watched. Blocked: when the observer hands off.",
+   "pins": [
+    {
+     "id": "L105"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 179,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.74",
-   "text": "- pin: L32 \"The only thing that has a weird schedule is the observer: it watches for a full section or 100k tokens.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 181",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 181,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.75",
-   "text": "- **Open question for the owner. Gap: the prose does not say whether it is whichever comes first, or whose 100k tokens are counted. Checked: L32, L33. Options: (a) whichever comes first, counting the observer's own tokens; (b) whichever comes first, counting the tokens of the workers it watched. Blocked: when the observer hands off.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 182",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 182,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.20",
-   "text": "**R3.20** The observer dies only while both orchs are alive.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 184",
+   "text": "The observer dies only while both orchs are alive.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L106",
+     "quote": "The observer only dies while both orchs are alive",
+     "start": 4
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 184,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.76",
-   "text": "- pin: L33 \"The observer only dies while both orchs are alive\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 186",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 186,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.21",
-   "text": "**R3.21** The observer hands off to the idle orch, which spins up another observer as soon as the old one dies and hands the handoff back.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 188",
+   "text": "The observer hands off to the idle orch, which spins up another observer as soon as the old one dies and hands the handoff back.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L106"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 188,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.77",
-   "text": "- pin: L33 \"The observer only dies while both orchs are alive. It hands off to the idle orch, who spins up another observer as soon as the other dies and hands the handoff back.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 190",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 190,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.22",
-   "text": "**R3.22** The link goes to the user's own GitHub, git or GitLab, and not to the owner's GitHub.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 192",
+   "text": "The link goes to the user's own GitHub, git or GitLab, and not to the owner's GitHub.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L108"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 192,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.78",
-   "text": "- pin: L35 \"Keel has a direct link to git: not my GitHub, but the user's GitHub, git or GitLab.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 194",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 194,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.23",
-   "text": "**R3.23** A user sets up their own creds for their git.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 196",
+   "text": "A user sets up their own creds for their git.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not say where a user's creds are kept or which roles may use them. Checked: L35, L36 (L36 says the builders). Options: (a) the builders only; (b) the builders to write, the audit and judge to read. Blocked: the creds store.",
+   "pins": [
+    {
+     "id": "L109",
+     "quote": "A user can set up their creds",
+     "start": 4
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 196,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.79",
-   "text": "- pin: L36 \"A user can set up their creds\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 198",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 198,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.80",
-   "text": "- **Open question for the owner. Gap: the prose does not say where a user's creds are kept or which roles may use them. Checked: L35, L36 (L36 says the builders). Options: (a) the builders only; (b) the builders to write, the audit and judge to read. Blocked: the creds store.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 199",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 199,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.24",
-   "text": "**R3.24** Keel can build more handlers for larger agentic processes.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 201",
+   "text": "Keel can build more handlers for larger agentic processes.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L111",
+     "quote": "Keel has the ability to build more handlers for larger agentic processes",
+     "start": 4
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 201,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.81",
-   "text": "- pin: L38 \"Keel has the ability to build more handlers for larger agentic processes\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 203",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 203,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.25",
-   "text": "**R3.25** A user can add agentic handlers they want to have.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 205",
+   "text": "A user can add agentic handlers they want to have.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not say whether a handler a user adds may take the place of the orch, builder, audit, judge or observer, or whether handlers are kept by version. Checked: L38, L39. Options: (a) added handlers only add new roles, never replace the five; (b) a user may replace any. Blocked: where added handlers are kept and who may run them.",
+   "pins": [
+    {
+     "id": "L111",
+     "quote": "a user can add agentic handlers they want to have",
+     "start": 82
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 205,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.82",
-   "text": "- pin: L38 \"a user can add agentic handlers they want to have\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 207",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 207,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.83",
-   "text": "- **Open question for the owner. Gap: the prose does not say whether a handler a user adds may take the place of the orch, builder, audit, judge or observer, or whether handlers are kept by version. Checked: L38, L39. Options: (a) added handlers only add new roles, never replace the five; (b) a user may replace any. Blocked: where added handlers are kept and who may run them.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 208",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 208,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R3.26",
-   "text": "**R3.26** A user who wants an agentic worker has his worker build it, or makes an Arch stack to build it.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 210",
+   "text": "A user who wants an agentic worker has his worker build it, or makes an Arch stack to build it.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L112"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 210,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.84",
-   "text": "- pin: L39 \"The builder does not just build agents on a whim. If a user wants his builder to build an agentic worker, he can use his worker to build it, or he can make an Arch stack to build the agentic worker.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 212",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 212,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.85",
-   "text": "## R4 Flows",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 214",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 214,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 2
   },
   {
    "id": "R4.1",
-   "text": "**R4.1** A turn: the builder builds the block and commits; the audit audits; the push; the judge judges live.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 216",
-   "note": "",
+   "text": "A turn: the builder builds the block and commits; the audit audits; the push; the judge judges live.",
+   "note": "BOT WORDS: your words of 22:40 list 'a builder, then an judge, audit'; your later words put the audit before the push and the judge after it. This line follows the later words.",
+   "review": "Open question for the owner. Gap: the prose does not say who does the push. Checked: L22, L23, L36 (L36 says the builders can push). Options: (a) the builder, in a second short turn after the audit; (b) the audit, once it is satisfied; (c) the orch. Blocked: the step between the audit and the judge.",
+   "pins": [
+    {
+     "id": "L95"
+    },
+    {
+     "id": "L96"
+    },
+    {
+     "id": "L97"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 216,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.86",
-   "text": "- pin: L22 \"The builder builds and commits to git.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 218",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 218,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.87",
-   "text": "- pin: L23 \"The audit audits before the push, just to make sure it will pass the git.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 219",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 219,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.88",
-   "text": "- pin: L24 \"The judge judges after the push, live: does it do its expected output, is it wired and working live?\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 220",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 220,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.89",
-   "text": "- note: BOT WORDS: your words of 22:40 list 'a builder, then an judge, audit'; your later words put the audit before the push and the judge after it. This line follows the later words.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 221",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 221,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.90",
-   "text": "- **Open question for the owner. Gap: the prose does not say who does the push. Checked: L22, L23, L36 (L36 says the builders can push). Options: (a) the builder, in a second short turn after the audit; (b) the audit, once it is satisfied; (c) the orch. Blocked: the step between the audit and the judge.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 222",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 222,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 3
   },
   {
    "id": "R4.2",
-   "text": "**R4.2** The judge says yes: the pin is pushed in Arch, the turn is handed off to the other orch, the verdict and any provenance are written, and the one that did so dies.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 224",
+   "text": "The judge says yes: the pin is pushed in Arch, the turn is handed off to the other orch, the verdict and any provenance are written, and the one that did so dies.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L98"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 224,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.91",
-   "text": "- pin: L25 \"If yes: push the pin in the Arch and hand off to the other orch, write its verdict and provenance if any, and die.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 226",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 226,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 3
   },
   {
    "id": "R4.3",
-   "text": "**R4.3** The build fails live testing: the pin is moved back and the block is run again.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 228",
+   "text": "The build fails live testing: the pin is moved back and the block is run again.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L99"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 228,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.92",
-   "text": "- pin: L26 \"My builds use atomic pins, so a pushed build that fails live testing can just move the pin back and run the block again.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 230",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 230,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 3
   },
   {
    "id": "R4.4",
-   "text": "**R4.4** The hand-over between orchs: the live orch dies, the other is promoted, a new orch spins up and hydrates, and everyone else dies.",
-   "pins": [],
+   "text": "The hand-over between orchs: the live orch dies, the other is promoted, a new orch spins up and hydrates, and everyone else dies.",
+   "note": "BOT WORDS: your words of 22:40 start this hand-over 'when the observer is spun up'; your later words give the observer a schedule of its own (L32) and hand off after the judge's yes (L25). The prose line L27 says 'at the end of a turn', which is the seat's wording of that; say so if it is wrong.",
    "review": "",
-   "src": "Keel-Outline.md · 232",
-   "note": "",
+   "pins": [
+    {
+     "id": "L100"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 232,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.93",
-   "text": "- pin: L27 \"At the end of a turn the live orch dies and the other is promoted, a new orch spins up and hydrates, and everyone else dies.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 234",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 234,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.94",
-   "text": "- note: BOT WORDS: your words of 22:40 start this hand-over 'when the observer is spun up'; your later words give the observer a schedule of its own (L32) and hand off after the judge's yes (L25). The prose line L27 says 'at the end of a turn', which is the seat's wording of that; say so if it is wrong.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 235",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 235,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 3
   },
   {
    "id": "R4.5",
-   "text": "**R4.5** The promoted orch's turn: it spins up the next orch first, then the builder with the next block, then the judge, the audit and so on.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 237",
+   "text": "The promoted orch's turn: it spins up the next orch first, then the builder with the next block, then the judge, the audit and so on.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L92"
+    },
+    {
+     "id": "L93"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 237,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.95",
-   "text": "- pin: L19 \"The next orch spins up the next orch first. Then it spins up the next builder and hands him the next block, then spins up the next judge, the audit, and so on.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 239",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 239,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.96",
-   "text": "- pin: L20 \"The promoted orch starts the next turn based on the outcome of the last.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 240",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 240,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 3
   },
   {
    "id": "R4.6",
-   "text": "**R4.6** The observer's hand-over: when it has watched a full section or 100k tokens and both orchs are alive, it hands off to the idle orch and dies; the idle orch spins up another observer and hands the handoff back.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 242",
+   "text": "The observer's hand-over: when it has watched a full section or 100k tokens and both orchs are alive, it hands off to the idle orch and dies; the idle orch spins up another observer and hands the handoff back.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L105"
+    },
+    {
+     "id": "L106"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 242,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.97",
-   "text": "- pin: L32 \"The only thing that has a weird schedule is the observer: it watches for a full section or 100k tokens.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 244",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 244,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.98",
-   "text": "- pin: L33 \"The observer only dies while both orchs are alive. It hands off to the idle orch, who spins up another observer as soon as the other dies and hands the handoff back.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 245",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 245,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 3
   },
   {
    "id": "R4.7",
-   "text": "**R4.7** A flag: the observer tells the judge and the audit of a problem, and they check it out.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 247",
+   "text": "A flag: the observer tells the judge and the audit of a problem, and they check it out.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L104"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 247,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.99",
-   "text": "- pin: L31 \"It tells the judge and the audit that they have a problem here, it thinks. Then they check it out.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 249",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 249,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.100",
-   "text": "## R5 Authority and access",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 251",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 251,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 3
   },
   {
    "id": "R5.1",
-   "text": "**R5.1** Arch is where the state and the provenance of a build are handled; no LLM worker does that.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 253",
-   "note": "",
+   "text": "Arch is where the state and the provenance of a build are handled; no LLM worker does that.",
+   "note": "OWNER WORDS, chat 12-19 23:36 CST, to the builder seat (from the memory note of that seat): \"you are read only in the arch stack\".",
+   "review": "Open question for the owner. Gap: the prose does not say what each role may read and write in Arch. Arch today has a level for a builder, a judge and an audit; it has none for an orch or an observer. Checked: L8, L25. Options: (a) an orch and an observer read only, and only the judge and audit write; (b) you say what each may write. Blocked: the sign-in of each role.",
+   "pins": [
+    {
+     "id": "L81"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 253,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.101",
-   "text": "- pin: L8 \"Arch handles state and provenance for the build. The LLMs just do the cognition.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 255",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 255,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.102",
-   "text": "- note: OWNER WORDS, chat 12-19 23:36 CST, to the builder seat (from the memory note of that seat): \"you are read only in the arch stack\".",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 256",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 256,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.103",
-   "text": "- **Open question for the owner. Gap: the prose does not say what each role may read and write in Arch. Arch today has a level for a builder, a judge and an audit; it has none for an orch or an observer. Checked: L8, L25. Options: (a) an orch and an observer read only, and only the judge and audit write; (b) you say what each may write. Blocked: the sign-in of each role.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 257",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 257,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 4
   },
   {
    "id": "R5.2",
-   "text": "**R5.2** The verdict written on a yes is the judge's own.",
-   "pins": [],
+   "text": "The verdict written on a yes is the judge's own.",
+   "note": "BOT WORDS: reads 'its' in L25 as the judge's.",
    "review": "",
-   "src": "Keel-Outline.md · 259",
-   "note": "",
+   "pins": [
+    {
+     "id": "L97"
+    },
+    {
+     "id": "L98",
+     "quote": "write its verdict and provenance if any",
+     "start": 69
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 259,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.104",
-   "text": "- pin: L24 \"The judge judges after the push, live: does it do its expected output, is it wired and working live?\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 261",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 261,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.105",
-   "text": "- pin: L25 \"write its verdict and provenance if any\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 262",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 262,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.106",
-   "text": "- note: BOT WORDS: reads 'its' in L25 as the judge's.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 263",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 263,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 4
   },
   {
    "id": "R5.3",
-   "text": "**R5.3** The builders reach a user's git only with the creds that user set up.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 265",
+   "text": "The builders reach a user's git only with the creds that user set up.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L109"
+    },
+    {
+     "id": "L108"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 265,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.107",
-   "text": "- pin: L36 \"A user can set up their creds so that the builders can get there to commit, push, roll back files and so on.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 267",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 267,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.108",
-   "text": "- pin: L35 \"Keel has a direct link to git: not my GitHub, but the user's GitHub, git or GitLab.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 268",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 268,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 4
   },
   {
    "id": "R5.4",
-   "text": "**R5.4** Adding a handler is open to a user.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 270",
+   "text": "Adding a handler is open to a user.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L111",
+     "quote": "a user can add agentic handlers they want to have",
+     "start": 82
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 270,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.109",
-   "text": "- pin: L38 \"a user can add agentic handlers they want to have\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 272",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 272,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.110",
-   "text": "## R6 Data that must exist",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 274",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 274,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 4
   },
   {
    "id": "R6.1",
-   "text": "**R6.1** A handler for each role.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 276",
+   "text": "A handler for each role.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L78"
+    },
+    {
+     "id": "L89"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 276,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.111",
-   "text": "- pin: L5 \"The handlers are for the audit, the judge, the builder and the rest, for Arch.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 278",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 278,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.112",
-   "text": "- pin: L16 \"The orch is the handler that spins up the correct headless judge, builder, audit and the rest.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 279",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 279,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 5
   },
   {
    "id": "R6.2",
-   "text": "**R6.2** A hydration block for the stack, for each worker spun up.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 281",
+   "text": "A hydration block for the stack, for each worker spun up.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not say who makes a worker's hydration block. Checked: L8, L18. Options: (a) it is what the Arch stack already holds for the block in hand, read from Arch; (b) the orch composes it. Blocked: where a worker is pointed.",
+   "pins": [
+    {
+     "id": "L91"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 281,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.113",
-   "text": "- pin: L18 \"The orch's job is spinning up a headless, handing it its handler, and pointing it to its hydration block for the stack.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 283",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 283,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.114",
-   "text": "- **Open question for the owner. Gap: the prose does not say who makes a worker's hydration block. Checked: L8, L18. Options: (a) it is what the Arch stack already holds for the block in hand, read from Arch; (b) the orch composes it. Blocked: where a worker is pointed.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 284",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 284,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 5
   },
   {
    "id": "R6.3",
-   "text": "**R6.3** The outcome of the last turn.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 286",
+   "text": "The outcome of the last turn.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L93"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 286,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.115",
-   "text": "- pin: L20 \"The promoted orch starts the next turn based on the outcome of the last.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 288",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 288,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 5
   },
   {
    "id": "R6.4",
-   "text": "**R6.4** The pin in Arch.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 290",
+   "text": "The pin in Arch.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L98",
+     "quote": "the pin in the Arch",
+     "start": 17
+    },
+    {
+     "id": "L99"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 290,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.116",
-   "text": "- pin: L25 \"the pin in the Arch\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 292",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 292,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.117",
-   "text": "- pin: L26 \"My builds use atomic pins, so a pushed build that fails live testing can just move the pin back and run the block again.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 293",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 293,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 5
   },
   {
    "id": "R6.5",
-   "text": "**R6.5** The judge's verdict, and provenance if any.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 295",
+   "text": "The judge's verdict, and provenance if any.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L98"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 295,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.118",
-   "text": "- pin: L25 \"If yes: push the pin in the Arch and hand off to the other orch, write its verdict and provenance if any, and die.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 297",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 297,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 5
   },
   {
    "id": "R6.6",
-   "text": "**R6.6** The observer's handoff.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 299",
+   "text": "The observer's handoff.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L106"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 299,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.119",
-   "text": "- pin: L33 \"The observer only dies while both orchs are alive. It hands off to the idle orch, who spins up another observer as soon as the other dies and hands the handoff back.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 301",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 301,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 5
   },
   {
    "id": "R6.7",
-   "text": "**R6.7** The user's creds for their git.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 303",
+   "text": "The user's creds for their git.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L109"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 303,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.120",
-   "text": "- pin: L36 \"A user can set up their creds so that the builders can get there to commit, push, roll back files and so on.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 305",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 305,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 5
   },
   {
    "id": "R6.8",
-   "text": "**R6.8** The measure of what the observer has watched: the section and the tokens.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 307",
+   "text": "The measure of what the observer has watched: the section and the tokens.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L105"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 307,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.121",
-   "text": "- pin: L32 \"The only thing that has a weird schedule is the observer: it watches for a full section or 100k tokens.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 309",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 309,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.122",
-   "text": "## R7 Gates, CI and oversight",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 311",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 311,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 5
   },
   {
    "id": "R7.1",
-   "text": "**R7.1** Nothing is pushed before the audit has audited it.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 313",
+   "text": "Nothing is pushed before the audit has audited it.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L96"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 313,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.123",
-   "text": "- pin: L23 \"The audit audits before the push, just to make sure it will pass the git.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 315",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 315,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 6
   },
   {
    "id": "R7.2",
-   "text": "**R7.2** The pin is pushed in Arch only after the judge has judged the block live and said yes.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 317",
+   "text": "The pin is pushed in Arch only after the judge has judged the block live and said yes.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L97"
+    },
+    {
+     "id": "L98"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 317,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.124",
-   "text": "- pin: L24 \"The judge judges after the push, live: does it do its expected output, is it wired and working live?\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 319",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 319,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.125",
-   "text": "- pin: L25 \"If yes: push the pin in the Arch and hand off to the other orch, write its verdict and provenance if any, and die.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 320",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 320,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 6
   },
   {
    "id": "R7.3",
-   "text": "**R7.3** A build that fails live testing does not keep its pin.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 322",
+   "text": "A build that fails live testing does not keep its pin.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L99"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 322,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.126",
-   "text": "- pin: L26 \"My builds use atomic pins, so a pushed build that fails live testing can just move the pin back and run the block again.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 324",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 324,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 6
   },
   {
    "id": "R7.4",
-   "text": "**R7.4** The observer is the oversight over the judge and the audit: it says what they did not catch.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 326",
+   "text": "The observer is the oversight over the judge and the audit: it says what they did not catch.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not say how Keel itself is proven before it carries a real build, or whether it may be tried with a stand-in worker that costs no tokens. Checked: L6, L24. Options: (a) a small trial stack, live workers only; (b) stand-ins allowed for the hand-over, live workers for the rest. Blocked: the gates for building Keel itself.",
+   "pins": [
+    {
+     "id": "L103"
+    },
+    {
+     "id": "L104"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 326,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.127",
-   "text": "- pin: L30 \"It watches the processes and says something when it sees something wrong that something didn't catch: a workaround, a passed turn that was wrong, anything that is cheated, not wired, or not observed live.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 328",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 328,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.128",
-   "text": "- pin: L31 \"It tells the judge and the audit that they have a problem here, it thinks. Then they check it out.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 329",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 329,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.129",
-   "text": "- **Open question for the owner. Gap: the prose does not say how Keel itself is proven before it carries a real build, or whether it may be tried with a stand-in worker that costs no tokens. Checked: L6, L24. Options: (a) a small trial stack, live workers only; (b) stand-ins allowed for the hand-over, live workers for the rest. Blocked: the gates for building Keel itself.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 330",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 330,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.130",
-   "text": "## R8 Operating rules",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 332",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 332,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 6
   },
   {
    "id": "R8.1",
-   "text": "**R8.1** Keel is hydration and blink done by LLM handlers.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 334",
+   "text": "Keel is hydration and blink done by LLM handlers.",
    "note": "",
+   "review": "Open question for the owner. Gap: L7 says 'just all LLM handlers' and L12 says sys or daemons were used; the prose does not say what a program may do in Keel. Checked: L7, L12, L16. Options: (a) a program may only start a worker, hand it its handler and end it, and decides nothing; (b) no program at all, the orch starts workers with its own tooling. Blocked: the worker runner.",
+   "pins": [
+    {
+     "id": "L80"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 334,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.131",
-   "text": "- pin: L7 \"Keel is basically hydration and blink, just all LLM handlers.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 336",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 336,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.132",
-   "text": "- **Open question for the owner. Gap: L7 says 'just all LLM handlers' and L12 says sys or daemons were used; the prose does not say what a program may do in Keel. Checked: L7, L12, L16. Options: (a) a program may only start a worker, hand it its handler and end it, and decides nothing; (b) no program at all, the orch starts workers with its own tooling. Blocked: the worker runner.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 337",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 337,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 7
   },
   {
    "id": "R8.2",
-   "text": "**R8.2** Workers never accumulate tokens as a group, as an IDE worker does.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 339",
+   "text": "Workers never accumulate tokens as a group, as an IDE worker does.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L84"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 339,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.133",
-   "text": "- pin: L11 \"Basically we are spinning off workers. What we want is one-turn workers: a worker ends, and it does not accumulate tokens as a group, as an IDE worker does.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 341",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 341,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 7
   },
   {
    "id": "R8.3",
-   "text": "**R8.3** The builder never builds an agent on a whim.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 343",
+   "text": "The builder never builds an agent on a whim.",
    "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L112",
+     "quote": "The builder does not just build agents on a whim",
+     "start": 4
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 343,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.134",
-   "text": "- pin: L39 \"The builder does not just build agents on a whim\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 345",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 345,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 7
   },
   {
    "id": "R8.4",
-   "text": "**R8.4** The Nexus orch is the one part that never worked that great; Keel's orch is expected to be more of a fight than the whole rest of the build.",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 347",
+   "text": "The Nexus orch is the one part that never worked that great; Keel's orch is expected to be more of a fight than the whole rest of the build.",
    "note": "",
+   "review": "Open question for the owner. Gap: the prose does not say what went wrong with the Nexus orch, so the outline cannot say what Keel's orch must not repeat. Checked: L41. Options: (a) you say what failed; (b) the seat reads the Nexus orch and reports what it finds, for your ruling. Blocked: nothing; the blueprint designs Keel's orch fresh.",
+   "pins": [
+    {
+     "id": "L114"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "file": {
     "name": "Keel-Outline.md",
     "line": 347,
     "before": "\n",
     "end": "\n",
     "explicit": true
-   }
-  },
-  {
-   "id": "R0.135",
-   "text": "- pin: L41 \"The Nexus has an orch too, and it is the one part that just never worked that great. You will fight with that more than the whole rest of the build.\"",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 349",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 349,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.136",
-   "text": "- **Open question for the owner. Gap: the prose does not say what went wrong with the Nexus orch, so the outline cannot say what Keel's orch must not repeat. Checked: L41. Options: (a) you say what failed; (b) the seat reads the Nexus orch and reports what it finds, for your ruling. Blocked: nothing; the blueprint designs Keel's orch fresh.**",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 350",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 350,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
+   },
+   "g": 7
   },
   {
    "id": "L74",
