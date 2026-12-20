@@ -168,6 +168,8 @@ B8.5 The rule that the builder builds no agent on a whim is in the builder handl
 B8.6 A handler a user adds is kept apart from the five core handlers.  ← R5.4 R3.25
 Context · The open question on R3.25 (whether an added handler may replace a core role) carries here.
 
+B8.7 In this stack a line that holds something the owner's prose does not say has a note that starts BOT WORDS, and it is not trusted until the owner's prose says it.  ← R8.5
+
 B9.1 A build that fails live testing: the pin is moved back and the block is run again.  ← R3.15 R4.3
 Context · The open question on R3.15 carries here: how many times, as a setting the owner sets, and what happens to data.
 

@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 8,
+ "rev": 9,
  "author": "Claude-arch",
- "action": "outline: pins, notes and questions set on 69 lines; 0 importer lines removed",
- "stamp": "2026-12-20 07:11:37",
+ "action": "blueprint: pins, notes and questions set on 81 lines; 0 importer lines removed",
+ "stamp": "2026-12-20 07:11:39",
  "rows": [
   {
    "id": "L1",
@@ -2782,6 +2782,26 @@
     "explicit": true
    },
    "g": 7
+  },
+  {
+   "id": "B8.7",
+   "text": "In this stack a line that holds something the owner's prose does not say has a note that starts BOT WORDS, and it is not trusted until the owner's prose says it.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R8.5"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7,
+   "file": {
+    "name": "Keel-Blueprint.md",
+    "line": 422,
+    "before": "",
+    "end": "\n",
+    "explicit": true
+   }
   },
   {
    "id": "B9.1",

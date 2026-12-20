@@ -212,3 +212,4 @@ R8.4 The Nexus orch is the one part that never worked that great; Keel's orch is
 
 R8.5 Bot words are not trusted until they are pinned to the owner's prose.  ← L115
 Context · BOT WORDS: how the seat applies this to the stack itself: every outline line is pinned to the owner's own words as he said them (the passages of L8 and L10), and not only to the seat's wording of them. A line whose note starts BOT WORDS holds something his prose does not say, and by this rule it is not trusted until he says it.
+→ B8.7
