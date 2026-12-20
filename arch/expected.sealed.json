@@ -1,0 +1,9 @@
+{
+ "arch": "sealed",
+ "v": 1,
+ "alg": "aes-256-gcm",
+ "z": "deflate-raw",
+ "iv": "y/MUfT3t2romz6oy",
+ "tag": "TNqWfPZRiOrzcN4DNdkNYg==",
+ "data": "sJdcxwED0W3KcOnhbsqf+HaW7XGBr5M6YvC6SjgoIHs="
+}
