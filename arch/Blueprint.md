@@ -14,7 +14,7 @@ Context · BOT WORDS, the design of the seat: R3.3 names a router and an orchest
 
 B1.6 The workers are on the machine of the user and run on the models of the user: Keel is the structure and the processes, and supplies no model.  ← R3.5 R1.10
 
-B1.7 A worker reaches the web app through an API, and builds whatever it builds on the machine of the user.  ← R3.5 R3.6
+B1.7 A worker reaches the web app through an API, and builds whatever it builds on the machine of the user.  ← R3.5 R3.6 (changed)
 Context · OWNER WORDS, L39: "I think the model builds whatever it builds on the user's machine. I have never done it this way."
 
 B1.8 A part of Keel runs on the machine of the user: it reaches the web app through the API, and it starts each headless there as an instance of its own, owned by no IDE and by no other headless.  ← R3.5 R4.2 R3.8
@@ -28,7 +28,7 @@ B1.11 No worker carries the build in its context: the context of a worker can be
 
 B1.12 Keel is one of three components, with the Arch stack and the command center: Keel does its own job on its own, and so it could be a separate product.  ← R1.12 R1.11
 
-B1.13 Generally Keel connects to the Arch stack as it sits. To stand alone, an Arch reader can be part of the build: it takes the architecture documents of a user who is not using the Arch stack.  ← R8.11 R8.10 R2.19
+B1.13 Generally Keel connects to the Arch stack as it sits. To stand alone, an Arch reader can be part of the build: it takes the architecture documents of a user who is not using the Arch stack.  ← R8.11 R8.10 R2.19 (changed)
 
 B1.14 Without the Bridge, a build is started from the page of the build stack, and there can be a button there to stop it.  ← R8.8
 
@@ -46,7 +46,7 @@ B1.19 Keel is built for the agentic workers, to work together on the project, an
 B2.1 The web app: the page, the API the workers reach, and the router.  ← R2.1 R3.5 R3.3
 Context · BOT WORDS: the router as code in the web app is the design of the seat; see the note on the router line in section 1.
 
-B2.2 The page of the build stack: in the ExNulla environment, with the same feel as ExNulla and as Arch, with the shortcuts visible. It holds the button to start a build, and there can be a button on it to stop one.  ← R2.2 R3.2
+B2.2 The page of the build stack: in the ExNulla environment, with the same feel as ExNulla and as Arch, with the shortcuts visible. It holds the button to start a build, and there can be a button on it to stop one.  ← R2.2 (changed) R3.2
 
 B2.3 There is not much to look at on the page of the build stack.  ← R8.9
 
@@ -69,7 +69,7 @@ B2.11 The judge: the worker that judges the block live against the expected outp
 
 B2.12 The observer: the watchdog that watches over the entirety of the build, and the only one that stays alive for more than one turn.  ← R2.15 R3.44 R3.49
 
-B2.13 The sandbox: there is normally one in the build stack for the judge to test live in, so that the judge does not have to be wild on the machine.  ← R2.12 R3.43
+B2.13 The sandbox: there is normally one in the build stack for the judge to test live in, so that the judge does not have to be wild on the machine.  ← R2.12 R3.43 (changed)
 Context · OWNER WORDS, L137: "That sandbox would probably live in the web app." BOT WORDS, open: R3.6 has the model build on the machine of the user; the prose does not say how a sandbox in the web app runs what was built there.
 
 B2.14 The atomic pin, as in the ExNulla site: every push makes a release of its own, named by the git commit it was built from, and one pointer says which release is live. Pushing live moves the pointer to the new release in one act; moving the pin back points it at the release before.  ← R2.13 R3.60 R3.61
@@ -87,13 +87,13 @@ B2.19 The agents a user adds: custom agents, each with its own role and its own 
 
 B2.20 A Keel setup: the handlers and the workers of one build type. There can be a different one for a website, software, tooling or a movie editor.  ← R3.64
 
-B2.21 The GitHub apps, for a user who wants to use a GitHub app.  ← R2.18 R3.4
+B2.21 The GitHub apps, for a user who wants to use a GitHub app.  ← R2.18 (changed) R3.4
 
-B2.22 The Arch reader: a user who is not using the Arch stack uploads their own architecture documents to it. It can be part of the build.  ← R2.19 R3.65
+B2.22 The Arch reader: a user who is not using the Arch stack uploads their own architecture documents to it. It can be part of the build.  ← R2.19 (changed) R3.65
 
 B2.23 An architect, who may be live in the build stack and can work in the Arch stack as the build goes.  ← R2.20 R3.66
 
-B2.24 The learning on how to build agentic workers, and a library of workers that a user can add, are not designed in this blueprint.  ← R1.9 R1.8
+B2.24 The learning on how to build agentic workers, and a library of workers that a user can add, are not designed in this blueprint.  ← R1.9 (changed) R1.8
 Context · OWNER WORDS, L17: "We will probably have learning on how to build them, and we might end up with a library of workers that a user can add."
 
 B3.1 The name is written Keel. All caps is fine.  ← R1.2
@@ -124,7 +124,7 @@ B3.13 The command center is called the Bridge.  ← R8.6
 
 B3.14 The files of the Arch stack are named prose, outline, blueprint and engineering spec.  ← R5.11
 
-B3.15 Keel has a git, and the files of Keel are kept in it.  ← R6.14
+B3.15 Keel has a git, and the files of Keel are kept in it.  ← R6.14 (changed)
 Context · BOT WORDS, open: the prose does not name the repo or the language of the code of Keel, so no file tree is written in this section. It is needed before the spec.
 
 B3.16 Where the built code of a build lands, and the names of its files, are named in the blueprint and the spec the build is built off.  ← R6.12 R6.13
@@ -173,9 +173,9 @@ B4.18 What a turn leaves behind and what a finished build leaves behind are what
 
 B4.19 The outcome of a build is derived from the prose, the outline, the blueprint and the engineering spec: nothing is built off spec.  ← R6.5 R5.9
 
-B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2
+B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2 (changed)
 
-B5.2 The page, to the user: there can be a button that stops the build.  ← R8.8 R2.2
+B5.2 The page, to the user: there can be a button that stops the build.  ← R8.8 R2.2 (changed)
 
 B5.3 The user, to the first orch: the sign-ins, when the user starts the build.  ← R4.4
 
@@ -184,7 +184,7 @@ B5.4 The worker, to the web app: the API.  ← R3.5
 B5.5 The web app, to the machine of the user: when an orch asks through the API, the part of Keel on that machine starts a headless with the handler and the hydration the orch names.  ← R3.5 R3.15
 Context · BOT WORDS, the design of the seat, not in the prose: a page on a server cannot start a thing on the machine of the user unless something on that machine is there to start it. OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know"
 
-B5.6 An MCP adapter, or something like it, might be needed to let the model link to a browser. It is not designed in this blueprint.  ← R3.6
+B5.6 An MCP adapter, or something like it, might be needed to let the model link to a browser. It is not designed in this blueprint.  ← R3.6 (changed)
 Context · OWNER WORDS, L39: "We might need an MCP adapter, or something like it, to let it link to a browser."
 
 B5.7 Worker to worker: a flag or a nudge, carried by the router. A worker can talk out; the workers generally do not talk back and forth with each other directly.  ← R4.19 R3.13 R3.3
@@ -263,7 +263,7 @@ Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit p
 B6.15 If the audit does not pass the commit, it writes provenance that says what was done wrong and why, nothing is pushed, and the block is run again.  ← R3.33 R4.18 R4.16
 Context · BOT WORDS, the reading of the seat: the prose has the audit pass the commit (L63) and does not say what follows when it does not.
 
-B6.16 The judge brings the pushed outcome back from git and runs it live, normally in the sandbox.  ← R4.11 R4.27 R3.43
+B6.16 The judge brings the pushed outcome back from git and runs it live, normally in the sandbox.  ← R4.11 R4.27 R3.43 (changed)
 
 B6.17 The judge judges the block against the expected output, writes the verdict, and writes provenance if it needs to; its job ends there.  ← R3.36 R3.38 R3.42
 
@@ -326,7 +326,7 @@ B7.5 Every worker relies on an orch for its handler and its hydration.  ← R3.1
 
 B7.6 The builder relies on the spec: the engineering spec is its file, and the hydration block and the pins have to be enough to build the block.  ← R3.22 R6.6 R6.7 R4.18
 
-B7.7 The audit relies on the commit. The push relies on the audit. The judge relies on the push and on the expected output, and normally on the sandbox.  ← R3.31 R4.10 R4.11 R3.37 R3.43
+B7.7 The audit relies on the commit. The push relies on the audit. The judge relies on the push and on the expected output, and normally on the sandbox.  ← R3.31 R4.10 R4.11 R3.37 R3.43 (changed)
 
 B7.8 The next block relies on the build passing the expected output.  ← R4.12
 
@@ -385,7 +385,7 @@ B8.16 The person acts only at the start, or when the observer or the orch goes t
 B8.17 How free a headless is to run commands is set by the user. The tighter the user runs them, the more the user has to be involved, with an IDE watching, to answer their questions.  ← R5.2 R5.3
 Context · OWNER WORDS, L132: "Mine run with dangerously bypass permissions on, or Codex YOLO, because I handle most of my governance through the stack."
 
-B8.18 In theory the orch and the observer are stationary.  ← R3.21
+B8.18 In theory the orch and the observer are stationary.  ← R3.21 (changed)
 Context · BOT WORDS, open: the seat does not know what "stationary" decides in the design. In the recording it follows a question of whether the workers "actually go off". Nothing in this blueprint is built on it.
 
 B8.19 An agent a user adds has its own role and its own handler, and is signed in to Arch.  ← R2.17 R5.5
@@ -435,7 +435,7 @@ Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "audit dies afte
 
 B10.6 Over every gate stands the observer, for a workaround, a skipped spec line, a passed turn that was wrong, anything that is cheated, not wired or not observed live.  ← R3.45
 
-B10.7 Keel itself goes live with atomic pins, from its own git.  ← R7.3 R6.14
+B10.7 Keel itself goes live with atomic pins, from its own git.  ← R7.3 R6.14 (changed)
 
 B10.8 There is no trial stack for Keel: a build is run, and the friction is dealt with and fixed.  ← R7.4
 

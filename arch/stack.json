@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 38,
+ "rev": 39,
  "author": "Claude-arch",
- "action": "Blueprint written new from the outline: lines B7.12 to B10.13 of 202, B1 to B10",
- "stamp": "2026-12-20 08:21:52",
+ "action": "Outline: the words of the owner of 12-20 02:30 recorded in 8 notes",
+ "stamp": "2026-12-20 08:37:46",
  "rows": [
   {
    "id": "L1",
@@ -2823,7 +2823,7 @@
   {
    "id": "R1.9",
    "text": "There will probably be learning on how to build agentic workers, and there might end up being a library of workers that a user can add.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"\"learning and library\"?????? halucination I think... I didn't say that.... I said maybe a marketplace???\" BOT WORDS: the recording of 12-20 has \"we'll probably have learning like how to build it\" and \"we might end up having a um Um like a library of workers that you could add\"; the word marketplace is not in the recording. L17 is his to edit.",
    "review": "",
    "pins": [
     {
@@ -2951,7 +2951,7 @@
   {
    "id": "R2.2",
    "text": "The page of the build stack, with its button to start a build; there can be a button on it to stop one.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"stop button is a good thing to have\". The prose has \"There can be\" (L149).",
    "review": "",
    "pins": [
     {
@@ -3227,7 +3227,7 @@
   {
    "id": "R2.18",
    "text": "The GitHub apps, if the user wants to use a GitHub app.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"I don't use gh much anymore , but the web apps should be able to be connected to a users gh and gl if possible so if that means building a gh app then now is the time I would think\"",
    "review": "",
    "pins": [
     {
@@ -3236,13 +3236,13 @@
      "start": 50
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 1
   },
   {
    "id": "R2.19",
    "text": "The Arch reader, which can be part of the build so that the build stack can stand alone.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app\"",
    "review": "",
    "pins": [
     {
@@ -3251,7 +3251,7 @@
      "start": 103
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 1
   },
   {
@@ -3344,7 +3344,7 @@
   {
    "id": "R3.6",
    "text": "The model builds whatever it builds on the user's machine; an MCP adapter, or something like it, might be needed to let it link to a browser.",
-   "note": "OWNER WORDS, L39: \"I think\" and \"I have never done it this way.\"",
+   "note": "OWNER WORDS, L39: \"I think\" and \"I have never done it this way.\" OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"mcp adapter if needed, and api can't do it or mcp is better?\"",
    "review": "",
    "pins": [
     {
@@ -3358,7 +3358,7 @@
      "start": 180
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 2
   },
   {
@@ -3555,14 +3555,14 @@
   {
    "id": "R3.21",
    "text": "In theory the orch and the observer are stationary.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"stationary they don't run like a runner.. I would think that that the observer might run more.. stationary means that the orch doesn't move around alot. it goes to the handlers files, and the spec stack and to the spun up headless workers.. where as the builder, audit, judge all have things that require reading, maybe writing, going to git, calling git, testing and things... the orch has a very busy job, but it's paths are simler than the other agents... is all I was saying.\"",
    "review": "",
    "pins": [
     {
      "id": "L57"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 2
   },
   {
@@ -3863,7 +3863,7 @@
   {
    "id": "R3.43",
    "text": "The judge tests live, normally in a sandbox in the build stack, so that the judge does not have to be wild on the machine; that sandbox would probably live in the web app.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"I said we normally have a sandbox on my machince that the judge or the llm builds things in,,,, so in this situation I am not sure ... I would guess the judge needs to use his sandbox that he has,, but a headless doesn't have one of it's own.. so yeah.. I dunno... I don't even know if it's needed at all. I just know that is one of the things in the past we have used\"",
    "review": "",
    "pins": [
     {
@@ -4901,7 +4901,7 @@
   {
    "id": "R6.14",
    "text": "Keel has a git.",
-   "note": "BOT WORDS, open for the spec: the prose does not name the repo or the language of Keel's own code.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"ts strict or rust for keel, and then what ever is needed for the web app part to fit in the web site. repo Keel in git\"",
    "review": "",
    "pins": [
     {
@@ -4910,7 +4910,7 @@
      "start": 5
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 5
   },
   {
@@ -5324,7 +5324,8 @@
      "id": "R3.5"
     },
     {
-     "id": "R3.6"
+     "id": "R3.6",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -5423,7 +5424,8 @@
      "id": "R8.10"
     },
     {
-     "id": "R2.19"
+     "id": "R2.19",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -5547,7 +5549,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R2.2"
+     "id": "R2.2",
+     "stale": true
     },
     {
      "id": "R3.2"
@@ -5738,7 +5741,8 @@
      "id": "R2.12"
     },
     {
-     "id": "R3.43"
+     "id": "R3.43",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -5854,7 +5858,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R2.18"
+     "id": "R2.18",
+     "stale": true
     },
     {
      "id": "R3.4"
@@ -5870,7 +5875,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R2.19"
+     "id": "R2.19",
+     "stale": true
     },
     {
      "id": "R3.65"
@@ -5902,7 +5908,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R1.9"
+     "id": "R1.9",
+     "stale": true
     },
     {
      "id": "R1.8"
@@ -6120,7 +6127,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R6.14"
+     "id": "R6.14",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -6454,7 +6462,8 @@
      "id": "R4.2"
     },
     {
-     "id": "R2.2"
+     "id": "R2.2",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -6470,7 +6479,8 @@
      "id": "R8.8"
     },
     {
-     "id": "R2.2"
+     "id": "R2.2",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -6525,7 +6535,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R3.6"
+     "id": "R3.6",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -7096,7 +7107,8 @@
      "id": "R4.27"
     },
     {
-     "id": "R3.43"
+     "id": "R3.43",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -7528,7 +7540,8 @@
      "id": "R3.37"
     },
     {
-     "id": "R3.43"
+     "id": "R3.43",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -7933,7 +7946,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R3.21"
+     "id": "R3.21",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -8280,7 +8294,8 @@
      "id": "R7.3"
     },
     {
-     "id": "R6.14"
+     "id": "R6.14",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",

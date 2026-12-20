@@ -25,6 +25,7 @@ R1.8 What is being built is a framework and a structure, so that people who do n
 → B2.24
 
 R1.9 There will probably be learning on how to build agentic workers, and there might end up being a library of workers that a user can add.  ← L17
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: ""learning and library"?????? halucination I think... I didn't say that.... I said maybe a marketplace???" BOT WORDS: the recording of 12-20 has "we'll probably have learning like how to build it" and "we might end up having a um Um like a library of workers that you could add"; the word marketplace is not in the recording. L17 is his to edit.
 → B2.24
 
 R1.10 The models are not supplied: the user pays for the models, and what is supplied is just the structure and the processes.  ← L18
@@ -53,6 +54,7 @@ Context · BOT WORDS: the order of this section is the seat's build order, each 
 → B1.1 B1.4 B2.1 B7.14
 
 R2.2 The page of the build stack, with its button to start a build; there can be a button on it to stop one.  ← L36 L44 L149
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have". The prose has "There can be" (L149).
 → B2.2 B5.1 B5.2
 
 R2.3 The link to the user's GitHub, git or GitLab.  ← L135 L135
@@ -101,9 +103,11 @@ R2.17 The agents a user adds: custom agents with their own roles and their own h
 → B2.19 B5.25 B6.33 B8.19
 
 R2.18 The GitHub apps, if the user wants to use a GitHub app.  ← L8
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I don't use gh much anymore , but the web apps should be able to be connected to a users gh and gl if possible so if that means building a gh app then now is the time I would think"
 → B2.21
 
 R2.19 The Arch reader, which can be part of the build so that the build stack can stand alone.  ← L28
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app"
 → B1.13 B2.22
 
 R2.20 An architect, who may be live in the build stack.  ← L97
@@ -127,7 +131,7 @@ Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot
 → B1.6 B1.7 B1.8 B2.1 B2.4 B5.4 B5.5
 
 R3.6 The model builds whatever it builds on the user's machine; an MCP adapter, or something like it, might be needed to let it link to a browser.  ← L39 L39
-Context · OWNER WORDS, L39: "I think" and "I have never done it this way."
+Context · OWNER WORDS, L39: "I think" and "I have never done it this way." OWNER WORDS, chat 12-20 02:30, not yet in the prose: "mcp adapter if needed, and api can't do it or mcp is better?"
 → B1.7 B5.6
 
 R3.7 A handler handles the LLM; some people call it a wrapper; an agentic handler is the same thing as a handler.  ← L170
@@ -173,6 +177,7 @@ R3.20 The orch spins up whoever died, when the observer notifies it of a death t
 → B9.3
 
 R3.21 In theory the orch and the observer are stationary.  ← L57
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stationary they don't run like a runner.. I would think that that the observer might run more.. stationary means that the orch doesn't move around alot. it goes to the handlers files, and the spec stack and to the spun up headless workers.. where as the builder, audit, judge all have things that require reading, maybe writing, going to git, calling git, testing and things... the orch has a very busy job, but it's paths are simler than the other agents... is all I was saying."
 → B8.18
 
 R3.22 The builder builds the spec: the engineering spec is the builder's file.  ← L41 L88
@@ -242,6 +247,7 @@ R3.42 The judge's job ends at the verdict, and at provenance if it needs to.  �
 → B5.11 B6.17 B8.12
 
 R3.43 The judge tests live, normally in a sandbox in the build stack, so that the judge does not have to be wild on the machine; that sandbox would probably live in the web app.  ← L137
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I said we normally have a sandbox on my machince that the judge or the llm builds things in,,,, so in this situation I am not sure ... I would guess the judge needs to use his sandbox that he has,, but a headless doesn't have one of it's own.. so yeah.. I dunno... I don't even know if it's needed at all. I just know that is one of the things in the past we have used"
 → B2.13 B6.16 B7.7
 
 R3.44 The observer is the watcher, more like a watchdog: it watches over the entirety of the build.  ← L110 L111
@@ -479,7 +485,7 @@ R6.13 Where the built code lands is named in the blueprint and the spec; in the 
 → B3.16
 
 R6.14 Keel has a git.  ← L156
-Context · BOT WORDS, open for the spec: the prose does not name the repo or the language of Keel's own code.
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "ts strict or rust for keel, and then what ever is needed for the web app part to fit in the web site. repo Keel in git"
 → B3.15 B10.7
 
 R7.1 Before the push, the audit looks for whether the commit is set up to pass the git: Prettier, lint, whatever it needs to pass the git.  ← L64
