@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 51,
+ "rev": 52,
  "author": "Claude-arch",
- "action": "Spec: 0 lines written from the blueprint, 3 saved again · E1.7 to E2.7",
- "stamp": "2026-12-20 16:51:45",
+ "action": "Spec: 25 lines written from the blueprint, 1 saved again · E1.7 to E4.13",
+ "stamp": "2026-12-20 19:23:18",
  "rows": [
   {
    "id": "L1",
@@ -8826,8 +8826,8 @@
   },
   {
    "id": "E1.7",
-   "text": "Mount Keel on the droplet, at least for now, beside Arch and apart from the code of the ExNulla site, at exnulla.com/keel/. Keep two files in deploy/. keel.service is a systemd unit that runs `node dist/app/server.js` as the user deploy from /home/deploy/keel/current, with KEEL_HOST=127.0.0.1 and Restart=always. nginx-keel.conf holds the lines for the site file of exnulla.com: `location = /keel` answers 301 to /keel/, and `location ^~ /keel/` passes to http://127.0.0.1:8795 with the Host header and the address of the caller. Add no host name and no subdomain. Make deploy/ship.sh restart keel.service after it repoints current. The site file is changed and nginx reloaded once, at the yes of the owner.",
-   "note": "OWNER WORDS, 12-20 about 10:44, asked whether Keel may be mounted as Arch is, under a path of exnulla.com with no new host name: he chose \"Yes, at exnulla.com/keel/\". BOT WORDS: read from the droplet on 12-20: Arch is one Node process under systemd, arch.service, on 127.0.0.1:8790, and nginx passes / and /api/ of exnulla.com to it; the ExNulla site is static files. The names of the two files are the seat's. His rule to the seats of 12-19: no server restart without his yes.",
+   "text": "Mount Keel on the droplet, at least for now, beside Arch and apart from the code of the ExNulla site, at exnulla.com/keel/. Keep two files in deploy/. keel.service is a systemd unit that runs `node dist/app/server.js` as the user deploy from /home/deploy/keel/current, with KEEL_HOST=127.0.0.1 and Restart=always. nginx-keel.conf holds the lines for the site file of exnulla.com: `location = /keel` answers 301 to /keel/, and `location ^~ /keel/` passes to http://127.0.0.1:8795 with the Host header and the address of the caller, with proxy_buffering off and proxy_read_timeout 24h, so that a call the web app holds open is not cut. Add no host name and no subdomain. Make deploy/ship.sh restart keel.service after it repoints current. The site file is changed and nginx reloaded once, at the yes of the owner.",
+   "note": "OWNER WORDS, 12-20 about 10:44, asked whether Keel may be mounted as Arch is, under a path of exnulla.com with no new host name: he chose \"Yes, at exnulla.com/keel/\". BOT WORDS: read from the droplet on 12-20: Arch is one Node process under systemd, arch.service, on 127.0.0.1:8790, and nginx passes / and /api/ of exnulla.com to it; the ExNulla site is static files. The names of the two files and the 24 hours are the seat's; the 24 hours is so that a worker that waits to be nudged is not cut off and made to ask again. His rule to the seats of 12-19: no server restart without his yes.",
    "review": "",
    "pins": [
     {
@@ -9165,6 +9165,651 @@
     }
    ],
    "g": 2
+  },
+  {
+   "id": "E3.1",
+   "text": "Make app/records.ts. It holds the shapes of what crosses the API, as TypeScript types, and no code that runs: it imports nothing. app/, local/ and mcp/ take their shapes from it. Keel is made of three things, a web app, the handlers and the workers the handlers run, and its data is of those three only.",
+   "note": "BOT WORDS: the name of the file is the seat's.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B1.1"
+    },
+    {
+     "id": "B5.4"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.1"
+    },
+    {
+     "id": "E2.3"
+    }
+   ],
+   "g": 3
+  },
+  {
+   "id": "E3.2",
+   "text": "Add the type Key to app/records.ts: a string of 64 small hex characters. The part of Keel on the machine of the user makes one at random when it starts and holds it in memory. The key ties a page, a machine and the workers of that machine together: the web app knows a caller by the key it sends, and holds no account and no password of its own.",
+   "note": "BOT WORDS: the key is the design of the seat: the prose says a worker reaches the web app through an API (L39) and does not say how the web app knows whose worker it is. A key made on the machine of the user needs no account in Keel and nothing kept on the server.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B1.7"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E3.1"
+    },
+    {
+     "id": "E2.6"
+    }
+   ],
+   "g": 3
+  },
+  {
+   "id": "E3.3",
+   "text": "Add the type Worker: `{ worker: string; role: string; handler: string; by: string; started: string; tokens: number | null }`. worker is the name the machine gives a headless when it starts it; role is the word the one that asked for it gave; handler is the name of the handler document it was started with; by is the worker that asked for it, or the word user; started is the time in ISO 8601, UTC; tokens is the last count the worker reported, and null until it reports one. A worker is the same thing as a headless: an LLM that is there to be controlled by a handler. role is a string: no code holds a list of roles.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.7"
+    },
+    {
+     "id": "B1.19"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E3.1"
+    },
+    {
+     "id": "E0.11"
+    }
+   ],
+   "g": 3
+  },
+  {
+   "id": "E3.4",
+   "text": "Add the type Saying, a flag or a nudge on its way: `{ n: number; kind: \"flag\" | \"nudge\"; from: string; to: string; text: string; at: string }`. n counts up from 1 under each key; from is the worker that said it, or the word user; to is a worker, a role, or the word person; at is the time in ISO 8601, UTC. Put the array in app/router.ts in the place of its comment line: one Map from a Key to the list of the sayings under that key that nobody has taken yet. It is memory only. No worker carries the build in its context, and no saying carries it either: an array that is thrown away loses no build.",
+   "note": "BOT WORDS: the shape is the seat's. OWNER WORDS, L37: \"some runtime code, an array, some HTML\"; that this is the array is the reading of the seat.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.7"
+    },
+    {
+     "id": "B1.11"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E3.1"
+    },
+    {
+     "id": "E2.4"
+    },
+    {
+     "id": "E3.2"
+    }
+   ],
+   "g": 3
+  },
+  {
+   "id": "E3.5",
+   "text": "Give Keel no record of where a build stands. The state of a build is read from the Arch stack and the git: the block it is on, and the provenance and the verdicts on that block. In the Arch stack are the prose, the outline, the blueprint and the engineering spec: prose is law, the outline is law under the prose, the blueprint is law under the outline, and the engineering spec is the build sheet of the builders. Every section and every line there is pinned together, so that a worker goes from one document to another by the pins, without having to read all of the documents. Keel copies none of it: declare no type for a stack line, a pin, a verdict or a provenance entry.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B4.16"
+    },
+    {
+     "id": "B4.2"
+    },
+    {
+     "id": "B4.4"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E0.7"
+    },
+    {
+     "id": "E3.1"
+    }
+   ],
+   "g": 3
+  },
+  {
+   "id": "E3.6",
+   "text": "What the workers read and write in the Arch stack is used as Arch gives it. The hydration blocks are in the spec already. The expected output is with the judge: one, or more than one when it judges a block of more than one line. The provenance is written into the Arch stack by the audit, the judge and the architect: it says what was done wrong and why, and it is what the LLMs are hydrated with, so that they know they have done this before. The context is written by those that can write provenance, when there needs to be. Make no store in Keel for any of the four.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B4.3"
+    },
+    {
+     "id": "B4.6"
+    },
+    {
+     "id": "B4.9"
+    },
+    {
+     "id": "B4.10"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E3.5"
+    }
+   ],
+   "g": 3
+  },
+  {
+   "id": "E3.7",
+   "text": "The verdict is one of five words, written by the judge: regression, progression, correct, superseded or wrong. Only correct is a full pass. Progression is progress, but not a full pass. Regression, superseded and wrong are fails. Arch as it is live takes four words: pass, progress, fail and refused. Until Arch takes the five, the judge gives Arch pass for correct, progress for progression and fail for the other three, and begins its provenance entry on that line with the one word of the five. The five words and this table are wording for the handler of the judge: put them in no code.",
+   "note": "OWNER WORDS, chat 12-20 02:13, not yet in the prose: \"the five words + writing the verdict and providense... the arch will adobt the Keel hanlders once they are built so everything will be the same.\" BOT WORDS: the table from the five words to the four is the seat's, made from B4.8, so that a judge can write a verdict in Arch as it is today. It falls away when Arch takes the five words; that amendment to Arch is not built (seat one, 12-20 11:46).",
+   "review": "",
+   "pins": [
+    {
+     "id": "B4.7"
+    },
+    {
+     "id": "B4.8"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E3.5"
+    },
+    {
+     "id": "E0.4"
+    }
+   ],
+   "g": 3
+  },
+  {
+   "id": "E3.8",
+   "text": "The mark that a block is complete is made on the spec lines of the block in the Arch stack when the verdict is correct, so that the workers know that part is done and which block is up. It is atomic: it cannot be gone back on and adjusted. Arch as it is live has no such mark. Until it has, the mark is read from the verdicts in Arch: a block is complete when every spec line of it holds the verdict pass and that verdict is not stale, and the block that is up begins at the first spec line, in ID order, that does not. Keel makes no mark of its own: no tick box and no list of finished lines, in any file.",
+   "note": "OWNER WORDS, chat 12-20 02:13, not yet in the prose: \"somehow the spec file needs a line or lines to be marked complete by the llm so that they know that part is done and the next line, lines, block or section is up ... so this might take an amendment to the stack ... atomic is hard for the llm to back track and fake, compared to a tick box that they can go back and adjust, we have used atomic push pins with sha256 and checkpoint index before\" BOT WORDS: reading the mark from the verdicts is the stand-in of the seat until Arch has the mark, and it is not atomic: a verdict in Arch can be given again. Open, his to rule to seat one: whether the code pins at a commit of Arch build 32 are the mark, or a checkpoint index beside them. OWNER WORDS, typed 12-20 13:14, not yet in the prose: \"well on the file tree... We care about how the files are set up and versions not the specific name.\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "B4.11"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E3.7"
+    },
+    {
+     "id": "E3.5"
+    }
+   ],
+   "g": 3
+  },
+  {
+   "id": "E3.9",
+   "text": "In the git of a build are the outcome of every turn, committed and pushed, and the pin of the build: an atomic pin where atomic pins are used, as they generally are. The outcome sits there in git, and it is brought back from git for the judge. Where the built code of a build lands, the names of its files, what a turn leaves behind and what a finished build leaves behind are whatever the blueprint and the spec of that build say: Keel names none of it and holds to how the files are set up and to their versions. Keel writes no file of a build outside the repo of that build, so a failed turn leaves no stray orphan files.",
+   "note": "OWNER WORDS, L141: \"I would keep the outcome of a turn in git.\" and \"Maybe there is a better way.\" OWNER WORDS, typed 12-20 13:14, not yet in the prose: \"We care about how the files are set up and versions not the specific name. As we don't know what all the files are... reel_filename_date-v#...\" BOT WORDS: read as: no rule of Keel hangs on the name of a file of a build, and a version is a commit or a pin. Open: whether \"reel_filename_date-v#\" is a pattern he wants the files of a build named by; the seat has written no such rule.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B4.12"
+    },
+    {
+     "id": "B4.13"
+    },
+    {
+     "id": "B9.15"
+    },
+    {
+     "id": "B3.16"
+    },
+    {
+     "id": "B4.18"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E3.5"
+    },
+    {
+     "id": "E1.9"
+    }
+   ],
+   "g": 3
+  },
+  {
+   "id": "E3.10",
+   "text": "The sign-ins of a build are one file on the machine of the user, written by the user: JSON, `{ \"arch\": string, \"stack\": string, \"repo\": string, \"roles\": { \"<role>\": { \"user\": string, \"passFile\": string } } }`. arch is the address of the Arch server, or the path of a stack file where the Arch reader is used without a server; stack is the name of the stack there; repo is the folder of the git repo of the build on that machine; under roles each role has the login of that role in the Arch stack and the path of the file whose first line is its password. Add the type SignIns to app/records.ts. The user hands the file to the first orch when the user starts the build. No shape of Keel holds a password: only the path of its file.",
+   "note": "OWNER WORDS, L47: \"We normally do not put passwords in durable memory.\" BOT WORDS: the file and its shape are the design of the seat. The path of the password file is handed around in the place of the password, as the Arch reader takes it (--pass-file), so that no password crosses the server or sits in the context of a worker.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.17"
+    },
+    {
+     "id": "B2.16"
+    },
+    {
+     "id": "B5.3"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E3.1"
+    },
+    {
+     "id": "E0.10"
+    }
+   ],
+   "g": 3
+  },
+  {
+   "id": "E3.11",
+   "text": "The part of Keel on the machine of the user takes five settings from its environment. KEEL_URL is the address of the web app; without it, https://exnulla.com/keel. KEEL_SIGNINS is the path of the sign-ins file. KEEL_HANDLERS is the folder of the handler documents of this Keel setup; without it, the folder handlers/ of the repo Keel it runs from. KEEL_HEADLESS is the command of the user that starts one headless on a model the user pays for; in it the word {prompt} stands for the path of the file that holds what the headless is to read first. KEEL_SYSTEMD is yes, no or auto; without it, auto. How free a headless is to run commands is set by the user, in that command: Keel adds nothing to the command and takes nothing from it. A Keel setup is the handlers and the workers of one build type, and a user adds an agent by putting its handler document in the folder. Add the type LocalSettings to app/records.ts, one field for each setting.",
+   "note": "OWNER WORDS, L132: \"Mine run with dangerously bypass permissions on, or Codex YOLO, because I handle most of my governance through the stack.\" BOT WORDS: the names of the settings are the seat's. That the command is the user's is the answer of the seat to the question of which command starts a worker: the spec writes no flag of any model, so a build runs on whatever headless the user has.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B8.17"
+    },
+    {
+     "id": "B7.3"
+    },
+    {
+     "id": "B2.20"
+    },
+    {
+     "id": "B2.19"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E3.1"
+    },
+    {
+     "id": "E0.9"
+    },
+    {
+     "id": "E2.9"
+    },
+    {
+     "id": "E3.10"
+    }
+   ],
+   "g": 3
+  },
+  {
+   "id": "E3.12",
+   "text": "A handoff is a text and no file: from the orch to the other orch, and from the observer to the idle orch. There is no handoff between the workers. It travels as a Saying of kind flag, or as the hydration of the one that is started with it, and the web app keeps it nowhere once it is taken. Add no type for what a handoff says: its wording is in the handlers.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B4.17"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E3.4"
+    }
+   ],
+   "g": 3
+  },
+  {
+   "id": "E4.1",
+   "text": "Make the route the part on the machine of the user holds open: `GET /keel/api/local/stream`. Every route under /keel/api/ but version takes the key in the header `Authorization: Bearer <key>`; without a key of the form of Key the answer is 401 with the body `{ \"error\": \"Send the key of your machine.\" }`, and every answer of the API that is not 200 has a body of that shape. With a key, this route answers 200 as text/event-stream and stays open: that machine is connected under that key until the stream ends. A second stream with the same key ends the first. The web app sends its orders to the machine down the stream, each as one event with a name and one line of JSON that holds a number, ask, which counts up. The web app writes no key and no body of a call to a log.",
+   "note": "BOT WORDS: the design of the seat, carried from B5.5: the machine of the user calls out to the web app and holds the call open, so that nothing has to be opened on that machine and nothing asks on a clock.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.5"
+    },
+    {
+     "id": "B1.8"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.3"
+    },
+    {
+     "id": "E3.2"
+    },
+    {
+     "id": "E1.7"
+    }
+   ],
+   "g": 4
+  },
+  {
+   "id": "E4.2",
+   "text": "Make `POST /keel/api/worker/start`, the call by which an orch asks for a headless, and `POST /keel/api/local/reply`, the call by which the machine answers an order. start takes `{ \"role\": string, \"handler\": string, \"hydration\": string, \"by\": string }` and sends the machine of that key the event start with those four fields and ask. reply takes `{ \"ask\": number, \"ok\": true, ... }` or `{ \"ask\": number, \"ok\": false, \"error\": string }`. When the reply to a start has ok true and `\"worker\": string`, start answers 200 with `{ \"worker\": string }`; when it has ok false, start answers 502 with that error text. With no machine connected under the key, start answers 409 with \"No machine is connected with this key. Start the part of Keel on the machine first.\" A body that lacks one of the four gives 400 with \"Send role, handler, hydration and by.\" Every worker relies on an orch for its handler and its hydration: the route gives the machine what the caller named and nothing more. The web app writes no key and no body of a call to a log.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.5"
+    },
+    {
+     "id": "B6.10"
+    },
+    {
+     "id": "B7.5"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E4.1"
+    },
+    {
+     "id": "E3.3"
+    }
+   ],
+   "g": 4
+  },
+  {
+   "id": "E4.3",
+   "text": "Make `POST /keel/api/worker/kill`. It takes `{ \"worker\": string, \"by\": string }`, sends the machine the event kill with both and ask, and answers 200 with `{ \"killed\": true }` when the reply has ok true, or 502 with the error text of the reply. A body that lacks one of the two gives 400 with \"Send worker and by.\" A worker that stays alive too long, does not die after its turn or does not do what it is supposed to do is off the ranch and has to be killed: this is the call the orch has it killed with. Whatever is in that turn may be lost.",
+   "note": "BOT WORDS: who has a worker killed is the reading of the seat, carried from B8.15: the observer tells the orch, and the orch has it killed. The route does not check who calls it: a role is held to its job by its handler.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B8.15"
+    },
+    {
+     "id": "B9.7"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E4.2"
+    }
+   ],
+   "g": 4
+  },
+  {
+   "id": "E4.4",
+   "text": "Make `GET /keel/api/workers`. It sends the machine the event list with ask and answers 200 with `{ \"workers\": Worker[] }`, the list in the reply: the headless of that machine that are alive at that moment. It is how the observer watches the processes of a turn, and how a death that was not planned is seen. The web app keeps no list of workers of its own.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.28"
+    },
+    {
+     "id": "B9.3"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E4.2"
+    },
+    {
+     "id": "E3.3"
+    }
+   ],
+   "g": 4
+  },
+  {
+   "id": "E4.5",
+   "text": "Make `POST /keel/api/say`, the call by which a worker talks out. It takes `{ \"kind\": \"flag\" | \"nudge\", \"from\": string, \"to\": string, \"text\": string }`, puts a Saying in the array of that key with the next n and the time, and answers 200 with `{ \"n\": number }`. A body that lacks one of the four gives 400 with \"Send kind, from, to and text.\"; another kind gives 400 with \"kind is flag or nudge.\" It answers under any key that has had a stream since the web app started, and 409, with the text for no machine, under any other. The router carries the saying and does nothing else with it: it reads no text and acts on none. The workers generally do not talk back and forth with each other directly; the observer is the one that normally talks to the others. The web app writes no key and no body of a call to a log.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.7"
+    },
+    {
+     "id": "B5.19"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E3.4"
+    },
+    {
+     "id": "E4.1"
+    }
+   ],
+   "g": 4
+  },
+  {
+   "id": "E4.6",
+   "text": "Make `GET /keel/api/wait?worker=<worker>&role=<role>`, the call by which a worker that is idle waits to be nudged. It is held open until the array of that key holds a Saying whose to is that worker or that role; then it answers 200 with `{ \"sayings\": Saying[] }`, all that match, oldest first, and takes them out of the array. When one is there already it answers at once. A saying is taken once. A call that ends before it is answered takes nothing. Without worker it gives 400 with \"Send worker.\"; role may be left out. The page waits the same way, with worker=person. Nothing here is on a clock: a wait ends because somebody said something. A worker that is nudged does not need to talk back.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.7"
+    },
+    {
+     "id": "B5.20"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E4.5"
+    },
+    {
+     "id": "E0.8"
+    }
+   ],
+   "g": 4
+  },
+  {
+   "id": "E4.7",
+   "text": "Make `POST /keel/api/tokens` and `GET /keel/api/status`. tokens takes `{ \"worker\": string, \"tokens\": number }`, sends the machine the event tokens with both and ask, and answers 200 with `{ \"ok\": true }` on a reply with ok true; a body that lacks one gives 400 with \"Send worker and tokens.\" status answers 200 with `{ \"connected\": boolean, \"workers\": Worker[], \"waiting\": number }`: whether a machine is connected under the key, the list the machine gives when one is, an empty list when none is, and how many sayings under the key nobody has taken. These two are what Keel gives the Bridge: the token counts and what is going on in the build stack, so that a person can see that somebody is over budget or that something is wrong in the build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.22"
+    },
+    {
+     "id": "B7.13"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E4.4"
+    },
+    {
+     "id": "E4.5"
+    }
+   ],
+   "g": 4
+  },
+  {
+   "id": "E4.8",
+   "text": "Make `POST /keel/api/build/start`, the call behind the button that spins up the first orch. It takes `{}`, sends the machine the event begin with ask, and answers 200 with `{ \"worker\": string }`, the first orch, on a reply with ok true, or 502 with the error text of the reply. With no machine connected it answers 409 with the text for no machine. A build starts when the user says go, and at no other time: nothing but this route sends begin.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.1"
+    },
+    {
+     "id": "B6.2"
+    },
+    {
+     "id": "B10.1"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E4.2"
+    },
+    {
+     "id": "E3.10"
+    }
+   ],
+   "g": 4
+  },
+  {
+   "id": "E4.9",
+   "text": "Make `POST /keel/api/build/stop`, the call behind the button that stops the build. It takes `{ \"now\": boolean }`. With now false it puts in the array a Saying of kind flag, from user, to the role orch, with the text stop, and answers 200 with `{ \"n\": number }`: the build then stops where the orch stops it, after the builder or the judge of the turn is done. With now true it sends the machine the event killall with ask, empties the array of that key, and answers 200 with `{ \"killed\": string[] }`, the workers named in the reply: that is the stop for an emergency, in the middle of a turn, and it loses whatever was in the middle. Without now it gives 400 with \"Send now.\"",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"stop button is a good thing to have\". OWNER WORDS, L148: \"In an emergency you stop it in the middle, and you lose whatever you were in the middle of.\" BOT WORDS: the two kinds of stop are the reading of the seat, carried from B6.36: one that waits and one for an emergency.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.2"
+    },
+    {
+     "id": "B1.14"
+    },
+    {
+     "id": "B6.36"
+    },
+    {
+     "id": "B9.12"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E4.8"
+    },
+    {
+     "id": "E4.5"
+    },
+    {
+     "id": "E4.3"
+    }
+   ],
+   "g": 4
+  },
+  {
+   "id": "E4.10",
+   "text": "The interface of a worker to the Arch stack is the Arch reader, with the sign-in of its own role: `node <the repo Keel>/arch-reader/arch-read.mjs <arch> --stack <stack> --user <user> --pass-file <passFile> <command>`. The workers go straight to the Arch stack as it sits, and build off it as it is designed to be built off; each role signs in with its own sign-in, and an agent that is added is signed in the same way. What a role reads and writes there is held by that sign-in. Put no route, no proxy and no cache of Keel between a worker and Arch.",
+   "note": "BOT WORDS: \"held by its own sign-in\" is the reading of the seat of \"Each role signs in to Arch\" (L48), carried from B8.2.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.8"
+    },
+    {
+     "id": "B5.9"
+    },
+    {
+     "id": "B8.2"
+    },
+    {
+     "id": "B1.13"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.10"
+    },
+    {
+     "id": "E3.10"
+    },
+    {
+     "id": "E3.5"
+    }
+   ],
+   "g": 4
+  },
+  {
+   "id": "E4.11",
+   "text": "The interface of a worker to the GitHub, git or GitLab of the user is the git command of that machine, run in the repo the sign-ins file names, with the remote and the creds the user set up. A build relies on that link and on those creds. Keel holds no cred of a git host, sets no remote and changes no setting of git.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.15"
+    },
+    {
+     "id": "B7.4"
+    },
+    {
+     "id": "B1.9"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E3.10"
+    },
+    {
+     "id": "E3.9"
+    }
+   ],
+   "g": 4
+  },
+  {
+   "id": "E4.12",
+   "text": "The connection of the web app itself to the GitHub or the GitLab of a user is the git connection of Arch: one module, built for Arch, that Keel can carry, with a GitHub app for GitHub and a deploy key for any other git host. It is built for Arch and is not live. Until it is live on exnulla.com, write nothing for it in Keel: the link of a build to its git is the one on the machine of the user.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"I don't use gh much anymore , but the web apps should be able to be connected to a users gh and gl if possible so if that means building a gh app then now is the time I would think\" OWNER WORDS to seat one, 12-20, on the git connection of Arch: \"both should have it\". BOT WORDS: seat one built it as Arch build 31, tested and not live on 12-20 11:46. Open: what the web app of Keel does on the git of a user through this connection is not said; the prose has the workers commit and push from the machine of the user. A line that carries the module in takes a new number at the end of this section when build 31 is live.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.21"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E4.11"
+    }
+   ],
+   "g": 4
+  },
+  {
+   "id": "E4.13",
+   "text": "A build relies on the Arch stack: if Arch cannot be reached, nothing can be built, unless there is a copy of the files of the Arch stack and an Arch reader to load them into. A user who is not using the Arch stack, or who has such a copy, gives the Arch reader the stack as a file on their machine, and the sign-ins file names the path of that file as arch. Build no upload in Keel for it: the file stays on the machine of the user.",
+   "note": "BOT WORDS: \"upload\" in L28 is read as giving the Arch reader the file on the machine of the user, which is what the arch-reader app as built takes: a stack file, an editor saved with Save HTML, or a reader file.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.24"
+    },
+    {
+     "id": "B7.1"
+    },
+    {
+     "id": "B9.11"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.10"
+    },
+    {
+     "id": "E4.10"
+    }
+   ],
+   "g": 4
   }
  ],
  "shelf": []
