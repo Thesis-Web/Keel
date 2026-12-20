@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 6,
- "author": "Claude-arch",
- "action": "blueprint: pins, notes and questions set on 80 lines; 231 importer lines removed",
- "stamp": "2026-12-20 07:08:26",
+ "rev": 7,
+ "author": "James",
+ "action": "Added L115",
+ "stamp": "2026-12-20 07:09:31",
  "rows": [
   {
    "id": "L1",
@@ -5103,6 +5103,14 @@
     "end": "\n",
     "explicit": false
    }
+  },
+  {
+   "id": "L115",
+   "text": "Bot words are not trusted word until they are pinned to owners prose.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
   }
  ],
  "shelf": []
