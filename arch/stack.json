@@ -1,27 +1,12 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 15,
+ "rev": 16,
  "author": "James",
- "action": "Removed KEEL-PROSE-2026-12-19.md",
- "stamp": "2026-12-20 07:24:53",
+ "action": "Removed Prose · editor lines",
+ "stamp": "2026-12-20 07:25:00",
  "rows": [],
  "shelf": [
-  {
-   "key": "@L",
-   "name": "Prose · editor lines",
-   "k": "L",
-   "rows": [
-    {
-     "id": "L115",
-     "text": "Bot words are not trusted word until they are pinned to owners prose.",
-     "note": "",
-     "review": "",
-     "pins": [],
-     "src": "Created by James"
-    }
-   ]
-  },
   {
    "key": "f:Keel-Blueprint.md",
    "name": "Keel-Blueprint.md",
