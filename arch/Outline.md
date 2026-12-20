@@ -125,7 +125,7 @@ Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the build stack
 → B1.4 B1.5 B2.1 B5.7
 
 R3.4 The build stack is where all the handlers are, the GitHub apps, and all of the things that allow you to build agentically.  ← L8
-→ B2.5 B2.21
+→ B2.5 B2.21 B2.23
 
 R3.5 The model lives on the user's machine and reaches the web app through an API.  ← L39
 Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know... so I dunno the "correct" way to handle it." BOT WORDS, open: the prose does not say what starts a headless on the machine of the user from the web app.
@@ -271,7 +271,7 @@ R3.49 The observer is the only one that stays alive for more than one turn, so i
 
 R3.50 A turn for an observer is a section or 100,000 tokens: an observer is run to about 100,000 tokens; the builds of the owner are generally in sections, and if a section is small and the observer does not burn 100,000 tokens, it is there for the whole section.  ← L116 L117 L166
 Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked what the observer does when its section ends before 100,000 tokens, he answered "this is in prose already L119". BOT WORDS: read as: at the end of its section the observer hands off as L119 has it.
-→ B3.7 B6.29
+→ B3.7 B6.29 B6.30
 
 R3.51 Once an observer is spun up, it never dies before the builder, the audit, the orch and the judge of that turn, even when that requires it to stay alive a little longer than 100,000 tokens.  ← L120
 → B6.31

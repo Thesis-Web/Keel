@@ -95,10 +95,11 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I don't use gh 
 B2.22 The Arch reader: something a user can use to read their stack, but not edit it, off line, with the stack on their local machine. A user who is not using the Arch stack uploads their own architecture documents to it. It is built already, and a copy of it is part of Keel.  ← R2.19 R3.65
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app" OWNER WORDS, chat 12-20 morning, asked which built thing it is: "i think it's 1 .. it's built and never used, I think 2 was one or the first ones. it's just something a user can use to read their stack but not edit it off line, so they can have their stack on their local machine." BOT WORDS: 1 was arch-read.mjs, the command-line reader of a stack; 2 was the reader HTML the editor exports.
 
-B2.23 An architect, who may be live in the build stack and can work in the Arch stack as the build goes.  ← R2.20 (changed) R3.66
+B2.23 An architect, who may be live in the build stack and can work in the Arch stack as the build goes. The Arch handler can be put in the build stack with the other handlers.  ← R2.20 R3.66 R3.4
+Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: "the system is customizeable. I see though that we can put the arch handler in the builder stack also.. this way someone that wants to run full agentic through the build stack can start their arch from the bridge or command system (similar to a dash board...) <-- another build not this one." BOT WORDS: starting the architect from the Bridge belongs to the build of the Bridge, not to this one.
 
-B2.24 The learning on how to build agentic workers, and a library of workers that a user can add, are not designed in this blueprint.  ← R1.9 (changed) R1.8
-Context · OWNER WORDS, L17: "We will probably have learning on how to build them, and we might end up with a library of workers that a user can add." OWNER WORDS, chat 12-20 02:30, not yet in the prose: ""learning and library"?????? halucination I think... I didn't say that.... I said maybe a marketplace???" BOT WORDS: the recording of 12-20 has "we'll probably have learning like how to build it" and "we might end up having a um Um like a library of workers that you could add"; the word marketplace is not in the recording. L17 is his to edit.
+B2.24 The learning on how to build agentic workers, and a library of workers that a user can add, are not designed in this blueprint.  ← R1.9 R1.8
+Context · OWNER WORDS, L17: "We will probably have learning on how to build them, and we might end up with a library of workers that a user can add." OWNER WORDS, chat 12-20 02:30, not yet in the prose: ""learning and library"?????? halucination I think... I didn't say that.... I said maybe a marketplace???" BOT WORDS: the recording of 12-20 has "we'll probably have learning like how to build it" and "we might end up having a um Um like a library of workers that you could add"; the word marketplace is not in the recording. L17 is his to edit. OWNER WORDS, chat 12-20 08:35, not yet in the prose: "marketplace is a later version lets just get the system built first."
 
 B3.1 The name is written Keel. All caps is fine.  ← R1.2
 
@@ -249,8 +250,8 @@ B6.2 The user says go: the user spins up the first orch, from the command center
 
 B6.3 The build starts from the live spec stack, up in its environment, not from loose documents.  ← R4.3
 
-B6.4 A user could start Keel and have it wait for the Arch stack to be ratified, and then it takes off.  ← R4.5 (changed)
-Context · OWNER WORDS, L46: "It is a fair thing to have" and "That is not how I do it: I oversee my architecture by hand".
+B6.4 A user could start Keel and have it wait for the Arch stack to be ratified, and then it takes off.  ← R4.5
+Context · OWNER WORDS, L46: "It is a fair thing to have" and "That is not how I do it: I oversee my architecture by hand". OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked whether this is in the first version: "the system is customizeable."
 
 B6.5 The first orch puts the sign-ins in its handler.  ← R4.4
 
@@ -310,10 +311,11 @@ B6.27 Nothing is on timers: each one that finishes nudges the next, or leaves a 
 
 B6.28 The observer watches the processes of every turn while it is alive, and it has to say what it sees before the workers of that turn die.  ← R3.44 R3.48 R3.45
 
-B6.29 The turn of an observer ends with its section, or at about 100,000 tokens when the section is not over by then.  ← R3.50 (changed)
-Context · BOT WORDS, open: R4.20 gives the handoff at 100,000 tokens; the prose does not say what the observer does when its section ends first.
+B6.29 The turn of an observer ends with its section, or at about 100,000 tokens when the section is not over by then.  ← R3.50
+Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked what the observer does when its section ends before 100,000 tokens, he answered "this is in prose already L119". BOT WORDS: read as: at the end of its section the observer hands off as L119 has it.
 
-B6.30 When the observer hits 100,000 tokens, it hands off to the idle orch while that orch is idle, and dies; that orch spins up a new observer and hydrates it with the handoff and the handler of the observer.  ← R4.20
+B6.30 When the observer hits 100,000 tokens, or its section ends, it hands off to the idle orch while that orch is idle, and dies; that orch spins up a new observer and hydrates it with the handoff and the handler of the observer.  ← R4.20 R3.50
+Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked what the observer does when its section ends before 100,000 tokens, he answered "this is in prose already L119". BOT WORDS: read as: at the end of its section the observer hands off as L119 has it.
 
 B6.31 An observer never dies in the middle of a turn: it outlives the builder, the audit, the orch and the judge of that turn, even when that takes it a little past 100,000 tokens.  ← R3.51
 
@@ -458,7 +460,7 @@ B10.9 Keel is not tried with a fake headless: faking live is a workaround. Keel 
 B10.10 Keel is done when it is a build stack that can build a spec file and get an output that is correct and finished.  ← R1.16
 
 B10.11 The first version is built, and the work goes on from there.  ← R8.4
-Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: in the first version by his words: a copy of the Arch reader, the connection to GitHub and GitLab ("if that means building a gh app then now is the time"), the stop button, and the MCP adapter "if needed". BOT WORDS, still not said: whether a live architect and waiting for the Arch stack to be ratified are in the first version.
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: in the first version by his words: a copy of the Arch reader, the connection to GitHub and GitLab ("if that means building a gh app then now is the time"), the stop button, and the MCP adapter "if needed". OWNER WORDS, chat 12-20 08:35, not yet in the prose: on a live architect and on waiting for the Arch stack to be ratified: "the system is customizeable. I see though that we can put the arch handler in the builder stack also.. this way someone that wants to run full agentic through the build stack can start their arch from the bridge or command system (similar to a dash board...) <-- another build not this one." And: "marketplace is a later version lets just get the system built first."
 
 B10.12 Keel is built first; then the Bridge or Pulse is built.  ← R8.1
 
