@@ -55,6 +55,7 @@ B1.16 Keel does not use the Nexus orch, a deterministic runtime engine: it can a
 
 B1.17 The cortex that the three components make is 100% driven by LLMs and does not do the same thing deterministically, so more LLMs have to be involved: in Keel the builder, the audit and the judge are put on every block, with the observer over them, because every LLM is a risk for drift, invention and hallucination.  ← R1.13 R2.8 R4.9
 Context · BOT WORDS, the reading of the seat: the prose says more LLMs have to be involved (L21) and does not tie that to the roles; the tie is the seat's.
+→ E7.3
 
 B1.18 Keel is built as developmental tooling, one web app on one server. A Kubernetes stack or something like it is not in this design.  ← R1.15 R3.1
 → E0.5 E1.5
@@ -71,6 +72,7 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is 
 → E2.5
 
 B2.3 There is not much to look at on the page of the build stack.  ← R8.9
+→ E7.1
 
 B2.4 The part of Keel on the machine of the user: it starts each headless there, and kills one when it is told to.  ← R3.5 R4.2 R3.55
 Context · BOT WORDS, the design of the seat, not in the prose: a page on a server cannot start a thing on the machine of the user unless something on that machine is there to start it. OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know"
@@ -86,14 +88,19 @@ B2.7 The worker, which is the same thing as a headless: an LLM that is there to 
 → E3.3
 
 B2.8 The orch: the worker that orchestrates the runs. There are always two.  ← R2.14 R3.14 R3.15
+→ E7.4
 
 B2.9 The builder: the worker that builds the spec. A build has one, or sometimes two.  ← R2.9 R3.22
+→ E7.14
 
 B2.10 The audit: the worker that audits the commit before it is pushed and keeps everything in line from the side of the run.  ← R2.10 R3.31 R3.32
+→ E7.16
 
 B2.11 The judge: the worker that judges the block live against the expected output and writes the verdict.  ← R2.11 R3.36 R3.38
+→ E7.18
 
 B2.12 The observer: the watchdog that watches over the entirety of the build, and the only one that stays alive for more than one turn.  ← R2.15 R3.44 R3.49
+→ E7.20
 
 B2.13 The sandbox: normally there has been one for the judge to test live in, so that the judge does not have to be wild on the machine. Whether Keel needs one is not decided, and none is designed in this blueprint.  ← R2.12 R3.43
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I said we normally have a sandbox on my machince that the judge or the llm builds things in,,,, so in this situation I am not sure ... I would guess the judge needs to use his sandbox that he has,, but a headless doesn't have one of it's own.. so yeah.. I dunno... I don't even know if it's needed at all. I just know that is one of the things in the past we have used" OWNER WORDS, L137: "We normally have a sandbox for that in the build stack" and "That sandbox would probably live in the web app."
@@ -131,6 +138,7 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader
 
 B2.23 An architect, who may be live in the build stack and can work in the Arch stack as the build goes. The Arch handler can be put in the build stack with the other handlers.  ← R2.20 R3.66 R3.4
 Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: "the system is customizeable. I see though that we can put the arch handler in the builder stack also.. this way someone that wants to run full agentic through the build stack can start their arch from the bridge or command system (similar to a dash board...) <-- another build not this one." BOT WORDS: starting the architect from the Bridge belongs to the build of the Bridge, not to this one.
+→ E7.23
 
 B2.24 The learning on how to build agentic workers, and a library of workers that a user can add, are not designed in this blueprint.  ← R1.9 R1.8
 Context · OWNER WORDS, L17: "We will probably have learning on how to build them, and we might end up with a library of workers that a user can add." OWNER WORDS, chat 12-20 02:30, not yet in the prose: ""learning and library"?????? halucination I think... I didn't say that.... I said maybe a marketplace???" BOT WORDS: the recording of 12-20 has "we'll probably have learning like how to build it" and "we might end up having a um Um like a library of workers that you could add"; the word marketplace is not in the recording. L17 is his to edit. OWNER WORDS, chat 12-20 08:35, not yet in the prose: "marketplace is a later version lets just get the system built first."
@@ -279,7 +287,7 @@ Context · BOT WORDS, the design of the seat, not in the prose: a page on a serv
 
 B5.6 An MCP adapter over the API: it gives a headless the calls of the API as tools, so that a headless that is not free to run commands can still reach the web app.  ← R3.6 R3.5 R5.2
 Context · OWNER WORDS, L39: "We might need an MCP adapter, or something like it, to let it link to a browser." OWNER WORDS, chat 12-20 02:30, not yet in the prose: "mcp adapter if needed, and api can't do it or mcp is better?" BOT WORDS, the answer of the seat: the API can do all of it and stays the one door. But a headless reaches an API only by running a command, and a headless that is run tight may not (R5.2, R5.3). An MCP adapter is a thin layer over the same API that hands the headless a fixed set of tools and nothing else. So it is needed for the tight case, and the seat puts it in the first version.
-→ E2.8
+→ E2.8 E7.2
 
 B5.7 Worker to worker: a flag or a nudge, carried by the router. A worker can talk out; the workers generally do not talk back and forth with each other directly.  ← R4.19 R3.13 R3.3
 Context · BOT WORDS, the design of the seat: the prose does not say how a worker talks out or how a nudge is carried. OWNER WORDS, the recording of 12-20, not in the prose: "They can talk out right ... well I don't know how that works that that'll be on y'all".
@@ -292,15 +300,20 @@ B5.9 The workers go straight to the Arch stack as it sits, and build off it as i
 → E4.10 E6.3
 
 B5.10 The builder, from the Arch stack: the spec line number that is its block, the hydration block there, and whatever the pins lead to.  ← R3.23 R3.24 R6.6
+→ E7.14
 
 B5.11 The judge, from the Arch stack: the expected output. The judge, to the Arch stack: the verdict, and provenance if it needs to.  ← R3.37 R3.38 R3.42
+→ E7.18
 
 B5.12 The audit, to the Arch stack: provenance, when it finds something.  ← R3.33 R5.8
+→ E7.16
 
 B5.13 The orch, from the Arch stack: the block that is up, and the provenance and the verdicts on a block that has to be run again.  ← R3.17 R4.16 R4.12
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "sees the whole turn through and starts the next builder because the orch knows the next block that needs to be served whether it was indexed or a rehydration with providense and verdict... then it hands off and dies"
+→ E7.5
 
 B5.14 The architect, to the Arch stack: working in it as the build goes, and writing provenance and context.  ← R3.66 R5.8
+→ E7.23
 
 B5.15 The builder, to the git: the commit.  ← R3.26
 → E1.9
@@ -348,62 +361,83 @@ B6.3 The build starts from the live spec stack, up in its environment, not from 
 
 B6.4 A user could start Keel and have it wait for the Arch stack to be ratified, and then it takes off.  ← R4.5
 Context · OWNER WORDS, L46: "It is a fair thing to have" and "That is not how I do it: I oversee my architecture by hand". OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked whether this is in the first version: "the system is customizeable."
+→ E7.23
 
 B6.5 The first orch puts the sign-ins in its handler.  ← R4.4
+→ E7.4
 
 B6.6 The first thing the first orch does is start the second orch, which hydrates on its handler and then sits idle.  ← R4.6
+→ E7.4
 
 B6.7 Next the first orch spins up the first observer and hydrates it with the handler of the observer.  ← R4.21 R4.20
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: asked who spins up the first observer of a build, he answered "The first orch".
+→ E7.4
 
 B6.8 Then the first orch starts the build: it spins up the builder of the first block.  ← R4.7 R4.9
+→ E7.4
 
 B6.9 The orch decides how much is a block, line by line where it can, and what the builder has to be hydrated on so that it can complete a build to an expected output that can pass.  ← R3.17 R6.9
+→ E7.5
 
 B6.10 The orch gives every new headless the handler it is supposed to have, and whatever little hydration it needs to understand what it is supposed to do; the handler handles most of that.  ← R3.15 R3.16
 → E4.2
 
 B6.11 The builder is hydrated on a spec line number: it goes to Arch, hydrates on that line, looks things up only through the pins, builds its block, commits it to git, and dies.  ← R3.23 R3.24 R3.26 R3.9
+→ E7.14
 
 B6.12 As soon as the block is committed, the orch hydrates the audit and the judge.  ← R4.9 R3.31
+→ E7.6
 
 B6.13 The audit goes first: it audits the commit before it is pushed, and looks for whether the commit is set up to pass the git: Prettier, lint, whatever it needs to pass the git.  ← R3.31 R7.1 R7.2
 → E1.4
 
 B6.14 If the audit passes the commit, the audit pushes it to git.  ← R4.10
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git.." The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back.
+→ E7.16
 
 B6.15 If the audit does not pass the commit, it writes provenance that says what was done wrong and why, nothing is pushed, and the block is run again.  ← R3.33 R4.18 R4.16
 Context · BOT WORDS, the reading of the seat: the prose has the audit pass the commit (L63) and does not say what follows when it does not.
+→ E7.16
 
 B6.16 The judge brings the pushed outcome back from git and runs it live.  ← R4.11 R4.27
+→ E7.18
 
 B6.17 The judge judges the block against the expected output, writes the verdict, and writes provenance if it needs to; its job ends there.  ← R3.36 R3.38 R3.42
+→ E7.18
 
 B6.18 Where the current state and the proposed one differ, the judge decides which one wins: which is progression and which is regression.  ← R3.40
+→ E7.19
 
 B6.19 The audit stays alive until the judge is done with its verdict and its provenance: it makes sure the judge did its thing, and then the audit dies.  ← R3.32 R4.10 R3.35
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "audit dies after the judege is done with verdict and providense,, this will save tokens on the observer so it doesn't have to the audits job." The prose still has the audit die at the push (L63).
+→ E7.17
 
 B6.20 On correct: the block is marked complete in the Arch stack, the pin is pushed in the Arch and in the git if that has not been done already, and the build goes to the next block.  ← R4.12 R4.13
 Context · BOT WORDS: the mark is the reading of the seat of "the Arch stack is indexed"; see the line about the mark in section 4. It waits on an amendment to Arch.
+→ E7.7
 
 B6.21 On any other verdict, with atomic pins: the judge moves the pin back, or the orch does, and the same block is up again.  ← R3.19 R4.15
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git.." The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back.
+→ E7.8
 
 B6.22 The orch then spins up the next builder: on the next block, or, when the block has to be run again, a new builder on the same block, hydrated with the provenance and the verdicts, so that it knows what went wrong and what not to do.  ← R4.14 R4.16
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "sees the whole turn through and starts the next builder because the orch knows the next block that needs to be served whether it was indexed or a rehydration with providense and verdict... then it hands off and dies"
+→ E7.8
 
 B6.23 Then the orch hands off to the other orch, promotes it, and dies.  ← R4.13 R4.8 R4.14
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "sees the whole turn through and starts the next builder because the orch knows the next block that needs to be served whether it was indexed or a rehydration with providense and verdict... then it hands off and dies"
+→ E7.9
 
 B6.24 The promoted orch first spins up another orch, which sits and waits. Then it sees the turn through: the builder the orch before it spun up, then the audit and the judge.  ← R4.7 R4.14 R3.18
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "sees the whole turn through and starts the next builder because the orch knows the next block that needs to be served whether it was indexed or a rehydration with providense and verdict... then it hands off and dies"
+→ E7.9
 
 B6.25 Each further failure of a block adds provenance and verdicts for the next builder, which has to be hydrated differently or try something different. No number of passes is fixed.  ← R4.17
 Context · OWNER WORDS, L93: "Four or five passes are not unheard of". BOT WORDS: the prose gives no limit, so none is written.
+→ E7.8
 
 B6.26 When the builder does not have enough hydration to build the block, the spec is adjusted in the Arch stack so that it does; sometimes the adjusting is just the verdict and the provenance.  ← R4.18
+→ E7.15
 
 B6.27 Nothing is on timers: each one that finishes nudges the next, or leaves a flag, and all of it happens as fast as LLMs go.  ← R4.19
 → E0.8
@@ -413,21 +447,27 @@ B6.28 The observer watches the processes of every turn while it is alive, and it
 
 B6.29 The turn of an observer ends with its section, or at about 100,000 tokens when the section is not over by then.  ← R3.50
 Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked what the observer does when its section ends before 100,000 tokens, he answered "this is in prose already L119". BOT WORDS: read as: at the end of its section the observer hands off as L119 has it.
+→ E7.21
 
 B6.30 When the observer hits 100,000 tokens, or its section ends, it hands off to the idle orch while that orch is idle, and dies; that orch spins up a new observer and hydrates it with the handoff and the handler of the observer.  ← R4.20 R3.50
 Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked what the observer does when its section ends before 100,000 tokens, he answered "this is in prose already L119". BOT WORDS: read as: at the end of its section the observer hands off as L119 has it.
+→ E7.11
 
 B6.31 An observer never dies in the middle of a turn: it outlives the builder, the audit, the orch and the judge of that turn, even when that takes it a little past 100,000 tokens.  ← R3.51
+→ E7.21
 
 B6.32 After the first observer, an orch hydrates an observer only when an observer handed off to it, never on every turn.  ← R4.21
+→ E7.11
 
 B6.33 A process the user adjusted can be a 15 agent build, a 50 agent build or a 100 agent build: the orch spins up the agents the user added, each with its own handler.  ← R3.63 R2.17 R3.15
 → E0.11
 
 B6.34 A turn takes as long as its block: easy turns are fast and hard turns are slow, and a big block of ten or fifteen lines built together is a lot slower than one easy line.  ← R8.14
+→ E7.6
 
 B6.35 A build can be stopped. The best time to stop it is right after the orch has spun up the other orch.  ← R4.24 R4.25
 Context · BOT WORDS, open: R4.25 says nobody is alive at that time except the two orchs and the observer, all idle. By the words of the owner on the loop (chat 12-20 02:00) a builder is alive then. L147 is his to edit.
+→ E7.12
 
 B6.36 A stop in the middle of a turn either waits until the builder or the judge is done, or, in an emergency, stops in the middle and loses whatever was in the middle.  ← R4.24 R4.26
 → E4.9 E5.5
@@ -448,16 +488,22 @@ B7.5 Every worker relies on an orch for its handler and its hydration.  ← R3.1
 → E4.2
 
 B7.6 The builder relies on the spec: the engineering spec is its file, and the hydration block and the pins have to be enough to build the block.  ← R3.22 R6.6 R6.7 R4.18
+→ E7.15
 
 B7.7 The audit relies on the commit. The push relies on the audit. The judge relies on the push and on the expected output.  ← R3.31 R4.10 R4.11 R3.37
+→ E7.6
 
 B7.8 The next block relies on the build passing the expected output.  ← R4.12
+→ E7.7
 
 B7.9 A block that is run again relies on the provenance and the verdicts of the tries before it.  ← R4.16 R6.3
+→ E7.8
 
 B7.10 The build going on relies on somebody being alive: the two orchs, and behind them the observer, which keeps the build going if all the orchs are dead.  ← R3.14 R3.58
+→ E7.9
 
 B7.11 The observer relies on its pre-written handler, which is correct because of this spec stack; if somebody changes it, that is their problem.  ← R3.59
+→ E7.21
 
 B7.12 Keel relies on neither the Bridge nor Pulse: it is not built just to run them.  ← R8.2 R1.12
 → E0.13
@@ -470,8 +516,10 @@ Context · BOT WORDS: the order is the seat's (the note on R2.1); the prose give
 → E0.1
 
 B7.15 What a build burns relies on its workers: builders normally burn the most tokens, followed closely by the judge and the observer, and observers burn a lot in a 10 or 15 agent build.  ← R8.15
+→ E7.21
 
 B7.16 How many observers a build has relies on the build: a very simple build might have only one, and a very complicated build might have 500 through its course.  ← R8.16
+→ E7.21
 
 B8.1 The Arch stack governs: what each role may touch on the machine, what must be kept apart and what may leave the machine are read from the Arch stack, and Keel sets none of it. If it is not in there, it should be.  ← R5.4
 → E6.3
@@ -481,38 +529,48 @@ Context · BOT WORDS, the reading of the seat of "Each role signs in to Arch" (L
 → E4.10
 
 B8.3 A role is held to its job by its handler: a worker cannot do the job of somebody else.  ← R2.6 R3.7 R5.10
+→ E7.3
 
 B8.4 The observer makes sure the workers are doing what they are supposed to be doing, and says something when it sees something wrong that something else did not catch.  ← R3.57 R3.45
+→ E7.20
 
 B8.5 The observer acts when something is wrong: it is not written as an observer whose whole job is to look.  ← R3.47
+→ E7.20
 
 B8.6 The builder builds only the spec: it reads what it is handed and goes through the pins, never the entire documents and never the entire spec document. A worker cannot build off spec.  ← R3.22 R3.24 R5.9
+→ E7.14
 
 B8.7 The builder may use whatever it has to out in the world, tools and so on, to build the thing. It may not go rummaging around in all the files or in the git.  ← R3.25
+→ E7.14
 
 B8.8 The observer may catch a builder going to a drive it is not supposed to go to, or trying to source data in a database.  ← R3.56
+→ E7.20
 
 B8.9 The orch spins up the workers. The user spins up only the first orch. The observer spins up an orch only if all the orchs are dead.  ← R3.15 R4.2 R3.58
+→ E7.10
 
 B8.10 The orch tells the workers what they are supposed to be doing and designs the run.  ← R3.16
+→ E7.5
 
 B8.11 Who commits and who pushes on a build is part of the Arch stack and how the spec is written. The base process is: the builder commits, the audit pushes, and the judge moves the pin back.  ← R5.12 R3.30
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git.." The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back.
 → E1.9
 
 B8.12 The verdict is written by the judge. The job of the audit ends at the git, and at writing provenance if it needs to; the job of the judge ends at the verdict, and at provenance if it needs to.  ← R3.38 R3.35 R3.42
+→ E7.17
 
 B8.13 Provenance and context in the Arch stack are written by the audit, the architect and the judge. The builders write in the gap and contra-diff log.  ← R5.8 R3.28
 → E2.11
 
 B8.14 A worker gets one turn: as soon as it is done, it dies; while it is alive it can be idle, but it can never take another hydration. A worker cannot live forever.  ← R3.8 R5.10
-→ E5.4
+→ E5.4 E7.3
 
 B8.15 A worker that stays alive too long, does not die after its turn or does not do what it is supposed to do is off the ranch: the observer tells the orch, and the orch has it killed.  ← R3.55 R5.9
 Context · BOT WORDS, the reading of the seat: L124 says the worker has to be killed and does not say who kills it. The seat reads it as the orch, as in L123, where the observer notifies and the orch acts.
 → E4.3
 
 B8.16 The person acts only at the start, or when the observer or the orch goes to the person with a problem.  ← R5.1
+→ E7.13
 
 B8.17 How free a headless is to run commands is set by the user. The tighter the user runs them, the more the user has to be involved, with an IDE watching, to answer their questions.  ← R5.2 R5.3
 Context · OWNER WORDS, L132: "Mine run with dangerously bypass permissions on, or Codex YOLO, because I handle most of my governance through the stack."
@@ -520,29 +578,38 @@ Context · OWNER WORDS, L132: "Mine run with dangerously bypass permissions on, 
 
 B8.18 In theory the orch and the observer are stationary: the orch does not move around a lot. It goes to the handlers, to the spec stack and to the headless workers it spun up, and its paths are simpler than those of the builder, the audit and the judge.  ← R3.21
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stationary they don't run like a runner.. I would think that that the observer might run more.. stationary means that the orch doesn't move around alot. it goes to the handlers files, and the spec stack and to the spun up headless workers.. where as the builder, audit, judge all have things that require reading, maybe writing, going to git, calling git, testing and things... the orch has a very busy job, but it's paths are simler than the other agents... is all I was saying."
+→ E7.10
 
 B8.19 An agent a user adds has its own role and its own handler, and is signed in to Arch.  ← R2.17 R5.5
+→ E7.10
 
 B9.1 A pushed build fails live testing: with atomic pins, its pin is moved back, and the block is run again.  ← R4.15 R3.60
+→ E7.8
 
 B9.2 A builder did not build the block correctly: that builder dies, and a new builder is spun up and handed the same block again, with the provenance and the verdicts.  ← R4.16
+→ E7.8
 
 B9.3 Somebody dies a death that was not planned: the observer sees it and notifies the orch, and the orch spins up whoever died. This is not seen very often.  ← R3.54 R3.20
 → E4.4
 
 B9.4 The live orch dies before it promoted its twin: the observer notifies the other orch, which is alive to keep the build going and spins up another orch.  ← R3.54 R3.14 R4.7
 Context · BOT WORDS, the reading of the seat: R4.8 has the live orch promote its twin right before it dies; the prose does not give the case where it dies without doing so.
+→ E7.22
 
 B9.5 All the orchs are dead: the observer keeps the build going. It spins up an orch and hydrates it enough to know what block it is on, and that orch handles the next block.  ← R3.58
+→ E7.22
 
 B9.6 Somebody does not nudge somebody: the observer catches it and nudges him: it is your turn.  ← R3.52
+→ E7.20
 
 B9.7 A worker goes rogue: it has to be killed, and whatever is in that turn may be lost, because nothing in that turn can be trusted.  ← R4.22 R3.55
 → E4.3 E5.5
 
 B9.8 A judge passed something that should not have been passed, or an audit did not catch something, so that the git failed and it was still pushed: the observer catches it and tells the judge and the audit that they have a problem to check out.  ← R3.46 R3.45
+→ E7.20
 
 B9.9 The usage limit of the model is hit in the middle of a turn: the build freezes, and when one model is used for everything, everybody dies. Arch and git do not lose it, so the build is not lost; it waits for the limit to come back.  ← R4.23
+→ E7.13
 
 B9.10 After a freeze or a stop, the build goes on from where it stands in the Arch stack and the git, when it is started again.  ← R4.23 R4.1 R6.2
 Context · BOT WORDS, the reading of the seat: the prose says the build waits for the limit to come back and does not say who starts it again. With everybody dead, and Keel running only when it is started (R4.1), the seat reads it as the user.
@@ -555,6 +622,7 @@ B9.12 A builder is stopped in the middle of a turn: what it was working on is mo
 → E4.9
 
 B9.13 A segment cannot be passed: the observer or the orch goes to the person and says so.  ← R5.1
+→ E7.13
 
 B9.14 A version of Keel that went live is bad: Keel is pinned back atomically.  ← R7.3
 → E1.8
@@ -566,17 +634,20 @@ B10.1 Before a build starts: the user says go.  ← R4.2 R4.1
 → E4.8
 
 B10.2 Before a push: the audit has passed the commit as set up to pass the git.  ← R7.1 R3.31
-→ E1.4
+→ E1.4 E8.1
 
 B10.3 Before a verdict: the judge has run the pushed build live. The judge and the audit may go in either order as long as the judge really judges it live; the base process puts the audit first, because a judge that goes before the audit forgets to test it live.  ← R7.2 R4.11 R3.36
-→ E0.11
+→ E0.11 E8.1
 
 B10.4 Before the next block: the build does what it is supposed to do and passes the expected output.  ← R4.12 R3.36
+→ E8.1
 
 B10.5 Before the audit dies: it has made sure the judge did its thing.  ← R3.32
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "audit dies after the judege is done with verdict and providense,, this will save tokens on the observer so it doesn't have to the audits job." The prose still has the audit die at the push (L63).
+→ E7.17
 
 B10.6 Over every gate stands the observer, for a workaround, a skipped spec line, a passed turn that was wrong, anything that is cheated, not wired or not observed live.  ← R3.45
+→ E8.2
 
 B10.7 Keel itself goes live with atomic pins, from its own git.  ← R7.3 R6.14
 → E1.6
@@ -588,6 +659,7 @@ B10.9 Keel is not tried with a fake headless: faking live is a workaround. Keel 
 → E0.3
 
 B10.10 Keel is done when it is a build stack that can build a spec file and get an output that is correct and finished.  ← R1.16
+→ E8.3
 
 B10.11 The first version is built, and the work goes on from there.  ← R8.4
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: in the first version by his words: a copy of the Arch reader, the connection to GitHub and GitLab ("if that means building a gh app then now is the time"), the stop button, and the MCP adapter "if needed". OWNER WORDS, chat 12-20 08:35, not yet in the prose: on a live architect and on waiting for the Arch stack to be ratified: "the system is customizeable. I see though that we can put the arch handler in the builder stack also.. this way someone that wants to run full agentic through the build stack can start their arch from the bridge or command system (similar to a dash board...) <-- another build not this one." And: "marketplace is a later version lets just get the system built first."

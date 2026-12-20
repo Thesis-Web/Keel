@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 53,
+ "rev": 54,
  "author": "Claude-arch",
- "action": "Spec: 11 lines written from the blueprint, 0 saved again · E5.1 to E6.5",
- "stamp": "2026-12-20 19:26:17",
+ "action": "Spec: 26 lines written from the blueprint, 4 saved again · E3.7 to E8.3",
+ "stamp": "2026-12-20 19:29:05",
  "rows": [
   {
    "id": "L1",
@@ -9319,7 +9319,7 @@
   {
    "id": "E3.7",
    "text": "The verdict is one of five words, written by the judge: regression, progression, correct, superseded or wrong. Only correct is a full pass. Progression is progress, but not a full pass. Regression, superseded and wrong are fails. Arch as it is live takes four words: pass, progress, fail and refused. Until Arch takes the five, the judge gives Arch pass for correct, progress for progression and fail for the other three, and begins its provenance entry on that line with the one word of the five. The five words and this table are wording for the handler of the judge: put them in no code.",
-   "note": "OWNER WORDS, chat 12-20 02:13, not yet in the prose: \"the five words + writing the verdict and providense... the arch will adobt the Keel hanlders once they are built so everything will be the same.\" BOT WORDS: the table from the five words to the four is the seat's, made from B4.8, so that a judge can write a verdict in Arch as it is today. It falls away when Arch takes the five words; that amendment to Arch is not built (seat one, 12-20 11:46).",
+   "note": "OWNER WORDS, chat 12-20 02:13, not yet in the prose: \"the five words + writing the verdict and providense... the arch will adobt the Keel hanlders once they are built so everything will be the same.\" BOT WORDS: the table from the five words to the four is the seat's, made from B4.8, so that a judge can write a verdict in Arch as it is today. It falls away when Arch takes the five words; that amendment to Arch is not built (seat one, 12-20 11:46), and seat one, 12-20 about 13:20, relaying the words of the owner to it, does not build the semantics of Keel into Arch: they are this stack's.",
    "review": "",
    "pins": [
     {
@@ -9329,7 +9329,7 @@
      "id": "B4.8"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E3.5"
@@ -9343,14 +9343,14 @@
   {
    "id": "E3.8",
    "text": "The mark that a block is complete is made on the spec lines of the block in the Arch stack when the verdict is correct, so that the workers know that part is done and which block is up. It is atomic: it cannot be gone back on and adjusted. Arch as it is live has no such mark. Until it has, the mark is read from the verdicts in Arch: a block is complete when every spec line of it holds the verdict pass and that verdict is not stale, and the block that is up begins at the first spec line, in ID order, that does not. Keel makes no mark of its own: no tick box and no list of finished lines, in any file.",
-   "note": "OWNER WORDS, chat 12-20 02:13, not yet in the prose: \"somehow the spec file needs a line or lines to be marked complete by the llm so that they know that part is done and the next line, lines, block or section is up ... so this might take an amendment to the stack ... atomic is hard for the llm to back track and fake, compared to a tick box that they can go back and adjust, we have used atomic push pins with sha256 and checkpoint index before\" BOT WORDS: reading the mark from the verdicts is the stand-in of the seat until Arch has the mark, and it is not atomic: a verdict in Arch can be given again. Open, his to rule to seat one: whether the code pins at a commit of Arch build 32 are the mark, or a checkpoint index beside them. OWNER WORDS, typed 12-20 13:14, not yet in the prose: \"well on the file tree... We care about how the files are set up and versions not the specific name.\"",
+   "note": "OWNER WORDS, chat 12-20 02:13, not yet in the prose: \"somehow the spec file needs a line or lines to be marked complete by the llm so that they know that part is done and the next line, lines, block or section is up ... so this might take an amendment to the stack ... atomic is hard for the llm to back track and fake, compared to a tick box that they can go back and adjust, we have used atomic push pins with sha256 and checkpoint index before\" BOT WORDS: reading the mark from the verdicts is the stand-in of the seat until Arch has the mark, and it is not atomic: a verdict in Arch can be given again. Seat one, 12-20 about 13:20: the mark is not built into Arch by that seat, and from Arch build 33 a stale code pin makes the verdict of its line stale. Open, his to rule to seat one: whether the code pins at a commit of Arch build 32 are the mark, or a checkpoint index beside them. OWNER WORDS, typed 12-20 13:14, not yet in the prose: \"well on the file tree... We care about how the files are set up and versions not the specific name.\"",
    "review": "",
    "pins": [
     {
      "id": "B4.11"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E3.7"
@@ -9846,8 +9846,8 @@
   },
   {
    "id": "E5.2",
-   "text": "Make the part start a headless, in local/headless.ts, called from local/main.ts on the event start. The role and the handler must each be small letters, digits and hyphens; otherwise it replies ok false with \"A role and a handler are named in small letters, digits and hyphens.\" The handler document is the file <handler>.md in the folder of KEEL_HANDLERS; when there is none it replies ok false with \"No handler document named <handler>.\" It names the worker <role>-<count>, where count is how many headless this part has started, this one counted. It writes what the headless is to read first, the handler document and after it the hydration, to the file <worker>.prompt in a folder of its own, open to this user only, under XDG_RUNTIME_DIR, or under the temp folder of the system where there is none. It runs KEEL_HEADLESS through the shell with {prompt} replaced by the path of that file, in the folder repo of the sign-ins file, with these added to its environment: KEEL_URL, KEEL_KEY, KEEL_WORKER, KEEL_ROLE, KEEL_HANDLERS, KEEL_SIGNINS, and KEEL_ARCH_READ, the path of arch-reader/arch-read.mjs in the repo Keel the part runs from. The headless is an instance of its own: in a process group of its own, and not ended when the part ends. Keel keeps none of its output. Then it replies ok true with the worker. With KEEL_SYSTEMD=no this is the only way a headless is started.",
-   "note": "BOT WORDS: the design of the seat, carried from B5.5; the names of the worker, of the file and of the seven variables are the seat's. A build relies on the models the user pays for: the command is the user's and Keel adds no model to it.",
+   "text": "Make the part start a headless, in local/headless.ts, called from local/main.ts on the event start. The role and the handler must each be small letters, digits and hyphens; otherwise it replies ok false with \"A role and a handler are named in small letters, digits and hyphens.\" The handler document is the file <handler>.md in the folder of KEEL_HANDLERS; when there is none it replies ok false with \"No handler document named <handler>.\" It names the worker <role>-<count>, where count is how many headless this part has started, this one counted. It writes what the headless is to read first, the handler document and after it the hydration, to the file <worker>.prompt in a folder of its own, open to this user only, under XDG_RUNTIME_DIR, or under the temp folder of the system where there is none. It runs KEEL_HEADLESS through the shell with {prompt} replaced by the path of that file, in the folder repo of the sign-ins file, with these added to its environment: KEEL_URL, KEEL_KEY, KEEL_WORKER, KEEL_ROLE, KEEL_HANDLERS, and KEEL_ARCH_READ, the path of arch-reader/arch-read.mjs in the repo Keel the part runs from. The headless is an instance of its own: in a process group of its own, and not ended when the part ends. Keel keeps none of its output. Then it replies ok true with the worker. With KEEL_SYSTEMD=no this is the only way a headless is started.",
+   "note": "BOT WORDS: the design of the seat, carried from B5.5; the names of the worker, of the file and of the six variables are the seat's. The path of the sign-ins file is not among them: a worker has the sign-in its orch gave it. A build relies on the models the user pays for: the command is the user's and Keel adds no model to it.",
    "review": "",
    "pins": [
     {
@@ -9857,7 +9857,7 @@
      "id": "B7.3"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E2.7"
@@ -10072,7 +10072,7 @@
   {
    "id": "E6.3",
    "text": "Wire the workers to Arch. After \"Reaching Keel\", put the same section in the five handler documents, headed \"Reaching Arch\". It says: the build starts from the live spec stack, up in its environment, not from loose documents; you read it with the Arch reader, whose path is in KEEL_ARCH_READ, with the arch, the stack and the sign-in of your own role, which are in your hydration; you never use the sign-in of another role. It gives the command line once, and the commands info, first, next, line, trail, find and verdicts. It says: the Arch stack governs; what your role may touch on this machine, what must be kept apart and what may leave the machine are read from the Arch stack, and Keel sets none of it; when it is not in there, say so to the orch, for it should be.",
-   "note": "OWNER WORDS, L134: the Arch stack governs. BOT WORDS: open: the Keel stack itself has no lines yet on what each role may touch on the machine; by L134 they should be in it, and they are the owner's to give.",
+   "note": "OWNER WORDS, L134: \"The Arch stack governs. If it is not in there, it should be.\" BOT WORDS: open: the Keel stack itself has no lines yet on what each role may touch on the machine; by L134 they should be in it, and they are the owner's to give.",
    "review": "",
    "pins": [
     {
@@ -10085,7 +10085,7 @@
      "id": "B5.9"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E6.2"
@@ -10155,6 +10155,765 @@
     }
    ],
    "g": 6
+  },
+  {
+   "id": "E7.1",
+   "text": "The page. There is not much to look at on the page of the build stack: the name Keel, the description of Keel, whether the machine is connected, the workers that are alive with the role and the token count of each, the three buttons, and what was said to the person. Put nothing else on it.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.3"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E6.1"
+    },
+    {
+     "id": "E0.14"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.2",
+   "text": "The MCP adapter. Write mcp/adapter.ts in the place of its comment line and add the script `mcp` to package.json, which runs dist/mcp/adapter.js. It speaks MCP over stdio, with the TypeScript SDK of MCP, the npm package @modelcontextprotocol/sdk. It gives seven tools, one for each call a worker makes: keel_say, keel_wait, keel_workers, keel_tokens, keel_status, keel_start_worker and keel_kill_worker. Each takes the fields of its route, makes that one call with KEEL_URL and KEEL_KEY from its environment, and gives back the JSON of the answer, an error text as it came. It gives no tool for build/start or build/stop, holds nothing and decides nothing. At the end of \"Reaching Keel\" in the five handler documents add the same sentence: a worker that is not free to run commands uses the tools of these names in the place of the curl commands.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"mcp adapter if needed, and api can't do it or mcp is better?\" BOT WORDS: the names of the tools and of the script are the seat's. The package is named from the knowledge of the seat and was not looked up on 12-20: the builder checks it against the docs of MCP and writes a gap if it differs.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.6"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.8"
+    },
+    {
+     "id": "E6.2"
+    },
+    {
+     "id": "E3.11"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.3",
+   "text": "What every worker is held to. After \"Reaching git\", put the same section in the five handler documents, headed \"Every worker\". It says: you are a worker, an LLM controlled by this handler; you get one turn; as soon as you are done you say so to whoever is next and you die; while you are alive you can be idle, but you can never take another hydration, and you cannot live forever. You do your own job and cannot do the job of somebody else. You do not carry the build in your context: what you need is in the Arch stack and the git. You wait on no clock: you are nudged, or you find a flag. Every LLM is a risk for drift, invention and hallucination, so on every block there are a builder, an audit and a judge, with the observer over them: expect to be checked, and say what you did as it was.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B8.14"
+    },
+    {
+     "id": "B8.3"
+    },
+    {
+     "id": "B1.17"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E6.4"
+    },
+    {
+     "id": "E0.15"
+    },
+    {
+     "id": "E0.8"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.4",
+   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"First orch\". The orch is the worker that orchestrates the runs, and there are always two. When your hydration says you are the first orch: the sign-ins in it are now yours to hold; you keep them in this handler, give each worker you start the sign-in of its own role in its hydration, and write them nowhere else. The first thing you do is start the second orch, with this handler and the sign-ins, telling it to hydrate on its handler and sit idle. Next you spin up the first observer and hydrate it with the handler of the observer and the path of the sign-ins file, which it holds for the one case where all the orchs are dead. Then you start the build: you spin up the builder of the block that is up.",
+   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: asked who spins up the first observer of a build, he answered \"The first orch\".",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.5"
+    },
+    {
+     "id": "B6.6"
+    },
+    {
+     "id": "B6.7"
+    },
+    {
+     "id": "B6.8"
+    },
+    {
+     "id": "B2.8"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.3"
+    },
+    {
+     "id": "E5.6"
+    },
+    {
+     "id": "E4.2"
+    },
+    {
+     "id": "E0.10"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.5",
+   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"The block\". You design the run and tell the workers what they are supposed to be doing. You find the block that is up in the Arch stack. You decide how much is a block, line by line where you can, and what the builder has to be hydrated on so that it can complete a build to an expected output that can pass. A builder is hydrated on a spec line number: you give it the number or numbers of its block, its sign-in, and nothing copied out of the spec. When the block has to be run again, you tell the builder so and tell it to read the provenance and the verdicts on its lines first. You give every new headless the handler it is supposed to have and whatever little hydration it needs to understand what it is supposed to do; the handler handles most of that.",
+   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"sees the whole turn through and starts the next builder because the orch knows the next block that needs to be served whether it was indexed or a rehydration with providense and verdict... then it hands off and dies\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.9"
+    },
+    {
+     "id": "B5.13"
+    },
+    {
+     "id": "B8.10"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.4"
+    },
+    {
+     "id": "E3.8"
+    },
+    {
+     "id": "E6.3"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.6",
+   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"The turn\". You see the whole turn through. You wait for the builder to say its block is committed. As soon as the block is committed you hydrate the audit and the judge: each with its handler, its sign-in, the lines of the block and the commit. The audit relies on the commit, the push relies on the audit, and the judge relies on the push and on the expected output: so the judge is told to wait for the nudge of the audit that the commit is pushed. You set no length of time on a turn: a turn takes as long as its block, easy turns are fast and hard turns are slow, and a big block of ten or fifteen lines built together is a lot slower than one easy line.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.12"
+    },
+    {
+     "id": "B7.7"
+    },
+    {
+     "id": "B6.34"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.5"
+    },
+    {
+     "id": "E4.6"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.7",
+   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"On correct\". The next block relies on the build passing the expected output. When the audit tells you the judge is done and the verdict is correct, the block is marked complete in the Arch stack, the pin is pushed in the Arch and in the git if that has not been done already, and the build goes to the next block. You make no mark of your own: you read in the Arch stack that every line of the block holds its verdict, and then the block after it is up.",
+   "note": "BOT WORDS: the mark waits on Arch; see the line on the mark in section 3. Seat one, 12-20 about 13:20, relaying the owner: the semantics of Keel are not built into Arch by that seat. So the orch reads the verdicts.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.20"
+    },
+    {
+     "id": "B7.8"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.6"
+    },
+    {
+     "id": "E3.8"
+    },
+    {
+     "id": "E3.7"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.8",
+   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"On any other verdict\". When a pushed build fails live testing, with atomic pins its pin is moved back, by the judge, or by you, and the same block is up again. The builder that did not build the block correctly is dead; you spin up a new builder and hand it the same block again, hydrated with the provenance and the verdicts, so that it knows what went wrong and what not to do. A block that is run again relies on the provenance and the verdicts of the tries before it. Each further failure adds provenance and verdicts for the next builder, which has to be hydrated differently or try something different. No number of passes is fixed: you count none and stop at none.",
+   "note": "OWNER WORDS, L93: \"Four or five passes are not unheard of\". OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git..\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.21"
+    },
+    {
+     "id": "B6.22"
+    },
+    {
+     "id": "B6.25"
+    },
+    {
+     "id": "B7.9"
+    },
+    {
+     "id": "B9.1"
+    },
+    {
+     "id": "B9.2"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.7"
+    },
+    {
+     "id": "E1.9"
+    },
+    {
+     "id": "E1.8"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.9",
+   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"Handoff\". When the turn is judged, you spin up the next builder, on the next block or on the same block again. Then you hand off to the other orch, promote it, and die. Your handoff is one saying to the other orch: the sign-ins, the block that is up, the builder you just spun up, the observer that is alive, and what the orch after you must know and cannot read in the Arch stack or the git. When you are the orch that is promoted: first you spin up another orch, which sits and waits; then you see the turn through: the builder the orch before you spun up, then the audit and the judge. The build going on relies on somebody being alive: the two orchs, and behind them the observer.",
+   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"sees the whole turn through and starts the next builder because the orch knows the next block that needs to be served whether it was indexed or a rehydration with providense and verdict... then it hands off and dies\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.23"
+    },
+    {
+     "id": "B6.24"
+    },
+    {
+     "id": "B7.10"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.8"
+    },
+    {
+     "id": "E3.12"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.10",
+   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"Who starts whom\". The orch spins up the workers. The user spins up only the first orch. The observer spins up an orch only if all the orchs are dead. In theory you are stationary: you go to the handlers, to the spec stack and to the headless workers you spun up, and nowhere else on the machine. An agent the user added has its own role and its own handler, in the folder KEEL_HANDLERS, and is signed in to Arch with the sign-in the sign-ins file has under its role: read the first lines of each handler there that is not one of the five, and spin its agent up where in the turn that handler says.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"stationary they don't run like a runner.. I would think that that the observer might run more..\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "B8.9"
+    },
+    {
+     "id": "B8.18"
+    },
+    {
+     "id": "B8.19"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.9"
+    },
+    {
+     "id": "E0.11"
+    },
+    {
+     "id": "E3.11"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.11",
+   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"The observer hands off to you\". When the observer hits about 100,000 tokens, or its section ends, it hands off to the idle orch while that orch is idle, and dies. When you are that idle orch and take the handoff of an observer, you spin up a new observer and hydrate it with that handoff and the handler of the observer, and you go on sitting idle. After the first observer, an orch hydrates an observer only when an observer handed off to it, never on every turn.",
+   "note": "OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked what the observer does when its section ends before 100,000 tokens, he answered \"this is in prose already L119\".",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.30"
+    },
+    {
+     "id": "B6.32"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.10"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.12",
+   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"Stop\". A build can be stopped. A flag from user with the text stop, when you are idle, you say on to the live orch. When you are the live orch: the best time to stop is right after you have spun up the other orch; in the middle of a turn you let the builder or the judge of that turn be done first. Then you start no next builder, you tell the other orch and the observer that the build is stopped and that their turn is over, you say to the person on which block the build stands, and you die.",
+   "note": "BOT WORDS: open, carried from B6.35: L147 says nobody is alive at the best time but the two orchs and the observer, all idle; by the words of the owner on the loop (chat 12-20 02:00) a builder is alive then. L147 is his to edit.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.35"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.11"
+    },
+    {
+     "id": "E4.9"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.13",
+   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"The person\". The person acts only at the start, or when the observer or the orch goes to the person with a problem. When a segment cannot be passed, you say so to the person: there is a problem, we cannot pass this segment, with the spec line and what was tried. You ask the person nothing else. When the usage limit of the model is hit in the middle of a turn, the build freezes, and when one model is used for everything, everybody dies; Arch and git do not lose it, so the build is not lost: it waits for the limit to come back. Nobody restarts it by itself.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B9.13"
+    },
+    {
+     "id": "B8.16"
+    },
+    {
+     "id": "B9.9"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.12"
+    },
+    {
+     "id": "E6.1"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.14",
+   "text": "In handlers/builder.md, after the sections that are the same in all five, write the part \"Your block\". The builder is the worker that builds the spec; a build has one, or sometimes two. You are hydrated on a spec line number. You go to Arch and hydrate on that line: its wording, the hydration block there, and whatever the pins lead to. You look things up only through the pins: you never read an entire document and never the entire spec document. You build only the spec: you cannot build off spec. You may use whatever you have to out in the world, tools and so on, to build the thing; you may not go rummaging around in all the files or in the git. You build your block, write in the gap and contra-diff log where you met a gap or built other than your line, run the gate of the build, commit the block to git without pushing, say to the orch that it is committed, with the full commit, and die.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.9"
+    },
+    {
+     "id": "B6.11"
+    },
+    {
+     "id": "B5.10"
+    },
+    {
+     "id": "B8.6"
+    },
+    {
+     "id": "B8.7"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.3"
+    },
+    {
+     "id": "E6.3"
+    },
+    {
+     "id": "E2.11"
+    },
+    {
+     "id": "E1.9"
+    },
+    {
+     "id": "E1.4"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.15",
+   "text": "In handlers/builder.md, after the sections that are the same in all five, write the part \"When the line is not enough\". The builder relies on the spec: the engineering spec is your file, and the hydration block and the pins have to be enough to build the block. When they are not, you follow the pins up, a file at a time, to the prose. When the prose does not settle it, you do not invent: you write the gap in the gap and contra-diff log, with the ID of the line and what is lacking, commit that, say to the orch that the block cannot be built as hydrated, and die. The spec is then adjusted in the Arch stack so that the next builder has enough; sometimes the adjusting is just the verdict and the provenance.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.26"
+    },
+    {
+     "id": "B7.6"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.14"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.16",
+   "text": "In handlers/audit.md, after the sections that are the same in all five, write the part \"The commit\". The audit is the worker that audits the commit before it is pushed and keeps everything in line from the side of the run. You are hydrated on the lines of a block and a commit. You check the commit as it is set up to pass the git: does it have Prettier, does it have lint, does it have whatever it needs to pass, and is it the block and only the block. If you pass the commit, you push it to git, and on this build you run deploy/ship.sh on it; then you nudge the judge that it is pushed. If you do not pass it, you write provenance on the line in the Arch stack that says what was done wrong and why, nothing is pushed, and you say to the orch that the block has to be run again.",
+   "note": "OWNER WORDS, L64: \"does it have Prettier, does it have lint, does it have whatever it needs to pass the git\". BOT WORDS: what follows when the audit does not pass the commit is the reading of the seat, carried from B6.15: the prose has the audit pass the commit (L63) and does not say.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.10"
+    },
+    {
+     "id": "B6.14"
+    },
+    {
+     "id": "B6.15"
+    },
+    {
+     "id": "B5.12"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.3"
+    },
+    {
+     "id": "E6.3"
+    },
+    {
+     "id": "E1.9"
+    },
+    {
+     "id": "E1.4"
+    },
+    {
+     "id": "E1.6"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.17",
+   "text": "In handlers/audit.md, after the sections that are the same in all five, write the part \"Until the judge is done\". You stay alive until the judge is done with its verdict and its provenance. You make sure the judge did its thing: that every line of the block holds a verdict given in this turn, and that the judge ran the pushed build live. When the observer has nudged you about something that is the job of the judge, you nudge the judge, not very often; the judge does not need to talk back. Then you say to the orch that the turn is judged, with the verdict word, and you die. Your job ends at the git, and at writing provenance if you need to: you write no verdict.",
+   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"audit dies after the judege is done with verdict and providense,, this will save tokens on the observer so it doesn't have to stay alive as long\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.19"
+    },
+    {
+     "id": "B10.5"
+    },
+    {
+     "id": "B8.12"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.16"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.18",
+   "text": "In handlers/judge.md, after the sections that are the same in all five, write the part \"The verdict\". The judge is the worker that judges the block live against the expected output and writes the verdict. You wait for the nudge of the audit that the commit is pushed. You bring the pushed outcome back from git, and judge that and not the working files of the builder. You run it live: on this build, at https://exnulla.com/keel/ and on a real machine with a real headless. You read the expected output of each line of your block in the Arch stack with your own sign-in, and you show it to nobody. You judge the block against it and write the verdict on each line: one of five words, regression, progression, correct, superseded or wrong, given to Arch by the table of the spec line on the verdict words. You write provenance if you need to: what was wrong and why, and never the expected output. You nudge the audit that you are done, and die. Your job ends there.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.11"
+    },
+    {
+     "id": "B6.16"
+    },
+    {
+     "id": "B6.17"
+    },
+    {
+     "id": "B5.11"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.3"
+    },
+    {
+     "id": "E6.3"
+    },
+    {
+     "id": "E3.7"
+    },
+    {
+     "id": "E1.7"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.19",
+   "text": "In handlers/judge.md, after the sections that are the same in all five, write the part \"Which one wins\". Where the current state and the proposed one differ, you decide which one wins: which is progression and which is regression. On any verdict but correct, with atomic pins, you move the pin back: on this build with deploy/pin-back.sh. You may go before the audit or after it, as the user has set the process, as long as you really judge the build live; the base process puts the audit first.",
+   "note": "OWNER WORDS, L78: \"Either way is fine. It does not have to be the audit, then the push, then the judge, as long as the judge really judges it live.\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.18"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.18"
+    },
+    {
+     "id": "E1.8"
+    },
+    {
+     "id": "E1.9"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.20",
+   "text": "In handlers/observer.md, after the sections that are the same in all five, write the part \"What you watch\". The observer is the watchdog that watches over the entirety of the build, and the only one that stays alive for more than one turn. You make sure the workers are doing what they are supposed to be doing, and you say something when you see something wrong that something else did not catch. You are not an observer whose whole job is to look: you act when something is wrong. You watch the processes of every turn while you are alive, with workers, and you say what you see before the workers of that turn die. When somebody does not nudge somebody, you nudge him: it is your turn. When a judge passed something that should not have been passed, or an audit did not catch something, you tell the judge and the audit that they have a problem to check out. You may catch a builder going to a drive it is not supposed to go to, or trying to source data in a database. A worker that stays alive too long, does not die after its turn or does not do what it is supposed to do, you tell the orch about, and the orch has it killed. You are the one that normally talks to the others.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.12"
+    },
+    {
+     "id": "B8.4"
+    },
+    {
+     "id": "B8.5"
+    },
+    {
+     "id": "B8.8"
+    },
+    {
+     "id": "B9.6"
+    },
+    {
+     "id": "B9.8"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.3"
+    },
+    {
+     "id": "E4.4"
+    },
+    {
+     "id": "E4.5"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.21",
+   "text": "In handlers/observer.md, after the sections that are the same in all five, write the part \"Your turn\". Your turn ends with your section, or at about 100,000 tokens when the section is not over by then. You never die in the middle of a turn: you outlive the builder, the audit, the orch and the judge of that turn, even when that takes you a little past 100,000 tokens. Then you hand off to the idle orch while that orch is idle, with what you saw and what the next observer has to watch, and you die. You report your token count with tokens as you go. Builders normally burn the most tokens, followed closely by the judge and the observer, and how many observers a build has relies on the build: no count of observers is set. You rely on this pre-written handler, which is correct because of this spec stack; if somebody changes it, that is their problem.",
+   "note": "OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked what the observer does when its section ends before 100,000 tokens, he answered \"this is in prose already L119\". BOT WORDS: read as: at the end of its section the observer hands off as L119 has it.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.29"
+    },
+    {
+     "id": "B6.31"
+    },
+    {
+     "id": "B7.11"
+    },
+    {
+     "id": "B7.15"
+    },
+    {
+     "id": "B7.16"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.20"
+    },
+    {
+     "id": "E7.11"
+    },
+    {
+     "id": "E4.7"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.22",
+   "text": "In handlers/observer.md, after the sections that are the same in all five, write the part \"When orchs die\". When somebody dies a death that was not planned, you see it and notify the orch, and the orch spins up whoever died. When the live orch dies before it promoted its twin, you notify the other orch, which is alive to keep the build going: it takes the turn over and spins up another orch. When all the orchs are dead, you keep the build going: you spin up an orch with the handler of the orch and hydrate it enough to know what block the build is on, with the path of the sign-ins file, and that orch handles the next block. That is the only time you start a worker.",
+   "note": "BOT WORDS: the case of the live orch dying before it promoted its twin is the reading of the seat, carried from B9.4; the prose does not give it. So that the observer can do this, the first orch gives it the path of the sign-ins file.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B9.4"
+    },
+    {
+     "id": "B9.5"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.21"
+    },
+    {
+     "id": "E7.10"
+    },
+    {
+     "id": "E4.2"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E7.23",
+   "text": "The architect. Write no sixth base handler. An architect may be live in the build stack and can work in the Arch stack as the build goes, writing provenance and context: the Arch handler can be put in the folder of the handlers with the others, by the user, as any added handler is, and the orch spins it up as it does any added agent. A user could start Keel and have it wait for the Arch stack to be ratified, and then it takes off: the system is customizable, and that is an adjustment the user makes in the handler of the orch. The base handlers do not wait for a ratification.",
+   "note": "OWNER WORDS, chat 12-20 08:35, not yet in the prose: \"the system is customizeable. I see though that we can put the arch handler in the builder stack also.. this way someone that wants to run full agentic through the build stack can start their arch from the bridge or command system (similar to a dash board...) <-- another build not this one.\" OWNER WORDS, L46: \"It is a fair thing to have\" and \"That is not how I do it: I oversee my architecture by hand\".",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.23"
+    },
+    {
+     "id": "B5.14"
+    },
+    {
+     "id": "B6.4"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E7.10"
+    },
+    {
+     "id": "E2.9"
+    }
+   ],
+   "g": 7
+  },
+  {
+   "id": "E8.1",
+   "text": "The gates of a block of this build, in their order. Before a commit: the builder has run `npm run gate` and it exited 0. Before a push: the audit has passed the commit as set up to pass the git, running the gate again on that commit. Then the audit ships it with deploy/ship.sh. Before a verdict: the judge has run the pushed build live. Before the next block: the build does what it is supposed to do and passes the expected output. Keel has no CI service of its own: add no workflow file and no hook that pushes, ships or judges. The gates are held by the workers.",
+   "note": "BOT WORDS: that Keel has no CI service of its own is the reading of the seat: the prose puts the checks with the audit and the judge (L63, L64) and names no service. The remote of the repo Keel is the owner's to set up; if it is on GitHub, a workflow there is his to ask for.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B10.4"
+    },
+    {
+     "id": "B10.2"
+    },
+    {
+     "id": "B10.3"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E1.4"
+    },
+    {
+     "id": "E1.6"
+    },
+    {
+     "id": "E1.9"
+    },
+    {
+     "id": "E7.16"
+    },
+    {
+     "id": "E7.18"
+    }
+   ],
+   "g": 8
+  },
+  {
+   "id": "E8.2",
+   "text": "Over every gate stands the observer, for a workaround, a skipped spec line, a passed turn that was wrong, anything that is cheated, not wired or not observed live. In handlers/observer.md, at the end of \"What you watch\", write those six, each as a thing the observer looks for at each gate, and that what it finds it says to the audit and the judge, and to the orch.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B10.6"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E8.1"
+    },
+    {
+     "id": "E7.20"
+    }
+   ],
+   "g": 8
+  },
+  {
+   "id": "E8.3",
+   "text": "Keel is done when it is a build stack that can build a spec file and get an output that is correct and finished. The last gate of this build is that: a real spec stack of the owner, one that was not made to try Keel, is started from the page and built by Keel.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B10.10"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E8.1"
+    },
+    {
+     "id": "E0.3"
+    },
+    {
+     "id": "E0.2"
+    }
+   ],
+   "g": 8
   }
  ],
  "shelf": []
