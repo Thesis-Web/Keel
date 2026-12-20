@@ -8,11 +8,14 @@ B1.3 The web app is its own package: it runs independently of the code of the Ex
 Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the build stack is going to live on the page it runs independantly of the page code I would think ... I would think that it's basically it's own package so it's not putting strain on the page itself which doesn't have a backend... just my thoughts, but there might be a better way"
 
 B1.4 The code of Keel is small: some runtime code, an array and some HTML. The majority of the build stack is LLMs and handlers, and the LLMs do 95% of the work.  ← R2.1 R3.3
+→ E0.5
 
 B1.5 The router is runtime code. The orchestrator is the orch, an LLM under its handler: no code in Keel orchestrates a build.  ← R3.3 R1.14 R2.14
 Context · BOT WORDS, the design of the seat: R3.3 names a router and an orchestrator and the prose does not say which is code. R1.14 has the LLMs be the orchestrator. Asked on 12-20 at 02:13, the owner did not choose between them: "I like correct the most correct way".
+→ E0.4
 
 B1.6 The workers are on the machine of the user and run on the models of the user: Keel is the structure and the processes, and supplies no model.  ← R3.5 R1.10
+→ E0.9
 
 B1.7 A worker reaches the web app through an API, and builds whatever it builds on the machine of the user.  ← R3.5 R3.6
 Context · OWNER WORDS, L39: "I think the model builds whatever it builds on the user's machine. I have never done it this way."
@@ -23,10 +26,12 @@ Context · BOT WORDS, the design of the seat, not in the prose: a page on a serv
 B1.9 Outside itself Keel connects to the Arch stack and to the GitHub, git or GitLab of the user.  ← R2.4 R2.3
 
 B1.10 Keel does not hold the persistent state of a build: the persistent state is in the architecture documents, and the provenance and the persistent memory for the models are between the Arch stack and the git.  ← R6.1 R6.2
+→ E0.7
 
 B1.11 No worker carries the build in its context: the context of a worker can be wiped over and over, and the workers keep on building.  ← R1.6
 
 B1.12 Keel is one of three components, with the Arch stack and the command center: Keel does its own job on its own, and so it could be a separate product.  ← R1.12 R1.11
+→ E0.13
 
 B1.13 Generally Keel connects to the Arch stack as it sits. To stand alone, an Arch reader can be part of the build: it takes the architecture documents of a user who is not using the Arch stack.  ← R8.11 R8.10 R2.19
 
@@ -34,13 +39,16 @@ B1.14 Without the Bridge, a build is started from the page of the build stack an
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have".
 
 B1.15 Keel takes the hydration and the blink from the Cortex system as an idea and a concept: none of the code that makes Cortex is in Keel.  ← R1.4
+→ E0.6
 
 B1.16 Keel does not use the Nexus orch, a deterministic runtime engine: it can always be added later.  ← R8.5
+→ E0.6
 
 B1.17 The cortex that the three components make is 100% driven by LLMs and does not do the same thing deterministically, so more LLMs have to be involved: in Keel the builder, the audit and the judge are put on every block, with the observer over them, because every LLM is a risk for drift, invention and hallucination.  ← R1.13 R2.8 R4.9
 Context · BOT WORDS, the reading of the seat: the prose says more LLMs have to be involved (L21) and does not tie that to the roles; the tie is the seat's.
 
 B1.18 Keel is built as developmental tooling, one web app on one server. A Kubernetes stack or something like it is not in this design.  ← R1.15 R3.1
+→ E0.5
 
 B1.19 Keel is built for the agentic workers, to work together on the project, and is generally operated by them, not by humans.  ← R1.5 R1.7
 
@@ -58,6 +66,7 @@ Context · BOT WORDS, the design of the seat, not in the prose: a page on a serv
 B2.5 The handler: a document that runs the LLM and handles it. The build stack is where all the handlers are.  ← R2.6 R3.7 R3.4
 
 B2.6 The base handlers that come with Keel: a builder, an audit, a judge, an observer and the orchs. They are the ones the owner typically uses; many different handlers can be built.  ← R2.8 R3.62
+→ E0.11
 
 B2.7 The worker, which is the same thing as a headless: an LLM that is there to be controlled by a handler.  ← R2.7
 
@@ -73,6 +82,7 @@ B2.12 The observer: the watchdog that watches over the entirety of the build, an
 
 B2.13 The sandbox: normally there has been one for the judge to test live in, so that the judge does not have to be wild on the machine. Whether Keel needs one is not decided, and none is designed in this blueprint.  ← R2.12 R3.43
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I said we normally have a sandbox on my machince that the judge or the llm builds things in,,,, so in this situation I am not sure ... I would guess the judge needs to use his sandbox that he has,, but a headless doesn't have one of it's own.. so yeah.. I dunno... I don't even know if it's needed at all. I just know that is one of the things in the past we have used" OWNER WORDS, L137: "We normally have a sandbox for that in the build stack" and "That sandbox would probably live in the web app."
+→ E0.12
 
 B2.14 The atomic pin, as in the ExNulla site: every push makes a release of its own, named by the git commit it was built from, and one pointer says which release is live. Pushing live moves the pointer to the new release in one act; moving the pin back points it at the release before.  ← R2.13 R3.60 R3.61
 Context · BOT WORDS: read from the git of the ExNulla site, as L157 says to: site/scripts/deploy-to-droplet.sh and .github/workflows/deploy.yml keep a folder for each release, named by the commit, and repoint one link named current. OWNER WORDS, L157: "I want to say it is a SHA-256 pin." OWNER WORDS, L77 and L107: "Generally we use atomic pins", "My builds use atomic pins".
@@ -100,34 +110,49 @@ Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: "the system is c
 
 B2.24 The learning on how to build agentic workers, and a library of workers that a user can add, are not designed in this blueprint.  ← R1.9 R1.8
 Context · OWNER WORDS, L17: "We will probably have learning on how to build them, and we might end up with a library of workers that a user can add." OWNER WORDS, chat 12-20 02:30, not yet in the prose: ""learning and library"?????? halucination I think... I didn't say that.... I said maybe a marketplace???" BOT WORDS: the recording of 12-20 has "we'll probably have learning like how to build it" and "we might end up having a um Um like a library of workers that you could add"; the word marketplace is not in the recording. L17 is his to edit. OWNER WORDS, chat 12-20 08:35, not yet in the prose: "marketplace is a later version lets just get the system built first."
+→ E0.12
 
 B3.1 The name is written Keel. All caps is fine.  ← R1.2
+→ E0.14
 
 B3.2 The description, word for word: the build stack that steadies the ship for the build.  ← R1.3
+→ E0.14
 
 B3.3 The roles are named orch, builder, audit, judge and observer. Orch means orchestrator.  ← R2.14 R2.8
+→ E0.14
 
 B3.4 Worker and headless are two names for the same thing. Handler and agentic handler are two names for the same thing; some people call it a wrapper.  ← R2.7 R3.7
+→ E0.15
 
 B3.5 Blink: one full turn. A full blink and a blink are the same thing.  ← R3.9
+→ E0.15
 
 B3.6 Hydrate: what a worker does when it starts its turn. It is how the worker gets on scope.  ← R3.10
+→ E0.15
 
 B3.7 Turn: for a builder, a hydration and an output; for an orch, hydrating the workers and seeing them through until that turn is done; for an observer, a section or 100,000 tokens.  ← R3.27 R3.18 R3.50
+→ E0.15
 
 B3.8 Block: whatever has to be built so that the judge has something to judge.  ← R6.8
+→ E0.15
 
 B3.9 Section: normally a full section of the spec, like S1, S2 or S3, often a component, a middleware, a front end or a piece of the back end. A section can be whatever the spec says.  ← R6.10
+→ E0.15
 
 B3.10 Promoted: an orch that sat idle, the twin of the live one, is promoted by the live one right before it dies.  ← R4.8
+→ E0.15
 
 B3.11 Handoff: what one LLM hands off to another LLM.  ← R6.11
+→ E0.15
 
 B3.12 State: where the build stands right now. Provenance: history and memory. Outcome: the product the work is supposed to build.  ← R6.4 R6.3 R6.5
+→ E0.15
 
 B3.13 The command center is called the Bridge.  ← R8.6
+→ E0.15
 
 B3.14 The files of the Arch stack are named prose, outline, blueprint and engineering spec.  ← R5.11
+→ E0.15
 
 B3.15 Keel has a git: the repo is named Keel, and the files of Keel are kept in it.  ← R6.14
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "repo Keel in git".
@@ -145,6 +170,7 @@ B3.19 The Arch reader is called the arch-reader app, and it has a git repo of it
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "also it should have a git repo so it doesn't get lost... just call it arch-reader app" BOT WORDS: the repo was made on the hub on 12-20, ~/repos/arch-reader-app, holding arch-read.mjs with its five versions as commits; it has no remote.
 
 B4.1 Every record a build needs to go on is in the Arch stack or in the git: the build stack does not really hold persistent state.  ← R6.1 R6.2
+→ E0.7
 
 B4.2 In the Arch stack: the prose, the outline, the blueprint and the engineering spec. Prose is law, the outline is law under the prose, the blueprint is law under the outline, and the engineering spec is the build sheet of the builders.  ← R5.11
 
@@ -153,6 +179,7 @@ B4.3 In the spec: the hydration blocks. They are in the spec already.  ← R6.6
 B4.4 Every section and every line of the Arch stack is pinned together: a worker goes from one document to another by the pins, without having to read all of the documents.  ← R6.7
 
 B4.5 A block is named by a spec line number. A block is normally one line; sometimes it is six or ten lines built together, and sometimes a whole section.  ← R3.23 R6.9
+→ E0.1
 
 B4.6 The expected output: the judge has one, or more than one when it judges a block of more than one line.  ← R3.37
 
@@ -178,6 +205,7 @@ B4.14 In the build stack, and committed to git: the gap and contra-diff log, and
 
 B4.15 The sign-ins: held in the handler of the orch, and not put in durable memory.  ← R4.4 R5.6
 Context · BOT WORDS, the reading of the seat: "durable memory" is read as the Arch stack, the git and the logs; the sign-ins are written in none of them.
+→ E0.10
 
 B4.16 The state of a build is read from the Arch stack and the git: the block it is on, and the provenance and the verdicts on that block.  ← R6.4 R6.2 R3.58
 
@@ -186,6 +214,7 @@ B4.17 The handoffs: from the orch to the other orch, and from the observer to th
 B4.18 What a turn leaves behind and what a finished build leaves behind are whatever the blueprint and the spec say.  ← R6.12
 
 B4.19 The outcome of a build is derived from the prose, the outline, the blueprint and the engineering spec: nothing is built off spec.  ← R6.5 R5.9
+→ E0.2
 
 B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2
 
@@ -243,6 +272,7 @@ B5.23 The Bridge, to Keel: starting a build, a stop button there can be, and a b
 B5.24 The user, to the Arch reader: uploading their own architecture documents.  ← R3.65
 
 B5.25 The user, to Keel: adding agents, and adjusting the process in the build stack so that it is customized to them or to that build.  ← R2.17 R3.63
+→ E0.11
 
 B6.1 Keel runs nothing until it is started.  ← R4.1
 
@@ -308,6 +338,7 @@ Context · OWNER WORDS, L93: "Four or five passes are not unheard of". BOT WORDS
 B6.26 When the builder does not have enough hydration to build the block, the spec is adjusted in the Arch stack so that it does; sometimes the adjusting is just the verdict and the provenance.  ← R4.18
 
 B6.27 Nothing is on timers: each one that finishes nudges the next, or leaves a flag, and all of it happens as fast as LLMs go.  ← R4.19
+→ E0.8
 
 B6.28 The observer watches the processes of every turn while it is alive, and it has to say what it sees before the workers of that turn die.  ← R3.44 R3.48 R3.45
 
@@ -322,6 +353,7 @@ B6.31 An observer never dies in the middle of a turn: it outlives the builder, t
 B6.32 After the first observer, an orch hydrates an observer only when an observer handed off to it, never on every turn.  ← R4.21
 
 B6.33 A process the user adjusted can be a 15 agent build, a 50 agent build or a 100 agent build: the orch spins up the agents the user added, each with its own handler.  ← R3.63 R2.17 R3.15
+→ E0.11
 
 B6.34 A turn takes as long as its block: easy turns are fast and hard turns are slow, and a big block of ten or fifteen lines built together is a lot slower than one easy line.  ← R8.14
 
@@ -353,11 +385,13 @@ B7.10 The build going on relies on somebody being alive: the two orchs, and behi
 B7.11 The observer relies on its pre-written handler, which is correct because of this spec stack; if somebody changes it, that is their problem.  ← R3.59
 
 B7.12 Keel relies on neither the Bridge nor Pulse: it is not built just to run them.  ← R8.2 R1.12
+→ E0.13
 
 B7.13 The Bridge relies on Keel for the token counts and for what is going on in the build stack.  ← R8.6 R7.6
 
 B7.14 The pieces of Keel are built in the order of section 2 of the outline, each one needing only the pieces before it.  ← R2.1
 Context · BOT WORDS: the order is the seat's (the note on R2.1); the prose gives no build order.
+→ E0.1
 
 B7.15 What a build burns relies on its workers: builders normally burn the most tokens, followed closely by the judge and the observer, and observers burn a lot in a 10 or 15 agent build.  ← R8.15
 
@@ -443,6 +477,7 @@ B10.1 Before a build starts: the user says go.  ← R4.2 R4.1
 B10.2 Before a push: the audit has passed the commit as set up to pass the git.  ← R7.1 R3.31
 
 B10.3 Before a verdict: the judge has run the pushed build live. The judge and the audit may go in either order as long as the judge really judges it live; the base process puts the audit first, because a judge that goes before the audit forgets to test it live.  ← R7.2 R4.11 R3.36
+→ E0.11
 
 B10.4 Before the next block: the build does what it is supposed to do and passes the expected output.  ← R4.12 R3.36
 
@@ -454,14 +489,19 @@ B10.6 Over every gate stands the observer, for a workaround, a skipped spec line
 B10.7 Keel itself goes live with atomic pins, from its own git.  ← R7.3 R6.14
 
 B10.8 There is no trial stack for Keel: a build is run, and the friction is dealt with and fixed.  ← R7.4
+→ E0.3
 
 B10.9 Keel is not tried with a fake headless: faking live is a workaround. Keel is built live.  ← R7.5
+→ E0.3
 
 B10.10 Keel is done when it is a build stack that can build a spec file and get an output that is correct and finished.  ← R1.16
 
 B10.11 The first version is built, and the work goes on from there.  ← R8.4
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: in the first version by his words: a copy of the Arch reader, the connection to GitHub and GitLab ("if that means building a gh app then now is the time"), the stop button, and the MCP adapter "if needed". OWNER WORDS, chat 12-20 08:35, not yet in the prose: on a live architect and on waiting for the Arch stack to be ratified: "the system is customizeable. I see though that we can put the arch handler in the builder stack also.. this way someone that wants to run full agentic through the build stack can start their arch from the bridge or command system (similar to a dash board...) <-- another build not this one." And: "marketplace is a later version lets just get the system built first."
+→ E0.2
 
 B10.12 Keel is built first; then the Bridge or Pulse is built.  ← R8.1
+→ E0.13
 
 B10.13 Nothing in this blueprint is built on the earlier line about the hand-done audit handlers and Pulse: that line is wrong.  ← R8.3
+→ E0.13

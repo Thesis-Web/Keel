@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 47,
+ "rev": 48,
  "author": "Claude-arch",
- "action": "Blueprint: 1 lines read again against outline lines whose note changed, and saved unchanged",
- "stamp": "2026-12-20 16:25:18",
+ "action": "Spec: 15 lines written from the blueprint, 0 saved again · E0.1 to E0.15",
+ "stamp": "2026-12-20 16:34:44",
  "rows": [
   {
    "id": "L1",
@@ -8426,6 +8426,276 @@
    ],
    "src": "Created by Claude-arch",
    "g": 9
+  },
+  {
+   "id": "E0.1",
+   "text": "Build in ID order. A block is normally one line. The order of the lines is the build order: no line needs what a later line makes.",
+   "note": "BOT WORDS: the build order is the order of the seat (the note on R2.1); the prose gives no build order.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B7.14"
+    },
+    {
+     "id": "B4.5"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.2",
+   "text": "Build the first version: what the lines of this spec name, and nothing beside them. The work goes on from there.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B10.11"
+    },
+    {
+     "id": "B4.19"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.3",
+   "text": "Build Keel live. Make no trial stack and no fake headless, and nothing else that fakes live: faking live is a workaround. Where a line can only be shown with a worker, it is shown with a real headless on a real model.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B10.8"
+    },
+    {
+     "id": "B10.9"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.4",
+   "text": "Write no code that orchestrates a build. The orchestrator is the orch, an LLM under its handler. The router is runtime code, and it orchestrates nothing.",
+   "note": "BOT WORDS: the design of the seat, carried from B1.5: the prose names a router and an orchestrator (L38) and does not say which is code. Asked on 12-20 at 02:13, the owner did not choose: \"I like correct the most correct way\".",
+   "review": "",
+   "pins": [
+    {
+     "id": "B1.5"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.5",
+   "text": "Keep the code small: some runtime code, an array and some HTML. The majority of the build stack is LLMs and handlers. Keel is one web app on one server: write nothing for a Kubernetes stack or something like it.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B1.4"
+    },
+    {
+     "id": "B1.18"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.6",
+   "text": "Take the hydration and the blink from the Cortex system as an idea and a concept only: put no code of Cortex in Keel. Do not use the Nexus orch.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B1.15"
+    },
+    {
+     "id": "B1.16"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.7",
+   "text": "Keel does not really hold persistent state: keep in Keel no record that a build needs in order to go on. Every such record is in the Arch stack or in the git.",
+   "note": "The gap and contra-diff log and a build log are held in the build stack and committed to git (L94, L95); they are named where they are made.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B1.10"
+    },
+    {
+     "id": "B4.1"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.8",
+   "text": "Put nothing on timers. No code and no handler waits a set time for a worker or asks on a clock whether one is done: each one that finishes nudges the next, or leaves a flag.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.27"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.9",
+   "text": "Supply no model. The workers are on the machine of the user and run on the models of the user: the web app holds no model key and calls no model.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B1.6"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.10",
+   "text": "The sign-ins are held in the handler of the orch and are normally not put in durable memory: write none in the Arch stack, in the git or in a log.",
+   "note": "OWNER WORDS, L47: \"We normally do not put passwords in durable memory.\" BOT WORDS: the reading of the seat, carried from B4.15: \"durable memory\" is read as the Arch stack, the git and the logs.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B4.15"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.11",
+   "text": "Build the base process as the base, not as the only way. Where a line says generally, normally, can or may, the user can have it otherwise: the roles of a build, how many agents it has and the order of the audit and the judge are fixed by no code.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.6"
+    },
+    {
+     "id": "B5.25"
+    },
+    {
+     "id": "B10.3"
+    },
+    {
+     "id": "B6.33"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.12",
+   "text": "Build no sandbox, no learning on how to build agentic workers and no library of workers: none of them is designed.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: on the sandbox: \"I don't even know if it's needed at all. I just know that is one of the things in the past we have used\". OWNER WORDS, chat 12-20 08:35, not yet in the prose: \"marketplace is a later version lets just get the system built first.\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.13"
+    },
+    {
+     "id": "B2.24"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.13",
+   "text": "Build Keel to do its own job on its own. Keel is built first, and nothing in it needs the Bridge or Pulse to be there. Build nothing on the earlier line about hand-done audit handlers and Pulse: that line is wrong.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B7.12"
+    },
+    {
+     "id": "B10.12"
+    },
+    {
+     "id": "B1.12"
+    },
+    {
+     "id": "B10.13"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.14",
+   "text": "Write the name as Keel. Where Keel is described, use the description word for word: the build stack that steadies the ship for the build. Name the base roles orch, builder, audit, judge and observer.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B3.1"
+    },
+    {
+     "id": "B3.2"
+    },
+    {
+     "id": "B3.3"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.15",
+   "text": "Use the words of section 3 of the blueprint for the things of a build, each with the one meaning it has there: worker or headless, handler, blink, hydrate, turn, block, section, promoted, handoff, state, provenance, outcome, the Bridge, and prose, outline, blueprint and engineering spec. Give none of these things a second name.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B3.4"
+    },
+    {
+     "id": "B3.5"
+    },
+    {
+     "id": "B3.6"
+    },
+    {
+     "id": "B3.7"
+    },
+    {
+     "id": "B3.8"
+    },
+    {
+     "id": "B3.9"
+    },
+    {
+     "id": "B3.10"
+    },
+    {
+     "id": "B3.11"
+    },
+    {
+     "id": "B3.12"
+    },
+    {
+     "id": "B3.13"
+    },
+    {
+     "id": "B3.14"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
   }
  ],
  "shelf": []
