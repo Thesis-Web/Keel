@@ -95,9 +95,9 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I don't use gh 
 B2.22 The Arch reader: something a user can use to read their stack, but not edit it, off line, with the stack on their local machine. A user who is not using the Arch stack uploads their own architecture documents to it. It is built already, and a copy of it is part of Keel.  ← R2.19 R3.65
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app" OWNER WORDS, chat 12-20 morning, asked which built thing it is: "i think it's 1 .. it's built and never used, I think 2 was one or the first ones. it's just something a user can use to read their stack but not edit it off line, so they can have their stack on their local machine." BOT WORDS: 1 was arch-read.mjs, the command-line reader of a stack; 2 was the reader HTML the editor exports.
 
-B2.23 An architect, who may be live in the build stack and can work in the Arch stack as the build goes.  ← R2.20 R3.66
+B2.23 An architect, who may be live in the build stack and can work in the Arch stack as the build goes.  ← R2.20 (changed) R3.66
 
-B2.24 The learning on how to build agentic workers, and a library of workers that a user can add, are not designed in this blueprint.  ← R1.9 R1.8
+B2.24 The learning on how to build agentic workers, and a library of workers that a user can add, are not designed in this blueprint.  ← R1.9 (changed) R1.8
 Context · OWNER WORDS, L17: "We will probably have learning on how to build them, and we might end up with a library of workers that a user can add." OWNER WORDS, chat 12-20 02:30, not yet in the prose: ""learning and library"?????? halucination I think... I didn't say that.... I said maybe a marketplace???" BOT WORDS: the recording of 12-20 has "we'll probably have learning like how to build it" and "we might end up having a um Um like a library of workers that you could add"; the word marketplace is not in the recording. L17 is his to edit.
 
 B3.1 The name is written Keel. All caps is fine.  ← R1.2
@@ -112,7 +112,7 @@ B3.5 Blink: one full turn. A full blink and a blink are the same thing.  ← R3.
 
 B3.6 Hydrate: what a worker does when it starts its turn. It is how the worker gets on scope.  ← R3.10
 
-B3.7 Turn: for a builder, a hydration and an output; for an orch, hydrating the workers and seeing them through until that turn is done; for an observer, a section or 100,000 tokens.  ← R3.27 R3.18 R3.50
+B3.7 Turn: for a builder, a hydration and an output; for an orch, hydrating the workers and seeing them through until that turn is done; for an observer, a section or 100,000 tokens.  ← R3.27 R3.18 R3.50 (changed)
 
 B3.8 Block: whatever has to be built so that the judge has something to judge.  ← R6.8
 
@@ -249,7 +249,7 @@ B6.2 The user says go: the user spins up the first orch, from the command center
 
 B6.3 The build starts from the live spec stack, up in its environment, not from loose documents.  ← R4.3
 
-B6.4 A user could start Keel and have it wait for the Arch stack to be ratified, and then it takes off.  ← R4.5
+B6.4 A user could start Keel and have it wait for the Arch stack to be ratified, and then it takes off.  ← R4.5 (changed)
 Context · OWNER WORDS, L46: "It is a fair thing to have" and "That is not how I do it: I oversee my architecture by hand".
 
 B6.5 The first orch puts the sign-ins in its handler.  ← R4.4
@@ -310,7 +310,7 @@ B6.27 Nothing is on timers: each one that finishes nudges the next, or leaves a 
 
 B6.28 The observer watches the processes of every turn while it is alive, and it has to say what it sees before the workers of that turn die.  ← R3.44 R3.48 R3.45
 
-B6.29 The turn of an observer ends with its section, or at about 100,000 tokens when the section is not over by then.  ← R3.50
+B6.29 The turn of an observer ends with its section, or at about 100,000 tokens when the section is not over by then.  ← R3.50 (changed)
 Context · BOT WORDS, open: R4.20 gives the handoff at 100,000 tokens; the prose does not say what the observer does when its section ends first.
 
 B6.30 When the observer hits 100,000 tokens, it hands off to the idle orch while that orch is idle, and dies; that orch spins up a new observer and hydrates it with the handoff and the handler of the observer.  ← R4.20

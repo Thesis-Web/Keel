@@ -25,7 +25,7 @@ R1.8 What is being built is a framework and a structure, so that people who do n
 → B2.24
 
 R1.9 There will probably be learning on how to build agentic workers, and there might end up being a library of workers that a user can add.  ← L17
-Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: ""learning and library"?????? halucination I think... I didn't say that.... I said maybe a marketplace???" BOT WORDS: the recording of 12-20 has "we'll probably have learning like how to build it" and "we might end up having a um Um like a library of workers that you could add"; the word marketplace is not in the recording. L17 is his to edit.
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: ""learning and library"?????? halucination I think... I didn't say that.... I said maybe a marketplace???" BOT WORDS: the recording of 12-20 has "we'll probably have learning like how to build it" and "we might end up having a um Um like a library of workers that you could add"; the word marketplace is not in the recording. L17 is his to edit. OWNER WORDS, chat 12-20 08:35, not yet in the prose: "marketplace is a later version lets just get the system built first."
 → B2.24
 
 R1.10 The models are not supplied: the user pays for the models, and what is supplied is just the structure and the processes.  ← L18
@@ -111,6 +111,7 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader
 → B1.13 B2.22 B3.18 B3.19
 
 R2.20 An architect, who may be live in the build stack.  ← L97
+Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: "the system is customizeable. I see though that we can put the arch handler in the builder stack also.. this way someone that wants to run full agentic through the build stack can start their arch from the bridge or command system (similar to a dash board...) <-- another build not this one."
 → B2.23
 
 R3.1 The build stack lives in the ExNulla system: it is a web app on the server that serves the ExNulla site, which is the droplet, at least for now.  ← L34
@@ -269,6 +270,7 @@ R3.49 The observer is the only one that stays alive for more than one turn, so i
 → B2.12
 
 R3.50 A turn for an observer is a section or 100,000 tokens: an observer is run to about 100,000 tokens; the builds of the owner are generally in sections, and if a section is small and the observer does not burn 100,000 tokens, it is there for the whole section.  ← L116 L117 L166
+Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked what the observer does when its section ends before 100,000 tokens, he answered "this is in prose already L119". BOT WORDS: read as: at the end of its section the observer hands off as L119 has it.
 → B3.7 B6.29
 
 R3.51 Once an observer is spun up, it never dies before the builder, the audit, the orch and the judge of that turn, even when that requires it to stay alive a little longer than 100,000 tokens.  ← L120
@@ -334,7 +336,7 @@ R4.4 When the user starts the build, the user hands the sign-ins to the orch, an
 → B4.15 B5.3 B6.2 B6.5
 
 R4.5 A user could start Keel and have it wait for the Arch stack to be ratified, and then it takes off.  ← L46
-Context · OWNER WORDS, L46: "That is not how I do it: I oversee my architecture by hand, because the better the architecture is, the better the build goes."
+Context · OWNER WORDS, L46: "That is not how I do it: I oversee my architecture by hand, because the better the architecture is, the better the build goes." OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked whether this is in the first version: "the system is customizeable."
 → B6.4
 
 R4.6 The first thing the first orch does when a build starts is start the second orch, which hydrates on its handler and then sits idle.  ← L51

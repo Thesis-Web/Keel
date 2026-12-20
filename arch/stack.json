@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 44,
+ "rev": 45,
  "author": "Claude-arch",
- "action": "Blueprint: 2 lines read again against outline lines whose note changed, and saved unchanged",
- "stamp": "2026-12-20 14:31:28",
+ "action": "Outline: the words of the owner of 12-20 02:30 recorded in 4 notes",
+ "stamp": "2026-12-20 16:25:12",
  "rows": [
   {
    "id": "L1",
@@ -2823,7 +2823,7 @@
   {
    "id": "R1.9",
    "text": "There will probably be learning on how to build agentic workers, and there might end up being a library of workers that a user can add.",
-   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"\"learning and library\"?????? halucination I think... I didn't say that.... I said maybe a marketplace???\" BOT WORDS: the recording of 12-20 has \"we'll probably have learning like how to build it\" and \"we might end up having a um Um like a library of workers that you could add\"; the word marketplace is not in the recording. L17 is his to edit.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"\"learning and library\"?????? halucination I think... I didn't say that.... I said maybe a marketplace???\" BOT WORDS: the recording of 12-20 has \"we'll probably have learning like how to build it\" and \"we might end up having a um Um like a library of workers that you could add\"; the word marketplace is not in the recording. L17 is his to edit. OWNER WORDS, chat 12-20 08:35, not yet in the prose: \"marketplace is a later version lets just get the system built first.\"",
    "review": "",
    "pins": [
     {
@@ -3257,7 +3257,7 @@
   {
    "id": "R2.20",
    "text": "An architect, who may be live in the build stack.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 08:35, not yet in the prose: \"the system is customizeable. I see though that we can put the arch handler in the builder stack also.. this way someone that wants to run full agentic through the build stack can start their arch from the bridge or command system (similar to a dash board...) <-- another build not this one.\"",
    "review": "",
    "pins": [
     {
@@ -3266,7 +3266,7 @@
      "start": 4
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 1
   },
   {
@@ -3959,7 +3959,7 @@
   {
    "id": "R3.50",
    "text": "A turn for an observer is a section or 100,000 tokens: an observer is run to about 100,000 tokens; the builds of the owner are generally in sections, and if a section is small and the observer does not burn 100,000 tokens, it is there for the whole section.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked what the observer does when its section ends before 100,000 tokens, he answered \"this is in prose already L119\". BOT WORDS: read as: at the end of its section the observer hands off as L119 has it.",
    "review": "",
    "pins": [
     {
@@ -4259,7 +4259,7 @@
   {
    "id": "R4.5",
    "text": "A user could start Keel and have it wait for the Arch stack to be ratified, and then it takes off.",
-   "note": "OWNER WORDS, L46: \"That is not how I do it: I oversee my architecture by hand, because the better the architecture is, the better the build goes.\"",
+   "note": "OWNER WORDS, L46: \"That is not how I do it: I oversee my architecture by hand, because the better the architecture is, the better the build goes.\" OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked whether this is in the first version: \"the system is customizeable.\"",
    "review": "",
    "pins": [
     {
@@ -4268,7 +4268,7 @@
      "start": 4
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 3
   },
   {
@@ -5889,7 +5889,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R2.20"
+     "id": "R2.20",
+     "stale": true
     },
     {
      "id": "R3.66"
@@ -5905,7 +5906,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R1.9"
+     "id": "R1.9",
+     "stale": true
     },
     {
      "id": "R1.8"
@@ -6011,7 +6013,8 @@
      "id": "R3.18"
     },
     {
-     "id": "R3.50"
+     "id": "R3.50",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -6961,7 +6964,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R4.5"
+     "id": "R4.5",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -7364,7 +7368,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R3.50"
+     "id": "R3.50",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
