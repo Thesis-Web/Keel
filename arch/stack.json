@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 3,
- "author": "James",
- "action": "Loaded Keel-Blueprint.md, Keel-Outline.md, Keel-Prose.md",
- "stamp": "2026-12-20 07:05:12",
+ "rev": 4,
+ "author": "Claude-arch",
+ "action": "Deleted R0.1",
+ "stamp": "2026-12-20 07:08:00",
  "rows": [
   {
    "id": "L1",
@@ -5762,21 +5762,6 @@
     "name": "Keel-Blueprint.md",
     "line": 483,
     "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "R0.1",
-   "text": "# Keel: outline (offline, not in Arch)",
-   "pins": [],
-   "review": "",
-   "src": "Keel-Outline.md · 1",
-   "note": "",
-   "file": {
-    "name": "Keel-Outline.md",
-    "line": 1,
-    "before": "",
     "end": "\n",
     "explicit": false
    }

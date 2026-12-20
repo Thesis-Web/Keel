@@ -1,7 +1,5 @@
 # Keel · Outline
 
-R0.1 # Keel: outline (offline, not in Arch)
-
 R0.2 2026-12-20 01:02 CST (clock read). Written by Claude-arch, the architect seat of the Keel stack. Nothing here is in Arch; the Keel stack is still r1 and empty.
 
 R0.3 - **What is whose.** The wording of every R line is BOT WORDS. Under each line, each pin names the prose line that justifies it, and the quoted text after it is OWNER WORDS as written in `Keel-Prose.md`. A note says OWNER WORDS or BOT WORDS at its start.
