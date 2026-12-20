@@ -6,7 +6,7 @@ R1.2 Its name is written Keel, K-E-E-L; all caps is fine.  ← L5
 
 R1.3 Its description is: the build stack that steadies the ship for the build.  ← L6
 
-R1.4 Keel is the hydration and the blink from the Cortex system, done all by LLM handlers: the idea and the concept of them, not the actual code that makes Cortex.  ← L4
+R1.4 Keel is basically the hydration and the blink from the Cortex system, done all by LLM handlers: the idea and the concept of them, not the actual code that makes Cortex.  ← L4
 
 R1.5 Keel is for the agentic workers: it is the stack that allows them to work together on the project.  ← L10
 
@@ -14,28 +14,28 @@ R1.6 Keel allows the workers to be headless and context irrelevant: their contex
 
 R1.7 Keel is generally operated by agentic workers, not by humans.  ← L12
 
-R1.8 Keel is a framework and a structure where people who do not know how to build agentic workers have somewhere to go to build them and learn how.  ← L17
+R1.8 What is being built is a framework and a structure, so that people who do not know how to build agentic workers have somewhere to go to build them and learn how.  ← L17
 
-R1.9 Keel will probably have learning on how to build agentic workers, and might end up with a library of workers that a user can add.  ← L17
+R1.9 There will probably be learning on how to build agentic workers, and there might end up being a library of workers that a user can add.  ← L17
 
-R1.10 Keel does not supply the models: the user pays for the models, and Keel is just the structure and the processes.  ← L18
+R1.10 The models are not supplied: the user pays for the models, and what is supplied is just the structure and the processes.  ← L18
 
 R1.11 Keel could be a separate product.  ← L3
 
 R1.12 Keel is one of three components, with the Arch stack and the command center: each can do its own job on its own, and together the three basically make the Cortex.  ← L20
 
-R1.13 That cortex is 100% driven by LLMs: it will work, but not deterministically, so more LLMs are involved, and every LLM is a risk for drift, invention and hallucination.  ← L21
+R1.13 That cortex is 100% driven by LLMs, which is not how Cortex was designed to be built: it will work, but it will not do the same thing deterministically, so more LLMs have to be involved, and every LLM is a risk for drift, invention and hallucination.  ← L21
 
-R1.14 Because the LLMs do everything, Keel does not need as many deterministic runtimes, packages and components: the LLMs can be the orchestrator, the compilers and the builders.  ← L22
+R1.14 When LLMs do everything, not as many deterministic runtimes, packages and components are needed, because the LLMs can be the orchestrator, the compilers and the builders.  ← L22
 
 R1.15 Right now Keel is developmental tooling, to see if anybody wants to use it; if a lot of people use it, it might become a Kubernetes stack or something like it.  ← L35
 
 R1.16 Done looks like a build stack that can build a spec file and get an output that is correct and finished.  ← L159
 
-R2.1 The web app: some runtime code, an array and some HTML; basically a router and an orchestrator.  ← L34 L37 L38
+R2.1 The web app: some runtime code, an array and some HTML.  ← L34 L37
 Context · BOT WORDS: the order of this section is the seat's build order, each piece needing only the pieces above it. The prose gives no build order.
 
-R2.2 The page of the build stack, with its button to start a build and its button to stop one.  ← L36 L44 L149
+R2.2 The page of the build stack, with its button to start a build; there can be a button on it to stop one.  ← L36 L44 L149
 
 R2.3 The link to the user's GitHub, git or GitLab.  ← L135 L135
 
@@ -55,15 +55,15 @@ R2.10 The audit.  ← L13
 
 R2.11 The judge.  ← L13
 
-R2.12 The sandbox in the build stack where the judge tests live.  ← L137
+R2.12 The sandbox where the judge tests live, normally in the build stack.  ← L137
 
-R2.13 The atomic pin.  ← L77 L107
+R2.13 The atomic pin, generally used in the git.  ← L77 L107
 
 R2.14 The two orchs; orch means orchestrator.  ← L13 L168
 
 R2.15 The observer.  ← L13
 
-R2.16 The gap and contra-diff log and the build log.  ← L94 L95
+R2.16 The gap and contra-diff log; a build log is fine too.  ← L94 L95
 
 R2.17 The agents a user adds: custom agents with their own roles and their own handlers.  ← L14
 
@@ -77,7 +77,8 @@ R3.1 The build stack lives in the ExNulla system: it is a web app on the server 
 
 R3.2 The page of the build stack is in the ExNulla environment, with the same feel as ExNulla and the same feel as Arch, with the shortcuts visible.  ← L36
 
-R3.3 The build stack is not a lot of code: the majority of it is LLMs and handlers, the LLMs do 95% of the work, and it is all in their handlers.  ← L37 L38
+R3.3 The build stack is a very simple build: a bunch of LLM handlers, and basically a router and an orchestrator. It is not a lot of code: the majority of it is LLMs and handlers, the LLMs do 95% of the work, and it is all in their handlers.  ← L37 L38
+Context · BOT WORDS, open for the blueprint: L38 says "basically a router and an orchestrator" of the build. The prose does not say whether that router and that orchestrator are code in the web app or LLMs under handlers.
 
 R3.4 The build stack is where all the handlers are, the GitHub apps, and all of the things that allow you to build agentically.  ← L8
 
@@ -87,11 +88,11 @@ Context · BOT WORDS, open for the blueprint: the prose does not say what starts
 R3.6 The model builds whatever it builds on the user's machine; an MCP adapter, or something like it, might be needed to let it link to a browser.  ← L39 L39
 Context · OWNER WORDS, L39: "I think" and "I have never done it this way."
 
-R3.7 A handler handles the LLM; an agentic handler is the same thing as a handler.  ← L170
+R3.7 A handler handles the LLM; some people call it a wrapper; an agentic handler is the same thing as a handler.  ← L170
 
 R3.8 A worker gets only one turn: as soon as it is done, it dies; while it is alive it can be idle, but it can never take another hydration.  ← L73
 
-R3.9 A worker works its blink: it opens the turn, hydrates, does its work, finishes its turn and dies.  ← L173 L163
+R3.9 A blink is one full turn, and a full blink and a blink are the same thing: the worker opens the turn, hydrates, does its work, finishes its turn and dies. Workers have to work their blinks and do everything the way it is supposed to be done.  ← L173 L163
 
 R3.10 A worker hydrates when it starts its turn: that is how it gets on scope.  ← L171
 
@@ -99,9 +100,9 @@ R3.11 Each worker does its job and dies: there is no handoff between the workers
 
 R3.12 The workers that can write provenance write provenance, and they write context if there needs to be.  ← L70
 
-R3.13 A worker can talk out; the workers generally do not talk back and forth with each other directly.  ← L74
+R3.13 A worker can talk out; it is generally not wanted that the workers talk back and forth with each other directly.  ← L74
 
-R3.14 Two orchs are always alive, so that somebody is always alive to keep the build going.  ← L50
+R3.14 Two orchs are always alive, because somebody always has to be alive to keep the build going: with one orch, if the orch and the observer died at the same time, nobody would be alive to start anybody.  ← L50
 
 R3.15 The orch orchestrates the runs: it makes sure every new headless has the handler it is supposed to have, and whatever little hydration it needs to understand what it is supposed to do; the handler should handle most of that.  ← L53
 
@@ -113,7 +114,7 @@ R3.18 A turn for an orch is hydrating the workers and seeing them through until 
 
 R3.19 The orch moves the pin back when it sees that the verdict was a fail, or was progress but not a full pass.  ← L108
 
-R3.20 The orch spins up whoever died, when the observer notifies it of a death that was not planned.  ← L123
+R3.20 The orch spins up whoever died, when the observer notifies it of a death that was not planned; this is not seen very often.  ← L123
 
 R3.21 In theory the orch and the observer are stationary.  ← L57
 
@@ -129,16 +130,17 @@ R3.26 The builder hydrates, builds its block and commits it to git; then it dies
 
 R3.27 A turn for a builder is a hydration and an output.  ← L165
 
-R3.28 The builders can write a gap and contra-diff log in the build stack, and it is committed to git.  ← L94
+R3.28 The builders can normally write a gap and contra-diff log in the build stack, and it is committed to git.  ← L94
 
-R3.29 A build log is held in the build stack and committed to git.  ← L95
+R3.29 A build log is fine: it is held in the build stack and committed to git.  ← L95
 
 R3.30 The builders commit, push and roll back on the user's GitHub, git or GitLab.  ← L135
-Context · BOT WORDS, open for the blueprint: L62 has the builder die after the commit, and L63 has the push come after the audit passes. The prose does not say who makes that push.
+Context · BOT WORDS, open for the blueprint: L62 has the builder die after the commit, and L63 has the push come after the audit passes. The prose does not say who makes that push. L108 has the orch move the pin back, and L135 has the builders roll back, the builder being dead by then: the prose does not say who rolls back.
 
 R3.31 The audit audits the commit as soon as it is committed, before it is pushed.  ← L63
 
 R3.32 The audit keeps everything in line from the run's side: it makes sure the judge did its thing, and it makes sure the proposed code will be accepted by the git.  ← L65
+Context · BOT WORDS, open for the blueprint: L63 has the audit die at the push, before the judge works; L65 has the audit make sure the judge did its thing; L100 has the audit nudge the judge before the audit dies. The prose does not say when the audit checks the judge.
 
 R3.33 When the audit finds something, it writes provenance.  ← L99
 
@@ -153,7 +155,7 @@ R3.37 The judge has an expected output, or more than one if it is judging a bloc
 R3.38 The judge writes the verdict.  ← L68
 
 R3.39 The judge's verdict can be: regression, which is bad; progression, which is still not complete but better than what we have; correct; superseded, which is correct but has things added that were not scoped, so it is still wrong; or plain wrong, completely out of scope.  ← L106
-Context · BOT WORDS, open for the blueprint: L106 names these five words; L108 speaks of a fail, progress and a full pass; Arch's judge gives pass, progress or fail today. The prose does not say how the five map onto Arch's.
+Context · BOT WORDS, open for the blueprint: L106 names these five words; L108 speaks of a fail, progress and a full pass. The Arch handler, which is not the prose, says the judge in Arch gives pass, progress or fail. The prose does not say how the five map onto those.
 
 R3.40 Where the current state and the proposed one differ, the judge decides which one wins: which is progression and which is regression.  ← L105
 
@@ -161,7 +163,7 @@ R3.41 The judge does not need to talk back to the audit: it takes the nudge in a
 
 R3.42 The judge's job ends at the verdict, and at provenance if it needs to.  ← L103
 
-R3.43 The judge tests live in a sandbox in the build stack, so that the judge does not have to be wild on the machine; that sandbox would probably live in the web app.  ← L137
+R3.43 The judge tests live, normally in a sandbox in the build stack, so that the judge does not have to be wild on the machine; that sandbox would probably live in the web app.  ← L137
 
 R3.44 The observer is the watcher, more like a watchdog: it watches over the entirety of the build.  ← L110 L111
 
@@ -171,11 +173,11 @@ R3.46 The observer catches a judge that passed something that should not have be
 
 R3.47 The observer observes and then takes action if something is wrong: it is not written as just an observer whose whole job is to look.  ← L113
 
-R3.48 The observer is quick: it says it before they die.  ← L114
+R3.48 The observer has to be quick: it has to say it before they die, because the workers, the judges and the orchs all die.  ← L114
 
-R3.49 The observer is the only one that stays alive for more than one turn, and the only one that sees more than one slice of the project.  ← L115
+R3.49 The observer is the only one that stays alive for more than one turn, so it holds the largest scope of the build: it is the only one that sees more than one slice of the project.  ← L115
 
-R3.50 A turn for an observer is a section or 100,000 tokens: an observer is run to about 100,000 tokens, and if a section is small and it does not burn that, it is there for the whole section.  ← L116 L117 L166
+R3.50 A turn for an observer is a section or 100,000 tokens: an observer is run to about 100,000 tokens; the builds of the owner are generally in sections, and if a section is small and the observer does not burn 100,000 tokens, it is there for the whole section.  ← L116 L117 L166
 
 R3.51 Once an observer is spun up, it never dies before the builder, the audit, the orch and the judge of that turn, even when that requires it to stay alive a little longer than 100,000 tokens.  ← L120
 
@@ -186,6 +188,7 @@ R3.53 The observer is the one that normally talks to the others.  ← L102
 R3.54 The observer sees a death that was not planned and notifies the orch.  ← L123
 
 R3.55 The observer tells the orch when a worker stays alive too long, does not die after its turn or does not do what it is supposed to do, and spins out and eats tokens: that worker is off the ranch and has to be killed.  ← L124
+Context · BOT WORDS, open for the blueprint: the prose says the worker has to be killed and does not say who kills it.
 
 R3.56 The observer may catch a builder going to a drive it is not supposed to go to, or trying to source data in a database.  ← L126
 
@@ -195,7 +198,7 @@ R3.58 If all the orchs are dead, the observer keeps the build going: it spins up
 
 R3.59 The pre-written observer handler is correct, because of this spec stack; if somebody changes it, that is their problem.  ← L128
 
-R3.60 With atomic pins in the git, a build is pushed live and rolled back if it fails.  ← L77
+R3.60 Generally atomic pins are used in the git: a build is pushed live, and rolled back if it fails.  ← L77
 
 R3.61 The atomic pin is what is used in the ExNulla site; the git of the ExNulla site is where to look to explain it.  ← L157 L157
 Context · OWNER WORDS, L157: "I want to say it is a SHA-256 pin." and "We may have used it in the Thesis web or Thesis coin site too."
@@ -212,7 +215,7 @@ R3.66 An architect live in the build stack can work in the Arch stack as the bui
 
 R4.1 Keel only runs when it is started.  ← L45
 
-R4.2 The user says go: the user pushes the button on the build stack and spins up the first orch.  ← L43 L44
+R4.2 The user says go: the user spins up the first orch. That is part of the command center; since the build stack stands alone, there is a button on the build stack that the user pushes to spin up the first orch.  ← L43 L44
 
 R4.3 The spec stack that starts the build is the live spec stack, up in its environment, not loose documents.  ← L42
 
@@ -240,13 +243,13 @@ R4.13 On a yes, the pin is pushed in the Arch and in the git, if that has not be
 Context · BOT WORDS, open for the blueprint: the prose does not say what act on Arch "the pin is pushed in the Arch" is.
 
 R4.14 The loop: the live orch spins up the next builder before it dies; the new orch is then the one that spins up the judge and the audit, and the next orch, and so on.  ← L55
-Context · BOT WORDS, the seat's reading of L55 with L52, L59 and L167: an orch is promoted, spins up the next idle orch, spins up the audit and the judge for the block whose builder the orch before it started, and on a yes spins up the next builder and promotes the other orch before it dies.
+Context · BOT WORDS, open, the owner has not ruled: the prose gives two pictures of the loop. L55: the live orch spins up the next builder before it dies, and the new orch spins up the judge and the audit. L59 with L167 and L69: one orch hydrates the builder, then the judge and the audit, sees all three through, and on a yes hands off to the other orch. L147 (right after the other orch is spun up, nobody is alive but the two orchs and the observer) fits the second picture. The reading the seat gave in this note before is withdrawn.
 
-R4.15 A pushed build that failed live testing has its pin moved back, and the block is run again.  ← L107
+R4.15 With atomic pins, which the builds of the owner use, a pushed build that failed live testing has its pin moved back, and the block is run again.  ← L107
 
 R4.16 When a builder did not build the block correctly, that builder dies, and a new builder is spun up and handed the same block again, with the provenance and the verdicts, so that it knows what went wrong and what not to do.  ← L92
 
-R4.17 Each further failure adds provenance and verdicts to help the next builder build it correctly; four or five passes are not unheard of, and the builder has to be hydrated differently or try something different.  ← L93
+R4.17 Each further failure adds provenance and verdicts to help the next builder build it correctly; four or five passes are not unheard of, when a builder tries to cheat or work around something, or is blocked by a guard rail: it has to be hydrated differently or try something different.  ← L93
 
 R4.18 If the builder does not have enough hydration to build the block, the spec is adjusted so that it does; sometimes the adjusting is just the judge's verdict saying it was built wrong and why in the provenance, or the audit's provenance saying what was done wrong and why.  ← L91
 
@@ -261,13 +264,13 @@ R4.22 When a worker goes rogue, whatever is in that turn may be lost, because no
 
 R4.23 If the model's usage limit is hit in the middle of a turn, the build freezes; when one model is used for everything, everybody dies; Arch and git do not lose it, so the build is not lost, and it waits for the limit to come back.  ← L143
 
-R4.24 A build can be stopped; a builder stopped in the middle of a turn leaves work that is most of the time no good: the user eats that, or waits until the builder or the judge is done.  ← L146
+R4.24 A build can be stopped, but it is hard to stop in the middle of a turn: a builder stopped in the middle of a turn leaves work that is most of the time no good, and the user eats that, or waits until the builder or the judge is done.  ← L146
 
 R4.25 The best time to stop a build is right after the orch has spun up the other orch, when nobody is alive except the two orchs and the observer and they are all idle.  ← L147
 
 R4.26 In an emergency the build is stopped in the middle, and whatever was in the middle is lost.  ← L148
 
-R4.27 The outcome of a turn is kept in git: it is committed and pushed, it sits there in git, and it is brought back from git for the judge, so that there are no stray orphan files and the build keeps its tree and its process.  ← L141
+R4.27 The owner would keep the outcome of a turn in git: it is committed and pushed, it sits there in git, and it is brought back from git for the judge; otherwise there are stray orphan files everywhere, and the build loses its tree and its process.  ← L141
 Context · OWNER WORDS, L141: "Maybe there is a better way."
 
 R5.1 The person acts only at the start, or when the observer or the orch goes to the person and says there is a problem: we cannot pass this segment.  ← L130
@@ -277,7 +280,7 @@ Context · OWNER WORDS, L132: "Mine run with dangerously bypass permissions on, 
 
 R5.3 The tighter a user runs the headless workers, the more the user has to be involved: the user has to have an IDE watching, to answer their questions.  ← L133
 
-R5.4 What each role may touch on the machine, what must be kept apart and what may leave the machine are all in the Arch stack: the Arch stack governs.  ← L134
+R5.4 What each role may touch on the machine, what must be kept apart and what may leave the machine are all in the Arch stack: the Arch stack governs, and if it is not in there, it should be.  ← L134
 
 R5.5 Each role signs in to Arch: the builder, the judge, the audit and whoever else; agents that are added are signed in to Arch.  ← L48
 
@@ -301,7 +304,7 @@ R6.2 The provenance and the persistent memory for the models are between the Arc
 
 R6.3 Provenance is history and memory: it is what is used to hydrate the LLMs, so that they know they have done this before and that what they did was wrong, or sometimes right.  ← L180
 
-R6.4 State is where the build stands right now.  ← L179
+R6.4 State is where the build stands right now: not where it was five minutes ago, and not where it will be in ten minutes.  ← L179
 
 R6.5 The outcome is the product the work is supposed to build, derived from the prose, the outline, the blueprint and the engineering spec.  ← L178
 
@@ -340,19 +343,20 @@ R8.1 Keel is built first; then the Bridge or Pulse is built.  ← L151
 
 R8.2 Keel is not built just to run Pulse or the Bridge.  ← L152
 
-R8.3 The earlier line about the owner's hand-done audit handlers being done with Pulse is wrong and is not part of Keel.  ← L153
+R8.3 The earlier line about the hand-done audit handlers of the owner being done with Pulse is wrong: he was talking about something else.  ← L153
+Context · BOT WORDS: the earlier line that L153 corrects is not in the prose L1 to L180.
 
 R8.4 The first version is built, and the work goes on from there.  ← L160
 
-R8.5 Keel does not use the Nexus orch: it is complicated and would make this build a lot harder than it needs to be; it can be added later.  ← L158
+R8.5 Keel does not use the Nexus orch, which was a lexicon, database-driven, deterministic runtime engine, with verbs: it should work, but the LLMs could not build it very well; it is complicated and would make this build a lot harder than it needs to be; it can always be added later.  ← L158
 
 R8.6 The command center, called the Bridge, is built next: it is the screen the user watches, with the token counts, what is going on in the build stack and what is going on in the Arch stack.  ← L23 L24
 
-R8.7 From the Bridge the user can click a button to go to the build stack and a button to go to the Arch stack.  ← L25
+R8.7 From the Bridge the user can click a button to go to the build stack, which should not really be needed if everything is going well, and a button to go to the Arch stack, which the user will probably do more often.  ← L25
 
-R8.8 Starting a build is part of the command center, and there can be a stop button on the Bridge; because the build stack stands alone, it has its own buttons for when it is used without the Bridge or Arch hooked up.  ← L44 L149
+R8.8 Starting a build is part of the command center, and there can be a stop button on the Bridge; because the build stack stands alone, it has its own button to start a build, and there can be a button on the build stack itself to stop one, for when it is used without the Bridge or Arch hooked up.  ← L44 L149
 
-R8.9 There is not much to look at on the build stack: the owner generally operates from the token page and the Arch page.  ← L26
+R8.9 There is not much to look at on the build stack: the owner generally operates from the token page, can look at the Arch page just as easily, and does not look at the build stack much.  ← L26
 
 R8.10 The build stack can stand alone: somebody can use it with their own architecture documents.  ← L27
 

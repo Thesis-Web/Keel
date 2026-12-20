@@ -108,7 +108,7 @@ L37 L37 There will be some code: some runtime code, an array, some HTML, because
 → R2.1 R3.3
 
 L38 L38 It is a very simple build: a bunch of LLM handlers, and basically a router and an orchestrator. The LLMs do 95% of the work, and it is all in their handlers.
-→ R2.1 R3.3
+→ R3.3
 
 L39 L39 The model lives on the user's machine and reaches the web app through an API. I think the model builds whatever it builds on the user's machine. I have never done it this way. We might need an MCP adapter, or something like it, to let it link to a browser.
 → R3.5 R3.6 R3.6
