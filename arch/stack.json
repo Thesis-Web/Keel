@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 7,
- "author": "James",
- "action": "Added L115",
- "stamp": "2026-12-20 07:09:31",
+ "rev": 8,
+ "author": "Claude-arch",
+ "action": "outline: pins, notes and questions set on 69 lines; 0 importer lines removed",
+ "stamp": "2026-12-20 07:11:37",
  "rows": [
   {
    "id": "L1",
@@ -3024,6 +3024,21 @@
     },
     {
      "id": "L78"
+    },
+    {
+     "id": "L8",
+     "quote": "a \"build stack\" named KEEL could be a separate product",
+     "start": 210
+    },
+    {
+     "id": "L8",
+     "quote": "it would have the handlers, the 2 orchs and observer",
+     "start": 274
+    },
+    {
+     "id": "L8",
+     "quote": "handlers for audit, judge, builder, etc for the ARCH",
+     "start": 35
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3044,6 +3059,11 @@
    "pins": [
     {
      "id": "L81"
+    },
+    {
+     "id": "L8",
+     "quote": "arch handles state and providense for the built the llms just do the cognition",
+     "start": 1200
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3066,6 +3086,11 @@
      "id": "L76",
      "quote": "it could be a separate product",
      "start": 30
+    },
+    {
+     "id": "L8",
+     "quote": "a \"build stack\" named KEEL could be a separate product",
+     "start": 210
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3086,6 +3111,11 @@
    "pins": [
     {
      "id": "L79"
+    },
+    {
+     "id": "L8",
+     "quote": "when my hand done audit handlers gets done with pulse we can send the first build out",
+     "start": 101
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3114,6 +3144,36 @@
      "id": "L85",
      "quote": "headless",
      "start": 205
+    },
+    {
+     "id": "L10",
+     "quote": "each claude -p is it's own instance, not tied to ide",
+     "start": 380
+    },
+    {
+     "id": "L10",
+     "quote": "basically we are spinning of workers",
+     "start": 485
+    },
+    {
+     "id": "L10",
+     "quote": "what we want is a one turn workers, the ends and doesn't accumlate tokens as a group, as an ide worker does",
+     "start": 564
+    },
+    {
+     "id": "L10",
+     "quote": "maybe claude -p is the wrong tool",
+     "start": 525
+    },
+    {
+     "id": "L10",
+     "quote": "we used sys to do it before. or maybe daemons",
+     "start": 436
+    },
+    {
+     "id": "L10",
+     "quote": "but if I remember correctly we had to use daemons in order to get them to be able to use tooling to build with, but still be headless",
+     "start": 675
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3142,6 +3202,21 @@
     },
     {
      "id": "L80"
+    },
+    {
+     "id": "L8",
+     "quote": "handlers for audit, judge, builder, etc for the ARCH",
+     "start": 35
+    },
+    {
+     "id": "L8",
+     "quote": "orch is the handler that spins up the correct headless judge,builder, audit, etc",
+     "start": 451
+    },
+    {
+     "id": "L8",
+     "quote": "it's basically hydration and blink just all llm handlers",
+     "start": 1140
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3164,6 +3239,11 @@
      "id": "L91",
      "quote": "its hydration block for the stack",
      "start": 89
+    },
+    {
+     "id": "L8",
+     "quote": "spinning up a headless, handing it it's handler, and pointing it to it's hydration block for the stack",
+     "start": 601
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3184,6 +3264,11 @@
    "pins": [
     {
      "id": "L108"
+    },
+    {
+     "id": "L10",
+     "quote": "the keel has a direct link to gh,, not my gh but to the users git hub or git or git lab",
+     "start": 1991
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3209,6 +3294,16 @@
     },
     {
      "id": "L95"
+    },
+    {
+     "id": "L8",
+     "quote": "orch is the handler that spins up the correct headless judge,builder, audit, etc",
+     "start": 451
+    },
+    {
+     "id": "L10",
+     "quote": "they will build and committ to get",
+     "start": 852
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3234,6 +3329,16 @@
     },
     {
      "id": "L96"
+    },
+    {
+     "id": "L8",
+     "quote": "orch is the handler that spins up the correct headless judge,builder, audit, etc",
+     "start": 451
+    },
+    {
+     "id": "L10",
+     "quote": "audit will audit before the push just to make sure it will pass the git",
+     "start": 889
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3259,6 +3364,21 @@
     },
     {
      "id": "L97"
+    },
+    {
+     "id": "L8",
+     "quote": "orch is the handler that spins up the correct headless judge,builder, audit, etc",
+     "start": 451
+    },
+    {
+     "id": "L10",
+     "quote": "the judge will judge after the push",
+     "start": 966
+    },
+    {
+     "id": "L10",
+     "quote": "live does it do it's expected output, is it wired and working live?",
+     "start": 1005
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3286,6 +3406,16 @@
      "id": "L98",
      "quote": "the pin in the Arch",
      "start": 17
+    },
+    {
+     "id": "L10",
+     "quote": "my build use atomic pins so a push build that fail live testing can just move the pin back and re run the block again",
+     "start": 2190
+    },
+    {
+     "id": "L10",
+     "quote": "if yes push the pin in the arch and handoff to the other orch, write it's verdict and providense if an and die",
+     "start": 1073
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3309,6 +3439,26 @@
     },
     {
      "id": "L90"
+    },
+    {
+     "id": "L8",
+     "quote": "there is always 2 claude -p alive inside the build stack",
+     "start": 390
+    },
+    {
+     "id": "L8",
+     "quote": "why two",
+     "start": 536
+    },
+    {
+     "id": "L8",
+     "quote": "one is hydrated waiting, the other is doing it's job",
+     "start": 547
+    },
+    {
+     "id": "L8",
+     "quote": "the other is waiting a turn for it's turn to do the same thing",
+     "start": 708
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3334,6 +3484,16 @@
     },
     {
      "id": "L102"
+    },
+    {
+     "id": "L8",
+     "quote": "it would have the handlers, the 2 orchs and observer",
+     "start": 274
+    },
+    {
+     "id": "L10",
+     "quote": "it's called observer but it's more like a watch dog",
+     "start": 1642
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3354,6 +3514,11 @@
    "pins": [
     {
      "id": "L111"
+    },
+    {
+     "id": "L10",
+     "quote": "the keel has is the abilty to build more handlers for larger agentic processes or so a user can add agentic handerlers they want to have",
+     "start": 2324
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3376,6 +3541,16 @@
      "id": "L84",
      "quote": "one-turn workers: a worker ends",
      "start": 59
+    },
+    {
+     "id": "L10",
+     "quote": "basically we are spinning of workers",
+     "start": 485
+    },
+    {
+     "id": "L10",
+     "quote": "what we want is a one turn workers, the ends and doesn't accumlate tokens as a group, as an ide worker does",
+     "start": 564
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3398,6 +3573,21 @@
      "id": "L85",
      "quote": "to be able to use tooling to build with but still be headless",
      "start": 152
+    },
+    {
+     "id": "L10",
+     "quote": "maybe claude -p is the wrong tool",
+     "start": 525
+    },
+    {
+     "id": "L10",
+     "quote": "we used sys to do it before. or maybe daemons",
+     "start": 436
+    },
+    {
+     "id": "L10",
+     "quote": "but if I remember correctly we had to use daemons in order to get them to be able to use tooling to build with, but still be headless",
+     "start": 675
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3421,6 +3611,26 @@
     },
     {
      "id": "L83"
+    },
+    {
+     "id": "L10",
+     "quote": "maybe claude -p is the wrong tool",
+     "start": 525
+    },
+    {
+     "id": "L10",
+     "quote": "we used sys to do it before. or maybe daemons",
+     "start": 436
+    },
+    {
+     "id": "L10",
+     "quote": "but if I remember correctly we had to use daemons in order to get them to be able to use tooling to build with, but still be headless",
+     "start": 675
+    },
+    {
+     "id": "L10",
+     "quote": "each claude -p is it's own instance, not tied to ide",
+     "start": 380
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3441,6 +3651,11 @@
    "pins": [
     {
      "id": "L86"
+    },
+    {
+     "id": "L10",
+     "quote": "they will not be doing a full blink",
+     "start": 813
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3464,6 +3679,16 @@
     },
     {
      "id": "L91"
+    },
+    {
+     "id": "L8",
+     "quote": "orch is the handler that spins up the correct headless judge,builder, audit, etc",
+     "start": 451
+    },
+    {
+     "id": "L8",
+     "quote": "spinning up a headless, handing it it's handler, and pointing it to it's hydration block for the stack",
+     "start": 601
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3484,6 +3709,11 @@
    "pins": [
     {
      "id": "L88"
+    },
+    {
+     "id": "L8",
+     "quote": "there is always 2 claude -p alive inside the build stack",
+     "start": 390
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3504,6 +3734,21 @@
    "pins": [
     {
      "id": "L90"
+    },
+    {
+     "id": "L8",
+     "quote": "why two",
+     "start": 536
+    },
+    {
+     "id": "L8",
+     "quote": "one is hydrated waiting, the other is doing it's job",
+     "start": 547
+    },
+    {
+     "id": "L8",
+     "quote": "the other is waiting a turn for it's turn to do the same thing",
+     "start": 708
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3524,6 +3769,11 @@
    "pins": [
     {
      "id": "L92"
+    },
+    {
+     "id": "L10",
+     "quote": "the next orch spins up the next orch first, then spins up the next builder and hand him the next block, spins up the next judge etc audit, and so on",
+     "start": 1185
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3544,6 +3794,11 @@
    "pins": [
     {
      "id": "L93"
+    },
+    {
+     "id": "L8",
+     "quote": "the promoted orch starts the next turn based on the outcome of the last",
+     "start": 994
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3569,6 +3824,16 @@
      "id": "L92",
      "quote": "hands him the next block",
      "start": 86
+    },
+    {
+     "id": "L10",
+     "quote": "they will build and committ to get",
+     "start": 852
+    },
+    {
+     "id": "L10",
+     "quote": "the next orch spins up the next orch first, then spins up the next builder and hand him the next block, spins up the next judge etc audit, and so on",
+     "start": 1185
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3589,6 +3854,11 @@
    "pins": [
     {
      "id": "L109"
+    },
+    {
+     "id": "L10",
+     "quote": "so that a user can setup their creds and the builders can get there to commit push, roll back files. etc",
+     "start": 2083
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3609,6 +3879,11 @@
    "pins": [
     {
      "id": "L96"
+    },
+    {
+     "id": "L10",
+     "quote": "audit will audit before the push just to make sure it will pass the git",
+     "start": 889
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3629,6 +3904,16 @@
    "pins": [
     {
      "id": "L97"
+    },
+    {
+     "id": "L10",
+     "quote": "the judge will judge after the push",
+     "start": 966
+    },
+    {
+     "id": "L10",
+     "quote": "live does it do it's expected output, is it wired and working live?",
+     "start": 1005
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3649,6 +3934,11 @@
    "pins": [
     {
      "id": "L98"
+    },
+    {
+     "id": "L10",
+     "quote": "if yes push the pin in the arch and handoff to the other orch, write it's verdict and providense if an and die",
+     "start": 1073
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3669,6 +3959,11 @@
    "pins": [
     {
      "id": "L99"
+    },
+    {
+     "id": "L10",
+     "quote": "my build use atomic pins so a push build that fail live testing can just move the pin back and re run the block again",
+     "start": 2190
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3691,6 +3986,11 @@
      "id": "L103",
      "quote": "It watches the processes",
      "start": 4
+    },
+    {
+     "id": "L10",
+     "quote": "it watches the processses  and says something when it sees something wrong that something didn't catch. a work around, a passed turn that was wrong, anything that is cheated, not wired, not observed live",
+     "start": 1695
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3711,6 +4011,11 @@
    "pins": [
     {
      "id": "L103"
+    },
+    {
+     "id": "L10",
+     "quote": "it watches the processses  and says something when it sees something wrong that something didn't catch. a work around, a passed turn that was wrong, anything that is cheated, not wired, not observed live",
+     "start": 1695
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3731,6 +4036,16 @@
    "pins": [
     {
      "id": "L104"
+    },
+    {
+     "id": "L10",
+     "quote": "it's like hey judge and audit you have a problem here I think",
+     "start": 1900
+    },
+    {
+     "id": "L10",
+     "quote": "then they check it out",
+     "start": 1965
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3751,6 +4066,11 @@
    "pins": [
     {
      "id": "L105"
+    },
+    {
+     "id": "L10",
+     "quote": "the only thing that has a weird schedule is the oberser and it watches for a full section or 100k tokens",
+     "start": 1337
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3773,6 +4093,11 @@
      "id": "L106",
      "quote": "The observer only dies while both orchs are alive",
      "start": 4
+    },
+    {
+     "id": "L10",
+     "quote": "it only dies while both orchs are alive and hands off to the idle orch who spins up another observer as soon as the other dies and hands the handoff back",
+     "start": 1446
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3793,6 +4118,11 @@
    "pins": [
     {
      "id": "L106"
+    },
+    {
+     "id": "L10",
+     "quote": "it only dies while both orchs are alive and hands off to the idle orch who spins up another observer as soon as the other dies and hands the handoff back",
+     "start": 1446
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3813,6 +4143,11 @@
    "pins": [
     {
      "id": "L108"
+    },
+    {
+     "id": "L10",
+     "quote": "the keel has a direct link to gh,, not my gh but to the users git hub or git or git lab",
+     "start": 1991
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3835,6 +4170,11 @@
      "id": "L109",
      "quote": "A user can set up their creds",
      "start": 4
+    },
+    {
+     "id": "L10",
+     "quote": "so that a user can setup their creds and the builders can get there to commit push, roll back files. etc",
+     "start": 2083
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3857,6 +4197,11 @@
      "id": "L111",
      "quote": "Keel has the ability to build more handlers for larger agentic processes",
      "start": 4
+    },
+    {
+     "id": "L10",
+     "quote": "the keel has is the abilty to build more handlers for larger agentic processes or so a user can add agentic handerlers they want to have",
+     "start": 2324
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3879,6 +4224,11 @@
      "id": "L111",
      "quote": "a user can add agentic handlers they want to have",
      "start": 82
+    },
+    {
+     "id": "L10",
+     "quote": "the keel has is the abilty to build more handlers for larger agentic processes or so a user can add agentic handerlers they want to have",
+     "start": 2324
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3899,6 +4249,11 @@
    "pins": [
     {
      "id": "L112"
+    },
+    {
+     "id": "L10",
+     "quote": "these are not the builder just builds agents on whim but if the uses wants his builder to build an agentic he can use his worker to build it or can make a arch stack to build the agentic worker",
+     "start": 2465
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3925,6 +4280,26 @@
     },
     {
      "id": "L97"
+    },
+    {
+     "id": "L10",
+     "quote": "they will build and committ to get",
+     "start": 852
+    },
+    {
+     "id": "L10",
+     "quote": "audit will audit before the push just to make sure it will pass the git",
+     "start": 889
+    },
+    {
+     "id": "L10",
+     "quote": "the judge will judge after the push",
+     "start": 966
+    },
+    {
+     "id": "L10",
+     "quote": "live does it do it's expected output, is it wired and working live?",
+     "start": 1005
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3945,6 +4320,11 @@
    "pins": [
     {
      "id": "L98"
+    },
+    {
+     "id": "L10",
+     "quote": "if yes push the pin in the arch and handoff to the other orch, write it's verdict and providense if an and die",
+     "start": 1073
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3965,6 +4345,11 @@
    "pins": [
     {
      "id": "L99"
+    },
+    {
+     "id": "L10",
+     "quote": "my build use atomic pins so a push build that fail live testing can just move the pin back and re run the block again",
+     "start": 2190
     }
    ],
    "src": "Edited by Claude-arch",
@@ -3985,6 +4370,11 @@
    "pins": [
     {
      "id": "L100"
+    },
+    {
+     "id": "L8",
+     "quote": "the live orch dies and the other is promotoed, a new orch spins up and highdrates, everyone else dies",
+     "start": 887
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4008,6 +4398,16 @@
     },
     {
      "id": "L93"
+    },
+    {
+     "id": "L10",
+     "quote": "the next orch spins up the next orch first, then spins up the next builder and hand him the next block, spins up the next judge etc audit, and so on",
+     "start": 1185
+    },
+    {
+     "id": "L8",
+     "quote": "the promoted orch starts the next turn based on the outcome of the last",
+     "start": 994
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4031,6 +4431,16 @@
     },
     {
      "id": "L106"
+    },
+    {
+     "id": "L10",
+     "quote": "the only thing that has a weird schedule is the oberser and it watches for a full section or 100k tokens",
+     "start": 1337
+    },
+    {
+     "id": "L10",
+     "quote": "it only dies while both orchs are alive and hands off to the idle orch who spins up another observer as soon as the other dies and hands the handoff back",
+     "start": 1446
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4051,6 +4461,16 @@
    "pins": [
     {
      "id": "L104"
+    },
+    {
+     "id": "L10",
+     "quote": "it's like hey judge and audit you have a problem here I think",
+     "start": 1900
+    },
+    {
+     "id": "L10",
+     "quote": "then they check it out",
+     "start": 1965
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4071,6 +4491,11 @@
    "pins": [
     {
      "id": "L81"
+    },
+    {
+     "id": "L8",
+     "quote": "arch handles state and providense for the built the llms just do the cognition",
+     "start": 1200
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4096,6 +4521,21 @@
      "id": "L98",
      "quote": "write its verdict and provenance if any",
      "start": 69
+    },
+    {
+     "id": "L10",
+     "quote": "the judge will judge after the push",
+     "start": 966
+    },
+    {
+     "id": "L10",
+     "quote": "live does it do it's expected output, is it wired and working live?",
+     "start": 1005
+    },
+    {
+     "id": "L10",
+     "quote": "if yes push the pin in the arch and handoff to the other orch, write it's verdict and providense if an and die",
+     "start": 1073
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4119,6 +4559,16 @@
     },
     {
      "id": "L108"
+    },
+    {
+     "id": "L10",
+     "quote": "so that a user can setup their creds and the builders can get there to commit push, roll back files. etc",
+     "start": 2083
+    },
+    {
+     "id": "L10",
+     "quote": "the keel has a direct link to gh,, not my gh but to the users git hub or git or git lab",
+     "start": 1991
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4141,6 +4591,11 @@
      "id": "L111",
      "quote": "a user can add agentic handlers they want to have",
      "start": 82
+    },
+    {
+     "id": "L10",
+     "quote": "the keel has is the abilty to build more handlers for larger agentic processes or so a user can add agentic handerlers they want to have",
+     "start": 2324
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4164,6 +4619,16 @@
     },
     {
      "id": "L89"
+    },
+    {
+     "id": "L8",
+     "quote": "handlers for audit, judge, builder, etc for the ARCH",
+     "start": 35
+    },
+    {
+     "id": "L8",
+     "quote": "orch is the handler that spins up the correct headless judge,builder, audit, etc",
+     "start": 451
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4184,6 +4649,11 @@
    "pins": [
     {
      "id": "L91"
+    },
+    {
+     "id": "L8",
+     "quote": "spinning up a headless, handing it it's handler, and pointing it to it's hydration block for the stack",
+     "start": 601
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4204,6 +4674,11 @@
    "pins": [
     {
      "id": "L93"
+    },
+    {
+     "id": "L8",
+     "quote": "the promoted orch starts the next turn based on the outcome of the last",
+     "start": 994
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4229,6 +4704,16 @@
     },
     {
      "id": "L99"
+    },
+    {
+     "id": "L10",
+     "quote": "if yes push the pin in the arch and handoff to the other orch, write it's verdict and providense if an and die",
+     "start": 1073
+    },
+    {
+     "id": "L10",
+     "quote": "my build use atomic pins so a push build that fail live testing can just move the pin back and re run the block again",
+     "start": 2190
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4249,6 +4734,11 @@
    "pins": [
     {
      "id": "L98"
+    },
+    {
+     "id": "L10",
+     "quote": "if yes push the pin in the arch and handoff to the other orch, write it's verdict and providense if an and die",
+     "start": 1073
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4269,6 +4759,11 @@
    "pins": [
     {
      "id": "L106"
+    },
+    {
+     "id": "L10",
+     "quote": "it only dies while both orchs are alive and hands off to the idle orch who spins up another observer as soon as the other dies and hands the handoff back",
+     "start": 1446
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4289,6 +4784,11 @@
    "pins": [
     {
      "id": "L109"
+    },
+    {
+     "id": "L10",
+     "quote": "so that a user can setup their creds and the builders can get there to commit push, roll back files. etc",
+     "start": 2083
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4309,6 +4809,11 @@
    "pins": [
     {
      "id": "L105"
+    },
+    {
+     "id": "L10",
+     "quote": "the only thing that has a weird schedule is the oberser and it watches for a full section or 100k tokens",
+     "start": 1337
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4329,6 +4834,11 @@
    "pins": [
     {
      "id": "L96"
+    },
+    {
+     "id": "L10",
+     "quote": "audit will audit before the push just to make sure it will pass the git",
+     "start": 889
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4352,6 +4862,21 @@
     },
     {
      "id": "L98"
+    },
+    {
+     "id": "L10",
+     "quote": "the judge will judge after the push",
+     "start": 966
+    },
+    {
+     "id": "L10",
+     "quote": "live does it do it's expected output, is it wired and working live?",
+     "start": 1005
+    },
+    {
+     "id": "L10",
+     "quote": "if yes push the pin in the arch and handoff to the other orch, write it's verdict and providense if an and die",
+     "start": 1073
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4372,6 +4897,11 @@
    "pins": [
     {
      "id": "L99"
+    },
+    {
+     "id": "L10",
+     "quote": "my build use atomic pins so a push build that fail live testing can just move the pin back and re run the block again",
+     "start": 2190
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4395,6 +4925,21 @@
     },
     {
      "id": "L104"
+    },
+    {
+     "id": "L10",
+     "quote": "it watches the processses  and says something when it sees something wrong that something didn't catch. a work around, a passed turn that was wrong, anything that is cheated, not wired, not observed live",
+     "start": 1695
+    },
+    {
+     "id": "L10",
+     "quote": "it's like hey judge and audit you have a problem here I think",
+     "start": 1900
+    },
+    {
+     "id": "L10",
+     "quote": "then they check it out",
+     "start": 1965
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4415,6 +4960,11 @@
    "pins": [
     {
      "id": "L80"
+    },
+    {
+     "id": "L8",
+     "quote": "it's basically hydration and blink just all llm handlers",
+     "start": 1140
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4435,6 +4985,16 @@
    "pins": [
     {
      "id": "L84"
+    },
+    {
+     "id": "L10",
+     "quote": "basically we are spinning of workers",
+     "start": 485
+    },
+    {
+     "id": "L10",
+     "quote": "what we want is a one turn workers, the ends and doesn't accumlate tokens as a group, as an ide worker does",
+     "start": 564
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4457,6 +5017,11 @@
      "id": "L112",
      "quote": "The builder does not just build agents on a whim",
      "start": 4
+    },
+    {
+     "id": "L10",
+     "quote": "these are not the builder just builds agents on whim but if the uses wants his builder to build an agentic he can use his worker to build it or can make a arch stack to build the agentic worker",
+     "start": 2465
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4477,6 +5042,11 @@
    "pins": [
     {
      "id": "L114"
+    },
+    {
+     "id": "L10",
+     "quote": "part of the build stack is as for the nexus orch.. yeah it has it, but it's the one part that just never worked that great, you will fight with that more than the whole rest of the build",
+     "start": 157
     }
    ],
    "src": "Edited by Claude-arch",
@@ -4488,6 +5058,26 @@
     "explicit": true
    },
    "g": 7
+  },
+  {
+   "id": "R8.5",
+   "text": "Bot words are not trusted until they are pinned to the owner's prose.",
+   "note": "BOT WORDS: how the seat applies this to the stack itself: every outline line is pinned to the owner's own words as he said them (the passages of L8 and L10), and not only to the seat's wording of them. A line whose note starts BOT WORDS holds something his prose does not say, and by this rule it is not trusted until he says it.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L115"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7,
+   "file": {
+    "name": "Keel-Outline.md",
+    "line": 347,
+    "before": "",
+    "end": "\n",
+    "explicit": true
+   }
   },
   {
    "id": "L74",
