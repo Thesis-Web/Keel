@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 52,
+ "rev": 53,
  "author": "Claude-arch",
- "action": "Spec: 25 lines written from the blueprint, 1 saved again · E1.7 to E4.13",
- "stamp": "2026-12-20 19:23:18",
+ "action": "Spec: 11 lines written from the blueprint, 0 saved again · E5.1 to E6.5",
+ "stamp": "2026-12-20 19:26:17",
  "rows": [
   {
    "id": "L1",
@@ -9810,6 +9810,351 @@
     }
    ],
    "g": 4
+  },
+  {
+   "id": "E5.1",
+   "text": "Make the part of Keel on the machine of the user start. Add the script `local` to package.json: it runs dist/local/main.js. local/main.ts reads the five settings. Without KEEL_SIGNINS it prints \"Set KEEL_SIGNINS to the path of your sign-ins file.\" and exits 1. Without KEEL_HEADLESS, or with one that has no {prompt} in it, it prints \"Set KEEL_HEADLESS to the command that starts one headless, with {prompt} in it.\" and exits 1. When the sign-ins file cannot be read as SignIns it prints \"<path> is not a sign-ins file.\" and exits 1. Then it makes a Key from 32 bytes of the random source of the system, opens the stream of the API with it, and prints one line: the address of the page, KEEL_URL, then /#, then the key. It keeps the key in memory only. When the stream ends, it opens the stream again with the same key. It starts no headless until it is ordered to: Keel runs nothing until it is started.",
+   "note": "BOT WORDS: the design of the seat, carried from B1.8; the name of the script and the three texts are the seat's.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.1"
+    },
+    {
+     "id": "B1.8"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.6"
+    },
+    {
+     "id": "E3.11"
+    },
+    {
+     "id": "E4.1"
+    },
+    {
+     "id": "E3.2"
+    },
+    {
+     "id": "E4.7"
+    }
+   ],
+   "g": 5
+  },
+  {
+   "id": "E5.2",
+   "text": "Make the part start a headless, in local/headless.ts, called from local/main.ts on the event start. The role and the handler must each be small letters, digits and hyphens; otherwise it replies ok false with \"A role and a handler are named in small letters, digits and hyphens.\" The handler document is the file <handler>.md in the folder of KEEL_HANDLERS; when there is none it replies ok false with \"No handler document named <handler>.\" It names the worker <role>-<count>, where count is how many headless this part has started, this one counted. It writes what the headless is to read first, the handler document and after it the hydration, to the file <worker>.prompt in a folder of its own, open to this user only, under XDG_RUNTIME_DIR, or under the temp folder of the system where there is none. It runs KEEL_HEADLESS through the shell with {prompt} replaced by the path of that file, in the folder repo of the sign-ins file, with these added to its environment: KEEL_URL, KEEL_KEY, KEEL_WORKER, KEEL_ROLE, KEEL_HANDLERS, KEEL_SIGNINS, and KEEL_ARCH_READ, the path of arch-reader/arch-read.mjs in the repo Keel the part runs from. The headless is an instance of its own: in a process group of its own, and not ended when the part ends. Keel keeps none of its output. Then it replies ok true with the worker. With KEEL_SYSTEMD=no this is the only way a headless is started.",
+   "note": "BOT WORDS: the design of the seat, carried from B5.5; the names of the worker, of the file and of the seven variables are the seat's. A build relies on the models the user pays for: the command is the user's and Keel adds no model to it.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.5"
+    },
+    {
+     "id": "B7.3"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.7"
+    },
+    {
+     "id": "E5.1"
+    },
+    {
+     "id": "E4.2"
+    },
+    {
+     "id": "E3.11"
+    },
+    {
+     "id": "E3.10"
+    },
+    {
+     "id": "E2.10"
+    }
+   ],
+   "g": 5
+  },
+  {
+   "id": "E5.3",
+   "text": "Where the machine has systemd, start the headless under it. With KEEL_SYSTEMD=yes, or with auto when `systemctl --user show-environment` exits 0, the part starts the same command, in the same folder and with the same environment, with systemd-run --user, as a transient unit of the user named keel-<worker>, and does not wait for it. With auto where that probe fails, it starts the headless as the line before this one has it. With yes where the probe fails, it replies ok false with \"KEEL_SYSTEMD is yes and systemd does not answer on this machine.\"",
+   "note": "OWNER WORDS, chat 12-20 02:13, not yet in the prose: \"the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers\" OWNER WORDS, 12-20 about 10:44, asked what runs this part and on which systems: he chose \"Both\". BOT WORDS: \"sysctl or something\" is read as systemd, by systemd-run. The probe and the name of the unit are the seat's.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.4"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E5.2"
+    }
+   ],
+   "g": 5
+  },
+  {
+   "id": "E5.4",
+   "text": "Make the part answer the events list and tokens. On list it asks the system, at that moment, whether each headless it started is alive, its unit active or its process group there, and replies ok true with `\"workers\"`: the living ones as Worker. One it finds dead it forgets, and it removes its prompt file. On tokens it notes the count on that worker and replies ok true; for a worker that is not alive it replies ok false with \"No living worker named <worker>.\" The part gives a headless its handler and its hydration once, at its start, and nothing after: a worker gets one turn, and can never take another hydration.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B8.14"
+    },
+    {
+     "id": "B6.28"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E5.2"
+    },
+    {
+     "id": "E5.3"
+    },
+    {
+     "id": "E4.4"
+    },
+    {
+     "id": "E4.7"
+    }
+   ],
+   "g": 5
+  },
+  {
+   "id": "E5.5",
+   "text": "Make the part answer the events kill and killall. On kill it ends that headless at once, its unit or its whole process group, removes its prompt file and replies ok true; for a worker that is not alive it replies ok false with \"No living worker named <worker>.\" On killall it does so to every living headless it started and replies ok true with `\"killed\"`: their names. A worker that goes rogue has to be killed, and whatever is in that turn may be lost, because nothing in that turn can be trusted: the part saves nothing of a headless it kills.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B9.7"
+    },
+    {
+     "id": "B6.36"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E5.4"
+    },
+    {
+     "id": "E4.3"
+    },
+    {
+     "id": "E4.9"
+    }
+   ],
+   "g": 5
+  },
+  {
+   "id": "E5.6",
+   "text": "Make the part answer the event begin: the user says go. When a headless it started is alive it replies ok false with \"A build is running on this machine. Stop it first.\" Otherwise it reads the sign-ins file again and starts the first orch as any headless is started: role orch, handler orch, by user, and as its hydration the line \"First orch. The user said go. The sign-ins file is <path> and holds:\" followed by the file as it is. That is how the user hands the first orch the sign-ins. begin does not ask whether the build is new: after a freeze or a stop, the build goes on from where it stands in the Arch stack and the git when it is started again, and the orch finds where that is.",
+   "note": "BOT WORDS: that the user starts the build again after a freeze or a stop is the reading of the seat, carried from B9.10.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.3"
+    },
+    {
+     "id": "B6.2"
+    },
+    {
+     "id": "B9.10"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E5.2"
+    },
+    {
+     "id": "E4.8"
+    },
+    {
+     "id": "E3.10"
+    },
+    {
+     "id": "E0.10"
+    }
+   ],
+   "g": 5
+  },
+  {
+   "id": "E6.1",
+   "text": "Wire the page to the API. The page takes the key from the part of its address after the # and keeps it in memory only; it sends it in the header and never in an address. Without a key it shows one sentence, \"Start the part of Keel on your machine and open the link it prints.\", and no button. With a key it shows whether the machine is connected and the workers that are alive, from status; a button Start, which calls build/start; a button Stop, which calls build/stop with now false; a button Stop now, which asks once \"This kills every worker and loses the turn. Stop now?\" and then calls build/stop with now true; and what the observer or the orch says to the person, each saying as it comes from a wait held with worker=person. It reads status when it is opened, when it comes to the front, after each button and after each saying. An answer of the API that is not 200 is shown with its error text.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.1"
+    },
+    {
+     "id": "B5.2"
+    },
+    {
+     "id": "B5.21"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.5"
+    },
+    {
+     "id": "E4.8"
+    },
+    {
+     "id": "E4.9"
+    },
+    {
+     "id": "E4.7"
+    },
+    {
+     "id": "E4.6"
+    },
+    {
+     "id": "E5.1"
+    }
+   ],
+   "g": 6
+  },
+  {
+   "id": "E6.2",
+   "text": "Wire the workers to the API. Put the same section, word for word, at the top of each of the five handler documents, under the heading of the role, headed \"Reaching Keel\". It says: your name is in KEEL_WORKER and your role in KEEL_ROLE; the web app is at KEEL_URL; every call carries the header with the key in KEEL_KEY. Then it gives the calls a worker makes, each as one curl command that uses those variables and nothing typed by hand: say, wait, workers, tokens, worker/start and worker/kill. It says that from is always your own name, that a wait is held until somebody says something to you or your role, and that the key is written nowhere.",
+   "note": "BOT WORDS: the name and the place of the section are the seat's.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.4"
+    },
+    {
+     "id": "B1.7"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.9"
+    },
+    {
+     "id": "E5.2"
+    },
+    {
+     "id": "E4.5"
+    },
+    {
+     "id": "E4.6"
+    },
+    {
+     "id": "E4.4"
+    },
+    {
+     "id": "E4.7"
+    },
+    {
+     "id": "E4.2"
+    },
+    {
+     "id": "E4.3"
+    }
+   ],
+   "g": 6
+  },
+  {
+   "id": "E6.3",
+   "text": "Wire the workers to Arch. After \"Reaching Keel\", put the same section in the five handler documents, headed \"Reaching Arch\". It says: the build starts from the live spec stack, up in its environment, not from loose documents; you read it with the Arch reader, whose path is in KEEL_ARCH_READ, with the arch, the stack and the sign-in of your own role, which are in your hydration; you never use the sign-in of another role. It gives the command line once, and the commands info, first, next, line, trail, find and verdicts. It says: the Arch stack governs; what your role may touch on this machine, what must be kept apart and what may leave the machine are read from the Arch stack, and Keel sets none of it; when it is not in there, say so to the orch, for it should be.",
+   "note": "OWNER WORDS, L134: the Arch stack governs. BOT WORDS: open: the Keel stack itself has no lines yet on what each role may touch on the machine; by L134 they should be in it, and they are the owner's to give.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B8.1"
+    },
+    {
+     "id": "B6.3"
+    },
+    {
+     "id": "B5.9"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E6.2"
+    },
+    {
+     "id": "E4.10"
+    },
+    {
+     "id": "E3.10"
+    }
+   ],
+   "g": 6
+  },
+  {
+   "id": "E6.4",
+   "text": "Wire the workers to git. After \"Reaching Arch\", put the same section in the five handler documents, headed \"Reaching git\". It says: the repo of the build is the folder you were started in; you use the git of this machine there, with the remote and the creds the user set up; you set no remote, change no setting of git and write no cred. The outcome of every turn is committed and pushed there, and brought back from there for the judge. Who commits, who pushes and who moves the pin back is in the part of the document for your role.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B7.4"
+    },
+    {
+     "id": "B4.12"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E6.3"
+    },
+    {
+     "id": "E4.11"
+    },
+    {
+     "id": "E1.9"
+    }
+   ],
+   "g": 6
+  },
+  {
+   "id": "E6.5",
+   "text": "Wire nothing to the Bridge: it is not built. What the Bridge will use is there already: build/start to start a build, build/stop for a stop button, and status for the token counts and what is going on in the build stack. Put no address of the Bridge and no button to it in Keel, and no button from it: a button to go to the build stack is the Bridge's to have, and should not really be needed if everything is going well.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.23"
+    },
+    {
+     "id": "B5.22"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E4.8"
+    },
+    {
+     "id": "E4.9"
+    },
+    {
+     "id": "E4.7"
+    },
+    {
+     "id": "E0.13"
+    }
+   ],
+   "g": 6
   }
  ],
  "shelf": []

@@ -22,11 +22,11 @@ B1.6 The workers are on the machine of the user and run on the models of the use
 
 B1.7 A worker reaches the web app through an API, and builds whatever it builds on the machine of the user.  ← R3.5 R3.6
 Context · OWNER WORDS, L39: "I think the model builds whatever it builds on the user's machine. I have never done it this way."
-→ E3.2
+→ E3.2 E6.2
 
 B1.8 A part of Keel runs on the machine of the user: it reaches the web app through the API, and it starts each headless there as an instance of its own, owned by no IDE and by no other headless.  ← R3.5 R4.2 R3.8
 Context · BOT WORDS, the design of the seat, not in the prose: a page on a server cannot start a thing on the machine of the user unless something on that machine is there to start it. OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know"
-→ E2.6 E4.1
+→ E2.6 E4.1 E5.1
 
 B1.9 Outside itself Keel connects to the Arch stack and to the GitHub, git or GitLab of the user.  ← R2.4 R2.3
 → E4.11
@@ -74,7 +74,7 @@ B2.3 There is not much to look at on the page of the build stack.  ← R8.9
 
 B2.4 The part of Keel on the machine of the user: it starts each headless there, and kills one when it is told to.  ← R3.5 R4.2 R3.55
 Context · BOT WORDS, the design of the seat, not in the prose: a page on a server cannot start a thing on the machine of the user unless something on that machine is there to start it. OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know"
-→ E2.6 E2.7
+→ E2.6 E2.7 E5.3
 
 B2.5 The handler: a document that runs the LLM and handles it. The build stack is where all the handlers are.  ← R2.6 R3.7 R3.4
 → E2.9
@@ -236,7 +236,7 @@ Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "somehow the spe
 
 B4.12 In the git: the outcome of every turn, committed and pushed. It sits there in git, and it is brought back from git for the judge.  ← R4.27
 Context · OWNER WORDS, L141: "I would keep the outcome of a turn in git." and "Maybe there is a better way."
-→ E3.9
+→ E3.9 E6.4
 
 B4.13 In the git: the pin of the build, an atomic pin where atomic pins are used, as they generally are.  ← R2.13 R4.13
 → E3.9
@@ -261,21 +261,21 @@ B4.19 The outcome of a build is derived from the prose, the outline, the bluepri
 → E0.2
 
 B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2
-→ E4.8
+→ E4.8 E6.1
 
 B5.2 The page, to the user: a button that stops the build.  ← R8.8 R2.2
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have". The prose has "There can be" (L149).
-→ E4.9
+→ E4.9 E6.1
 
 B5.3 The user, to the first orch: the sign-ins, when the user starts the build.  ← R4.4
-→ E3.10
+→ E3.10 E5.6
 
 B5.4 The worker, to the web app: the API.  ← R3.5
-→ E2.3 E3.1
+→ E2.3 E3.1 E6.2
 
 B5.5 The web app, to the machine of the user: when an orch asks through the API, the part of Keel on that machine starts a headless with the handler and the hydration the orch names.  ← R3.5 R3.15
 Context · BOT WORDS, the design of the seat, not in the prose: a page on a server cannot start a thing on the machine of the user unless something on that machine is there to start it. OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know"
-→ E2.7 E4.1 E4.2
+→ E2.7 E4.1 E4.2 E5.2
 
 B5.6 An MCP adapter over the API: it gives a headless the calls of the API as tools, so that a headless that is not free to run commands can still reach the web app.  ← R3.6 R3.5 R5.2
 Context · OWNER WORDS, L39: "We might need an MCP adapter, or something like it, to let it link to a browser." OWNER WORDS, chat 12-20 02:30, not yet in the prose: "mcp adapter if needed, and api can't do it or mcp is better?" BOT WORDS, the answer of the seat: the API can do all of it and stays the one door. But a headless reaches an API only by running a command, and a headless that is run tight may not (R5.2, R5.3). An MCP adapter is a thin layer over the same API that hands the headless a fixed set of tools and nothing else. So it is needed for the tight case, and the seat puts it in the first version.
@@ -289,7 +289,7 @@ B5.8 Each role, to the Arch stack: its own sign-in. The builder, the judge, the 
 → E4.10
 
 B5.9 The workers go straight to the Arch stack as it sits, and build off it as it is designed to be built off.  ← R8.11 R2.4
-→ E4.10
+→ E4.10 E6.3
 
 B5.10 The builder, from the Arch stack: the spec line number that is its block, the hydration block there, and whatever the pins lead to.  ← R3.23 R3.24 R6.6
 
@@ -323,11 +323,13 @@ B5.20 The audit, to the judge: a nudge, not very often, when the observer has nu
 → E4.6
 
 B5.21 The observer or the orch, to the person: there is a problem, we cannot pass this segment.  ← R5.1
+→ E6.1
 
 B5.22 Keel, to the Bridge: the token counts and what is going on in the build stack, so that from the Bridge the person can see that somebody is over budget or that something is wrong in the build.  ← R8.6 R7.6
-→ E4.7
+→ E4.7 E6.5
 
 B5.23 The Bridge, to Keel: starting a build, a stop button there can be, and a button to go to the build stack, which should not really be needed if everything is going well.  ← R8.8 R8.7
+→ E6.5
 
 B5.24 The user, to the Arch reader: uploading their own architecture documents.  ← R3.65
 → E4.13
@@ -336,11 +338,13 @@ B5.25 The user, to Keel: adding agents, and adjusting the process in the build s
 → E0.11
 
 B6.1 Keel runs nothing until it is started.  ← R4.1
+→ E5.1
 
 B6.2 The user says go: the user spins up the first orch, from the command center or with the button on the build stack, and hands it the sign-ins.  ← R4.2 R4.4
-→ E4.8
+→ E4.8 E5.6
 
 B6.3 The build starts from the live spec stack, up in its environment, not from loose documents.  ← R4.3
+→ E6.3
 
 B6.4 A user could start Keel and have it wait for the Arch stack to be ratified, and then it takes off.  ← R4.5
 Context · OWNER WORDS, L46: "It is a fair thing to have" and "That is not how I do it: I oversee my architecture by hand". OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked whether this is in the first version: "the system is customizeable."
@@ -405,7 +409,7 @@ B6.27 Nothing is on timers: each one that finishes nudges the next, or leaves a 
 → E0.8
 
 B6.28 The observer watches the processes of every turn while it is alive, and it has to say what it sees before the workers of that turn die.  ← R3.44 R3.48 R3.45
-→ E4.4
+→ E4.4 E5.4
 
 B6.29 The turn of an observer ends with its section, or at about 100,000 tokens when the section is not over by then.  ← R3.50
 Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked what the observer does when its section ends before 100,000 tokens, he answered "this is in prose already L119". BOT WORDS: read as: at the end of its section the observer hands off as L119 has it.
@@ -426,7 +430,7 @@ B6.35 A build can be stopped. The best time to stop it is right after the orch h
 Context · BOT WORDS, open: R4.25 says nobody is alive at that time except the two orchs and the observer, all idle. By the words of the owner on the loop (chat 12-20 02:00) a builder is alive then. L147 is his to edit.
 
 B6.36 A stop in the middle of a turn either waits until the builder or the judge is done, or, in an emergency, stops in the middle and loses whatever was in the middle.  ← R4.24 R4.26
-→ E4.9
+→ E4.9 E5.5
 
 B7.1 A build relies on the Arch stack: if Arch cannot be reached, nothing can be built, unless there is a copy of the files of the Arch stack and an Arch reader to load them into.  ← R8.12
 → E4.13
@@ -435,10 +439,10 @@ B7.2 If the build stack and Arch are both web apps on the same server, then when
 → E1.7
 
 B7.3 A build relies on the models the user pays for: when the usage limit of the model is hit, the build freezes.  ← R1.10 R4.23
-→ E3.11
+→ E3.11 E5.2
 
 B7.4 A build relies on the link to the git of the user and on the creds the user set up.  ← R2.3 R5.7
-→ E4.11
+→ E4.11 E6.4
 
 B7.5 Every worker relies on an orch for its handler and its hydration.  ← R3.15
 → E4.2
@@ -470,6 +474,7 @@ B7.15 What a build burns relies on its workers: builders normally burn the most 
 B7.16 How many observers a build has relies on the build: a very simple build might have only one, and a very complicated build might have 500 through its course.  ← R8.16
 
 B8.1 The Arch stack governs: what each role may touch on the machine, what must be kept apart and what may leave the machine are read from the Arch stack, and Keel sets none of it. If it is not in there, it should be.  ← R5.4
+→ E6.3
 
 B8.2 What a role reads and writes in the Arch stack is held by its own sign-in to Arch.  ← R5.5
 Context · BOT WORDS, the reading of the seat of "Each role signs in to Arch" (L48).
@@ -501,6 +506,7 @@ B8.13 Provenance and context in the Arch stack are written by the audit, the arc
 → E2.11
 
 B8.14 A worker gets one turn: as soon as it is done, it dies; while it is alive it can be idle, but it can never take another hydration. A worker cannot live forever.  ← R3.8 R5.10
+→ E5.4
 
 B8.15 A worker that stays alive too long, does not die after its turn or does not do what it is supposed to do is off the ranch: the observer tells the orch, and the orch has it killed.  ← R3.55 R5.9
 Context · BOT WORDS, the reading of the seat: L124 says the worker has to be killed and does not say who kills it. The seat reads it as the orch, as in L123, where the observer notifies and the orch acts.
@@ -532,7 +538,7 @@ B9.5 All the orchs are dead: the observer keeps the build going. It spins up an 
 B9.6 Somebody does not nudge somebody: the observer catches it and nudges him: it is your turn.  ← R3.52
 
 B9.7 A worker goes rogue: it has to be killed, and whatever is in that turn may be lost, because nothing in that turn can be trusted.  ← R4.22 R3.55
-→ E4.3
+→ E4.3 E5.5
 
 B9.8 A judge passed something that should not have been passed, or an audit did not catch something, so that the git failed and it was still pushed: the observer catches it and tells the judge and the audit that they have a problem to check out.  ← R3.46 R3.45
 
@@ -540,6 +546,7 @@ B9.9 The usage limit of the model is hit in the middle of a turn: the build free
 
 B9.10 After a freeze or a stop, the build goes on from where it stands in the Arch stack and the git, when it is started again.  ← R4.23 R4.1 R6.2
 Context · BOT WORDS, the reading of the seat: the prose says the build waits for the limit to come back and does not say who starts it again. With everybody dead, and Keel running only when it is started (R4.1), the seat reads it as the user.
+→ E5.6
 
 B9.11 Arch cannot be reached in the middle of a build: the build cannot go on until Arch is back, or until a copy of the files of the Arch stack is loaded into an Arch reader.  ← R8.12
 → E4.13
