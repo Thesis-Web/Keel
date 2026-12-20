@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 61,
+ "rev": 62,
  "author": "James",
- "action": "Added L184",
- "stamp": "2026-12-20 22:49:31",
+ "action": "Added L185",
+ "stamp": "2026-12-20 22:57:42",
  "rows": [
   {
    "id": "L1",
@@ -10942,6 +10942,14 @@
   {
    "id": "L184",
    "text": "Where does a build read its handlers from? Keel is a separate application from ARCH it can stand alone, but it's built to plug into ARCH directly, also. So ARCH Handlers can be copied onto Keel. This way if a user desires to go full agentic for the ARCH process they can from Keel.... where as the ARCH - Arch agent does the architecture, the ARCH - audit ... audits that process, When done the Keel Orchs, builders, observer, audit, judge, (users custom agents), spin up and start building",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L185",
+   "text": "In case I didn't say this... Keel will need a login permissions for the app (human user (this is to protect the user from having someone hijack their build stack) and the children (could be human (must have a Beta Signin creds) (llm's are assigned usernames and p/w by the user). Those are handed to their ide that is going to spin up the first orch who saves those creds to hydrate each (agent) with.... I think we have to plan for a system that marriages well here, so that in the \"Helm\" a user can setup user name and p/w's for their agentic team quickly and copy them all and hand over to the ide to start the first orch. If we made a secure spot for these to go in the Keel then the llm doesn't have to handle them and just point the headless to where it's creds are.. but that file would have to be setup such that only the creds that headless needs to see are visible to it... The Keel like the ARCH has a permissions set for it's handlers that govern what they each are allowed to do. We do not rely on the llm to follow the handler rules, the Keel governs what they are allowed to do. In settings in Keel the user can change these, and later in the command center the user can change these if the user is using the command center.",
    "note": "",
    "review": "",
    "pins": [],
