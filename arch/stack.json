@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 50,
+ "rev": 51,
  "author": "Claude-arch",
- "action": "Spec: 11 lines written from the blueprint, 1 saved again · E0.2 to E2.11",
- "stamp": "2026-12-20 16:51:15",
+ "action": "Spec: 0 lines written from the blueprint, 3 saved again · E1.7 to E2.7",
+ "stamp": "2026-12-20 16:51:45",
  "rows": [
   {
    "id": "L1",
@@ -8827,7 +8827,7 @@
   {
    "id": "E1.7",
    "text": "Mount Keel on the droplet, at least for now, beside Arch and apart from the code of the ExNulla site, at exnulla.com/keel/. Keep two files in deploy/. keel.service is a systemd unit that runs `node dist/app/server.js` as the user deploy from /home/deploy/keel/current, with KEEL_HOST=127.0.0.1 and Restart=always. nginx-keel.conf holds the lines for the site file of exnulla.com: `location = /keel` answers 301 to /keel/, and `location ^~ /keel/` passes to http://127.0.0.1:8795 with the Host header and the address of the caller. Add no host name and no subdomain. Make deploy/ship.sh restart keel.service after it repoints current. The site file is changed and nginx reloaded once, at the yes of the owner.",
-   "note": "OWNER WORDS, 12-20 about 10:55, asked whether Keel may be mounted as Arch is, under a path of exnulla.com with no new host name: he chose \"Yes, at exnulla.com/keel/\". BOT WORDS: read from the droplet on 12-20: Arch is one Node process under systemd, arch.service, on 127.0.0.1:8790, and nginx passes / and /api/ of exnulla.com to it; the ExNulla site is static files. The names of the two files are the seat's. His rule to the seats of 12-19: no server restart without his yes.",
+   "note": "OWNER WORDS, 12-20 about 10:44, asked whether Keel may be mounted as Arch is, under a path of exnulla.com with no new host name: he chose \"Yes, at exnulla.com/keel/\". BOT WORDS: read from the droplet on 12-20: Arch is one Node process under systemd, arch.service, on 127.0.0.1:8790, and nginx passes / and /api/ of exnulla.com to it; the ExNulla site is static files. The names of the two files are the seat's. His rule to the seats of 12-19: no server restart without his yes.",
    "review": "",
    "pins": [
     {
@@ -8840,7 +8840,7 @@
      "id": "B7.2"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E1.5"
@@ -8908,7 +8908,7 @@
   {
    "id": "E2.1",
    "text": "Lay the repo Keel out in seven folders at its top, and put the code of Keel nowhere else: app/, the web app with its page; local/, the part of Keel on the machine of the user; mcp/, the MCP adapter; handlers/, the base handlers; arch-reader/, the copy of the arch-reader app; deploy/, what puts Keel on the droplet; log/, the logs of this build. The lines of this section name the files of each. Keep dist/ and node_modules/ out of the git.",
-   "note": "BOT WORDS: the names of the folders and of every file in this section are the seat's. OWNER WORDS, 12-20 about 10:55, asked who names the folders and files of the repo Keel: he chose \"Architect names\", each name his to change before he ratifies.",
+   "note": "BOT WORDS: the names of the folders and of every file in this section are the seat's. OWNER WORDS, 12-20 about 10:44, asked who names the folders and files of the repo Keel: he chose \"Architect names\", each name his to change before he ratifies.",
    "review": "",
    "pins": [
     {
@@ -8918,7 +8918,7 @@
      "id": "B3.15"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E1.1"
@@ -9046,7 +9046,7 @@
   {
    "id": "E2.7",
    "text": "Make local/headless.ts. It holds the starting of a headless as an instance of its own, and the killing of one. For now it holds one comment line that says what it holds.",
-   "note": "BOT WORDS: the design of the seat, carried from B2.4. OWNER WORDS, 12-20 about 10:55, asked what runs this part and on which systems: he chose \"Both\": systemd where the machine has it, a detached process where it does not.",
+   "note": "BOT WORDS: the design of the seat, carried from B2.4. OWNER WORDS, 12-20 about 10:44, asked what runs this part and on which systems: he chose \"Both\": systemd where the machine has it, a detached process where it does not.",
    "review": "",
    "pins": [
     {
@@ -9056,7 +9056,7 @@
      "id": "B5.5"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E2.1"

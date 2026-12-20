@@ -60,7 +60,7 @@ Context · BOT WORDS: read from the git of the ExNulla site, as L157 says to: it
 
 E1.7 Mount Keel on the droplet, at least for now, beside Arch and apart from the code of the ExNulla site, at exnulla.com/keel/. Keep two files in deploy/. keel.service is a systemd unit that runs `node dist/app/server.js` as the user deploy from /home/deploy/keel/current, with KEEL_HOST=127.0.0.1 and Restart=always. nginx-keel.conf holds the lines for the site file of exnulla.com: `location = /keel` answers 301 to /keel/, and `location ^~ /keel/` passes to http://127.0.0.1:8795 with the Host header and the address of the caller. Add no host name and no subdomain. Make deploy/ship.sh restart keel.service after it repoints current. The site file is changed and nginx reloaded once, at the yes of the owner.  ← B1.2 B1.3 B7.2
 Hydration · E1.5 E1.6
-Context · OWNER WORDS, 12-20 about 10:55, asked whether Keel may be mounted as Arch is, under a path of exnulla.com with no new host name: he chose "Yes, at exnulla.com/keel/". BOT WORDS: read from the droplet on 12-20: Arch is one Node process under systemd, arch.service, on 127.0.0.1:8790, and nginx passes / and /api/ of exnulla.com to it; the ExNulla site is static files. The names of the two files are the seat's. His rule to the seats of 12-19: no server restart without his yes.
+Context · OWNER WORDS, 12-20 about 10:44, asked whether Keel may be mounted as Arch is, under a path of exnulla.com with no new host name: he chose "Yes, at exnulla.com/keel/". BOT WORDS: read from the droplet on 12-20: Arch is one Node process under systemd, arch.service, on 127.0.0.1:8790, and nginx passes / and /api/ of exnulla.com to it; the ExNulla site is static files. The names of the two files are the seat's. His rule to the seats of 12-19: no server restart without his yes.
 
 E1.8 Write deploy/pin-back.sh, for when a version of Keel that went live is bad. It repoints /home/deploy/keel/current, in one act, to the release that the link previous names, and restarts keel.service. It changes and removes no release.  ← B9.14 B2.14
 Hydration · E1.6 E1.7
@@ -72,7 +72,7 @@ Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit p
 
 E2.1 Lay the repo Keel out in seven folders at its top, and put the code of Keel nowhere else: app/, the web app with its page; local/, the part of Keel on the machine of the user; mcp/, the MCP adapter; handlers/, the base handlers; arch-reader/, the copy of the arch-reader app; deploy/, what puts Keel on the droplet; log/, the logs of this build. The lines of this section name the files of each. Keep dist/ and node_modules/ out of the git.  ← B3.18 B3.15
 Hydration · E1.1 E1.4
-Context · BOT WORDS: the names of the folders and of every file in this section are the seat's. OWNER WORDS, 12-20 about 10:55, asked who names the folders and files of the repo Keel: he chose "Architect names", each name his to change before he ratifies.
+Context · BOT WORDS: the names of the folders and of every file in this section are the seat's. OWNER WORDS, 12-20 about 10:44, asked who names the folders and files of the repo Keel: he chose "Architect names", each name his to change before he ratifies.
 
 E2.2 app/server.ts holds the start of the web app and nothing else: it listens, serves the page, and hands every path under /keel/api/ to app/api.ts.  ← B2.1
 Hydration · E1.5 E2.1
@@ -94,7 +94,7 @@ Context · BOT WORDS: the part of Keel on the machine of the user is the design 
 
 E2.7 Make local/headless.ts. It holds the starting of a headless as an instance of its own, and the killing of one. For now it holds one comment line that says what it holds.  ← B2.4 B5.5
 Hydration · E2.1 E2.6
-Context · BOT WORDS: the design of the seat, carried from B2.4. OWNER WORDS, 12-20 about 10:55, asked what runs this part and on which systems: he chose "Both": systemd where the machine has it, a detached process where it does not.
+Context · BOT WORDS: the design of the seat, carried from B2.4. OWNER WORDS, 12-20 about 10:44, asked what runs this part and on which systems: he chose "Both": systemd where the machine has it, a detached process where it does not.
 
 E2.8 Make mcp/adapter.ts. It holds the MCP adapter: a thin layer over the API that gives a headless the calls of the API as tools. For now it holds one comment line that says what it holds.  ← B5.6
 Hydration · E2.1
