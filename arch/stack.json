@@ -1,1937 +1,11 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 11,
+ "rev": 12,
  "author": "James",
- "action": "Unloaded Prose · editor lines",
- "stamp": "2026-12-20 07:24:39",
+ "action": "Unloaded Keel-Blueprint.md",
+ "stamp": "2026-12-20 07:24:42",
  "rows": [
-  {
-   "id": "B1.1",
-   "text": "Keel has six parts: the worker runner, the handlers, the two orchs, the role workers (builder, audit, judge), the observer, and the link to the user's git. Arch is outside Keel.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R1.1"
-    },
-    {
-     "id": "R2.1"
-    },
-    {
-     "id": "R2.4"
-    },
-    {
-     "id": "R2.9"
-    },
-    {
-     "id": "R2.10"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 11,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 0
-  },
-  {
-   "id": "B1.2",
-   "text": "Every running part of Keel is a worker: an orch, a builder, an audit, a judge and the observer are each one worker, and what makes one differ from another is the handler it was handed.",
-   "note": "BOT WORDS: follows 'just all LLM handlers' (L7). That the observer is a worker with a handler of its own is the seat's reading; the prose does not say so in those words.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R2.1"
-    },
-    {
-     "id": "R2.2"
-    },
-    {
-     "id": "R3.5"
-    },
-    {
-     "id": "R8.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 19,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 0
-  },
-  {
-   "id": "B1.3",
-   "text": "No worker keeps the state of the build. What must outlast a worker is in Arch, in the user's git, or in a handoff given to the next worker.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R1.2"
-    },
-    {
-     "id": "R5.1"
-    },
-    {
-     "id": "R3.1"
-    },
-    {
-     "id": "R6.6"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 27,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 0
-  },
-  {
-   "id": "B1.4",
-   "text": "Keel reaches Arch through Arch's own interface, each role with a sign-in of its own.",
-   "note": "BOT WORDS: a sign-in per role is the seat's design, after the way the owner gave the architect and the builder seats their own sign-ins on 12-19. The open question on R5.1 (what an orch and an observer may write) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R5.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 34,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 0
-  },
-  {
-   "id": "B1.5",
-   "text": "Keel reaches a user's git only through the link, with the creds that user set up; it never uses the owner's GitHub for a user's build.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.22"
-    },
-    {
-     "id": "R5.3"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 39,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 0
-  },
-  {
-   "id": "B1.6",
-   "text": "The tool a worker runs on is named in one place only, the worker runner, so that the tool can be changed without a handler changing.",
-   "note": "BOT WORDS: a design choice made because R3.3 is open.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.3"
-    },
-    {
-     "id": "R3.2"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 44,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 0
-  },
-  {
-   "id": "B1.7",
-   "text": "Keel runs on one machine, which the owner names. This blueprint names no machine, host name or address.",
-   "note": "The open question on R3.6 carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.6"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 50,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 0
-  },
-  {
-   "id": "B1.8",
-   "text": "Each worker has a context of its own that ends with it. No context is shared between workers or carried from one to the next, so tokens never accumulate as a group.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R8.2"
-    },
-    {
-     "id": "R3.1"
-    },
-    {
-     "id": "R2.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 55,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 0
-  },
-  {
-   "id": "B1.9",
-   "text": "Keel's orch is designed fresh from the outline; it is not taken from the Nexus orch.",
-   "note": "BOT WORDS: the seat's choice, after the owner's standing rule of 12-14 never to propose reusing what was found broken. The open question on R8.4 (what went wrong) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R8.4"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 61,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 0
-  },
-  {
-   "id": "B1.10",
-   "text": "Keel is a thing of its own, apart from the Arch server, so that it can be a separate product.",
-   "note": "BOT WORDS: the seat's design from 'could be a separate product'. The open question on R1.3 carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R1.3"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 66,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 0
-  },
-  {
-   "id": "B2.1",
-   "text": "The worker runner: starts one headless worker, hands it a handler and a pointer to its hydration block, lets it use tooling, and lets it end after its one turn.",
-   "note": "The open question on R8.1 (what a program may do in Keel) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.1"
-    },
-    {
-     "id": "R3.2"
-    },
-    {
-     "id": "R3.5"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 73,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 1
-  },
-  {
-   "id": "B2.2",
-   "text": "The orch handler: tells an orch how to take a turn: spin up the next orch first, then each role's worker in order, and hand off at the end.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.5"
-    },
-    {
-     "id": "R3.8"
-    },
-    {
-     "id": "R3.9"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 80,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 1
-  },
-  {
-   "id": "B2.3",
-   "text": "The builder handler: build the block handed over, commit to the user's git, and never build an agent on a whim.",
-   "note": "BOT WORDS: the Arch server already has a builder handler; whether Keel's starts from it is the owner's to say.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.10"
-    },
-    {
-     "id": "R3.11"
-    },
-    {
-     "id": "R8.3"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 86,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 1
-  },
-  {
-   "id": "B2.4",
-   "text": "The audit handler: audit the commit before the push. It is the owner's hand-done audit handler; no seat writes it.",
-   "note": "BOT WORDS: reads 'my hand-done audit handlers' (L6) as the audit handler Keel will use. Say so if that is wrong.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.12"
-    },
-    {
-     "id": "R1.4"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 93,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 1
-  },
-  {
-   "id": "B2.5",
-   "text": "The judge handler: judge the block live after the push, for its expected output and for being wired and working.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.13"
-    },
-    {
-     "id": "R3.14"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 99,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 1
-  },
-  {
-   "id": "B2.6",
-   "text": "The observer handler: watch the processes, flag what was not caught, and hand off after a full section or 100k tokens.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.16"
-    },
-    {
-     "id": "R3.17"
-    },
-    {
-     "id": "R3.19"
-    },
-    {
-     "id": "R3.21"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 104,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 1
-  },
-  {
-   "id": "B2.7",
-   "text": "The git link: holds a user's creds and carries commit, push and roll back of files to that user's GitHub, git or GitLab.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R2.4"
-    },
-    {
-     "id": "R3.11"
-    },
-    {
-     "id": "R3.22"
-    },
-    {
-     "id": "R3.23"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 111,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 1
-  },
-  {
-   "id": "B2.8",
-   "text": "The pin: one atomic pin for a build, in Arch, pushed forward on a yes and moved back on a failed live test.",
-   "note": "BOT WORDS: Arch gives a seat a way to read a stack and a way for a judge to write a verdict; this seat knows of no call that pushes a pin, so one may have to be added to Arch. The open question on R3.14 (what the pin in Arch is, and who pushes it) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R2.8"
-    },
-    {
-     "id": "R3.14"
-    },
-    {
-     "id": "R3.15"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 118,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 1
-  },
-  {
-   "id": "B2.9",
-   "text": "The handler maker: builds a new handler for a larger agentic process when a user asks for one, and takes in a handler a user adds.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R2.11"
-    },
-    {
-     "id": "R3.24"
-    },
-    {
-     "id": "R3.25"
-    },
-    {
-     "id": "R3.26"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 125,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 1
-  },
-  {
-   "id": "B2.10",
-   "text": "The hydration block of a worker is drawn from the Arch stack, for the block in hand.",
-   "note": "BOT WORDS: the seat takes option (a) of the open question on R6.2, because Arch handles state (L8). That question still carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R2.3"
-    },
-    {
-     "id": "R6.2"
-    },
-    {
-     "id": "R1.2"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 132,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 1
-  },
-  {
-   "id": "B2.11",
-   "text": "A worker is hydrated with its handler and its hydration block; it does not do a full blink.",
-   "note": "The open question on R3.4 carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.4"
-    },
-    {
-     "id": "R3.5"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 139,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 1
-  },
-  {
-   "id": "B3.1",
-   "text": "The role names are written exactly: orch, builder, audit, judge, observer. The observer keeps that name though it is more like a watchdog.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R2.5"
-    },
-    {
-     "id": "R2.6"
-    },
-    {
-     "id": "R2.7"
-    },
-    {
-     "id": "R2.9"
-    },
-    {
-     "id": "R2.10"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 147,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 2
-  },
-  {
-   "id": "B3.2",
-   "text": "Of the two orchs, the one doing its job is the live orch and the one waiting is the idle orch; the idle orch is promoted when the live orch dies.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.7"
-    },
-    {
-     "id": "R4.4"
-    },
-    {
-     "id": "R3.21"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 155,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 2
-  },
-  {
-   "id": "B3.3",
-   "text": "The unit of work is the block, the unit of a hand-over is the turn, and the observer's unit is the section.",
-   "note": "The open question on R3.10 (what a block is) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.10"
-    },
-    {
-     "id": "R3.9"
-    },
-    {
-     "id": "R3.19"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 161,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 2
-  },
-  {
-   "id": "B3.4",
-   "text": "One handler is one file, named for its role: ORCH-HANDLER.md, BUILDER-HANDLER.md, AUDIT-HANDLER.md, JUDGE-HANDLER.md, OBSERVER-HANDLER.md.",
-   "note": "BOT WORDS: named after the Arch server's BUILDER-HANDLER.md and the handler files of 12-18.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R6.1"
-    },
-    {
-     "id": "R2.2"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 168,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 2
-  },
-  {
-   "id": "B3.5",
-   "text": "Keel's own tree has three folders: handlers (the five above), added-handlers (those Keel built or a user added), and runner (the worker runner). It has no folder for state.",
-   "note": "BOT WORDS: the folder names are the seat's.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R6.1"
-    },
-    {
-     "id": "R2.11"
-    },
-    {
-     "id": "R2.1"
-    },
-    {
-     "id": "R1.2"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 174,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 2
-  },
-  {
-   "id": "B3.6",
-   "text": "The name is written Keel.",
-   "note": "BOT WORDS: the owner named the Arch stack 'Keel' on 12-19 23:24 CST; his chat words write KEEL. The seat follows the stack's name.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R1.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 182,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 2
-  },
-  {
-   "id": "B4.1",
-   "text": "The outcome of a turn: the block, the judge's answer (yes, or failed live), and where the pin stands.",
-   "note": "BOT WORDS: the three fields are the seat's, each from a prose line (L19, L24, L25 and L26). The open question on R3.9 (where the outcome is kept and read) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R6.3"
-    },
-    {
-     "id": "R3.9"
-    },
-    {
-     "id": "R4.2"
-    },
-    {
-     "id": "R4.3"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 189,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 3
-  },
-  {
-   "id": "B4.2",
-   "text": "The pin: the block of the stack that the build stands at.",
-   "note": "The open question on R3.14 carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R6.4"
-    },
-    {
-     "id": "R3.14"
-    },
-    {
-     "id": "R3.15"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 197,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 3
-  },
-  {
-   "id": "B4.3",
-   "text": "The verdict and the provenance are Arch's own records; Keel keeps no copy of them.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R6.5"
-    },
-    {
-     "id": "R1.2"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 204,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 3
-  },
-  {
-   "id": "B4.4",
-   "text": "The observer's handoff: how far it had watched (the section, the tokens counted) and the flags not yet checked.",
-   "note": "BOT WORDS: the fields are the seat's.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R6.6"
-    },
-    {
-     "id": "R6.8"
-    },
-    {
-     "id": "R3.18"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 209,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 3
-  },
-  {
-   "id": "B4.5",
-   "text": "A flag: the turn and the block it is about, and which kind of wrong it is: a workaround, a passed turn that was wrong, cheated, not wired, or not observed live.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.17"
-    },
-    {
-     "id": "R3.18"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 216,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 3
-  },
-  {
-   "id": "B4.6",
-   "text": "The hydration block: one for each worker spun up, for the stack and the block in hand.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R6.2"
-    },
-    {
-     "id": "R2.3"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 221,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 3
-  },
-  {
-   "id": "B4.7",
-   "text": "A user's creds are kept by the git link only; they are never in a handler, a hydration block, a handoff, a flag or an outcome.",
-   "note": "BOT WORDS: a common-sense rule the prose does not state (seat 1 raised it as its gap 7). The open question on R3.23 carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R6.7"
-    },
-    {
-     "id": "R5.3"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 226,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 3
-  },
-  {
-   "id": "B4.8",
-   "text": "A handler on record: its role and its text.",
-   "note": "The open question on R3.25 (whether handlers are kept by version) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R6.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 232,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 3
-  },
-  {
-   "id": "B5.1",
-   "text": "Orch to worker runner: start a worker for a role, with that role's handler and a pointer to its hydration block.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.5"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 239,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 4
-  },
-  {
-   "id": "B5.2",
-   "text": "Worker to Arch: each worker reads what its level may read; the judge writes its verdict and provenance.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R5.1"
-    },
-    {
-     "id": "R5.2"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 243,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 4
-  },
-  {
-   "id": "B5.3",
-   "text": "Builder to git link: commit, push, roll back files.",
-   "note": "The open question on R4.1 (who does the push) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.11"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 248,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 4
-  },
-  {
-   "id": "B5.4",
-   "text": "Judge to the live build: look at the pushed block working live.",
-   "note": "The open question on R3.13 (where live is, and how the judge knows the push has landed) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.13"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 253,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 4
-  },
-  {
-   "id": "B5.5",
-   "text": "To the pin, two acts: push it on a yes; move it back on a failed live test.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.14"
-    },
-    {
-     "id": "R3.15"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 258,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 4
-  },
-  {
-   "id": "B5.6",
-   "text": "Live orch to idle orch: the handoff at the end of a turn.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R4.2"
-    },
-    {
-     "id": "R4.4"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 263,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 4
-  },
-  {
-   "id": "B5.7",
-   "text": "Observer to idle orch, and idle orch to the next observer: the observer's handoff, out and back.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.21"
-    },
-    {
-     "id": "R4.6"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 268,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 4
-  },
-  {
-   "id": "B5.8",
-   "text": "Observer to judge and audit: a flag.",
-   "note": "The open question on R3.18 (who receives a flag, since a turn's judge and audit are dead when it ends) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.18"
-    },
-    {
-     "id": "R4.7"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 273,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 4
-  },
-  {
-   "id": "B6.1",
-   "text": "A build starts with two orchs alive: one live, one idle and hydrated.",
-   "note": "",
-   "review": "Open question for the owner. Gap: nothing in the outline says who starts a build, or for which stack, which revision and from which block. Checked: R3.6, R3.7, R3.9, R1.4. Options: (a) you start it by hand, naming the stack, and it begins at the first block not yet pinned; (b) you name another way. Blocked: the first step of a build.",
-   "pins": [
-    {
-     "id": "R3.6"
-    },
-    {
-     "id": "R3.7"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 281,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.2",
-   "text": "The live orch takes the next block from the outcome of the last turn.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.9"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 287,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.3",
-   "text": "The live orch spins up the builder and hands him the block.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.8"
-    },
-    {
-     "id": "R3.5"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 291,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.4",
-   "text": "The builder builds the block, commits, and ends.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.10"
-    },
-    {
-     "id": "R3.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 296,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.5",
-   "text": "The live orch spins up the audit; the audit audits the commit and ends.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.12"
-    },
-    {
-     "id": "R7.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 301,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.6",
-   "text": "The commit is pushed to the user's git.",
-   "note": "The open question on R4.1 (who does the push) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R4.1"
-    },
-    {
-     "id": "R3.11"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 306,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.7",
-   "text": "The live orch spins up the judge; the judge judges the block live.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.13"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 312,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.8",
-   "text": "On a yes: the pin is pushed in Arch, the verdict and any provenance are written, the turn is handed to the idle orch, and the live orch dies.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R4.2"
-    },
-    {
-     "id": "R7.2"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 316,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.9",
-   "text": "On a failed live test: the pin is moved back and the block is run again.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R4.3"
-    },
-    {
-     "id": "R7.3"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 321,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.10",
-   "text": "The idle orch is promoted. Its first act is to spin up the next orch, which hydrates and becomes the idle orch.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R4.4"
-    },
-    {
-     "id": "R4.5"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 326,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.11",
-   "text": "Every worker of the finished turn is dead before the next turn's builder is spun up.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R4.4"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 331,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.12",
-   "text": "The observer runs beside the turns and is not ended by a turn: it watches the processes for a full section or 100k tokens.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.16"
-    },
-    {
-     "id": "R3.19"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 335,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.13",
-   "text": "When the observer sees something wrong that was not caught, it raises a flag to the judge and the audit, and they check it.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.17"
-    },
-    {
-     "id": "R3.18"
-    },
-    {
-     "id": "R4.7"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 340,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B6.14",
-   "text": "At the end of its watch the observer waits until both orchs are alive, hands its handoff to the idle orch and dies; the idle orch spins up the next observer and gives it the handoff.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.20"
-    },
-    {
-     "id": "R4.6"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 346,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 5
-  },
-  {
-   "id": "B7.1",
-   "text": "Every role relies on the worker runner and on its own handler.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.5"
-    },
-    {
-     "id": "R6.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 353,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 6
-  },
-  {
-   "id": "B7.2",
-   "text": "The audit relies on the builder's commit, the push relies on the audit, and the judge relies on the push.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R4.1"
-    },
-    {
-     "id": "R7.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 358,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 6
-  },
-  {
-   "id": "B7.3",
-   "text": "The pin relies on the judge's yes.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R7.2"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 363,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 6
-  },
-  {
-   "id": "B7.4",
-   "text": "The next turn relies on the outcome of the last.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.9"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 367,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 6
-  },
-  {
-   "id": "B7.5",
-   "text": "A hand-over relies on the idle orch being alive and hydrated before the live orch dies.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.7"
-    },
-    {
-     "id": "R4.4"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 371,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 6
-  },
-  {
-   "id": "B7.6",
-   "text": "The observer's death relies on both orchs being alive.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.20"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 376,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 6
-  },
-  {
-   "id": "B7.7",
-   "text": "Keel is built in this order, each piece on the ones before it: the worker runner, the handlers, the hydration block, the git link, the builder, the audit, the judge, the pin, the two orchs, the observer, the handler maker.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R2.1"
-    },
-    {
-     "id": "R2.2"
-    },
-    {
-     "id": "R2.3"
-    },
-    {
-     "id": "R2.4"
-    },
-    {
-     "id": "R2.5"
-    },
-    {
-     "id": "R2.6"
-    },
-    {
-     "id": "R2.7"
-    },
-    {
-     "id": "R2.8"
-    },
-    {
-     "id": "R2.9"
-    },
-    {
-     "id": "R2.10"
-    },
-    {
-     "id": "R2.11"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 380,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 6
-  },
-  {
-   "id": "B8.1",
-   "text": "What a role may read and write in Arch is enforced by Arch, by the level of that role's sign-in, and not by the role's handler.",
-   "note": "BOT WORDS: the seat's design; Arch has such levels today for a builder, a judge and an audit. The open question on R5.1 carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R5.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 396,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 7
-  },
-  {
-   "id": "B8.2",
-   "text": "Only the judge's worker writes a verdict.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R5.2"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 401,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 7
-  },
-  {
-   "id": "B8.3",
-   "text": "The order audit, push, judge is enforced by the orch: it spins up one worker at a time, in that order.",
-   "note": "BOT WORDS: L19 lists the judge before the audit when it says what the orch spins up; L23 and L24 say when each acts. The seat follows L23 and L24.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R4.1"
-    },
-    {
-     "id": "R3.8"
-    },
-    {
-     "id": "R7.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 405,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 7
-  },
-  {
-   "id": "B8.4",
-   "text": "Which git a worker can reach is enforced by the git link: it holds only the creds that user set up.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R5.3"
-    },
-    {
-     "id": "R3.22"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 412,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 7
-  },
-  {
-   "id": "B8.5",
-   "text": "The rule that the builder builds no agent on a whim is in the builder handler; a new handler comes only from the handler maker, on a user's asking.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R8.3"
-    },
-    {
-     "id": "R3.26"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 417,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 7
-  },
-  {
-   "id": "B8.6",
-   "text": "A handler a user adds is kept apart from the five core handlers.",
-   "note": "The open question on R3.25 (whether an added handler may replace a core role) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R5.4"
-    },
-    {
-     "id": "R3.25"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 422,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 7
-  },
-  {
-   "id": "B8.7",
-   "text": "In this stack a line that holds something the owner's prose does not say has a note that starts BOT WORDS, and it is not trusted until the owner's prose says it.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R8.5"
-    }
-   ],
-   "src": "Created by Claude-arch",
-   "g": 7,
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 422,
-    "before": "",
-    "end": "\n",
-    "explicit": true
-   }
-  },
-  {
-   "id": "B9.1",
-   "text": "A build that fails live testing: the pin is moved back and the block is run again.",
-   "note": "The open question on R3.15 carries here: how many times, as a setting the owner sets, and what happens to data.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.15"
-    },
-    {
-     "id": "R4.3"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 430,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 8
-  },
-  {
-   "id": "B9.2",
-   "text": "The audit finds the commit will not pass: nothing is pushed.",
-   "note": "The open question on R3.12 (what happens after the audit's no) carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R7.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 436,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 8
-  },
-  {
-   "id": "B9.3",
-   "text": "Because no worker keeps the state of the build, a worker that died can be replaced by a fresh one that starts from Arch, the user's git and the last handoff.",
-   "note": "",
-   "review": "Open question for the owner. Gap: nothing in the outline says who notices a worker that hangs or dies in the middle of a turn, or what happens when both orchs are gone at once (a restart of the machine). Checked: R3.6, R3.7, R3.20, R4.4. Options: (a) the idle orch notices the live orch, the live orch notices its workers, and you restart Keel by hand if both are gone; (b) the observer notices all of it; (c) you name it. Blocked: the lines for each unplanned death, and any time limit on a worker (a setting of yours, the seat writes no number).",
-   "pins": [
-    {
-     "id": "R1.2"
-    },
-    {
-     "id": "R5.1"
-    },
-    {
-     "id": "R3.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 441,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 8
-  },
-  {
-   "id": "B9.4",
-   "text": "A flag is settled by the judge and the audit checking it.",
-   "note": "The open question on R3.18 carries here: who decides when the observer still disagrees, and whether building holds meanwhile.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.18"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 448,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 8
-  },
-  {
-   "id": "B10.1",
-   "text": "The audit gate: before the push.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R7.1"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 455,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 9
-  },
-  {
-   "id": "B10.2",
-   "text": "The judge gate: after the push, live, for the expected output and for being wired and working.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R7.2"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 459,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 9
-  },
-  {
-   "id": "B10.3",
-   "text": "The pin gate: the pin moves forward only on the judge's yes and moves back on a failed live test.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R7.2"
-    },
-    {
-     "id": "R7.3"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 463,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 9
-  },
-  {
-   "id": "B10.4",
-   "text": "The observer: oversight across turns, over what the gates passed.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R7.4"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 468,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 9
-  },
-  {
-   "id": "B10.5",
-   "text": "The building of Keel itself stops at three proofs, in build order: a worker that is one-turn, headless and able to use tooling; a hand-over between two orchs; a pin pushed and moved back.",
-   "note": "BOT WORDS: the three stops are the seat's proposal. The open question on R7.4 carries here.",
-   "review": "",
-   "pins": [
-    {
-     "id": "R3.1"
-    },
-    {
-     "id": "R3.2"
-    },
-    {
-     "id": "R4.4"
-    },
-    {
-     "id": "R3.15"
-    },
-    {
-     "id": "R7.4"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 472,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 9
-  },
-  {
-   "id": "B10.6",
-   "text": "Keel's first build goes out only after the owner's hand-done audit handlers are done with Pulse.",
-   "note": "",
-   "review": "",
-   "pins": [
-    {
-     "id": "R1.4"
-    }
-   ],
-   "src": "Edited by Claude-arch",
-   "file": {
-    "name": "Keel-Blueprint.md",
-    "line": 481,
-    "before": "\n",
-    "end": "\n",
-    "explicit": true
-   },
-   "g": 9
-  },
   {
    "id": "R1.1",
    "text": "Keel is a build stack for Arch: it has the handlers, the two orchs and the observer.",
@@ -5735,6 +3809,1939 @@
      "review": "",
      "pins": [],
      "src": "Created by James"
+    }
+   ]
+  },
+  {
+   "key": "f:Keel-Blueprint.md",
+   "name": "Keel-Blueprint.md",
+   "k": "B",
+   "rows": [
+    {
+     "id": "B1.1",
+     "text": "Keel has six parts: the worker runner, the handlers, the two orchs, the role workers (builder, audit, judge), the observer, and the link to the user's git. Arch is outside Keel.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R1.1"
+      },
+      {
+       "id": "R2.1"
+      },
+      {
+       "id": "R2.4"
+      },
+      {
+       "id": "R2.9"
+      },
+      {
+       "id": "R2.10"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 11,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 0
+    },
+    {
+     "id": "B1.2",
+     "text": "Every running part of Keel is a worker: an orch, a builder, an audit, a judge and the observer are each one worker, and what makes one differ from another is the handler it was handed.",
+     "note": "BOT WORDS: follows 'just all LLM handlers' (L7). That the observer is a worker with a handler of its own is the seat's reading; the prose does not say so in those words.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R2.1"
+      },
+      {
+       "id": "R2.2"
+      },
+      {
+       "id": "R3.5"
+      },
+      {
+       "id": "R8.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 19,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 0
+    },
+    {
+     "id": "B1.3",
+     "text": "No worker keeps the state of the build. What must outlast a worker is in Arch, in the user's git, or in a handoff given to the next worker.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R1.2"
+      },
+      {
+       "id": "R5.1"
+      },
+      {
+       "id": "R3.1"
+      },
+      {
+       "id": "R6.6"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 27,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 0
+    },
+    {
+     "id": "B1.4",
+     "text": "Keel reaches Arch through Arch's own interface, each role with a sign-in of its own.",
+     "note": "BOT WORDS: a sign-in per role is the seat's design, after the way the owner gave the architect and the builder seats their own sign-ins on 12-19. The open question on R5.1 (what an orch and an observer may write) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R5.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 34,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 0
+    },
+    {
+     "id": "B1.5",
+     "text": "Keel reaches a user's git only through the link, with the creds that user set up; it never uses the owner's GitHub for a user's build.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.22"
+      },
+      {
+       "id": "R5.3"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 39,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 0
+    },
+    {
+     "id": "B1.6",
+     "text": "The tool a worker runs on is named in one place only, the worker runner, so that the tool can be changed without a handler changing.",
+     "note": "BOT WORDS: a design choice made because R3.3 is open.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.3"
+      },
+      {
+       "id": "R3.2"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 44,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 0
+    },
+    {
+     "id": "B1.7",
+     "text": "Keel runs on one machine, which the owner names. This blueprint names no machine, host name or address.",
+     "note": "The open question on R3.6 carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.6"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 50,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 0
+    },
+    {
+     "id": "B1.8",
+     "text": "Each worker has a context of its own that ends with it. No context is shared between workers or carried from one to the next, so tokens never accumulate as a group.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R8.2"
+      },
+      {
+       "id": "R3.1"
+      },
+      {
+       "id": "R2.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 55,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 0
+    },
+    {
+     "id": "B1.9",
+     "text": "Keel's orch is designed fresh from the outline; it is not taken from the Nexus orch.",
+     "note": "BOT WORDS: the seat's choice, after the owner's standing rule of 12-14 never to propose reusing what was found broken. The open question on R8.4 (what went wrong) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R8.4"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 61,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 0
+    },
+    {
+     "id": "B1.10",
+     "text": "Keel is a thing of its own, apart from the Arch server, so that it can be a separate product.",
+     "note": "BOT WORDS: the seat's design from 'could be a separate product'. The open question on R1.3 carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R1.3"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 66,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 0
+    },
+    {
+     "id": "B2.1",
+     "text": "The worker runner: starts one headless worker, hands it a handler and a pointer to its hydration block, lets it use tooling, and lets it end after its one turn.",
+     "note": "The open question on R8.1 (what a program may do in Keel) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.1"
+      },
+      {
+       "id": "R3.2"
+      },
+      {
+       "id": "R3.5"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 73,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 1
+    },
+    {
+     "id": "B2.2",
+     "text": "The orch handler: tells an orch how to take a turn: spin up the next orch first, then each role's worker in order, and hand off at the end.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.5"
+      },
+      {
+       "id": "R3.8"
+      },
+      {
+       "id": "R3.9"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 80,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 1
+    },
+    {
+     "id": "B2.3",
+     "text": "The builder handler: build the block handed over, commit to the user's git, and never build an agent on a whim.",
+     "note": "BOT WORDS: the Arch server already has a builder handler; whether Keel's starts from it is the owner's to say.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.10"
+      },
+      {
+       "id": "R3.11"
+      },
+      {
+       "id": "R8.3"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 86,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 1
+    },
+    {
+     "id": "B2.4",
+     "text": "The audit handler: audit the commit before the push. It is the owner's hand-done audit handler; no seat writes it.",
+     "note": "BOT WORDS: reads 'my hand-done audit handlers' (L6) as the audit handler Keel will use. Say so if that is wrong.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.12"
+      },
+      {
+       "id": "R1.4"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 93,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 1
+    },
+    {
+     "id": "B2.5",
+     "text": "The judge handler: judge the block live after the push, for its expected output and for being wired and working.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.13"
+      },
+      {
+       "id": "R3.14"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 99,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 1
+    },
+    {
+     "id": "B2.6",
+     "text": "The observer handler: watch the processes, flag what was not caught, and hand off after a full section or 100k tokens.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.16"
+      },
+      {
+       "id": "R3.17"
+      },
+      {
+       "id": "R3.19"
+      },
+      {
+       "id": "R3.21"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 104,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 1
+    },
+    {
+     "id": "B2.7",
+     "text": "The git link: holds a user's creds and carries commit, push and roll back of files to that user's GitHub, git or GitLab.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R2.4"
+      },
+      {
+       "id": "R3.11"
+      },
+      {
+       "id": "R3.22"
+      },
+      {
+       "id": "R3.23"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 111,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 1
+    },
+    {
+     "id": "B2.8",
+     "text": "The pin: one atomic pin for a build, in Arch, pushed forward on a yes and moved back on a failed live test.",
+     "note": "BOT WORDS: Arch gives a seat a way to read a stack and a way for a judge to write a verdict; this seat knows of no call that pushes a pin, so one may have to be added to Arch. The open question on R3.14 (what the pin in Arch is, and who pushes it) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R2.8"
+      },
+      {
+       "id": "R3.14"
+      },
+      {
+       "id": "R3.15"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 118,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 1
+    },
+    {
+     "id": "B2.9",
+     "text": "The handler maker: builds a new handler for a larger agentic process when a user asks for one, and takes in a handler a user adds.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R2.11"
+      },
+      {
+       "id": "R3.24"
+      },
+      {
+       "id": "R3.25"
+      },
+      {
+       "id": "R3.26"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 125,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 1
+    },
+    {
+     "id": "B2.10",
+     "text": "The hydration block of a worker is drawn from the Arch stack, for the block in hand.",
+     "note": "BOT WORDS: the seat takes option (a) of the open question on R6.2, because Arch handles state (L8). That question still carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R2.3"
+      },
+      {
+       "id": "R6.2"
+      },
+      {
+       "id": "R1.2"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 132,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 1
+    },
+    {
+     "id": "B2.11",
+     "text": "A worker is hydrated with its handler and its hydration block; it does not do a full blink.",
+     "note": "The open question on R3.4 carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.4"
+      },
+      {
+       "id": "R3.5"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 139,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 1
+    },
+    {
+     "id": "B3.1",
+     "text": "The role names are written exactly: orch, builder, audit, judge, observer. The observer keeps that name though it is more like a watchdog.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R2.5"
+      },
+      {
+       "id": "R2.6"
+      },
+      {
+       "id": "R2.7"
+      },
+      {
+       "id": "R2.9"
+      },
+      {
+       "id": "R2.10"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 147,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 2
+    },
+    {
+     "id": "B3.2",
+     "text": "Of the two orchs, the one doing its job is the live orch and the one waiting is the idle orch; the idle orch is promoted when the live orch dies.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.7"
+      },
+      {
+       "id": "R4.4"
+      },
+      {
+       "id": "R3.21"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 155,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 2
+    },
+    {
+     "id": "B3.3",
+     "text": "The unit of work is the block, the unit of a hand-over is the turn, and the observer's unit is the section.",
+     "note": "The open question on R3.10 (what a block is) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.10"
+      },
+      {
+       "id": "R3.9"
+      },
+      {
+       "id": "R3.19"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 161,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 2
+    },
+    {
+     "id": "B3.4",
+     "text": "One handler is one file, named for its role: ORCH-HANDLER.md, BUILDER-HANDLER.md, AUDIT-HANDLER.md, JUDGE-HANDLER.md, OBSERVER-HANDLER.md.",
+     "note": "BOT WORDS: named after the Arch server's BUILDER-HANDLER.md and the handler files of 12-18.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R6.1"
+      },
+      {
+       "id": "R2.2"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 168,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 2
+    },
+    {
+     "id": "B3.5",
+     "text": "Keel's own tree has three folders: handlers (the five above), added-handlers (those Keel built or a user added), and runner (the worker runner). It has no folder for state.",
+     "note": "BOT WORDS: the folder names are the seat's.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R6.1"
+      },
+      {
+       "id": "R2.11"
+      },
+      {
+       "id": "R2.1"
+      },
+      {
+       "id": "R1.2"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 174,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 2
+    },
+    {
+     "id": "B3.6",
+     "text": "The name is written Keel.",
+     "note": "BOT WORDS: the owner named the Arch stack 'Keel' on 12-19 23:24 CST; his chat words write KEEL. The seat follows the stack's name.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R1.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 182,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 2
+    },
+    {
+     "id": "B4.1",
+     "text": "The outcome of a turn: the block, the judge's answer (yes, or failed live), and where the pin stands.",
+     "note": "BOT WORDS: the three fields are the seat's, each from a prose line (L19, L24, L25 and L26). The open question on R3.9 (where the outcome is kept and read) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R6.3"
+      },
+      {
+       "id": "R3.9"
+      },
+      {
+       "id": "R4.2"
+      },
+      {
+       "id": "R4.3"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 189,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 3
+    },
+    {
+     "id": "B4.2",
+     "text": "The pin: the block of the stack that the build stands at.",
+     "note": "The open question on R3.14 carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R6.4"
+      },
+      {
+       "id": "R3.14"
+      },
+      {
+       "id": "R3.15"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 197,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 3
+    },
+    {
+     "id": "B4.3",
+     "text": "The verdict and the provenance are Arch's own records; Keel keeps no copy of them.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R6.5"
+      },
+      {
+       "id": "R1.2"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 204,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 3
+    },
+    {
+     "id": "B4.4",
+     "text": "The observer's handoff: how far it had watched (the section, the tokens counted) and the flags not yet checked.",
+     "note": "BOT WORDS: the fields are the seat's.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R6.6"
+      },
+      {
+       "id": "R6.8"
+      },
+      {
+       "id": "R3.18"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 209,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 3
+    },
+    {
+     "id": "B4.5",
+     "text": "A flag: the turn and the block it is about, and which kind of wrong it is: a workaround, a passed turn that was wrong, cheated, not wired, or not observed live.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.17"
+      },
+      {
+       "id": "R3.18"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 216,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 3
+    },
+    {
+     "id": "B4.6",
+     "text": "The hydration block: one for each worker spun up, for the stack and the block in hand.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R6.2"
+      },
+      {
+       "id": "R2.3"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 221,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 3
+    },
+    {
+     "id": "B4.7",
+     "text": "A user's creds are kept by the git link only; they are never in a handler, a hydration block, a handoff, a flag or an outcome.",
+     "note": "BOT WORDS: a common-sense rule the prose does not state (seat 1 raised it as its gap 7). The open question on R3.23 carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R6.7"
+      },
+      {
+       "id": "R5.3"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 226,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 3
+    },
+    {
+     "id": "B4.8",
+     "text": "A handler on record: its role and its text.",
+     "note": "The open question on R3.25 (whether handlers are kept by version) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R6.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 232,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 3
+    },
+    {
+     "id": "B5.1",
+     "text": "Orch to worker runner: start a worker for a role, with that role's handler and a pointer to its hydration block.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.5"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 239,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 4
+    },
+    {
+     "id": "B5.2",
+     "text": "Worker to Arch: each worker reads what its level may read; the judge writes its verdict and provenance.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R5.1"
+      },
+      {
+       "id": "R5.2"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 243,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 4
+    },
+    {
+     "id": "B5.3",
+     "text": "Builder to git link: commit, push, roll back files.",
+     "note": "The open question on R4.1 (who does the push) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.11"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 248,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 4
+    },
+    {
+     "id": "B5.4",
+     "text": "Judge to the live build: look at the pushed block working live.",
+     "note": "The open question on R3.13 (where live is, and how the judge knows the push has landed) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.13"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 253,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 4
+    },
+    {
+     "id": "B5.5",
+     "text": "To the pin, two acts: push it on a yes; move it back on a failed live test.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.14"
+      },
+      {
+       "id": "R3.15"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 258,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 4
+    },
+    {
+     "id": "B5.6",
+     "text": "Live orch to idle orch: the handoff at the end of a turn.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R4.2"
+      },
+      {
+       "id": "R4.4"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 263,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 4
+    },
+    {
+     "id": "B5.7",
+     "text": "Observer to idle orch, and idle orch to the next observer: the observer's handoff, out and back.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.21"
+      },
+      {
+       "id": "R4.6"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 268,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 4
+    },
+    {
+     "id": "B5.8",
+     "text": "Observer to judge and audit: a flag.",
+     "note": "The open question on R3.18 (who receives a flag, since a turn's judge and audit are dead when it ends) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.18"
+      },
+      {
+       "id": "R4.7"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 273,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 4
+    },
+    {
+     "id": "B6.1",
+     "text": "A build starts with two orchs alive: one live, one idle and hydrated.",
+     "note": "",
+     "review": "Open question for the owner. Gap: nothing in the outline says who starts a build, or for which stack, which revision and from which block. Checked: R3.6, R3.7, R3.9, R1.4. Options: (a) you start it by hand, naming the stack, and it begins at the first block not yet pinned; (b) you name another way. Blocked: the first step of a build.",
+     "pins": [
+      {
+       "id": "R3.6"
+      },
+      {
+       "id": "R3.7"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 281,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.2",
+     "text": "The live orch takes the next block from the outcome of the last turn.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.9"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 287,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.3",
+     "text": "The live orch spins up the builder and hands him the block.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.8"
+      },
+      {
+       "id": "R3.5"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 291,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.4",
+     "text": "The builder builds the block, commits, and ends.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.10"
+      },
+      {
+       "id": "R3.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 296,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.5",
+     "text": "The live orch spins up the audit; the audit audits the commit and ends.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.12"
+      },
+      {
+       "id": "R7.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 301,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.6",
+     "text": "The commit is pushed to the user's git.",
+     "note": "The open question on R4.1 (who does the push) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R4.1"
+      },
+      {
+       "id": "R3.11"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 306,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.7",
+     "text": "The live orch spins up the judge; the judge judges the block live.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.13"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 312,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.8",
+     "text": "On a yes: the pin is pushed in Arch, the verdict and any provenance are written, the turn is handed to the idle orch, and the live orch dies.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R4.2"
+      },
+      {
+       "id": "R7.2"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 316,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.9",
+     "text": "On a failed live test: the pin is moved back and the block is run again.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R4.3"
+      },
+      {
+       "id": "R7.3"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 321,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.10",
+     "text": "The idle orch is promoted. Its first act is to spin up the next orch, which hydrates and becomes the idle orch.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R4.4"
+      },
+      {
+       "id": "R4.5"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 326,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.11",
+     "text": "Every worker of the finished turn is dead before the next turn's builder is spun up.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R4.4"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 331,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.12",
+     "text": "The observer runs beside the turns and is not ended by a turn: it watches the processes for a full section or 100k tokens.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.16"
+      },
+      {
+       "id": "R3.19"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 335,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.13",
+     "text": "When the observer sees something wrong that was not caught, it raises a flag to the judge and the audit, and they check it.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.17"
+      },
+      {
+       "id": "R3.18"
+      },
+      {
+       "id": "R4.7"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 340,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B6.14",
+     "text": "At the end of its watch the observer waits until both orchs are alive, hands its handoff to the idle orch and dies; the idle orch spins up the next observer and gives it the handoff.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.20"
+      },
+      {
+       "id": "R4.6"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 346,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 5
+    },
+    {
+     "id": "B7.1",
+     "text": "Every role relies on the worker runner and on its own handler.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.5"
+      },
+      {
+       "id": "R6.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 353,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 6
+    },
+    {
+     "id": "B7.2",
+     "text": "The audit relies on the builder's commit, the push relies on the audit, and the judge relies on the push.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R4.1"
+      },
+      {
+       "id": "R7.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 358,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 6
+    },
+    {
+     "id": "B7.3",
+     "text": "The pin relies on the judge's yes.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R7.2"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 363,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 6
+    },
+    {
+     "id": "B7.4",
+     "text": "The next turn relies on the outcome of the last.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.9"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 367,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 6
+    },
+    {
+     "id": "B7.5",
+     "text": "A hand-over relies on the idle orch being alive and hydrated before the live orch dies.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.7"
+      },
+      {
+       "id": "R4.4"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 371,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 6
+    },
+    {
+     "id": "B7.6",
+     "text": "The observer's death relies on both orchs being alive.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.20"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 376,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 6
+    },
+    {
+     "id": "B7.7",
+     "text": "Keel is built in this order, each piece on the ones before it: the worker runner, the handlers, the hydration block, the git link, the builder, the audit, the judge, the pin, the two orchs, the observer, the handler maker.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R2.1"
+      },
+      {
+       "id": "R2.2"
+      },
+      {
+       "id": "R2.3"
+      },
+      {
+       "id": "R2.4"
+      },
+      {
+       "id": "R2.5"
+      },
+      {
+       "id": "R2.6"
+      },
+      {
+       "id": "R2.7"
+      },
+      {
+       "id": "R2.8"
+      },
+      {
+       "id": "R2.9"
+      },
+      {
+       "id": "R2.10"
+      },
+      {
+       "id": "R2.11"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 380,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 6
+    },
+    {
+     "id": "B8.1",
+     "text": "What a role may read and write in Arch is enforced by Arch, by the level of that role's sign-in, and not by the role's handler.",
+     "note": "BOT WORDS: the seat's design; Arch has such levels today for a builder, a judge and an audit. The open question on R5.1 carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R5.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 396,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 7
+    },
+    {
+     "id": "B8.2",
+     "text": "Only the judge's worker writes a verdict.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R5.2"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 401,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 7
+    },
+    {
+     "id": "B8.3",
+     "text": "The order audit, push, judge is enforced by the orch: it spins up one worker at a time, in that order.",
+     "note": "BOT WORDS: L19 lists the judge before the audit when it says what the orch spins up; L23 and L24 say when each acts. The seat follows L23 and L24.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R4.1"
+      },
+      {
+       "id": "R3.8"
+      },
+      {
+       "id": "R7.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 405,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 7
+    },
+    {
+     "id": "B8.4",
+     "text": "Which git a worker can reach is enforced by the git link: it holds only the creds that user set up.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R5.3"
+      },
+      {
+       "id": "R3.22"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 412,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 7
+    },
+    {
+     "id": "B8.5",
+     "text": "The rule that the builder builds no agent on a whim is in the builder handler; a new handler comes only from the handler maker, on a user's asking.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R8.3"
+      },
+      {
+       "id": "R3.26"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 417,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 7
+    },
+    {
+     "id": "B8.6",
+     "text": "A handler a user adds is kept apart from the five core handlers.",
+     "note": "The open question on R3.25 (whether an added handler may replace a core role) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R5.4"
+      },
+      {
+       "id": "R3.25"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 422,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 7
+    },
+    {
+     "id": "B8.7",
+     "text": "In this stack a line that holds something the owner's prose does not say has a note that starts BOT WORDS, and it is not trusted until the owner's prose says it.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R8.5"
+      }
+     ],
+     "src": "Created by Claude-arch",
+     "g": 7,
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 422,
+      "before": "",
+      "end": "\n",
+      "explicit": true
+     }
+    },
+    {
+     "id": "B9.1",
+     "text": "A build that fails live testing: the pin is moved back and the block is run again.",
+     "note": "The open question on R3.15 carries here: how many times, as a setting the owner sets, and what happens to data.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.15"
+      },
+      {
+       "id": "R4.3"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 430,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 8
+    },
+    {
+     "id": "B9.2",
+     "text": "The audit finds the commit will not pass: nothing is pushed.",
+     "note": "The open question on R3.12 (what happens after the audit's no) carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R7.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 436,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 8
+    },
+    {
+     "id": "B9.3",
+     "text": "Because no worker keeps the state of the build, a worker that died can be replaced by a fresh one that starts from Arch, the user's git and the last handoff.",
+     "note": "",
+     "review": "Open question for the owner. Gap: nothing in the outline says who notices a worker that hangs or dies in the middle of a turn, or what happens when both orchs are gone at once (a restart of the machine). Checked: R3.6, R3.7, R3.20, R4.4. Options: (a) the idle orch notices the live orch, the live orch notices its workers, and you restart Keel by hand if both are gone; (b) the observer notices all of it; (c) you name it. Blocked: the lines for each unplanned death, and any time limit on a worker (a setting of yours, the seat writes no number).",
+     "pins": [
+      {
+       "id": "R1.2"
+      },
+      {
+       "id": "R5.1"
+      },
+      {
+       "id": "R3.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 441,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 8
+    },
+    {
+     "id": "B9.4",
+     "text": "A flag is settled by the judge and the audit checking it.",
+     "note": "The open question on R3.18 carries here: who decides when the observer still disagrees, and whether building holds meanwhile.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.18"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 448,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 8
+    },
+    {
+     "id": "B10.1",
+     "text": "The audit gate: before the push.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R7.1"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 455,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 9
+    },
+    {
+     "id": "B10.2",
+     "text": "The judge gate: after the push, live, for the expected output and for being wired and working.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R7.2"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 459,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 9
+    },
+    {
+     "id": "B10.3",
+     "text": "The pin gate: the pin moves forward only on the judge's yes and moves back on a failed live test.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R7.2"
+      },
+      {
+       "id": "R7.3"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 463,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 9
+    },
+    {
+     "id": "B10.4",
+     "text": "The observer: oversight across turns, over what the gates passed.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R7.4"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 468,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 9
+    },
+    {
+     "id": "B10.5",
+     "text": "The building of Keel itself stops at three proofs, in build order: a worker that is one-turn, headless and able to use tooling; a hand-over between two orchs; a pin pushed and moved back.",
+     "note": "BOT WORDS: the three stops are the seat's proposal. The open question on R7.4 carries here.",
+     "review": "",
+     "pins": [
+      {
+       "id": "R3.1"
+      },
+      {
+       "id": "R3.2"
+      },
+      {
+       "id": "R4.4"
+      },
+      {
+       "id": "R3.15"
+      },
+      {
+       "id": "R7.4"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 472,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 9
+    },
+    {
+     "id": "B10.6",
+     "text": "Keel's first build goes out only after the owner's hand-done audit handlers are done with Pulse.",
+     "note": "",
+     "review": "",
+     "pins": [
+      {
+       "id": "R1.4"
+      }
+     ],
+     "src": "Edited by Claude-arch",
+     "file": {
+      "name": "Keel-Blueprint.md",
+      "line": 481,
+      "before": "\n",
+      "end": "\n",
+      "explicit": true
+     },
+     "g": 9
     }
    ]
   }
