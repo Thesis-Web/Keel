@@ -114,6 +114,3 @@ L113 ## L40 What exists today
 
 L114 L41 The Nexus has an orch too, and it is the one part that just never worked that great. You will fight with that more than the whole rest of the build.
 → R8.4
-
-L115 Bot words are not trusted word until they are pinned to owners prose.
-→ R8.5
