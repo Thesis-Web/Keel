@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 20,
- "author": "James",
- "action": "Loaded Keel-Prose.md",
- "stamp": "2026-12-20 07:32:01",
+ "rev": 21,
+ "author": "Claude-arch",
+ "action": "Outline written new from the prose L1 to L180: 177 lines, R1 to R8",
+ "stamp": "2026-12-20 07:36:53",
  "rows": [
   {
    "id": "L1",
@@ -2705,6 +2705,2519 @@
     "end": "\n",
     "explicit": true
    }
+  },
+  {
+   "id": "R1.1",
+   "text": "Keel is a build stack: it handles the build and it orchestrates the build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L1"
+    },
+    {
+     "id": "L3",
+     "quote": "Keel is a build stack",
+     "start": 3
+    },
+    {
+     "id": "L7"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.2",
+   "text": "Its name is written Keel, K-E-E-L; all caps is fine.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L5"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.3",
+   "text": "Its description is: the build stack that steadies the ship for the build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L6"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.4",
+   "text": "Keel is the hydration and the blink from the Cortex system, done all by LLM handlers: the idea and the concept of them, not the actual code that makes Cortex.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L4"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.5",
+   "text": "Keel is for the agentic workers: it is the stack that allows them to work together on the project.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L10"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.6",
+   "text": "Keel allows the workers to be headless and context irrelevant: their context can be wiped over and over and they keep on building.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L11"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.7",
+   "text": "Keel is generally operated by agentic workers, not by humans.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L12"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.8",
+   "text": "Keel is a framework and a structure where people who do not know how to build agentic workers have somewhere to go to build them and learn how.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L17",
+     "quote": "We are building a framework and a structure so that people who do not know how to do this have somewhere to go to build agentic workers and learn how.",
+     "start": 4
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.9",
+   "text": "Keel will probably have learning on how to build agentic workers, and might end up with a library of workers that a user can add.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L17",
+     "quote": "We will probably have learning on how to build them, and we might end up with a library of workers that a user can add.",
+     "start": 155
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.10",
+   "text": "Keel does not supply the models: the user pays for the models, and Keel is just the structure and the processes.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L18"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.11",
+   "text": "Keel could be a separate product.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L3",
+     "quote": "it could be a separate product",
+     "start": 30
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.12",
+   "text": "Keel is one of three components, with the Arch stack and the command center: each can do its own job on its own, and together the three basically make the Cortex.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L20"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.13",
+   "text": "That cortex is 100% driven by LLMs: it will work, but not deterministically, so more LLMs are involved, and every LLM is a risk for drift, invention and hallucination.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L21"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.14",
+   "text": "Because the LLMs do everything, Keel does not need as many deterministic runtimes, packages and components: the LLMs can be the orchestrator, the compilers and the builders.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L22"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.15",
+   "text": "Right now Keel is developmental tooling, to see if anybody wants to use it; if a lot of people use it, it might become a Kubernetes stack or something like it.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L35"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R1.16",
+   "text": "Done looks like a build stack that can build a spec file and get an output that is correct and finished.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L159"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "R2.1",
+   "text": "The web app: some runtime code, an array and some HTML; basically a router and an orchestrator.",
+   "note": "BOT WORDS: the order of this section is the seat's build order, each piece needing only the pieces above it. The prose gives no build order.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L34",
+     "quote": "It is a web app",
+     "start": 49
+    },
+    {
+     "id": "L37",
+     "quote": "some runtime code, an array, some HTML, because it is a web app",
+     "start": 29
+    },
+    {
+     "id": "L38",
+     "quote": "basically a router and an orchestrator",
+     "start": 60
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.2",
+   "text": "The page of the build stack, with its button to start a build and its button to stop one.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L36",
+     "quote": "Its page",
+     "start": 4
+    },
+    {
+     "id": "L44",
+     "quote": "there is a button on the build stack that the user pushes to spin up the first orchestrator",
+     "start": 80
+    },
+    {
+     "id": "L149",
+     "quote": "a button on the build stack itself",
+     "start": 51
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.3",
+   "text": "The link to the user's GitHub, git or GitLab.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L135",
+     "quote": "The link is set up by the user.",
+     "start": 82
+    },
+    {
+     "id": "L135",
+     "quote": "the user's GitHub, git or GitLab",
+     "start": 48
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.4",
+   "text": "The connection to the Arch stack.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L29",
+     "quote": "Generally Keel just connects to the Arch stack",
+     "start": 4
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.5",
+   "text": "The sign-ins, handed to the first orch at the start of a build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L47",
+     "quote": "the user hands the sign-ins to the orchestrator",
+     "start": 36
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.6",
+   "text": "The handler: a document that runs the LLM.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L170",
+     "quote": "A handler is a document that runs the LLM.",
+     "start": 5
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.7",
+   "text": "The worker, which is the same thing as a headless: an LLM that is there to be controlled by a handler.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L169"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.8",
+   "text": "The base handlers: a builder, an audit, a judge, an observer and the orchs.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L13",
+     "quote": "a builder, or sometimes two, an audit, a judge, an observer and two orchestrators",
+     "start": 33
+    },
+    {
+     "id": "L14",
+     "quote": "These are the base handlers that we put there.",
+     "start": 4
+    },
+    {
+     "id": "L3",
+     "quote": "It has the handlers, the two orchs and the observer.",
+     "start": 62
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.9",
+   "text": "The builder, or sometimes two.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L13",
+     "quote": "a builder, or sometimes two",
+     "start": 33
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.10",
+   "text": "The audit.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L13",
+     "quote": "an audit",
+     "start": 62
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.11",
+   "text": "The judge.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L13",
+     "quote": "a judge",
+     "start": 72
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.12",
+   "text": "The sandbox in the build stack where the judge tests live.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L137",
+     "quote": "We normally have a sandbox for that in the build stack",
+     "start": 27
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.13",
+   "text": "The atomic pin.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L77",
+     "quote": "atomic pins in the git",
+     "start": 21
+    },
+    {
+     "id": "L107",
+     "quote": "My builds use atomic pins",
+     "start": 5
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.14",
+   "text": "The two orchs; orch means orchestrator.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L13",
+     "quote": "two orchestrators. I call the orchestrators orchs, spelled o-r-c-h-s.",
+     "start": 97
+    },
+    {
+     "id": "L168"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.15",
+   "text": "The observer.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L13",
+     "quote": "an observer",
+     "start": 81
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.16",
+   "text": "The gap and contra-diff log and the build log.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L94",
+     "quote": "a gap and contra-diff log",
+     "start": 36
+    },
+    {
+     "id": "L95",
+     "quote": "A build log",
+     "start": 4
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.17",
+   "text": "The agents a user adds: custom agents with their own roles and their own handlers.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L14",
+     "quote": "The user can add agents: custom agents with their own roles and their own handlers.",
+     "start": 51
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.18",
+   "text": "The GitHub apps, if the user wants to use a GitHub app.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L8",
+     "quote": "the GitHub apps if you want to use a GitHub app",
+     "start": 50
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.19",
+   "text": "The Arch reader, which can be part of the build so that the build stack can stand alone.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L28",
+     "quote": "The Arch reader can be part of the build, so that the build stack can stand alone.",
+     "start": 103
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R2.20",
+   "text": "An architect, who may be live in the build stack.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L97",
+     "quote": "There may be an architect live in the build stack",
+     "start": 4
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "R3.1",
+   "text": "The build stack lives in the ExNulla system: it is a web app on the server that serves the ExNulla site, which is the droplet, at least for now.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L34"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.2",
+   "text": "The page of the build stack is in the ExNulla environment, with the same feel as ExNulla and the same feel as Arch, with the shortcuts visible.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L36"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.3",
+   "text": "The build stack is not a lot of code: the majority of it is LLMs and handlers, the LLMs do 95% of the work, and it is all in their handlers.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L37",
+     "quote": "But the majority of the build stack is LLMs and handlers, so it is not a lot of code.",
+     "start": 94
+    },
+    {
+     "id": "L38"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.4",
+   "text": "The build stack is where all the handlers are, the GitHub apps, and all of the things that allow you to build agentically.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L8"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.5",
+   "text": "The model lives on the user's machine and reaches the web app through an API.",
+   "note": "BOT WORDS, open for the blueprint: the prose does not say what starts a headless on the user's machine from the web app.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L39",
+     "quote": "The model lives on the user's machine and reaches the web app through an API.",
+     "start": 4
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.6",
+   "text": "The model builds whatever it builds on the user's machine; an MCP adapter, or something like it, might be needed to let it link to a browser.",
+   "note": "OWNER WORDS, L39: \"I think\" and \"I have never done it this way.\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L39",
+     "quote": "I think the model builds whatever it builds on the user's machine.",
+     "start": 82
+    },
+    {
+     "id": "L39",
+     "quote": "We might need an MCP adapter, or something like it, to let it link to a browser.",
+     "start": 180
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.7",
+   "text": "A handler handles the LLM; an agentic handler is the same thing as a handler.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L170"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.8",
+   "text": "A worker gets only one turn: as soon as it is done, it dies; while it is alive it can be idle, but it can never take another hydration.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L73"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.9",
+   "text": "A worker works its blink: it opens the turn, hydrates, does its work, finishes its turn and dies.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L173"
+    },
+    {
+     "id": "L163",
+     "quote": "Workers have to work their blinks and do everything the way it is supposed to be done.",
+     "start": 75
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.10",
+   "text": "A worker hydrates when it starts its turn: that is how it gets on scope.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L171"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.11",
+   "text": "Each worker does its job and dies: there is no handoff between the workers.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L70",
+     "quote": "There is no handoff between the workers. Each one does its job and dies.",
+     "start": 4
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.12",
+   "text": "The workers that can write provenance write provenance, and they write context if there needs to be.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L70",
+     "quote": "Those that can write provenance write provenance, and they write context if there needs to be.",
+     "start": 77
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.13",
+   "text": "A worker can talk out; the workers generally do not talk back and forth with each other directly.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L74"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.14",
+   "text": "Two orchs are always alive, so that somebody is always alive to keep the build going.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L50"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.15",
+   "text": "The orch orchestrates the runs: it makes sure every new headless has the handler it is supposed to have, and whatever little hydration it needs to understand what it is supposed to do; the handler should handle most of that.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L53"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.16",
+   "text": "The orch tells the workers what they are supposed to be doing: it designs the run.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L54"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.17",
+   "text": "The orch decides how much is a block, and what the builder has to be hydrated on so that it can complete a build to an expected output that can pass.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L84"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.18",
+   "text": "A turn for an orch is hydrating the workers and seeing them through until that turn is done: the builder did his job, the audit did his job and the judge did his job.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L167"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.19",
+   "text": "The orch moves the pin back when it sees that the verdict was a fail, or was progress but not a full pass.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L108"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.20",
+   "text": "The orch spins up whoever died, when the observer notifies it of a death that was not planned.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L123",
+     "quote": "the observer sees it and notifies the orchestrator, and the orchestrator spins up whoever died",
+     "start": 70
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.21",
+   "text": "In theory the orch and the observer are stationary.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L57"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.22",
+   "text": "The builder builds the spec: the engineering spec is the builder's file.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L41"
+    },
+    {
+     "id": "L88"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.23",
+   "text": "The builder is hydrated on the block it is on by a line number: it goes to Arch and hydrates on the spec line number that is the block for this turn.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L60"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.24",
+   "text": "The builder may go through the pins to look things up, and only through the pins: it never reads the entire documents and never the entire spec document; it reads what it is handed.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L89"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.25",
+   "text": "The builder may use whatever it has to out in the world, tools and so on, to build the thing; it may not go rummaging around in all the files or in the git.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L90"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.26",
+   "text": "The builder hydrates, builds its block and commits it to git; then it dies.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L62"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.27",
+   "text": "A turn for a builder is a hydration and an output.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L165"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.28",
+   "text": "The builders can write a gap and contra-diff log in the build stack, and it is committed to git.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L94"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.29",
+   "text": "A build log is held in the build stack and committed to git.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L95"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.30",
+   "text": "The builders commit, push and roll back on the user's GitHub, git or GitLab.",
+   "note": "BOT WORDS, open for the blueprint: L62 has the builder die after the commit, and L63 has the push come after the audit passes. The prose does not say who makes that push.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L135",
+     "quote": "The builders commit, push and roll back on the user's GitHub, git or GitLab.",
+     "start": 5
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.31",
+   "text": "The audit audits the commit as soon as it is committed, before it is pushed.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L63",
+     "quote": "As soon as it is committed, the audit audits that commit, before it is pushed.",
+     "start": 4
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.32",
+   "text": "The audit keeps everything in line from the run's side: it makes sure the judge did its thing, and it makes sure the proposed code will be accepted by the git.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L65"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.33",
+   "text": "When the audit finds something, it writes provenance.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L99",
+     "quote": "When the audit finds something, it writes provenance.",
+     "start": 4
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.34",
+   "text": "The audit can nudge the judge, but not very often: when the observer has nudged the audit about something that is the judge's job, the audit nudges the judge before the audit dies.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L99",
+     "quote": "Sometimes it can nudge the judge, but not very often.",
+     "start": 58
+    },
+    {
+     "id": "L100"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.35",
+   "text": "The audit's job ends at the git, and at writing provenance if it needs to.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L103",
+     "quote": "The audit's job ends at the git, and at writing provenance if it needs to.",
+     "start": 5
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.36",
+   "text": "The judge judges the block against the expected output, and the judge judges it live.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L66",
+     "quote": "Then the judge judges it against the expected output, and the judge judges it live.",
+     "start": 4
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.37",
+   "text": "The judge has an expected output, or more than one if it is judging a block of more than one line.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L67"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.38",
+   "text": "The judge writes the verdict.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L68",
+     "quote": "the judge writes the verdict",
+     "start": 73
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.39",
+   "text": "The judge's verdict can be: regression, which is bad; progression, which is still not complete but better than what we have; correct; superseded, which is correct but has things added that were not scoped, so it is still wrong; or plain wrong, completely out of scope.",
+   "note": "BOT WORDS, open for the blueprint: L106 names these five words; L108 speaks of a fail, progress and a full pass; Arch's judge gives pass, progress or fail today. The prose does not say how the five map onto Arch's.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L106"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.40",
+   "text": "Where the current state and the proposed one differ, the judge decides which one wins: which is progression and which is regression.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L105"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.41",
+   "text": "The judge does not need to talk back to the audit: it takes the nudge in and does what it is supposed to do, or writes in the provenance that it was done or did not need to be done.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L101"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.42",
+   "text": "The judge's job ends at the verdict, and at provenance if it needs to.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L103",
+     "quote": "The judge's job ends at the verdict, and at provenance if it needs to.",
+     "start": 80
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.43",
+   "text": "The judge tests live in a sandbox in the build stack, so that the judge does not have to be wild on the machine; that sandbox would probably live in the web app.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L137"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.44",
+   "text": "The observer is the watcher, more like a watchdog: it watches over the entirety of the build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L110"
+    },
+    {
+     "id": "L111",
+     "quote": "It is called the observer, but it is more like a watchdog.",
+     "start": 5
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.45",
+   "text": "The observer watches the processes and says something when it sees something wrong that something else did not catch: a workaround, a skipped spec line, a passed turn that was wrong, anything that is cheated, not wired or not observed live. It tells the judge and the audit that they have a problem to check out.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L111"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.46",
+   "text": "The observer catches a judge that passed something that should not have been passed, and an audit that did not catch something, so that the git failed and it was still pushed and nobody said anything.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L112"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.47",
+   "text": "The observer observes and then takes action if something is wrong: it is not written as just an observer whose whole job is to look.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L113"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.48",
+   "text": "The observer is quick: it says it before they die.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L114"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.49",
+   "text": "The observer is the only one that stays alive for more than one turn, and the only one that sees more than one slice of the project.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L115"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.50",
+   "text": "A turn for an observer is a section or 100,000 tokens: an observer is run to about 100,000 tokens, and if a section is small and it does not burn that, it is there for the whole section.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L116"
+    },
+    {
+     "id": "L117"
+    },
+    {
+     "id": "L166"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.51",
+   "text": "Once an observer is spun up, it never dies before the builder, the audit, the orch and the judge of that turn, even when that requires it to stay alive a little longer than 100,000 tokens.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L120"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.52",
+   "text": "The observer catches it if somebody does not nudge somebody, and nudges him: it is your turn.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L72"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.53",
+   "text": "The observer is the one that normally talks to the others.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L102"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.54",
+   "text": "The observer sees a death that was not planned and notifies the orch.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L123",
+     "quote": "When something goes wrong, such as a death that was not planned, the observer sees it and notifies the orchestrator",
+     "start": 5
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.55",
+   "text": "The observer tells the orch when a worker stays alive too long, does not die after its turn or does not do what it is supposed to do, and spins out and eats tokens: that worker is off the ranch and has to be killed.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L124"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.56",
+   "text": "The observer may catch a builder going to a drive it is not supposed to go to, or trying to source data in a database.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L126"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.57",
+   "text": "The observer makes sure the workers are doing what they are supposed to be doing.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L127"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.58",
+   "text": "If all the orchs are dead, the observer keeps the build going: it spins up an orch and hydrates it enough to know what block it is on, and that orch handles the next block.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L56"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.59",
+   "text": "The pre-written observer handler is correct, because of this spec stack; if somebody changes it, that is their problem.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L128"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.60",
+   "text": "With atomic pins in the git, a build is pushed live and rolled back if it fails.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L77"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.61",
+   "text": "The atomic pin is what is used in the ExNulla site; the git of the ExNulla site is where to look to explain it.",
+   "note": "OWNER WORDS, L157: \"I want to say it is a SHA-256 pin.\" and \"We may have used it in the Thesis web or Thesis coin site too.\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L157",
+     "quote": "The atomic pin is what we use in the ExNulla site.",
+     "start": 5
+    },
+    {
+     "id": "L157",
+     "quote": "Look at the git of the ExNulla site to explain it.",
+     "start": 91
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.62",
+   "text": "Many different handlers can be built; the base handlers are the ones the owner typically uses.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L16"
+    },
+    {
+     "id": "L14",
+     "quote": "That is why I say \"etc.\" in the list of roles.",
+     "start": 135
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.63",
+   "text": "The user can adjust the process in the build stack so that it is customized to them or to that build: a 15 agent build, a 50 agent build or a 100 agent build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L15"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.64",
+   "text": "There can be a different Keel, or a different Keel setup, for a different build type, with different handlers and different workers: a website, software, tooling or a movie editor.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L32"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.65",
+   "text": "A user who is not using the Arch stack uploads their own architecture documents to an Arch reader.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L28",
+     "quote": "If you are not using the Arch stack, you upload your own architecture documents to an Arch reader.",
+     "start": 4
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.66",
+   "text": "An architect live in the build stack can work in the Arch stack as the build goes.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L97"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R4.1",
+   "text": "Keel only runs when it is started.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L45"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.2",
+   "text": "The user says go: the user pushes the button on the build stack and spins up the first orch.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L43"
+    },
+    {
+     "id": "L44",
+     "quote": "there is a button on the build stack that the user pushes to spin up the first orchestrator",
+     "start": 80
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.3",
+   "text": "The spec stack that starts the build is the live spec stack, up in its environment, not loose documents.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L42"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.4",
+   "text": "When the user starts the build, the user hands the sign-ins to the orch, and the orch puts them in its handler.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L47",
+     "quote": "When the user starts the build, the user hands the sign-ins to the orchestrator, and the orchestrator puts them in its handler.",
+     "start": 4
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.5",
+   "text": "A user could start Keel and have it wait for the Arch stack to be ratified, and then it takes off.",
+   "note": "OWNER WORDS, L46: \"That is not how I do it: I oversee my architecture by hand, because the better the architecture is, the better the build goes.\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L46",
+     "quote": "It is a fair thing to have that a user could start it and have it wait for the Arch stack to be ratified, and then it takes off.",
+     "start": 4
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.6",
+   "text": "The first thing the first orch does when a build starts is start the second orch, which hydrates on its handler and then sits idle.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L51"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.7",
+   "text": "The first orch starts the build and does its job; when it dies, the second orch is promoted, and the first thing it does is spin up another orch, which sits and waits.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L52"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.8",
+   "text": "Promoted means: an orch that sat idle, waiting for its turn, a twin of the one already doing the exact job, is promoted by that one right before it dies.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L174"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.9",
+   "text": "In a turn the orch hydrates the builder, and the builder goes off and does the builder's thing; then the orch hydrates the judge and the audit.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L59"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.10",
+   "text": "If the audit passes the commit, it is pushed to git, and the audit dies.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L63",
+     "quote": "If the audit passes it, it is pushed to git, and the audit dies.",
+     "start": 83
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.11",
+   "text": "It is pushed to git so that the judge can run it live.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L66",
+     "quote": "That is why it is pushed to git: so that the judge can run it live.",
+     "start": 88
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.12",
+   "text": "If the build does what it is supposed to do and passes the expected output, the judge writes the verdict, the Arch stack is indexed, and the build goes to the next block.",
+   "note": "BOT WORDS, open for the blueprint: the prose does not say what act on Arch \"the Arch stack is indexed\" is.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L68"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.13",
+   "text": "On a yes, the pin is pushed in the Arch and in the git, if that has not been done already, and the orch hands off to the other orch.",
+   "note": "BOT WORDS, open for the blueprint: the prose does not say what act on Arch \"the pin is pushed in the Arch\" is.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L69"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.14",
+   "text": "The loop: the live orch spins up the next builder before it dies; the new orch is then the one that spins up the judge and the audit, and the next orch, and so on.",
+   "note": "BOT WORDS, the seat's reading of L55 with L52, L59 and L167: an orch is promoted, spins up the next idle orch, spins up the audit and the judge for the block whose builder the orch before it started, and on a yes spins up the next builder and promotes the other orch before it dies.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L55"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.15",
+   "text": "A pushed build that failed live testing has its pin moved back, and the block is run again.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L107"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.16",
+   "text": "When a builder did not build the block correctly, that builder dies, and a new builder is spun up and handed the same block again, with the provenance and the verdicts, so that it knows what went wrong and what not to do.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L92"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.17",
+   "text": "Each further failure adds provenance and verdicts to help the next builder build it correctly; four or five passes are not unheard of, and the builder has to be hydrated differently or try something different.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L93"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.18",
+   "text": "If the builder does not have enough hydration to build the block, the spec is adjusted so that it does; sometimes the adjusting is just the judge's verdict saying it was built wrong and why in the provenance, or the audit's provenance saying what was done wrong and why.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L91"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.19",
+   "text": "Nothing is on timers: there can be flags and nudges, where each one nudges the next, and all of it happens as fast as LLMs go.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L71"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.20",
+   "text": "When the observer hits 100,000 tokens, it hands off to the idle orch while that orch is idle; then the observer dies, and the orch spins up a new observer and hydrates it with the handoff and the observer's handler.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L119"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.21",
+   "text": "The orch does not hydrate an observer on every turn: it hydrates an observer only when the observer handed off to it.",
+   "note": "BOT WORDS, open for the blueprint: the prose does not say who spins up the first observer of a build.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L118"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.22",
+   "text": "When a worker goes rogue, whatever is in that turn may be lost, because nothing in that turn can be trusted.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L125"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.23",
+   "text": "If the model's usage limit is hit in the middle of a turn, the build freezes; when one model is used for everything, everybody dies; Arch and git do not lose it, so the build is not lost, and it waits for the limit to come back.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L143"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.24",
+   "text": "A build can be stopped; a builder stopped in the middle of a turn leaves work that is most of the time no good: the user eats that, or waits until the builder or the judge is done.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L146"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.25",
+   "text": "The best time to stop a build is right after the orch has spun up the other orch, when nobody is alive except the two orchs and the observer and they are all idle.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L147"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.26",
+   "text": "In an emergency the build is stopped in the middle, and whatever was in the middle is lost.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L148"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R4.27",
+   "text": "The outcome of a turn is kept in git: it is committed and pushed, it sits there in git, and it is brought back from git for the judge, so that there are no stray orphan files and the build keeps its tree and its process.",
+   "note": "OWNER WORDS, L141: \"Maybe there is a better way.\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L141"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "R5.1",
+   "text": "The person acts only at the start, or when the observer or the orch goes to the person and says there is a problem: we cannot pass this segment.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L130"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.2",
+   "text": "How free a headless is to run commands is per the user.",
+   "note": "OWNER WORDS, L132: \"Mine run with dangerously bypass permissions on, or Codex YOLO, because I handle most of my governance through the stack.\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L132",
+     "quote": "How free a headless is to run commands is per the user.",
+     "start": 5
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.3",
+   "text": "The tighter a user runs the headless workers, the more the user has to be involved: the user has to have an IDE watching, to answer their questions.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L133"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.4",
+   "text": "What each role may touch on the machine, what must be kept apart and what may leave the machine are all in the Arch stack: the Arch stack governs.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L134"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.5",
+   "text": "Each role signs in to Arch: the builder, the judge, the audit and whoever else; agents that are added are signed in to Arch.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L48"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.6",
+   "text": "Passwords are normally not put in durable memory.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L47",
+     "quote": "We normally do not put passwords in durable memory.",
+     "start": 132
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.7",
+   "text": "A user sets up the creds: an SSH alias, or the APIs of GitHub and GitLab; git is on the local machine.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L136"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.8",
+   "text": "The audit, the architect and the judge can write provenance and context into the Arch stack.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L96"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.9",
+   "text": "A worker cannot build off spec, and it cannot go rogue.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L162"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.10",
+   "text": "A worker cannot do somebody else's job, and a worker cannot live forever.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L163",
+     "quote": "A worker cannot do somebody else's job. A worker cannot live forever.",
+     "start": 5
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.11",
+   "text": "In the Arch stack, prose is law, the outline is law under the prose, the blueprint is law under the outline, and the engineering spec is the builders' build sheet: it is what they build off.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L176"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.12",
+   "text": "Whether a builder commits and pushes on every block, or may only commit while somebody else pushes, is part of the Arch stack and how the spec is written.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L79"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R6.1",
+   "text": "The build stack does not really hold persistent state: the persistent state is held in the architecture documents.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L30"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.2",
+   "text": "The provenance and the persistent memory for the models are between the Arch stack and the git.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L31"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.3",
+   "text": "Provenance is history and memory: it is what is used to hydrate the LLMs, so that they know they have done this before and that what they did was wrong, or sometimes right.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L180"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.4",
+   "text": "State is where the build stands right now.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L179"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.5",
+   "text": "The outcome is the product the work is supposed to build, derived from the prose, the outline, the blueprint and the engineering spec.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L178"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.6",
+   "text": "The hydration blocks are in the spec already, in the spec stack.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L61"
+    },
+    {
+     "id": "L172"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.7",
+   "text": "Every section and every line is pinned together, so that a worker can go from one document to another without having to read all of the documents.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L177"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.8",
+   "text": "A block is whatever has to be built so that the judge has something to judge.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L81"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.9",
+   "text": "A block is normally one line, kept line by line where it can be; sometimes six or ten lines have to be built together, and sometimes a whole section.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L82"
+    },
+    {
+     "id": "L83"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.10",
+   "text": "A section is normally a full section of the spec, like S1, S2 or S3, often a component, a middleware, a front end or a piece of the back end; a section can be whatever the spec says.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L85"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.11",
+   "text": "A handoff is what one LLM hands off to another LLM.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L175"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.12",
+   "text": "What a turn leaves behind and what a finished build leaves behind are whatever the blueprint and the spec say: the names of the files, what touches what and what is wired to what.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L139"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.13",
+   "text": "Where the built code lands is named in the blueprint and the spec; in the owner's builds it lands in his git repo.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L140"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.14",
+   "text": "Keel has a git.",
+   "note": "BOT WORDS, open for the spec: the prose does not name the repo or the language of Keel's own code.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L156",
+     "quote": "Keel has a git.",
+     "start": 5
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R7.1",
+   "text": "Before the push, the audit looks for whether the commit is set up to pass the git: Prettier, lint, whatever it needs to pass the git.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L64"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.2",
+   "text": "The order of the judge and the audit may go either way, as long as the judge really judges it live; when the judge goes before the audit, the judge forgets to test it live.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L76"
+    },
+    {
+     "id": "L78"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.3",
+   "text": "Keel itself goes live with atomic pins, and it is pinned back atomically if it is bad.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L156",
+     "quote": "It goes live with atomic pins, and it is pinned back atomically if it is bad.",
+     "start": 21
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.4",
+   "text": "There is no trial stack: a build is run, and the friction is dealt with and fixed.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L154"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.5",
+   "text": "Keel is not tried with a fake headless: faking live is a workaround, and Keel is built live.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L155"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.6",
+   "text": "From the Bridge the person can see that somebody is over budget, or that something is wrong in the build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L131"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R8.1",
+   "text": "Keel is built first; then the Bridge or Pulse is built.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L151"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.2",
+   "text": "Keel is not built just to run Pulse or the Bridge.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L152"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.3",
+   "text": "The earlier line about the owner's hand-done audit handlers being done with Pulse is wrong and is not part of Keel.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L153"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.4",
+   "text": "The first version is built, and the work goes on from there.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L160"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.5",
+   "text": "Keel does not use the Nexus orch: it is complicated and would make this build a lot harder than it needs to be; it can be added later.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L158"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.6",
+   "text": "The command center, called the Bridge, is built next: it is the screen the user watches, with the token counts, what is going on in the build stack and what is going on in the Arch stack.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L23"
+    },
+    {
+     "id": "L24"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.7",
+   "text": "From the Bridge the user can click a button to go to the build stack and a button to go to the Arch stack.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L25"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.8",
+   "text": "Starting a build is part of the command center, and there can be a stop button on the Bridge; because the build stack stands alone, it has its own buttons for when it is used without the Bridge or Arch hooked up.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L44"
+    },
+    {
+     "id": "L149"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.9",
+   "text": "There is not much to look at on the build stack: the owner generally operates from the token page and the Arch page.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L26"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.10",
+   "text": "The build stack can stand alone: somebody can use it with their own architecture documents.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L27"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.11",
+   "text": "Generally the builders, the judges and everybody else go straight to the Arch stack as it sits and build off it as it is designed to be built off.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L29"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.12",
+   "text": "If Arch cannot be reached, nothing can be built in this system, unless there is a copy of the Arch stack's files and an Arch reader to load them into.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L144"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.13",
+   "text": "If the build stack and Arch are both web apps on the same server, then when Arch is down the build stack is probably down too.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L145"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.14",
+   "text": "Easy turns are fast and hard turns are slow: a big block of ten or fifteen lines built together is a lot slower than one easy line.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L86"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.15",
+   "text": "Builders normally burn the most tokens, followed closely by the judge and the observer; observers burn a lot in a 10 or 15 agent build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L122"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.16",
+   "text": "A very simple build might have only one observer; a very complicated build might have 500 observers through its course.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L121"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
   }
  ],
  "shelf": []
