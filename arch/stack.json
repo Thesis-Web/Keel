@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 55,
+ "rev": 56,
  "author": "Claude-arch",
- "action": "Spec: 0 lines written from the blueprint, 9 saved again · E1.1 to E8.1",
- "stamp": "2026-12-20 20:32:20",
+ "action": "Spec: 0 lines written from the blueprint, 3 saved again · E4.12 to E8.1",
+ "stamp": "2026-12-20 20:43:33",
  "rows": [
   {
    "id": "L1",
@@ -9768,15 +9768,15 @@
   },
   {
    "id": "E4.12",
-   "text": "The connection of the web app itself to the GitHub or the GitLab of a user is the git connection of Arch: one module, built for Arch, that Keel can carry, with a GitHub app for GitHub and a deploy key for any other git host. It is built for Arch and is not live. Until it is live on exnulla.com, write nothing for it in Keel: the link of a build to its git is the one on the machine of the user.",
-   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"I don't use gh much anymore , but the web apps should be able to be connected to a users gh and gl if possible so if that means building a gh app then now is the time I would think\" OWNER WORDS to seat one, 12-20, on the git connection of Arch: \"both should have it\". BOT WORDS: seat one built it as Arch build 31, tested and not live on 12-20 11:46. Open: what the web app of Keel does on the git of a user through this connection is not said; the prose has the workers commit and push from the machine of the user. A line that carries the module in takes a new number at the end of this section when build 31 is live.",
+   "text": "The connection of the web app itself to the GitHub or the GitLab of a user is the git connection of Arch: one module, built for Arch, that Keel can carry, with a GitHub app for GitHub and a deploy key for any other git host. It is built for Arch and is not live. Until it is live on exnulla.com, write nothing for it in Keel. The web app does nothing on the git of a build: the builders commit, push, set up and run the CI and CD, and set up the atomic pins, from the machine of the user.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"I don't use gh much anymore , but the web apps should be able to be connected to a users gh and gl if possible so if that means building a gh app then now is the time I would think\" OWNER WORDS to seat one, 12-20, on the git connection of Arch: \"both should have it\". BOT WORDS: seat one built it as Arch build 31, tested and not live on 12-20 11:46.  OWNER WORDS, typed 12-20 14:43, not yet in the prose: \"the builders commit, push, setup and run cicd, setup atomic\" BOT WORDS: A line that carries the module in takes a new number at the end of this section when build 31 is live.",
    "review": "",
    "pins": [
     {
      "id": "B2.21"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E4.11"
@@ -10474,14 +10474,14 @@
   {
    "id": "E7.12",
    "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"Stop\". A build can be stopped. A flag from user with the text stop, when you are idle, you say on to the live orch. When you are the live orch: the best time to stop is right after you have spun up the other orch; in the middle of a turn you let the builder or the judge of that turn be done first. Then you start no next builder, you tell the other orch and the observer that the build is stopped and that their turn is over, you say to the person on which block the build stands, and you die.",
-   "note": "BOT WORDS: open, carried from B6.35: L147 says nobody is alive at the best time but the two orchs and the observer, all idle; by the words of the owner on the loop (chat 12-20 02:00) a builder is alive then. L147 is his to edit.",
+   "note": "OWNER WORDS, typed 12-20 14:43, not yet in the prose: asked about L147 against his words on the loop: \"That context is about the best time to stop or pause a build\"",
    "review": "",
    "pins": [
     {
      "id": "B6.35"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E7.11"
@@ -10836,8 +10836,8 @@
   },
   {
    "id": "E8.1",
-   "text": "The gates of a block of this build, in their order. Before a commit: the builder has run `npm run gate` and it exited 0. Before a push: the audit has passed the commit as set up to pass the git, running the gate again on that commit. Then the audit ships it with deploy/ship.sh. Before a verdict: the judge has run the pushed build live. Before the next block: the build does what it is supposed to do and passes the expected output. Keel has no CI service of its own: add no workflow file and no hook that pushes, ships or judges. The gates are held by the workers.",
-   "note": "BOT WORDS: that Keel has no CI service of its own is the reading of the seat: the prose puts the checks with the audit and the judge (L63, L64) and names no service. The remote of the repo Keel will be on GitHub, made by the owner; a workflow there is his to ask for.",
+   "text": "The gates of a block of this build, in their order. Before a commit: the builder has run `npm run gate` and it exited 0. Before a push: the audit has passed the commit as set up to pass the git, running the gate again on that commit. Then the audit ships it with deploy/ship.sh. Before a verdict: the judge has run the pushed build live. Before the next block: the build does what it is supposed to do and passes the expected output. The builders set up and run the CI and CD of a build and set up its atomic pins. On this build the CI is one workflow file, .github/workflows/gate.yml, which runs `npm ci` and `npm run gate` on Node 20 on every push to main and takes effect when the remote on GitHub is made; the CD is deploy/ship.sh with its atomic pins. The gates are held by the workers: no workflow and no hook ships or judges.",
+   "note": "OWNER WORDS, typed 12-20 14:43, not yet in the prose: \"the builders commit, push, setup and run cicd, setup atomic\" BOT WORDS: the name of the workflow file is the seat's; Node 20 and the gate are as the ExNulla site has them. Who among the workers pushes and who moves the pin back stays as his words of 02:00 have it, in the line on who does what in section 1.",
    "review": "",
    "pins": [
     {
