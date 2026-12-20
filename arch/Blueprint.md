@@ -14,7 +14,7 @@ Context · BOT WORDS, the design of the seat: R3.3 names a router and an orchest
 
 B1.6 The workers are on the machine of the user and run on the models of the user: Keel is the structure and the processes, and supplies no model.  ← R3.5 R1.10
 
-B1.7 A worker reaches the web app through an API, and builds whatever it builds on the machine of the user.  ← R3.5 R3.6 (changed)
+B1.7 A worker reaches the web app through an API, and builds whatever it builds on the machine of the user.  ← R3.5 R3.6
 Context · OWNER WORDS, L39: "I think the model builds whatever it builds on the user's machine. I have never done it this way."
 
 B1.8 A part of Keel runs on the machine of the user: it reaches the web app through the API, and it starts each headless there as an instance of its own, owned by no IDE and by no other headless.  ← R3.5 R4.2 R3.8
@@ -28,7 +28,7 @@ B1.11 No worker carries the build in its context: the context of a worker can be
 
 B1.12 Keel is one of three components, with the Arch stack and the command center: Keel does its own job on its own, and so it could be a separate product.  ← R1.12 R1.11
 
-B1.13 Generally Keel connects to the Arch stack as it sits. To stand alone, an Arch reader can be part of the build: it takes the architecture documents of a user who is not using the Arch stack.  ← R8.11 R8.10 R2.19 (changed)
+B1.13 Generally Keel connects to the Arch stack as it sits. To stand alone, an Arch reader can be part of the build: it takes the architecture documents of a user who is not using the Arch stack.  ← R8.11 R8.10 R2.19
 
 B1.14 Without the Bridge, a build is started from the page of the build stack and stopped from it.  ← R8.8
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have".
@@ -186,7 +186,7 @@ B4.18 What a turn leaves behind and what a finished build leaves behind are what
 
 B4.19 The outcome of a build is derived from the prose, the outline, the blueprint and the engineering spec: nothing is built off spec.  ← R6.5 R5.9
 
-B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2 (changed)
+B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2
 
 B5.2 The page, to the user: a button that stops the build.  ← R8.8 R2.2
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have". The prose has "There can be" (L149).
@@ -449,7 +449,7 @@ Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "audit dies afte
 
 B10.6 Over every gate stands the observer, for a workaround, a skipped spec line, a passed turn that was wrong, anything that is cheated, not wired or not observed live.  ← R3.45
 
-B10.7 Keel itself goes live with atomic pins, from its own git.  ← R7.3 R6.14 (changed)
+B10.7 Keel itself goes live with atomic pins, from its own git.  ← R7.3 R6.14
 
 B10.8 There is no trial stack for Keel: a build is run, and the friction is dealt with and fixed.  ← R7.4
 
