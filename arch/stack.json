@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 57,
- "author": "Claude-arch",
- "action": "Spec: 0 lines written from the blueprint, 4 saved again · E1.9 to E8.1",
- "stamp": "2026-12-20 20:53:48",
+ "rev": 58,
+ "author": "James",
+ "action": "Added L181",
+ "stamp": "2026-12-20 22:35:15",
  "rows": [
   {
    "id": "L1",
@@ -10914,6 +10914,14 @@
     }
    ],
    "g": 8
+  },
+  {
+   "id": "L181",
+   "text": "The order of the finished turn....  a builder finishes by committing its work, An audit pushes that work after auditing it to make sure that it is setup to go into git. Basically, looks for the prettier, lint, type things, not the tests, just makes sure the commit will go in in the correct form factor, then audit finishes by making sure the judge finishes it's job, which is makes sure the git accepted the push without errors, flags or fails the ci cd reports, then the judge pushes the pin, writes his verdict and any providence, closes , then audit closes.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
   }
  ],
  "shelf": []

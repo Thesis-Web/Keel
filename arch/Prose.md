@@ -520,3 +520,5 @@ L179 L179 State is where we stand right now: not where we were five minutes ago,
 
 L180 L180 Provenance is history. It is memory. It is what we use to hydrate the LLMs, so that they know they have done this before and that what they did was wrong, or sometimes right.
 → R6.3
+
+L181 The order of the finished turn....  a builder finishes by committing its work, An audit pushes that work after auditing it to make sure that it is setup to go into git. Basically, looks for the prettier, lint, type things, not the tests, just makes sure the commit will go in in the correct form factor, then audit finishes by making sure the judge finishes it's job, which is makes sure the git accepted the push without errors, flags or fails the ci cd reports, then the judge pushes the pin, writes his verdict and any providence, closes , then audit closes.
