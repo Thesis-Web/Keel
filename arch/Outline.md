@@ -107,7 +107,7 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I don't use gh 
 → B2.21
 
 R2.19 The Arch reader, which can be part of the build so that the build stack can stand alone.  ← L28
-Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app"
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app" OWNER WORDS, chat 12-20 morning, asked which built thing it is: "i think it's 1 .. it's built and never used, I think 2 was one or the first ones. it's just something a user can use to read their stack but not edit it off line, so they can have their stack on their local machine." BOT WORDS: 1 was arch-read.mjs, the command-line reader of a stack; 2 was the reader HTML the editor exports.
 → B1.13 B2.22 B3.18 B3.19
 
 R2.20 An architect, who may be live in the build stack.  ← L97
