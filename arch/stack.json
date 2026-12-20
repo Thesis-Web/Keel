@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 22,
- "author": "Claude-arch",
- "action": "Outline mended after the audit of 12-20 01:50: 41 lines, words of the prose put back, bot readings turned into open poin",
- "stamp": "2026-12-20 07:54:03",
+ "rev": 23,
+ "author": "Claude-audit",
+ "action": "Provenance R4.14#1",
+ "stamp": "2026-12-20 07:56:57",
  "rows": [
   {
    "id": "L1",
