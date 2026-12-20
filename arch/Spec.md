@@ -69,3 +69,43 @@ Context · BOT WORDS: the name of the script is the seat's.
 E1.9 On this build the base process holds. The builder commits each block to main and does not push. The audit pushes the commit after it passes it, and runs deploy/ship.sh on it. The judge moves the pin back with deploy/pin-back.sh when the pushed build fails live testing; the orch can too.  ← B8.11 B5.15 B5.16 B5.17
 Hydration · E1.6 E1.8
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git.." The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back. OWNER WORDS, L79: "On my builds it is commit and push on every block."
+
+E2.1 Lay the repo Keel out in seven folders at its top, and put the code of Keel nowhere else: app/, the web app with its page; local/, the part of Keel on the machine of the user; mcp/, the MCP adapter; handlers/, the base handlers; arch-reader/, the copy of the arch-reader app; deploy/, what puts Keel on the droplet; log/, the logs of this build. The lines of this section name the files of each. Keep dist/ and node_modules/ out of the git.  ← B3.18 B3.15
+Hydration · E1.1 E1.4
+Context · BOT WORDS: the names of the folders and of every file in this section are the seat's. OWNER WORDS, 12-20 about 10:55, asked who names the folders and files of the repo Keel: he chose "Architect names", each name his to change before he ratifies.
+
+E2.2 app/server.ts holds the start of the web app and nothing else: it listens, serves the page, and hands every path under /keel/api/ to app/api.ts.  ← B2.1
+Hydration · E1.5 E2.1
+
+E2.3 Make app/api.ts. It holds the API the workers reach: every route under /keel/api/, and nothing that is not a route. Move the version route into it.  ← B2.1 B5.4
+Hydration · E1.5 E2.1
+
+E2.4 Make app/router.ts. It holds the router and the array: the runtime code that carries a flag or a nudge from one worker to another. It imports nothing from app/api.ts or app/server.ts. For now it holds one comment line that says what it holds.  ← B2.1 B5.7 B1.5
+Hydration · E2.1 E0.4
+Context · BOT WORDS: the router as code in the web app is the design of the seat, carried from B1.5 and B5.7. OWNER WORDS, L37: "some runtime code, an array, some HTML"; that the array is the router's is the reading of the seat.
+
+E2.5 Make app/page/index.html, the page of the build stack, and move the page into it: one HTML file, with its styles and its script inside it. app/server.ts serves it at /keel/.  ← B2.2
+Hydration · E1.5 E2.1
+Context · BOT WORDS: one file for the page is the choice of the seat, after the page of Arch, which is one HTML file.
+
+E2.6 Make local/main.ts. It holds the start of the part of Keel on the machine of the user, which reaches the web app through the API. For now it holds one comment line that says what it holds.  ← B1.8 B2.4
+Hydration · E2.1
+Context · BOT WORDS: the part of Keel on the machine of the user is the design of the seat, carried from B1.8: a page on a server cannot start a thing on the machine of the user unless something on that machine is there to start it.
+
+E2.7 Make local/headless.ts. It holds the starting of a headless as an instance of its own, and the killing of one. For now it holds one comment line that says what it holds.  ← B2.4 B5.5
+Hydration · E2.1 E2.6
+Context · BOT WORDS: the design of the seat, carried from B2.4. OWNER WORDS, 12-20 about 10:55, asked what runs this part and on which systems: he chose "Both": systemd where the machine has it, a detached process where it does not.
+
+E2.8 Make mcp/adapter.ts. It holds the MCP adapter: a thin layer over the API that gives a headless the calls of the API as tools. For now it holds one comment line that says what it holds.  ← B5.6
+Hydration · E2.1
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "mcp adapter if needed, and api can't do it or mcp is better?" BOT WORDS: the answer of the seat, carried from B5.6: the API stays the one door; the adapter is for a headless that is not free to run commands, and the seat puts it in the first version.
+
+E2.9 Make the base handlers in handlers/, one document for each role: orch.md, builder.md, audit.md, judge.md and observer.md. The two orchs run on the one orch.md. For now each document holds one heading, the name of its role.  ← B2.5 B2.6 B3.18 B3.3
+Hydration · E2.1 E0.14
+
+E2.10 Put a copy of the arch-reader app in arch-reader/: the file arch-read.mjs as it stands at the head of the repo arch-reader-app, unchanged. Leave the folder out of ESLint and Prettier, so that the copy stays as it is.  ← B2.22 B3.18 B3.19
+Hydration · E2.1 E1.4
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader is build ... so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app" BOT WORDS: the repo arch-reader-app was made on the machine of the owner on 12-20, at ~/repos/arch-reader-app, with no remote.
+
+E2.11 Make log/gap-and-contra-diff.md, the gap and contra-diff log of this build. A builder can normally write in it: a gap it met, or a place where what it built differs from its line. It is committed to git with the block. A build log is fine too: when one is kept, it is log/build.md.  ← B2.18 B4.14 B8.13
+Hydration · E2.1

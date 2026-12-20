@@ -14,7 +14,7 @@ B1.4 The code of Keel is small: some runtime code, an array and some HTML. The m
 
 B1.5 The router is runtime code. The orchestrator is the orch, an LLM under its handler: no code in Keel orchestrates a build.  ← R3.3 R1.14 R2.14
 Context · BOT WORDS, the design of the seat: R3.3 names a router and an orchestrator and the prose does not say which is code. R1.14 has the LLMs be the orchestrator. Asked on 12-20 at 02:13, the owner did not choose between them: "I like correct the most correct way".
-→ E0.4
+→ E0.4 E2.4
 
 B1.6 The workers are on the machine of the user and run on the models of the user: Keel is the structure and the processes, and supplies no model.  ← R3.5 R1.10
 → E0.9
@@ -24,6 +24,7 @@ Context · OWNER WORDS, L39: "I think the model builds whatever it builds on the
 
 B1.8 A part of Keel runs on the machine of the user: it reaches the web app through the API, and it starts each headless there as an instance of its own, owned by no IDE and by no other headless.  ← R3.5 R4.2 R3.8
 Context · BOT WORDS, the design of the seat, not in the prose: a page on a server cannot start a thing on the machine of the user unless something on that machine is there to start it. OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know"
+→ E2.6
 
 B1.9 Outside itself Keel connects to the Arch stack and to the GitHub, git or GitLab of the user.  ← R2.4 R2.3
 
@@ -56,20 +57,23 @@ B1.19 Keel is built for the agentic workers, to work together on the project, an
 
 B2.1 The web app: the page, the API the workers reach, and the router.  ← R2.1 R3.5 R3.3
 Context · BOT WORDS: the router as code in the web app is the design of the seat; see the note on the router line in section 1.
-→ E1.5
+→ E1.5 E2.2 E2.3 E2.4
 
 B2.2 The page of the build stack: in the ExNulla environment, with the same feel as ExNulla and as Arch, with the shortcuts visible. It holds the button to start a build and a button to stop one.  ← R2.2 R3.2
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have". The prose has "There can be" (L149).
+→ E2.5
 
 B2.3 There is not much to look at on the page of the build stack.  ← R8.9
 
 B2.4 The part of Keel on the machine of the user: it starts each headless there, and kills one when it is told to.  ← R3.5 R4.2 R3.55
 Context · BOT WORDS, the design of the seat, not in the prose: a page on a server cannot start a thing on the machine of the user unless something on that machine is there to start it. OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know"
+→ E2.6 E2.7
 
 B2.5 The handler: a document that runs the LLM and handles it. The build stack is where all the handlers are.  ← R2.6 R3.7 R3.4
+→ E2.9
 
 B2.6 The base handlers that come with Keel: a builder, an audit, a judge, an observer and the orchs. They are the ones the owner typically uses; many different handlers can be built.  ← R2.8 R3.62
-→ E0.11
+→ E0.11 E2.9
 
 B2.7 The worker, which is the same thing as a headless: an LLM that is there to be controlled by a handler.  ← R2.7
 
@@ -98,6 +102,7 @@ B2.16 The connection to the Arch stack: the sign-in of each role.  ← R2.4 R5.5
 B2.17 The sign-ins: handed to the first orch by the user at the start of a build.  ← R2.5
 
 B2.18 The gap and contra-diff log, which the builders can normally write; a build log is fine too.  ← R2.16 R3.28
+→ E2.11
 
 B2.19 The agents a user adds: custom agents, each with its own role and its own handler, beside the base handlers.  ← R2.17
 
@@ -108,6 +113,7 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I don't use gh 
 
 B2.22 The Arch reader: something a user can use to read their stack, but not edit it, off line, with the stack on their local machine. A user who is not using the Arch stack uploads their own architecture documents to it. It is built already, and a copy of it is part of Keel.  ← R2.19 R3.65
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app" OWNER WORDS, chat 12-20 morning, asked which built thing it is: "i think it's 1 .. it's built and never used, I think 2 was one or the first ones. it's just something a user can use to read their stack but not edit it off line, so they can have their stack on their local machine." BOT WORDS: 1 was arch-read.mjs, the command-line reader of a stack; 2 was the reader HTML the editor exports.
+→ E2.10
 
 B2.23 An architect, who may be live in the build stack and can work in the Arch stack as the build goes. The Arch handler can be put in the build stack with the other handlers.  ← R2.20 R3.66 R3.4
 Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: "the system is customizeable. I see though that we can put the arch handler in the builder stack also.. this way someone that wants to run full agentic through the build stack can start their arch from the bridge or command system (similar to a dash board...) <-- another build not this one." BOT WORDS: starting the architect from the Bridge belongs to the build of the Bridge, not to this one.
@@ -123,7 +129,7 @@ B3.2 The description, word for word: the build stack that steadies the ship for 
 → E0.14
 
 B3.3 The roles are named orch, builder, audit, judge and observer. Orch means orchestrator.  ← R2.14 R2.8
-→ E0.14
+→ E0.14 E2.9
 
 B3.4 Worker and headless are two names for the same thing. Handler and agentic handler are two names for the same thing; some people call it a wrapper.  ← R2.7 R3.7
 → E0.15
@@ -160,7 +166,7 @@ B3.14 The files of the Arch stack are named prose, outline, blueprint and engine
 
 B3.15 Keel has a git: the repo is named Keel, and the files of Keel are kept in it.  ← R6.14
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "repo Keel in git".
-→ E1.1
+→ E1.1 E2.1
 
 B3.16 Where the built code of a build lands, and the names of its files, are named in the blueprint and the spec the build is built off.  ← R6.12 R6.13
 Context · BOT WORDS, the reading of the seat: "the blueprint and the spec" of L139 and L140 are read as those of the stack a build is built off. OWNER WORDS, L140: "In my builds it lands in my git repo."
@@ -171,9 +177,11 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "ts strict or ru
 
 B3.18 The repo Keel holds: the web app with its page, the part of Keel on the machine of the user, the base handlers, one document for each role, and a copy of the arch-reader app.  ← R6.14 R2.1 R2.8 R2.19
 Context · BOT WORDS: this is the file tree by its parts. No folder name or file name is given, so none is written here; the spec names them.
+→ E2.1 E2.9 E2.10
 
 B3.19 The Arch reader is called the arch-reader app, and it has a git repo of its own.  ← R2.19
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "also it should have a git repo so it doesn't get lost... just call it arch-reader app" BOT WORDS: the repo was made on the hub on 12-20, ~/repos/arch-reader-app, holding arch-read.mjs with its five versions as commits; it has no remote.
+→ E2.10
 
 B4.1 Every record a build needs to go on is in the Arch stack or in the git: the build stack does not really hold persistent state.  ← R6.1 R6.2
 → E0.7
@@ -208,6 +216,7 @@ Context · OWNER WORDS, L141: "I would keep the outcome of a turn in git." and "
 B4.13 In the git: the pin of the build, an atomic pin where atomic pins are used, as they generally are.  ← R2.13 R4.13
 
 B4.14 In the build stack, and committed to git: the gap and contra-diff log, and a build log when there is one.  ← R3.28 R3.29
+→ E2.11
 
 B4.15 The sign-ins: held in the handler of the orch, and not put in durable memory.  ← R4.4 R5.6
 Context · BOT WORDS, the reading of the seat: "durable memory" is read as the Arch stack, the git and the logs; the sign-ins are written in none of them.
@@ -230,15 +239,19 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is 
 B5.3 The user, to the first orch: the sign-ins, when the user starts the build.  ← R4.4
 
 B5.4 The worker, to the web app: the API.  ← R3.5
+→ E2.3
 
 B5.5 The web app, to the machine of the user: when an orch asks through the API, the part of Keel on that machine starts a headless with the handler and the hydration the orch names.  ← R3.5 R3.15
 Context · BOT WORDS, the design of the seat, not in the prose: a page on a server cannot start a thing on the machine of the user unless something on that machine is there to start it. OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know"
+→ E2.7
 
 B5.6 An MCP adapter over the API: it gives a headless the calls of the API as tools, so that a headless that is not free to run commands can still reach the web app.  ← R3.6 R3.5 R5.2
 Context · OWNER WORDS, L39: "We might need an MCP adapter, or something like it, to let it link to a browser." OWNER WORDS, chat 12-20 02:30, not yet in the prose: "mcp adapter if needed, and api can't do it or mcp is better?" BOT WORDS, the answer of the seat: the API can do all of it and stays the one door. But a headless reaches an API only by running a command, and a headless that is run tight may not (R5.2, R5.3). An MCP adapter is a thin layer over the same API that hands the headless a fixed set of tools and nothing else. So it is needed for the tight case, and the seat puts it in the first version.
+→ E2.8
 
 B5.7 Worker to worker: a flag or a nudge, carried by the router. A worker can talk out; the workers generally do not talk back and forth with each other directly.  ← R4.19 R3.13 R3.3
 Context · BOT WORDS, the design of the seat: the prose does not say how a worker talks out or how a nudge is carried. OWNER WORDS, the recording of 12-20, not in the prose: "They can talk out right ... well I don't know how that works that that'll be on y'all".
+→ E2.4
 
 B5.8 Each role, to the Arch stack: its own sign-in. The builder, the judge, the audit and whoever else sign in to Arch, and agents that are added are signed in to Arch.  ← R5.5
 
@@ -437,6 +450,7 @@ Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit p
 B8.12 The verdict is written by the judge. The job of the audit ends at the git, and at writing provenance if it needs to; the job of the judge ends at the verdict, and at provenance if it needs to.  ← R3.38 R3.35 R3.42
 
 B8.13 Provenance and context in the Arch stack are written by the audit, the architect and the judge. The builders write in the gap and contra-diff log.  ← R5.8 R3.28
+→ E2.11
 
 B8.14 A worker gets one turn: as soon as it is done, it dies; while it is alive it can be idle, but it can never take another hydration. A worker cannot live forever.  ← R3.8 R5.10
 

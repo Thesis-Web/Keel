@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 49,
+ "rev": 50,
  "author": "Claude-arch",
- "action": "Spec: 9 lines written from the blueprint, 0 saved again · E1.1 to E1.9",
- "stamp": "2026-12-20 16:49:56",
+ "action": "Spec: 11 lines written from the blueprint, 1 saved again · E0.2 to E2.11",
+ "stamp": "2026-12-20 16:51:15",
  "rows": [
   {
    "id": "L1",
@@ -8904,6 +8904,267 @@
     }
    ],
    "g": 1
+  },
+  {
+   "id": "E2.1",
+   "text": "Lay the repo Keel out in seven folders at its top, and put the code of Keel nowhere else: app/, the web app with its page; local/, the part of Keel on the machine of the user; mcp/, the MCP adapter; handlers/, the base handlers; arch-reader/, the copy of the arch-reader app; deploy/, what puts Keel on the droplet; log/, the logs of this build. The lines of this section name the files of each. Keep dist/ and node_modules/ out of the git.",
+   "note": "BOT WORDS: the names of the folders and of every file in this section are the seat's. OWNER WORDS, 12-20 about 10:55, asked who names the folders and files of the repo Keel: he chose \"Architect names\", each name his to change before he ratifies.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B3.18"
+    },
+    {
+     "id": "B3.15"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E1.1"
+    },
+    {
+     "id": "E1.4"
+    }
+   ],
+   "g": 2
+  },
+  {
+   "id": "E2.2",
+   "text": "app/server.ts holds the start of the web app and nothing else: it listens, serves the page, and hands every path under /keel/api/ to app/api.ts.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.1"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E1.5"
+    },
+    {
+     "id": "E2.1"
+    }
+   ],
+   "g": 2
+  },
+  {
+   "id": "E2.3",
+   "text": "Make app/api.ts. It holds the API the workers reach: every route under /keel/api/, and nothing that is not a route. Move the version route into it.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.1"
+    },
+    {
+     "id": "B5.4"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E1.5"
+    },
+    {
+     "id": "E2.1"
+    }
+   ],
+   "g": 2
+  },
+  {
+   "id": "E2.4",
+   "text": "Make app/router.ts. It holds the router and the array: the runtime code that carries a flag or a nudge from one worker to another. It imports nothing from app/api.ts or app/server.ts. For now it holds one comment line that says what it holds.",
+   "note": "BOT WORDS: the router as code in the web app is the design of the seat, carried from B1.5 and B5.7. OWNER WORDS, L37: \"some runtime code, an array, some HTML\"; that the array is the router's is the reading of the seat.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.1"
+    },
+    {
+     "id": "B5.7"
+    },
+    {
+     "id": "B1.5"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.1"
+    },
+    {
+     "id": "E0.4"
+    }
+   ],
+   "g": 2
+  },
+  {
+   "id": "E2.5",
+   "text": "Make app/page/index.html, the page of the build stack, and move the page into it: one HTML file, with its styles and its script inside it. app/server.ts serves it at /keel/.",
+   "note": "BOT WORDS: one file for the page is the choice of the seat, after the page of Arch, which is one HTML file.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.2"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E1.5"
+    },
+    {
+     "id": "E2.1"
+    }
+   ],
+   "g": 2
+  },
+  {
+   "id": "E2.6",
+   "text": "Make local/main.ts. It holds the start of the part of Keel on the machine of the user, which reaches the web app through the API. For now it holds one comment line that says what it holds.",
+   "note": "BOT WORDS: the part of Keel on the machine of the user is the design of the seat, carried from B1.8: a page on a server cannot start a thing on the machine of the user unless something on that machine is there to start it.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B1.8"
+    },
+    {
+     "id": "B2.4"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.1"
+    }
+   ],
+   "g": 2
+  },
+  {
+   "id": "E2.7",
+   "text": "Make local/headless.ts. It holds the starting of a headless as an instance of its own, and the killing of one. For now it holds one comment line that says what it holds.",
+   "note": "BOT WORDS: the design of the seat, carried from B2.4. OWNER WORDS, 12-20 about 10:55, asked what runs this part and on which systems: he chose \"Both\": systemd where the machine has it, a detached process where it does not.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.4"
+    },
+    {
+     "id": "B5.5"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.1"
+    },
+    {
+     "id": "E2.6"
+    }
+   ],
+   "g": 2
+  },
+  {
+   "id": "E2.8",
+   "text": "Make mcp/adapter.ts. It holds the MCP adapter: a thin layer over the API that gives a headless the calls of the API as tools. For now it holds one comment line that says what it holds.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"mcp adapter if needed, and api can't do it or mcp is better?\" BOT WORDS: the answer of the seat, carried from B5.6: the API stays the one door; the adapter is for a headless that is not free to run commands, and the seat puts it in the first version.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B5.6"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.1"
+    }
+   ],
+   "g": 2
+  },
+  {
+   "id": "E2.9",
+   "text": "Make the base handlers in handlers/, one document for each role: orch.md, builder.md, audit.md, judge.md and observer.md. The two orchs run on the one orch.md. For now each document holds one heading, the name of its role.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.5"
+    },
+    {
+     "id": "B2.6"
+    },
+    {
+     "id": "B3.18"
+    },
+    {
+     "id": "B3.3"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.1"
+    },
+    {
+     "id": "E0.14"
+    }
+   ],
+   "g": 2
+  },
+  {
+   "id": "E2.10",
+   "text": "Put a copy of the arch-reader app in arch-reader/: the file arch-read.mjs as it stands at the head of the repo arch-reader-app, unchanged. Leave the folder out of ESLint and Prettier, so that the copy stays as it is.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"the arch reader is build ... so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app\" BOT WORDS: the repo arch-reader-app was made on the machine of the owner on 12-20, at ~/repos/arch-reader-app, with no remote.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.22"
+    },
+    {
+     "id": "B3.18"
+    },
+    {
+     "id": "B3.19"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.1"
+    },
+    {
+     "id": "E1.4"
+    }
+   ],
+   "g": 2
+  },
+  {
+   "id": "E2.11",
+   "text": "Make log/gap-and-contra-diff.md, the gap and contra-diff log of this build. A builder can normally write in it: a gap it met, or a place where what it built differs from its line. It is committed to git with the block. A build log is fine too: when one is kept, it is log/build.md.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "B2.18"
+    },
+    {
+     "id": "B4.14"
+    },
+    {
+     "id": "B8.13"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "hyd": [
+    {
+     "id": "E2.1"
+    }
+   ],
+   "g": 2
   }
  ],
  "shelf": []
