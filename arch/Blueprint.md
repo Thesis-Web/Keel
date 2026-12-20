@@ -92,8 +92,8 @@ B2.20 A Keel setup: the handlers and the workers of one build type. There can be
 B2.21 The connection of the web app to the GitHub or the GitLab of a user: a GitHub app for GitHub, and for GitLab what GitLab gives for the same.  ← R2.18 R3.4 R2.3
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I don't use gh much anymore , but the web apps should be able to be connected to a users gh and gl if possible so if that means building a gh app then now is the time I would think" BOT WORDS, the answer of the seat: yes, a GitHub app is how a web app on a server is given the repos of a user on GitHub; GitLab has no such app and gives an OAuth application or an access token; both are to be checked against their docs at the spec. Open: the prose has the workers commit and push from the machine of the user (R5.7); what the web app itself does on the git through this connection is not said.
 
-B2.22 The Arch reader: a user who is not using the Arch stack uploads their own architecture documents to it. It is built already, and a copy of it is part of Keel.  ← R2.19 (changed) R3.65
-Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app" BOT WORDS, open: the seat found more than one built thing this could be and has asked him which.
+B2.22 The Arch reader: something a user can use to read their stack, but not edit it, off line, with the stack on their local machine. A user who is not using the Arch stack uploads their own architecture documents to it. It is built already, and a copy of it is part of Keel.  ← R2.19 R3.65
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app" OWNER WORDS, chat 12-20 morning, asked which built thing it is: "i think it's 1 .. it's built and never used, I think 2 was one or the first ones. it's just something a user can use to read their stack but not edit it off line, so they can have their stack on their local machine." BOT WORDS: 1 was arch-read.mjs, the command-line reader of a stack; 2 was the reader HTML the editor exports.
 
 B2.23 An architect, who may be live in the build stack and can work in the Arch stack as the build goes.  ← R2.20 R3.66
 
@@ -140,8 +140,8 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "ts strict or ru
 B3.18 The repo Keel holds: the web app with its page, the part of Keel on the machine of the user, the base handlers, one document for each role, and a copy of the arch-reader app.  ← R6.14 R2.1 R2.8 R2.19 (changed)
 Context · BOT WORDS: this is the file tree by its parts. No folder name or file name is given, so none is written here; the spec names them.
 
-B3.19 The Arch reader is called the arch-reader app, and it has a git repo of its own.  ← R2.19 (changed)
-Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "also it should have a git repo so it doesn't get lost... just call it arch-reader app"
+B3.19 The Arch reader is called the arch-reader app, and it has a git repo of its own.  ← R2.19
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "also it should have a git repo so it doesn't get lost... just call it arch-reader app" BOT WORDS: the repo was made on the hub on 12-20, ~/repos/arch-reader-app, holding arch-read.mjs with its five versions as commits; it has no remote.
 
 B4.1 Every record a build needs to go on is in the Arch stack or in the git: the build stack does not really hold persistent state.  ← R6.1 R6.2
 
