@@ -1,627 +1,11 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 13,
+ "rev": 14,
  "author": "James",
- "action": "Unloaded Keel-Outline.md",
- "stamp": "2026-12-20 07:24:46",
- "rows": [
-  {
-   "id": "L74",
-   "text": "# L1 Keel",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L1, but L1 was already taken, so this line is L74.",
-   "src": "Keel-Prose.md · 1",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 1,
-    "before": "",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L75",
-   "text": "## L2 What Keel is",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L2, but L2 was already taken, so this line is L75.",
-   "src": "Keel-Prose.md · 3",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 3,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L76",
-   "text": "L3 Keel is a build stack, and it could be a separate product.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L3, but L3 was already taken, so this line is L76.",
-   "src": "Keel-Prose.md · 5",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 5,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L77",
-   "text": "L4 Keel has the handlers, the two orchs and the observer.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L4, but L4 was already taken, so this line is L77.",
-   "src": "Keel-Prose.md · 7",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 7,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L78",
-   "text": "L5 The handlers are for the audit, the judge, the builder and the rest, for Arch.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L5, but L5 was already taken, so this line is L78.",
-   "src": "Keel-Prose.md · 9",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 9,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L79",
-   "text": "L6 When my hand-done audit handlers are done with Pulse, we can send the first build out.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L6, but L6 was already taken, so this line is L79.",
-   "src": "Keel-Prose.md · 11",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 11,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L80",
-   "text": "L7 Keel is basically hydration and blink, just all LLM handlers.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L7, but L7 was already taken, so this line is L80.",
-   "src": "Keel-Prose.md · 13",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 13,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L81",
-   "text": "L8 Arch handles state and provenance for the build. The LLMs just do the cognition.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L8, but L8 was already taken, so this line is L81.",
-   "src": "Keel-Prose.md · 15",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 15,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L82",
-   "text": "## L9 The workers",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L9, but L9 was already taken, so this line is L82.",
-   "src": "Keel-Prose.md · 17",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 17,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L83",
-   "text": "L10 Each claude -p is its own instance, not tied to an IDE.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L10, but L10 was already taken, so this line is L83.",
-   "src": "Keel-Prose.md · 19",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 19,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L84",
-   "text": "L11 Basically we are spinning off workers. What we want is one-turn workers: a worker ends, and it does not accumulate tokens as a group, as an IDE worker does.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L11, but L11 was already taken, so this line is L84.",
-   "src": "Keel-Prose.md · 21",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 21,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L85",
-   "text": "L12 Maybe claude -p is the wrong tool. We used sys to do it before, or maybe daemons. If I remember correctly, we had to use daemons to get the workers to be able to use tooling to build with but still be headless.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L12, but L12 was already taken, so this line is L85.",
-   "src": "Keel-Prose.md · 23",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 23,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L86",
-   "text": "L13 The workers will not be doing a full blink.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L13, but L13 was already taken, so this line is L86.",
-   "src": "Keel-Prose.md · 25",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 25,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L87",
-   "text": "## L14 The two orchs",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L14, but L14 was already taken, so this line is L87.",
-   "src": "Keel-Prose.md · 27",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 27,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L88",
-   "text": "L15 There are always two claude -p alive inside the build stack.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L15, but L15 was already taken, so this line is L88.",
-   "src": "Keel-Prose.md · 29",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 29,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L89",
-   "text": "L16 The orch is the handler that spins up the correct headless judge, builder, audit and the rest.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L16, but L16 was already taken, so this line is L89.",
-   "src": "Keel-Prose.md · 31",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 31,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L90",
-   "text": "L17 Why two: one is doing its job, and the other is hydrated, waiting a turn for its turn to do the same thing.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L17, but L17 was already taken, so this line is L90.",
-   "src": "Keel-Prose.md · 33",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 33,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L91",
-   "text": "L18 The orch's job is spinning up a headless, handing it its handler, and pointing it to its hydration block for the stack.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L18, but L18 was already taken, so this line is L91.",
-   "src": "Keel-Prose.md · 35",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 35,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L92",
-   "text": "L19 The next orch spins up the next orch first. Then it spins up the next builder and hands him the next block, then spins up the next judge, the audit, and so on.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L19, but L19 was already taken, so this line is L92.",
-   "src": "Keel-Prose.md · 37",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 37,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L93",
-   "text": "L20 The promoted orch starts the next turn based on the outcome of the last.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L20, but L20 was already taken, so this line is L93.",
-   "src": "Keel-Prose.md · 39",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 39,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L94",
-   "text": "## L21 The turn",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L21, but L21 was already taken, so this line is L94.",
-   "src": "Keel-Prose.md · 41",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 41,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L95",
-   "text": "L22 The builder builds and commits to git.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L22, but L22 was already taken, so this line is L95.",
-   "src": "Keel-Prose.md · 43",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 43,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L96",
-   "text": "L23 The audit audits before the push, just to make sure it will pass the git.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L23, but L23 was already taken, so this line is L96.",
-   "src": "Keel-Prose.md · 45",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 45,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L97",
-   "text": "L24 The judge judges after the push, live: does it do its expected output, is it wired and working live?",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L24, but L24 was already taken, so this line is L97.",
-   "src": "Keel-Prose.md · 47",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 47,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L98",
-   "text": "L25 If yes: push the pin in the Arch and hand off to the other orch, write its verdict and provenance if any, and die.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L25, but L25 was already taken, so this line is L98.",
-   "src": "Keel-Prose.md · 49",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 49,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L99",
-   "text": "L26 My builds use atomic pins, so a pushed build that fails live testing can just move the pin back and run the block again.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L26, but L26 was already taken, so this line is L99.",
-   "src": "Keel-Prose.md · 51",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 51,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L100",
-   "text": "L27 At the end of a turn the live orch dies and the other is promoted, a new orch spins up and hydrates, and everyone else dies.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L27, but L27 was already taken, so this line is L100.",
-   "src": "Keel-Prose.md · 53",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 53,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L101",
-   "text": "## L28 The observer",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L28, but L28 was already taken, so this line is L101.",
-   "src": "Keel-Prose.md · 55",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 55,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L102",
-   "text": "L29 It is called the observer, but it is more like a watchdog.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L29, but L29 was already taken, so this line is L102.",
-   "src": "Keel-Prose.md · 57",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 57,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L103",
-   "text": "L30 It watches the processes and says something when it sees something wrong that something didn't catch: a workaround, a passed turn that was wrong, anything that is cheated, not wired, or not observed live.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L30, but L30 was already taken, so this line is L103.",
-   "src": "Keel-Prose.md · 59",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 59,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L104",
-   "text": "L31 It tells the judge and the audit that they have a problem here, it thinks. Then they check it out.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L31, but L31 was already taken, so this line is L104.",
-   "src": "Keel-Prose.md · 61",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 61,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L105",
-   "text": "L32 The only thing that has a weird schedule is the observer: it watches for a full section or 100k tokens.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L32, but L32 was already taken, so this line is L105.",
-   "src": "Keel-Prose.md · 63",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 63,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L106",
-   "text": "L33 The observer only dies while both orchs are alive. It hands off to the idle orch, who spins up another observer as soon as the other dies and hands the handoff back.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L33, but L33 was already taken, so this line is L106.",
-   "src": "Keel-Prose.md · 65",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 65,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L107",
-   "text": "## L34 The user's git",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L34, but L34 was already taken, so this line is L107.",
-   "src": "Keel-Prose.md · 67",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 67,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L108",
-   "text": "L35 Keel has a direct link to git: not my GitHub, but the user's GitHub, git or GitLab.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L35, but L35 was already taken, so this line is L108.",
-   "src": "Keel-Prose.md · 69",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 69,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L109",
-   "text": "L36 A user can set up their creds so that the builders can get there to commit, push, roll back files and so on.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L36, but L36 was already taken, so this line is L109.",
-   "src": "Keel-Prose.md · 71",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 71,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L110",
-   "text": "## L37 More handlers",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L37, but L37 was already taken, so this line is L110.",
-   "src": "Keel-Prose.md · 73",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 73,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L111",
-   "text": "L38 Keel has the ability to build more handlers for larger agentic processes, and a user can add agentic handlers they want to have.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L38, but L38 was already taken, so this line is L111.",
-   "src": "Keel-Prose.md · 75",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 75,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L112",
-   "text": "L39 The builder does not just build agents on a whim. If a user wants his builder to build an agentic worker, he can use his worker to build it, or he can make an Arch stack to build the agentic worker.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L39, but L39 was already taken, so this line is L112.",
-   "src": "Keel-Prose.md · 77",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 77,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L113",
-   "text": "## L40 What exists today",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L40, but L40 was already taken, so this line is L113.",
-   "src": "Keel-Prose.md · 79",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 79,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  },
-  {
-   "id": "L114",
-   "text": "L41 The Nexus has an orch too, and it is the one part that just never worked that great. You will fight with that more than the whole rest of the build.",
-   "pins": [],
-   "review": "Load warning: the file numbered this line L41, but L41 was already taken, so this line is L114.",
-   "src": "Keel-Prose.md · 81",
-   "note": "",
-   "file": {
-    "name": "Keel-Prose.md",
-    "line": 81,
-    "before": "\n",
-    "end": "\n",
-    "explicit": false
-   }
-  }
- ],
+ "action": "Unloaded Keel-Prose.md",
+ "stamp": "2026-12-20 07:24:50",
+ "rows": [],
  "shelf": [
   {
    "key": "f:KEEL-PROSE-2026-12-19.md",
@@ -5748,6 +5132,628 @@
       "before": "",
       "end": "\n",
       "explicit": true
+     }
+    }
+   ]
+  },
+  {
+   "key": "f:Keel-Prose.md",
+   "name": "Keel-Prose.md",
+   "k": "L",
+   "rows": [
+    {
+     "id": "L74",
+     "text": "# L1 Keel",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L1, but L1 was already taken, so this line is L74.",
+     "src": "Keel-Prose.md · 1",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 1,
+      "before": "",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L75",
+     "text": "## L2 What Keel is",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L2, but L2 was already taken, so this line is L75.",
+     "src": "Keel-Prose.md · 3",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 3,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L76",
+     "text": "L3 Keel is a build stack, and it could be a separate product.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L3, but L3 was already taken, so this line is L76.",
+     "src": "Keel-Prose.md · 5",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 5,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L77",
+     "text": "L4 Keel has the handlers, the two orchs and the observer.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L4, but L4 was already taken, so this line is L77.",
+     "src": "Keel-Prose.md · 7",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 7,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L78",
+     "text": "L5 The handlers are for the audit, the judge, the builder and the rest, for Arch.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L5, but L5 was already taken, so this line is L78.",
+     "src": "Keel-Prose.md · 9",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 9,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L79",
+     "text": "L6 When my hand-done audit handlers are done with Pulse, we can send the first build out.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L6, but L6 was already taken, so this line is L79.",
+     "src": "Keel-Prose.md · 11",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 11,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L80",
+     "text": "L7 Keel is basically hydration and blink, just all LLM handlers.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L7, but L7 was already taken, so this line is L80.",
+     "src": "Keel-Prose.md · 13",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 13,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L81",
+     "text": "L8 Arch handles state and provenance for the build. The LLMs just do the cognition.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L8, but L8 was already taken, so this line is L81.",
+     "src": "Keel-Prose.md · 15",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 15,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L82",
+     "text": "## L9 The workers",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L9, but L9 was already taken, so this line is L82.",
+     "src": "Keel-Prose.md · 17",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 17,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L83",
+     "text": "L10 Each claude -p is its own instance, not tied to an IDE.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L10, but L10 was already taken, so this line is L83.",
+     "src": "Keel-Prose.md · 19",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 19,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L84",
+     "text": "L11 Basically we are spinning off workers. What we want is one-turn workers: a worker ends, and it does not accumulate tokens as a group, as an IDE worker does.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L11, but L11 was already taken, so this line is L84.",
+     "src": "Keel-Prose.md · 21",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 21,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L85",
+     "text": "L12 Maybe claude -p is the wrong tool. We used sys to do it before, or maybe daemons. If I remember correctly, we had to use daemons to get the workers to be able to use tooling to build with but still be headless.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L12, but L12 was already taken, so this line is L85.",
+     "src": "Keel-Prose.md · 23",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 23,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L86",
+     "text": "L13 The workers will not be doing a full blink.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L13, but L13 was already taken, so this line is L86.",
+     "src": "Keel-Prose.md · 25",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 25,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L87",
+     "text": "## L14 The two orchs",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L14, but L14 was already taken, so this line is L87.",
+     "src": "Keel-Prose.md · 27",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 27,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L88",
+     "text": "L15 There are always two claude -p alive inside the build stack.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L15, but L15 was already taken, so this line is L88.",
+     "src": "Keel-Prose.md · 29",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 29,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L89",
+     "text": "L16 The orch is the handler that spins up the correct headless judge, builder, audit and the rest.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L16, but L16 was already taken, so this line is L89.",
+     "src": "Keel-Prose.md · 31",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 31,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L90",
+     "text": "L17 Why two: one is doing its job, and the other is hydrated, waiting a turn for its turn to do the same thing.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L17, but L17 was already taken, so this line is L90.",
+     "src": "Keel-Prose.md · 33",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 33,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L91",
+     "text": "L18 The orch's job is spinning up a headless, handing it its handler, and pointing it to its hydration block for the stack.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L18, but L18 was already taken, so this line is L91.",
+     "src": "Keel-Prose.md · 35",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 35,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L92",
+     "text": "L19 The next orch spins up the next orch first. Then it spins up the next builder and hands him the next block, then spins up the next judge, the audit, and so on.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L19, but L19 was already taken, so this line is L92.",
+     "src": "Keel-Prose.md · 37",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 37,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L93",
+     "text": "L20 The promoted orch starts the next turn based on the outcome of the last.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L20, but L20 was already taken, so this line is L93.",
+     "src": "Keel-Prose.md · 39",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 39,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L94",
+     "text": "## L21 The turn",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L21, but L21 was already taken, so this line is L94.",
+     "src": "Keel-Prose.md · 41",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 41,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L95",
+     "text": "L22 The builder builds and commits to git.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L22, but L22 was already taken, so this line is L95.",
+     "src": "Keel-Prose.md · 43",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 43,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L96",
+     "text": "L23 The audit audits before the push, just to make sure it will pass the git.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L23, but L23 was already taken, so this line is L96.",
+     "src": "Keel-Prose.md · 45",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 45,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L97",
+     "text": "L24 The judge judges after the push, live: does it do its expected output, is it wired and working live?",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L24, but L24 was already taken, so this line is L97.",
+     "src": "Keel-Prose.md · 47",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 47,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L98",
+     "text": "L25 If yes: push the pin in the Arch and hand off to the other orch, write its verdict and provenance if any, and die.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L25, but L25 was already taken, so this line is L98.",
+     "src": "Keel-Prose.md · 49",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 49,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L99",
+     "text": "L26 My builds use atomic pins, so a pushed build that fails live testing can just move the pin back and run the block again.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L26, but L26 was already taken, so this line is L99.",
+     "src": "Keel-Prose.md · 51",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 51,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L100",
+     "text": "L27 At the end of a turn the live orch dies and the other is promoted, a new orch spins up and hydrates, and everyone else dies.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L27, but L27 was already taken, so this line is L100.",
+     "src": "Keel-Prose.md · 53",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 53,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L101",
+     "text": "## L28 The observer",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L28, but L28 was already taken, so this line is L101.",
+     "src": "Keel-Prose.md · 55",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 55,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L102",
+     "text": "L29 It is called the observer, but it is more like a watchdog.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L29, but L29 was already taken, so this line is L102.",
+     "src": "Keel-Prose.md · 57",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 57,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L103",
+     "text": "L30 It watches the processes and says something when it sees something wrong that something didn't catch: a workaround, a passed turn that was wrong, anything that is cheated, not wired, or not observed live.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L30, but L30 was already taken, so this line is L103.",
+     "src": "Keel-Prose.md · 59",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 59,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L104",
+     "text": "L31 It tells the judge and the audit that they have a problem here, it thinks. Then they check it out.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L31, but L31 was already taken, so this line is L104.",
+     "src": "Keel-Prose.md · 61",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 61,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L105",
+     "text": "L32 The only thing that has a weird schedule is the observer: it watches for a full section or 100k tokens.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L32, but L32 was already taken, so this line is L105.",
+     "src": "Keel-Prose.md · 63",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 63,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L106",
+     "text": "L33 The observer only dies while both orchs are alive. It hands off to the idle orch, who spins up another observer as soon as the other dies and hands the handoff back.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L33, but L33 was already taken, so this line is L106.",
+     "src": "Keel-Prose.md · 65",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 65,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L107",
+     "text": "## L34 The user's git",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L34, but L34 was already taken, so this line is L107.",
+     "src": "Keel-Prose.md · 67",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 67,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L108",
+     "text": "L35 Keel has a direct link to git: not my GitHub, but the user's GitHub, git or GitLab.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L35, but L35 was already taken, so this line is L108.",
+     "src": "Keel-Prose.md · 69",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 69,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L109",
+     "text": "L36 A user can set up their creds so that the builders can get there to commit, push, roll back files and so on.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L36, but L36 was already taken, so this line is L109.",
+     "src": "Keel-Prose.md · 71",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 71,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L110",
+     "text": "## L37 More handlers",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L37, but L37 was already taken, so this line is L110.",
+     "src": "Keel-Prose.md · 73",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 73,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L111",
+     "text": "L38 Keel has the ability to build more handlers for larger agentic processes, and a user can add agentic handlers they want to have.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L38, but L38 was already taken, so this line is L111.",
+     "src": "Keel-Prose.md · 75",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 75,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L112",
+     "text": "L39 The builder does not just build agents on a whim. If a user wants his builder to build an agentic worker, he can use his worker to build it, or he can make an Arch stack to build the agentic worker.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L39, but L39 was already taken, so this line is L112.",
+     "src": "Keel-Prose.md · 77",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 77,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L113",
+     "text": "## L40 What exists today",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L40, but L40 was already taken, so this line is L113.",
+     "src": "Keel-Prose.md · 79",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 79,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
+     }
+    },
+    {
+     "id": "L114",
+     "text": "L41 The Nexus has an orch too, and it is the one part that just never worked that great. You will fight with that more than the whole rest of the build.",
+     "pins": [],
+     "review": "Load warning: the file numbered this line L41, but L41 was already taken, so this line is L114.",
+     "src": "Keel-Prose.md · 81",
+     "note": "",
+     "file": {
+      "name": "Keel-Prose.md",
+      "line": 81,
+      "before": "\n",
+      "end": "\n",
+      "explicit": false
      }
     }
    ]
