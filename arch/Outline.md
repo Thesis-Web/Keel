@@ -55,7 +55,7 @@ R2.10 The audit.  ← L13
 
 R2.11 The judge.  ← L13
 
-R2.12 The sandbox where the judge tests live, normally in the build stack.  ← L137
+R2.12 The sandbox for the judge to test live in, which the build stack normally has.  ← L137
 
 R2.13 The atomic pin, generally used in the git.  ← L77 L107
 
@@ -78,12 +78,12 @@ R3.1 The build stack lives in the ExNulla system: it is a web app on the server 
 R3.2 The page of the build stack is in the ExNulla environment, with the same feel as ExNulla and the same feel as Arch, with the shortcuts visible.  ← L36
 
 R3.3 The build stack is a very simple build: a bunch of LLM handlers, and basically a router and an orchestrator. It is not a lot of code: the majority of it is LLMs and handlers, the LLMs do 95% of the work, and it is all in their handlers.  ← L37 L38
-Context · BOT WORDS, open for the blueprint: L38 says "basically a router and an orchestrator" of the build. The prose does not say whether that router and that orchestrator are code in the web app or LLMs under handlers.
+Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the build stack is going to live on the page it runs independantly of the page code I would think ... I would think that it's basically it's own package so it's not putting strain on the page itself which doesn't have a backend... just my thoughts, but there might be a better way than the way I am thinking, I like correct the most correct way" BOT WORDS, open: L38 says "basically a router and an orchestrator" of the build. The prose does not say whether that router and that orchestrator are code or LLMs under handlers, and he did not choose.
 
 R3.4 The build stack is where all the handlers are, the GitHub apps, and all of the things that allow you to build agentically.  ← L8
 
 R3.5 The model lives on the user's machine and reaches the web app through an API.  ← L39
-Context · BOT WORDS, open for the blueprint: the prose does not say what starts a headless on the user's machine from the web app.
+Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know... so I dunno the "correct" way to handle it." BOT WORDS, open: the prose does not say what starts a headless on the machine of the user from the web app.
 
 R3.6 The model builds whatever it builds on the user's machine; an MCP adapter, or something like it, might be needed to let it link to a browser.  ← L39 L39
 Context · OWNER WORDS, L39: "I think" and "I have never done it this way."
@@ -135,12 +135,12 @@ R3.28 The builders can normally write a gap and contra-diff log in the build sta
 R3.29 A build log is fine: it is held in the build stack and committed to git.  ← L95
 
 R3.30 The builders commit, push and roll back on the user's GitHub, git or GitLab.  ← L135
-Context · BOT WORDS, open for the blueprint: L62 has the builder die after the commit, and L63 has the push come after the audit passes. The prose does not say who makes that push. L108 has the orch move the pin back, and L135 has the builders roll back, the builder being dead by then: the prose does not say who rolls back.
+Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git.." BOT WORDS: the prose still has it otherwise: L62 the builder dies after the commit, L63 the push comes after the audit passes, L108 the orch moves the pin back, L135 the builders push and roll back. L63, L108 and L135 are his to edit.
 
 R3.31 The audit audits the commit as soon as it is committed, before it is pushed.  ← L63
 
 R3.32 The audit keeps everything in line from the run's side: it makes sure the judge did its thing, and it makes sure the proposed code will be accepted by the git.  ← L65
-Context · BOT WORDS, open for the blueprint: L63 has the audit die at the push, before the judge works; L65 has the audit make sure the judge did its thing; L100 has the audit nudge the judge before the audit dies. The prose does not say when the audit checks the judge.
+Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "that is a good point, the observer is still watching the judge, so audit dies after the judege is done with verdict and providense,, this will save tokens on the observer so it doesn't have to the audits job." BOT WORDS: the prose still has the audit die at the push (L63), before the judge works. L63 is his to edit.
 
 R3.33 When the audit finds something, it writes provenance.  ← L99
 
@@ -155,7 +155,7 @@ R3.37 The judge has an expected output, or more than one if it is judging a bloc
 R3.38 The judge writes the verdict.  ← L68
 
 R3.39 The judge's verdict can be: regression, which is bad; progression, which is still not complete but better than what we have; correct; superseded, which is correct but has things added that were not scoped, so it is still wrong; or plain wrong, completely out of scope.  ← L106
-Context · BOT WORDS, open for the blueprint: L106 names these five words; L108 speaks of a fail, progress and a full pass. The Arch handler, which is not the prose, says the judge in Arch gives pass, progress or fail. The prose does not say how the five map onto those.
+Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the five words + writing the verdict and providense... the arch will adobt the Keel hanlders once they are built so everything will be the same." BOT WORDS: L108 speaks of a fail, progress and a full pass. The Arch handler, which is not the prose, names pass, progress and fail as the verdicts in Arch today, and the provenance of the audit on this line says the README of the Arch server lists a fourth, refused.
 
 R3.40 Where the current state and the proposed one differ, the judge decides which one wins: which is progression and which is regression.  ← L105
 
@@ -237,13 +237,13 @@ R4.10 If the audit passes the commit, it is pushed to git, and the audit dies.  
 R4.11 It is pushed to git so that the judge can run it live.  ← L66
 
 R4.12 If the build does what it is supposed to do and passes the expected output, the judge writes the verdict, the Arch stack is indexed, and the build goes to the next block.  ← L68
-Context · BOT WORDS, open for the blueprint: the prose does not say what act on Arch "the Arch stack is indexed" is.
+Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "somehow the spec file needs a line or lines to be marked complete by the llm so that they know that part is done and the next line, lines, block or section is up ... so this might take an amendment to the stack... tell me what you think it should be, and I will get it done by seat one,,, atomic is hard for the llm to back track and fake, compared to a tick box that they can go back and adjust, we have used atomic push pins with sha256 and checkpoint index before" BOT WORDS: "the Arch stack is indexed" is read as that mark.
 
 R4.13 On a yes, the pin is pushed in the Arch and in the git, if that has not been done already, and the orch hands off to the other orch.  ← L69
-Context · BOT WORDS, open for the blueprint: the prose does not say what act on Arch "the pin is pushed in the Arch" is.
+Context · BOT WORDS, open: the prose does not say what act on Arch "the pin is pushed in the Arch" is. See the words of the owner in the note on R4.12: it may take an amendment to Arch.
 
 R4.14 The loop: the live orch spins up the next builder before it dies; the new orch is then the one that spins up the judge and the audit, and the next orch, and so on.  ← L55
-Context · BOT WORDS, open, the owner has not ruled: the prose gives two pictures of the loop. L55: the live orch spins up the next builder before it dies, and the new orch spins up the judge and the audit. L59 with L167 and L69: one orch hydrates the builder, then the judge and the audit, sees all three through, and on a yes hands off to the other orch. L147 (right after the other orch is spun up, nobody is alive but the two orchs and the observer) fits the second picture. The reading the seat gave in this note before is withdrawn.
+Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "sees the whole turn through and starts the next builder because the orch knows the next block that needs to be served whether it was indexed or a rehydration with providense and verdict... then it hands off and dies, give me the line in prose I need to edit." BOT WORDS: the prose gave two pictures of the loop, L55 against L59 with L167 and L69. His words settle it as: the orch sees the builder, the audit and the judge through, spins up the next builder, hands off and dies. L59, L69, L167 and L147 are his to edit.
 
 R4.15 With atomic pins, which the builds of the owner use, a pushed build that failed live testing has its pin moved back, and the block is run again.  ← L107
 
@@ -258,7 +258,7 @@ R4.19 Nothing is on timers: there can be flags and nudges, where each one nudges
 R4.20 When the observer hits 100,000 tokens, it hands off to the idle orch while that orch is idle; then the observer dies, and the orch spins up a new observer and hydrates it with the handoff and the observer's handler.  ← L119
 
 R4.21 The orch does not hydrate an observer on every turn: it hydrates an observer only when the observer handed off to it.  ← L118
-Context · BOT WORDS, open for the blueprint: the prose does not say who spins up the first observer of a build.
+Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: asked who spins up the first observer of a build, he answered "The first orch". BOT WORDS: L118 is his to edit.
 
 R4.22 When a worker goes rogue, whatever is in that turn may be lost, because nothing in that turn can be trusted.  ← L125
 
