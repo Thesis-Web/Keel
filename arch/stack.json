@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 60,
+ "rev": 61,
  "author": "James",
- "action": "Added L183",
- "stamp": "2026-12-20 22:44:10",
+ "action": "Added L184",
+ "stamp": "2026-12-20 22:49:31",
  "rows": [
   {
    "id": "L1",
@@ -10934,6 +10934,14 @@
   {
    "id": "L183",
    "text": "Where is the remote of the repo Keel? The git name for the repo will be Keel , second for Keel it will be on the git on the hp or hp2... my username for gh is Thesis-web and the machines have an ssh to it via an alias... I genuinely us git not github unless I need the runners or github apps specifically for a build. In this case I don't think I need them so the while the build is being build it's commits and pushes are in git.... When finished we can checkout remote to gh that is fine...",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L184",
+   "text": "Where does a build read its handlers from? Keel is a separate application from ARCH it can stand alone, but it's built to plug into ARCH directly, also. So ARCH Handlers can be copied onto Keel. This way if a user desires to go full agentic for the ARCH process they can from Keel.... where as the ARCH - Arch agent does the architecture, the ARCH - audit ... audits that process, When done the Keel Orchs, builders, observer, audit, judge, (users custom agents), spin up and start building",
    "note": "",
    "review": "",
    "pins": [],
