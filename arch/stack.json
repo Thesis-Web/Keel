@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 59,
+ "rev": 60,
  "author": "James",
- "action": "Added L182",
- "stamp": "2026-12-20 22:39:40",
+ "action": "Added L183",
+ "stamp": "2026-12-20 22:44:10",
  "rows": [
   {
    "id": "L1",
@@ -10926,6 +10926,14 @@
   {
    "id": "L182",
    "text": "It might be easier to have a turn check list sheet with ticks on it (that later will connect to the command center) so that as the turn goes on each handler ticks their finished task, and each new turn gets a new sheet, these sheets can be committed and pushed to git at the end of the turn by the observer as (basically a log of the turn) (nothing is written on them by the handlers) its just a check list that they did the things they should do, this sheet is editable by the user or arch and maybe reactive such that later when the command center (doesn't have naming yet, likely Helm) is built a change in the sheet in the builders stack reacts to a change on the \"Helm\" ... that is later though...",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L183",
+   "text": "Where is the remote of the repo Keel? The git name for the repo will be Keel , second for Keel it will be on the git on the hp or hp2... my username for gh is Thesis-web and the machines have an ssh to it via an alias... I genuinely us git not github unless I need the runners or github apps specifically for a build. In this case I don't think I need them so the while the build is being build it's commits and pushes are in git.... When finished we can checkout remote to gh that is fine...",
    "note": "",
    "review": "",
    "pins": [],
