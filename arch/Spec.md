@@ -34,3 +34,38 @@ E0.13 Build Keel to do its own job on its own. Keel is built first, and nothing 
 E0.14 Write the name as Keel. Where Keel is described, use the description word for word: the build stack that steadies the ship for the build. Name the base roles orch, builder, audit, judge and observer.  ← B3.1 B3.2 B3.3
 
 E0.15 Use the words of section 3 of the blueprint for the things of a build, each with the one meaning it has there: worker or headless, handler, blink, hydrate, turn, block, section, promoted, handoff, state, provenance, outcome, the Bridge, and prose, outline, blueprint and engineering spec. Give none of these things a second name.  ← B3.4 B3.5 B3.6 B3.7 B3.8 B3.9 B3.10 B3.11 B3.12 B3.13 B3.14
+
+E1.1 Make a git repo named Keel, with one branch, main. The files of Keel are kept in it. Its remote is set up by the owner: add none of your own.  ← B3.15 B5.18
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "repo Keel in git". BOT WORDS: the branch name main is the seat's, after the ExNulla site. Open: where the remote of the repo Keel is has not been said.
+
+E1.2 Keel is its own package: one package.json at the top of the repo, named keel and marked private. It takes no code and no installed package from the repo of the ExNulla site.  ← B1.3 B1.4
+Hydration · E1.1
+Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "I would think that it's basically it's own package so it's not putting strain on the page itself which doesn't have a backend... just my thoughts, but there might be a better way"
+
+E1.3 Write the code of Keel in TypeScript, with strict on in tsconfig.json at the top of the repo and no strict check turned off. Build and run on Node 20 with npm, as the ExNulla site does.  ← B3.17
+Hydration · E1.2
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "ts strict or rust for keel, and then what ever is needed for the web app part to fit in the web site." BOT WORDS: TypeScript is the pick of the seat between his two, carried from B3.17, his to overrule. Node 20 and npm are read from the ExNulla site (its workflows set Node 20, its package.json names npm) and from the droplet, which runs Node 20.
+
+E1.4 Give package.json these scripts. `build` compiles the TypeScript into dist/. `typecheck` checks the types and writes nothing. `format:check` runs Prettier in check mode over the repo. `lint` runs ESLint over the code and then `format:check`. `gate` runs `lint`, `typecheck` and `build`, in that order, and stops at the first that fails. `start` starts the web app from dist/.  ← B6.13 B10.2 B3.17
+Hydration · E1.2 E1.3
+Context · OWNER WORDS, L64: "does it have Prettier, does it have lint, does it have whatever it needs to pass the git". BOT WORDS: ESLint and the names of the scripts are the seat's; format:check, lint and gate are the names the ExNulla site uses.
+
+E1.5 Make the web app start. `npm start` runs one Node process, the compiled app/server.ts, which listens on the address and the port of the settings KEEL_HOST and KEEL_PORT, and without them on 127.0.0.1 and 8795. It answers under the path /keel/ and nowhere else: /keel/ gives a page that shows the name Keel, and /keel/api/version gives `{ "commit": "<the full git commit it was built from>" }`.  ← B2.1 B1.18
+Hydration · E1.4
+Context · BOT WORDS: the names of the settings, the number 8795, the file name and the version route are the seat's. 8795 was free on the droplet on 12-20; Arch has 8790 there.
+
+E1.6 Keel goes live from its own git with atomic pins, as the ExNulla site does. Write deploy/ship.sh. Run in the repo at a commit that is on main, with nothing uncommitted, it builds that commit, copies what the web app needs to run into a release folder of its own on the droplet, /home/deploy/keel/releases/<the full commit>/, notes the release that was live in the link /home/deploy/keel/previous, and repoints the one link /home/deploy/keel/current to the new folder in one act. It reaches the droplet by the settings DEPLOY_HOST and DEPLOY_USER and puts no cred in the repo. It never changes or removes a release that is there.  ← B10.7 B2.14
+Hydration · E1.5 E1.4
+Context · BOT WORDS: read from the git of the ExNulla site, as L157 says to: its deploy script keeps a folder for each release, named by the commit, and repoints one link named current. The folder /home/deploy/keel, the link previous and the names of the script and of the settings are the seat's. This line stands in section 1 so that every later block can be pushed live.
+
+E1.7 Mount Keel on the droplet, at least for now, beside Arch and apart from the code of the ExNulla site, at exnulla.com/keel/. Keep two files in deploy/. keel.service is a systemd unit that runs `node dist/app/server.js` as the user deploy from /home/deploy/keel/current, with KEEL_HOST=127.0.0.1 and Restart=always. nginx-keel.conf holds the lines for the site file of exnulla.com: `location = /keel` answers 301 to /keel/, and `location ^~ /keel/` passes to http://127.0.0.1:8795 with the Host header and the address of the caller. Add no host name and no subdomain. Make deploy/ship.sh restart keel.service after it repoints current. The site file is changed and nginx reloaded once, at the yes of the owner.  ← B1.2 B1.3 B7.2
+Hydration · E1.5 E1.6
+Context · OWNER WORDS, 12-20 about 10:55, asked whether Keel may be mounted as Arch is, under a path of exnulla.com with no new host name: he chose "Yes, at exnulla.com/keel/". BOT WORDS: read from the droplet on 12-20: Arch is one Node process under systemd, arch.service, on 127.0.0.1:8790, and nginx passes / and /api/ of exnulla.com to it; the ExNulla site is static files. The names of the two files are the seat's. His rule to the seats of 12-19: no server restart without his yes.
+
+E1.8 Write deploy/pin-back.sh, for when a version of Keel that went live is bad. It repoints /home/deploy/keel/current, in one act, to the release that the link previous names, and restarts keel.service. It changes and removes no release.  ← B9.14 B2.14
+Hydration · E1.6 E1.7
+Context · BOT WORDS: the name of the script is the seat's.
+
+E1.9 On this build the base process holds. The builder commits each block to main and does not push. The audit pushes the commit after it passes it, and runs deploy/ship.sh on it. The judge moves the pin back with deploy/pin-back.sh when the pushed build fails live testing; the orch can too.  ← B8.11 B5.15 B5.16 B5.17
+Hydration · E1.6 E1.8
+Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git.." The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back. OWNER WORDS, L79: "On my builds it is commit and push on every block."

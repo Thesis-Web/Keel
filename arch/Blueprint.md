@@ -3,12 +3,14 @@
 B1.1 Keel is a build stack made of three things: a web app, the handlers, and the workers the handlers run.  ← R1.1 R2.1 R2.6 R2.7
 
 B1.2 The web app is on the server that serves the ExNulla site, the droplet, at least for now.  ← R3.1
+→ E1.7
 
 B1.3 The web app is its own package: it runs independently of the code of the ExNulla site, and its page has the same feel as ExNulla and as Arch.  ← R3.1 R3.2
 Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the build stack is going to live on the page it runs independantly of the page code I would think ... I would think that it's basically it's own package so it's not putting strain on the page itself which doesn't have a backend... just my thoughts, but there might be a better way"
+→ E1.2 E1.7
 
 B1.4 The code of Keel is small: some runtime code, an array and some HTML. The majority of the build stack is LLMs and handlers, and the LLMs do 95% of the work.  ← R2.1 R3.3
-→ E0.5
+→ E0.5 E1.2
 
 B1.5 The router is runtime code. The orchestrator is the orch, an LLM under its handler: no code in Keel orchestrates a build.  ← R3.3 R1.14 R2.14
 Context · BOT WORDS, the design of the seat: R3.3 names a router and an orchestrator and the prose does not say which is code. R1.14 has the LLMs be the orchestrator. Asked on 12-20 at 02:13, the owner did not choose between them: "I like correct the most correct way".
@@ -48,12 +50,13 @@ B1.17 The cortex that the three components make is 100% driven by LLMs and does 
 Context · BOT WORDS, the reading of the seat: the prose says more LLMs have to be involved (L21) and does not tie that to the roles; the tie is the seat's.
 
 B1.18 Keel is built as developmental tooling, one web app on one server. A Kubernetes stack or something like it is not in this design.  ← R1.15 R3.1
-→ E0.5
+→ E0.5 E1.5
 
 B1.19 Keel is built for the agentic workers, to work together on the project, and is generally operated by them, not by humans.  ← R1.5 R1.7
 
 B2.1 The web app: the page, the API the workers reach, and the router.  ← R2.1 R3.5 R3.3
 Context · BOT WORDS: the router as code in the web app is the design of the seat; see the note on the router line in section 1.
+→ E1.5
 
 B2.2 The page of the build stack: in the ExNulla environment, with the same feel as ExNulla and as Arch, with the shortcuts visible. It holds the button to start a build and a button to stop one.  ← R2.2 R3.2
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have". The prose has "There can be" (L149).
@@ -86,6 +89,7 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I said we norma
 
 B2.14 The atomic pin, as in the ExNulla site: every push makes a release of its own, named by the git commit it was built from, and one pointer says which release is live. Pushing live moves the pointer to the new release in one act; moving the pin back points it at the release before.  ← R2.13 R3.60 R3.61
 Context · BOT WORDS: read from the git of the ExNulla site, as L157 says to: site/scripts/deploy-to-droplet.sh and .github/workflows/deploy.yml keep a folder for each release, named by the commit, and repoint one link named current. OWNER WORDS, L157: "I want to say it is a SHA-256 pin." OWNER WORDS, L77 and L107: "Generally we use atomic pins", "My builds use atomic pins".
+→ E1.6 E1.8
 
 B2.15 The link to the GitHub, git or GitLab of the user, set up by the user.  ← R2.3
 
@@ -156,12 +160,14 @@ B3.14 The files of the Arch stack are named prose, outline, blueprint and engine
 
 B3.15 Keel has a git: the repo is named Keel, and the files of Keel are kept in it.  ← R6.14
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "repo Keel in git".
+→ E1.1
 
 B3.16 Where the built code of a build lands, and the names of its files, are named in the blueprint and the spec the build is built off.  ← R6.12 R6.13
 Context · BOT WORDS, the reading of the seat: "the blueprint and the spec" of L139 and L140 are read as those of the stack a build is built off. OWNER WORDS, L140: "In my builds it lands in my git repo."
 
 B3.17 The code of Keel is written in TypeScript, strict. The web app part uses whatever is needed for it to fit in the ExNulla site.  ← R6.14 R2.1 R3.2
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "ts strict or rust for keel, and then what ever is needed for the web app part to fit in the web site." BOT WORDS, the choice of the seat between his two: TypeScript strict, because the web app, its page and the part on the machine of the user can then be one language, and the ExNulla site already has TypeScript in it. Rust is his other word; it is his to overrule.
+→ E1.3 E1.4
 
 B3.18 The repo Keel holds: the web app with its page, the part of Keel on the machine of the user, the base handlers, one document for each role, and a copy of the arch-reader app.  ← R6.14 R2.1 R2.8 R2.19
 Context · BOT WORDS: this is the file tree by its parts. No folder name or file name is given, so none is written here; the spec names them.
@@ -250,14 +256,18 @@ Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "sees the whole 
 B5.14 The architect, to the Arch stack: working in it as the build goes, and writing provenance and context.  ← R3.66 R5.8
 
 B5.15 The builder, to the git: the commit.  ← R3.26
+→ E1.9
 
 B5.16 The audit, to the git: the push, after it passes the commit.  ← R4.10 R3.30
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git.." The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back.
+→ E1.9
 
 B5.17 The judge, to the git: bringing the outcome back to run it live, and, with atomic pins, moving the pin back when the build fails live testing. The orch can move the pin back too.  ← R4.27 R4.15 R3.19 R3.30
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git.." The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back.
+→ E1.9
 
 B5.18 The link to the git and the creds are set up by the user: an SSH alias, or the APIs of GitHub and GitLab; git is on the local machine.  ← R2.3 R5.7
+→ E1.1
 
 B5.19 The observer, to the others: the observer is the one that normally talks to the others. It tells the judge and the audit that they have a problem to check out, it nudges whoever was not nudged, and it notifies the orch.  ← R3.53 R3.45 R3.52 R3.54
 
@@ -301,6 +311,7 @@ B6.11 The builder is hydrated on a spec line number: it goes to Arch, hydrates o
 B6.12 As soon as the block is committed, the orch hydrates the audit and the judge.  ← R4.9 R3.31
 
 B6.13 The audit goes first: it audits the commit before it is pushed, and looks for whether the commit is set up to pass the git: Prettier, lint, whatever it needs to pass the git.  ← R3.31 R7.1 R7.2
+→ E1.4
 
 B6.14 If the audit passes the commit, the audit pushes it to git.  ← R4.10
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git.." The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back.
@@ -365,6 +376,7 @@ B6.36 A stop in the middle of a turn either waits until the builder or the judge
 B7.1 A build relies on the Arch stack: if Arch cannot be reached, nothing can be built, unless there is a copy of the files of the Arch stack and an Arch reader to load them into.  ← R8.12
 
 B7.2 If the build stack and Arch are both web apps on the same server, then when Arch is down the build stack is probably down too.  ← R8.13 R3.1
+→ E1.7
 
 B7.3 A build relies on the models the user pays for: when the usage limit of the model is hit, the build freezes.  ← R1.10 R4.23
 
@@ -420,6 +432,7 @@ B8.10 The orch tells the workers what they are supposed to be doing and designs 
 
 B8.11 Who commits and who pushes on a build is part of the Arch stack and how the spec is written. The base process is: the builder commits, the audit pushes, and the judge moves the pin back.  ← R5.12 R3.30
 Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git.." The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back.
+→ E1.9
 
 B8.12 The verdict is written by the judge. The job of the audit ends at the git, and at writing provenance if it needs to; the job of the judge ends at the verdict, and at provenance if it needs to.  ← R3.38 R3.35 R3.42
 
@@ -469,12 +482,14 @@ B9.12 A builder is stopped in the middle of a turn: what it was working on is mo
 B9.13 A segment cannot be passed: the observer or the orch goes to the person and says so.  ← R5.1
 
 B9.14 A version of Keel that went live is bad: Keel is pinned back atomically.  ← R7.3
+→ E1.8
 
 B9.15 A failed turn leaves no stray orphan files: the outcome of a turn is in git, so the build keeps its tree and its process.  ← R4.27
 
 B10.1 Before a build starts: the user says go.  ← R4.2 R4.1
 
 B10.2 Before a push: the audit has passed the commit as set up to pass the git.  ← R7.1 R3.31
+→ E1.4
 
 B10.3 Before a verdict: the judge has run the pushed build live. The judge and the audit may go in either order as long as the judge really judges it live; the base process puts the audit first, because a judge that goes before the audit forgets to test it live.  ← R7.2 R4.11 R3.36
 → E0.11
@@ -487,6 +502,7 @@ Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "audit dies afte
 B10.6 Over every gate stands the observer, for a workaround, a skipped spec line, a passed turn that was wrong, anything that is cheated, not wired or not observed live.  ← R3.45
 
 B10.7 Keel itself goes live with atomic pins, from its own git.  ← R7.3 R6.14
+→ E1.6
 
 B10.8 There is no trial stack for Keel: a build is run, and the friction is dealt with and fixed.  ← R7.4
 → E0.3
