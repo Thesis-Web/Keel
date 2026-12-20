@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 58,
+ "rev": 59,
  "author": "James",
- "action": "Added L181",
- "stamp": "2026-12-20 22:35:15",
+ "action": "Added L182",
+ "stamp": "2026-12-20 22:39:40",
  "rows": [
   {
    "id": "L1",
@@ -10918,6 +10918,14 @@
   {
    "id": "L181",
    "text": "The order of the finished turn....  a builder finishes by committing its work, An audit pushes that work after auditing it to make sure that it is setup to go into git. Basically, looks for the prettier, lint, type things, not the tests, just makes sure the commit will go in in the correct form factor, then audit finishes by making sure the judge finishes it's job, which is makes sure the git accepted the push without errors, flags or fails the ci cd reports, then the judge pushes the pin, writes his verdict and any providence, closes , then audit closes.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L182",
+   "text": "It might be easier to have a turn check list sheet with ticks on it (that later will connect to the command center) so that as the turn goes on each handler ticks their finished task, and each new turn gets a new sheet, these sheets can be committed and pushed to git at the end of the turn by the observer as (basically a log of the turn) (nothing is written on them by the handlers) its just a check list that they did the things they should do, this sheet is editable by the user or arch and maybe reactive such that later when the command center (doesn't have naming yet, likely Helm) is built a change in the sheet in the builders stack reacts to a change on the \"Helm\" ... that is later though...",
    "note": "",
    "review": "",
    "pins": [],
