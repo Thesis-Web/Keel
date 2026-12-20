@@ -1,9 +1,9 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 39,
+ "rev": 40,
  "author": "Claude-arch",
- "action": "Outline: the words of the owner of 12-20 02:30 recorded in 8 notes",
+ "action": "Blueprint: the answers of the owner of 12-20 02:30 carried into 16 lines",
  "stamp": "2026-12-20 08:37:46",
  "rows": [
   {
@@ -5433,15 +5433,15 @@
   },
   {
    "id": "B1.14",
-   "text": "Without the Bridge, a build is started from the page of the build stack, and there can be a button there to stop it.",
-   "note": "",
+   "text": "Without the Bridge, a build is started from the page of the build stack and stopped from it.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"stop button is a good thing to have\".",
    "review": "",
    "pins": [
     {
      "id": "R8.8"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 0
   },
   {
@@ -5544,19 +5544,18 @@
   },
   {
    "id": "B2.2",
-   "text": "The page of the build stack: in the ExNulla environment, with the same feel as ExNulla and as Arch, with the shortcuts visible. It holds the button to start a build, and there can be a button on it to stop one.",
-   "note": "",
+   "text": "The page of the build stack: in the ExNulla environment, with the same feel as ExNulla and as Arch, with the shortcuts visible. It holds the button to start a build and a button to stop one.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"stop button is a good thing to have\". The prose has \"There can be\" (L149).",
    "review": "",
    "pins": [
     {
-     "id": "R2.2",
-     "stale": true
+     "id": "R2.2"
     },
     {
      "id": "R3.2"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 1
   },
   {
@@ -5733,19 +5732,18 @@
   },
   {
    "id": "B2.13",
-   "text": "The sandbox: there is normally one in the build stack for the judge to test live in, so that the judge does not have to be wild on the machine.",
-   "note": "OWNER WORDS, L137: \"That sandbox would probably live in the web app.\" BOT WORDS, open: R3.6 has the model build on the machine of the user; the prose does not say how a sandbox in the web app runs what was built there.",
+   "text": "The sandbox: normally there has been one for the judge to test live in, so that the judge does not have to be wild on the machine. Whether Keel needs one is not decided, and none is designed in this blueprint.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"I said we normally have a sandbox on my machince that the judge or the llm builds things in,,,, so in this situation I am not sure ... I would guess the judge needs to use his sandbox that he has,, but a headless doesn't have one of it's own.. so yeah.. I dunno... I don't even know if it's needed at all. I just know that is one of the things in the past we have used\" OWNER WORDS, L137: \"We normally have a sandbox for that in the build stack\" and \"That sandbox would probably live in the web app.\"",
    "review": "",
    "pins": [
     {
      "id": "R2.12"
     },
     {
-     "id": "R3.43",
-     "stale": true
+     "id": "R3.43"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 1
   },
   {
@@ -5853,36 +5851,37 @@
   },
   {
    "id": "B2.21",
-   "text": "The GitHub apps, for a user who wants to use a GitHub app.",
-   "note": "",
+   "text": "The connection of the web app to the GitHub or the GitLab of a user: a GitHub app for GitHub, and for GitLab what GitLab gives for the same.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"I don't use gh much anymore , but the web apps should be able to be connected to a users gh and gl if possible so if that means building a gh app then now is the time I would think\" BOT WORDS, the answer of the seat: yes, a GitHub app is how a web app on a server is given the repos of a user on GitHub; GitLab has no such app and gives an OAuth application or an access token; both are to be checked against their docs at the spec. Open: the prose has the workers commit and push from the machine of the user (R5.7); what the web app itself does on the git through this connection is not said.",
    "review": "",
    "pins": [
     {
-     "id": "R2.18",
-     "stale": true
+     "id": "R2.18"
     },
     {
      "id": "R3.4"
+    },
+    {
+     "id": "R2.3"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 1
   },
   {
    "id": "B2.22",
-   "text": "The Arch reader: a user who is not using the Arch stack uploads their own architecture documents to it. It can be part of the build.",
-   "note": "",
+   "text": "The Arch reader: a user who is not using the Arch stack uploads their own architecture documents to it. It is built already, and a copy of it is part of Keel.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app\" BOT WORDS, open: the seat found more than one built thing this could be and has asked him which.",
    "review": "",
    "pins": [
     {
-     "id": "R2.19",
-     "stale": true
+     "id": "R2.19"
     },
     {
      "id": "R3.65"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 1
   },
   {
@@ -5904,18 +5903,17 @@
   {
    "id": "B2.24",
    "text": "The learning on how to build agentic workers, and a library of workers that a user can add, are not designed in this blueprint.",
-   "note": "OWNER WORDS, L17: \"We will probably have learning on how to build them, and we might end up with a library of workers that a user can add.\"",
+   "note": "OWNER WORDS, L17: \"We will probably have learning on how to build them, and we might end up with a library of workers that a user can add.\" OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"\"learning and library\"?????? halucination I think... I didn't say that.... I said maybe a marketplace???\" BOT WORDS: the recording of 12-20 has \"we'll probably have learning like how to build it\" and \"we might end up having a um Um like a library of workers that you could add\"; the word marketplace is not in the recording. L17 is his to edit.",
    "review": "",
    "pins": [
     {
-     "id": "R1.9",
-     "stale": true
+     "id": "R1.9"
     },
     {
      "id": "R1.8"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 1
   },
   {
@@ -6122,16 +6120,15 @@
   },
   {
    "id": "B3.15",
-   "text": "Keel has a git, and the files of Keel are kept in it.",
-   "note": "BOT WORDS, open: the prose does not name the repo or the language of the code of Keel, so no file tree is written in this section. It is needed before the spec.",
+   "text": "Keel has a git: the repo is named Keel, and the files of Keel are kept in it.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"repo Keel in git\".",
    "review": "",
    "pins": [
     {
-     "id": "R6.14",
-     "stale": true
+     "id": "R6.14"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 2
   },
   {
@@ -6145,6 +6142,60 @@
     },
     {
      "id": "R6.13"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "B3.17",
+   "text": "The code of Keel is written in TypeScript, strict. The web app part uses whatever is needed for it to fit in the ExNulla site.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"ts strict or rust for keel, and then what ever is needed for the web app part to fit in the web site.\" BOT WORDS, the choice of the seat between his two: TypeScript strict, because the web app, its page and the part on the machine of the user can then be one language, and the ExNulla site already has TypeScript in it. Rust is his other word; it is his to overrule.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R6.14"
+    },
+    {
+     "id": "R2.1"
+    },
+    {
+     "id": "R3.2"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "B3.18",
+   "text": "The repo Keel holds: the web app with its page, the part of Keel on the machine of the user, the base handlers, one document for each role, and a copy of the arch-reader app.",
+   "note": "BOT WORDS: this is the file tree by its parts. No folder name or file name is given, so none is written here; the spec names them.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R6.14"
+    },
+    {
+     "id": "R2.1"
+    },
+    {
+     "id": "R2.8"
+    },
+    {
+     "id": "R2.19"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "B3.19",
+   "text": "The Arch reader is called the arch-reader app, and it has a git repo of its own.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"also it should have a git repo so it doesn't get lost... just call it arch-reader app\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.19"
     }
    ],
    "src": "Created by Claude-arch",
@@ -6471,19 +6522,18 @@
   },
   {
    "id": "B5.2",
-   "text": "The page, to the user: there can be a button that stops the build.",
-   "note": "",
+   "text": "The page, to the user: a button that stops the build.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"stop button is a good thing to have\". The prose has \"There can be\" (L149).",
    "review": "",
    "pins": [
     {
      "id": "R8.8"
     },
     {
-     "id": "R2.2",
-     "stale": true
+     "id": "R2.2"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
@@ -6530,16 +6580,21 @@
   },
   {
    "id": "B5.6",
-   "text": "An MCP adapter, or something like it, might be needed to let the model link to a browser. It is not designed in this blueprint.",
-   "note": "OWNER WORDS, L39: \"We might need an MCP adapter, or something like it, to let it link to a browser.\"",
+   "text": "An MCP adapter over the API: it gives a headless the calls of the API as tools, so that a headless that is not free to run commands can still reach the web app.",
+   "note": "OWNER WORDS, L39: \"We might need an MCP adapter, or something like it, to let it link to a browser.\" OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"mcp adapter if needed, and api can't do it or mcp is better?\" BOT WORDS, the answer of the seat: the API can do all of it and stays the one door. But a headless reaches an API only by running a command, and a headless that is run tight may not (R5.2, R5.3). An MCP adapter is a thin layer over the same API that hands the headless a fixed set of tools and nothing else. So it is needed for the tight case, and the seat puts it in the first version.",
    "review": "",
    "pins": [
     {
-     "id": "R3.6",
-     "stale": true
+     "id": "R3.6"
+    },
+    {
+     "id": "R3.5"
+    },
+    {
+     "id": "R5.2"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
@@ -7096,7 +7151,7 @@
   },
   {
    "id": "B6.16",
-   "text": "The judge brings the pushed outcome back from git and runs it live, normally in the sandbox.",
+   "text": "The judge brings the pushed outcome back from git and runs it live.",
    "note": "",
    "review": "",
    "pins": [
@@ -7105,13 +7160,9 @@
     },
     {
      "id": "R4.27"
-    },
-    {
-     "id": "R3.43",
-     "stale": true
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 5
   },
   {
@@ -7523,7 +7574,7 @@
   },
   {
    "id": "B7.7",
-   "text": "The audit relies on the commit. The push relies on the audit. The judge relies on the push and on the expected output, and normally on the sandbox.",
+   "text": "The audit relies on the commit. The push relies on the audit. The judge relies on the push and on the expected output.",
    "note": "",
    "review": "",
    "pins": [
@@ -7538,13 +7589,9 @@
     },
     {
      "id": "R3.37"
-    },
-    {
-     "id": "R3.43",
-     "stale": true
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 6
   },
   {
@@ -7941,16 +7988,15 @@
   },
   {
    "id": "B8.18",
-   "text": "In theory the orch and the observer are stationary.",
-   "note": "BOT WORDS, open: the seat does not know what \"stationary\" decides in the design. In the recording it follows a question of whether the workers \"actually go off\". Nothing in this blueprint is built on it.",
+   "text": "In theory the orch and the observer are stationary: the orch does not move around a lot. It goes to the handlers, to the spec stack and to the headless workers it spun up, and its paths are simpler than those of the builder, the audit and the judge.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"stationary they don't run like a runner.. I would think that that the observer might run more.. stationary means that the orch doesn't move around alot. it goes to the handlers files, and the spec stack and to the spun up headless workers.. where as the builder, audit, judge all have things that require reading, maybe writing, going to git, calling git, testing and things... the orch has a very busy job, but it's paths are simler than the other agents... is all I was saying.\"",
    "review": "",
    "pins": [
     {
-     "id": "R3.21",
-     "stale": true
+     "id": "R3.21"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 7
   },
   {
@@ -8343,14 +8389,14 @@
   {
    "id": "B10.11",
    "text": "The first version is built, and the work goes on from there.",
-   "note": "BOT WORDS, open: the prose does not say which of the things it gives as can, may, could, probably or might are in the first version: the Arch reader, a live architect, waiting for the Arch stack to be ratified, the GitHub apps, the stop button, the MCP adapter, the learning and the library of workers.",
+   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: in the first version by his words: a copy of the Arch reader, the connection to GitHub and GitLab (\"if that means building a gh app then now is the time\"), the stop button, and the MCP adapter \"if needed\". BOT WORDS, still not said: whether a live architect and waiting for the Arch stack to be ratified are in the first version.",
    "review": "",
    "pins": [
     {
      "id": "R8.4"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 9
   },
   {

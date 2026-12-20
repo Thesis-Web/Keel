@@ -51,14 +51,14 @@ R1.16 Done looks like a build stack that can build a spec file and get an output
 
 R2.1 The web app: some runtime code, an array and some HTML.  ← L34 L37
 Context · BOT WORDS: the order of this section is the seat's build order, each piece needing only the pieces above it. The prose gives no build order.
-→ B1.1 B1.4 B2.1 B7.14
+→ B1.1 B1.4 B2.1 B3.17 B3.18 B7.14
 
 R2.2 The page of the build stack, with its button to start a build; there can be a button on it to stop one.  ← L36 L44 L149
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have". The prose has "There can be" (L149).
 → B2.2 B5.1 B5.2
 
 R2.3 The link to the user's GitHub, git or GitLab.  ← L135 L135
-→ B1.9 B2.15 B5.18 B7.4
+→ B1.9 B2.15 B2.21 B5.18 B7.4
 
 R2.4 The connection to the Arch stack.  ← L29
 → B1.9 B2.16 B5.9
@@ -73,7 +73,7 @@ R2.7 The worker, which is the same thing as a headless: an LLM that is there to 
 → B1.1 B2.7 B3.4
 
 R2.8 The base handlers: a builder, an audit, a judge, an observer and the orchs.  ← L13 L14 L3
-→ B1.17 B2.6 B3.3
+→ B1.17 B2.6 B3.3 B3.18
 
 R2.9 The builder, or sometimes two.  ← L13
 → B2.9
@@ -108,7 +108,7 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I don't use gh 
 
 R2.19 The Arch reader, which can be part of the build so that the build stack can stand alone.  ← L28
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app"
-→ B1.13 B2.22
+→ B1.13 B2.22 B3.18 B3.19
 
 R2.20 An architect, who may be live in the build stack.  ← L97
 → B2.23
@@ -117,7 +117,7 @@ R3.1 The build stack lives in the ExNulla system: it is a web app on the server 
 → B1.2 B1.3 B1.18 B7.2
 
 R3.2 The page of the build stack is in the ExNulla environment, with the same feel as ExNulla and the same feel as Arch, with the shortcuts visible.  ← L36
-→ B1.3 B2.2
+→ B1.3 B2.2 B3.17
 
 R3.3 The build stack is a very simple build: a bunch of LLM handlers, and basically a router and an orchestrator. It is not a lot of code: the majority of it is LLMs and handlers, the LLMs do 95% of the work, and it is all in their handlers.  ← L37 L38
 Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the build stack is going to live on the page it runs independantly of the page code I would think ... I would think that it's basically it's own package so it's not putting strain on the page itself which doesn't have a backend... just my thoughts, but there might be a better way than the way I am thinking, I like correct the most correct way" BOT WORDS, open: L38 says "basically a router and an orchestrator" of the build. The prose does not say whether that router and that orchestrator are code or LLMs under handlers, and he did not choose.
@@ -128,7 +128,7 @@ R3.4 The build stack is where all the handlers are, the GitHub apps, and all of 
 
 R3.5 The model lives on the user's machine and reaches the web app through an API.  ← L39
 Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know... so I dunno the "correct" way to handle it." BOT WORDS, open: the prose does not say what starts a headless on the machine of the user from the web app.
-→ B1.6 B1.7 B1.8 B2.1 B2.4 B5.4 B5.5
+→ B1.6 B1.7 B1.8 B2.1 B2.4 B5.4 B5.5 B5.6
 
 R3.6 The model builds whatever it builds on the user's machine; an MCP adapter, or something like it, might be needed to let it link to a browser.  ← L39 L39
 Context · OWNER WORDS, L39: "I think" and "I have never done it this way." OWNER WORDS, chat 12-20 02:30, not yet in the prose: "mcp adapter if needed, and api can't do it or mcp is better?"
@@ -248,7 +248,7 @@ R3.42 The judge's job ends at the verdict, and at provenance if it needs to.  �
 
 R3.43 The judge tests live, normally in a sandbox in the build stack, so that the judge does not have to be wild on the machine; that sandbox would probably live in the web app.  ← L137
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I said we normally have a sandbox on my machince that the judge or the llm builds things in,,,, so in this situation I am not sure ... I would guess the judge needs to use his sandbox that he has,, but a headless doesn't have one of it's own.. so yeah.. I dunno... I don't even know if it's needed at all. I just know that is one of the things in the past we have used"
-→ B2.13 B6.16 B7.7
+→ B2.13
 
 R3.44 The observer is the watcher, more like a watchdog: it watches over the entirety of the build.  ← L110 L111
 → B2.12 B6.28
@@ -413,7 +413,7 @@ R5.1 The person acts only at the start, or when the observer or the orch goes to
 
 R5.2 How free a headless is to run commands is per the user.  ← L132
 Context · OWNER WORDS, L132: "Mine run with dangerously bypass permissions on, or Codex YOLO, because I handle most of my governance through the stack."
-→ B8.17
+→ B5.6 B8.17
 
 R5.3 The tighter a user runs the headless workers, the more the user has to be involved: the user has to have an IDE watching, to answer their questions.  ← L133
 → B8.17
@@ -486,7 +486,7 @@ R6.13 Where the built code lands is named in the blueprint and the spec; in the 
 
 R6.14 Keel has a git.  ← L156
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "ts strict or rust for keel, and then what ever is needed for the web app part to fit in the web site. repo Keel in git"
-→ B3.15 B10.7
+→ B3.15 B3.17 B3.18 B10.7
 
 R7.1 Before the push, the audit looks for whether the commit is set up to pass the git: Prettier, lint, whatever it needs to pass the git.  ← L64
 → B6.13 B10.2

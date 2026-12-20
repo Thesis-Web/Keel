@@ -30,7 +30,8 @@ B1.12 Keel is one of three components, with the Arch stack and the command cente
 
 B1.13 Generally Keel connects to the Arch stack as it sits. To stand alone, an Arch reader can be part of the build: it takes the architecture documents of a user who is not using the Arch stack.  ← R8.11 R8.10 R2.19 (changed)
 
-B1.14 Without the Bridge, a build is started from the page of the build stack, and there can be a button there to stop it.  ← R8.8
+B1.14 Without the Bridge, a build is started from the page of the build stack and stopped from it.  ← R8.8
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have".
 
 B1.15 Keel takes the hydration and the blink from the Cortex system as an idea and a concept: none of the code that makes Cortex is in Keel.  ← R1.4
 
@@ -46,7 +47,8 @@ B1.19 Keel is built for the agentic workers, to work together on the project, an
 B2.1 The web app: the page, the API the workers reach, and the router.  ← R2.1 R3.5 R3.3
 Context · BOT WORDS: the router as code in the web app is the design of the seat; see the note on the router line in section 1.
 
-B2.2 The page of the build stack: in the ExNulla environment, with the same feel as ExNulla and as Arch, with the shortcuts visible. It holds the button to start a build, and there can be a button on it to stop one.  ← R2.2 (changed) R3.2
+B2.2 The page of the build stack: in the ExNulla environment, with the same feel as ExNulla and as Arch, with the shortcuts visible. It holds the button to start a build and a button to stop one.  ← R2.2 R3.2
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have". The prose has "There can be" (L149).
 
 B2.3 There is not much to look at on the page of the build stack.  ← R8.9
 
@@ -69,8 +71,8 @@ B2.11 The judge: the worker that judges the block live against the expected outp
 
 B2.12 The observer: the watchdog that watches over the entirety of the build, and the only one that stays alive for more than one turn.  ← R2.15 R3.44 R3.49
 
-B2.13 The sandbox: there is normally one in the build stack for the judge to test live in, so that the judge does not have to be wild on the machine.  ← R2.12 R3.43 (changed)
-Context · OWNER WORDS, L137: "That sandbox would probably live in the web app." BOT WORDS, open: R3.6 has the model build on the machine of the user; the prose does not say how a sandbox in the web app runs what was built there.
+B2.13 The sandbox: normally there has been one for the judge to test live in, so that the judge does not have to be wild on the machine. Whether Keel needs one is not decided, and none is designed in this blueprint.  ← R2.12 R3.43
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I said we normally have a sandbox on my machince that the judge or the llm builds things in,,,, so in this situation I am not sure ... I would guess the judge needs to use his sandbox that he has,, but a headless doesn't have one of it's own.. so yeah.. I dunno... I don't even know if it's needed at all. I just know that is one of the things in the past we have used" OWNER WORDS, L137: "We normally have a sandbox for that in the build stack" and "That sandbox would probably live in the web app."
 
 B2.14 The atomic pin, as in the ExNulla site: every push makes a release of its own, named by the git commit it was built from, and one pointer says which release is live. Pushing live moves the pointer to the new release in one act; moving the pin back points it at the release before.  ← R2.13 R3.60 R3.61
 Context · BOT WORDS: read from the git of the ExNulla site, as L157 says to: site/scripts/deploy-to-droplet.sh and .github/workflows/deploy.yml keep a folder for each release, named by the commit, and repoint one link named current. OWNER WORDS, L157: "I want to say it is a SHA-256 pin." OWNER WORDS, L77 and L107: "Generally we use atomic pins", "My builds use atomic pins".
@@ -87,14 +89,16 @@ B2.19 The agents a user adds: custom agents, each with its own role and its own 
 
 B2.20 A Keel setup: the handlers and the workers of one build type. There can be a different one for a website, software, tooling or a movie editor.  ← R3.64
 
-B2.21 The GitHub apps, for a user who wants to use a GitHub app.  ← R2.18 (changed) R3.4
+B2.21 The connection of the web app to the GitHub or the GitLab of a user: a GitHub app for GitHub, and for GitLab what GitLab gives for the same.  ← R2.18 R3.4 R2.3
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I don't use gh much anymore , but the web apps should be able to be connected to a users gh and gl if possible so if that means building a gh app then now is the time I would think" BOT WORDS, the answer of the seat: yes, a GitHub app is how a web app on a server is given the repos of a user on GitHub; GitLab has no such app and gives an OAuth application or an access token; both are to be checked against their docs at the spec. Open: the prose has the workers commit and push from the machine of the user (R5.7); what the web app itself does on the git through this connection is not said.
 
-B2.22 The Arch reader: a user who is not using the Arch stack uploads their own architecture documents to it. It can be part of the build.  ← R2.19 (changed) R3.65
+B2.22 The Arch reader: a user who is not using the Arch stack uploads their own architecture documents to it. It is built already, and a copy of it is part of Keel.  ← R2.19 R3.65
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app" BOT WORDS, open: the seat found more than one built thing this could be and has asked him which.
 
 B2.23 An architect, who may be live in the build stack and can work in the Arch stack as the build goes.  ← R2.20 R3.66
 
-B2.24 The learning on how to build agentic workers, and a library of workers that a user can add, are not designed in this blueprint.  ← R1.9 (changed) R1.8
-Context · OWNER WORDS, L17: "We will probably have learning on how to build them, and we might end up with a library of workers that a user can add."
+B2.24 The learning on how to build agentic workers, and a library of workers that a user can add, are not designed in this blueprint.  ← R1.9 R1.8
+Context · OWNER WORDS, L17: "We will probably have learning on how to build them, and we might end up with a library of workers that a user can add." OWNER WORDS, chat 12-20 02:30, not yet in the prose: ""learning and library"?????? halucination I think... I didn't say that.... I said maybe a marketplace???" BOT WORDS: the recording of 12-20 has "we'll probably have learning like how to build it" and "we might end up having a um Um like a library of workers that you could add"; the word marketplace is not in the recording. L17 is his to edit.
 
 B3.1 The name is written Keel. All caps is fine.  ← R1.2
 
@@ -124,11 +128,20 @@ B3.13 The command center is called the Bridge.  ← R8.6
 
 B3.14 The files of the Arch stack are named prose, outline, blueprint and engineering spec.  ← R5.11
 
-B3.15 Keel has a git, and the files of Keel are kept in it.  ← R6.14 (changed)
-Context · BOT WORDS, open: the prose does not name the repo or the language of the code of Keel, so no file tree is written in this section. It is needed before the spec.
+B3.15 Keel has a git: the repo is named Keel, and the files of Keel are kept in it.  ← R6.14
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "repo Keel in git".
 
 B3.16 Where the built code of a build lands, and the names of its files, are named in the blueprint and the spec the build is built off.  ← R6.12 R6.13
 Context · BOT WORDS, the reading of the seat: "the blueprint and the spec" of L139 and L140 are read as those of the stack a build is built off. OWNER WORDS, L140: "In my builds it lands in my git repo."
+
+B3.17 The code of Keel is written in TypeScript, strict. The web app part uses whatever is needed for it to fit in the ExNulla site.  ← R6.14 R2.1 R3.2
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "ts strict or rust for keel, and then what ever is needed for the web app part to fit in the web site." BOT WORDS, the choice of the seat between his two: TypeScript strict, because the web app, its page and the part on the machine of the user can then be one language, and the ExNulla site already has TypeScript in it. Rust is his other word; it is his to overrule.
+
+B3.18 The repo Keel holds: the web app with its page, the part of Keel on the machine of the user, the base handlers, one document for each role, and a copy of the arch-reader app.  ← R6.14 R2.1 R2.8 R2.19
+Context · BOT WORDS: this is the file tree by its parts. No folder name or file name is given, so none is written here; the spec names them.
+
+B3.19 The Arch reader is called the arch-reader app, and it has a git repo of its own.  ← R2.19
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "also it should have a git repo so it doesn't get lost... just call it arch-reader app"
 
 B4.1 Every record a build needs to go on is in the Arch stack or in the git: the build stack does not really hold persistent state.  ← R6.1 R6.2
 
@@ -175,7 +188,8 @@ B4.19 The outcome of a build is derived from the prose, the outline, the bluepri
 
 B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2 (changed)
 
-B5.2 The page, to the user: there can be a button that stops the build.  ← R8.8 R2.2 (changed)
+B5.2 The page, to the user: a button that stops the build.  ← R8.8 R2.2
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have". The prose has "There can be" (L149).
 
 B5.3 The user, to the first orch: the sign-ins, when the user starts the build.  ← R4.4
 
@@ -184,8 +198,8 @@ B5.4 The worker, to the web app: the API.  ← R3.5
 B5.5 The web app, to the machine of the user: when an orch asks through the API, the part of Keel on that machine starts a headless with the handler and the hydration the orch names.  ← R3.5 R3.15
 Context · BOT WORDS, the design of the seat, not in the prose: a page on a server cannot start a thing on the machine of the user unless something on that machine is there to start it. OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know"
 
-B5.6 An MCP adapter, or something like it, might be needed to let the model link to a browser. It is not designed in this blueprint.  ← R3.6 (changed)
-Context · OWNER WORDS, L39: "We might need an MCP adapter, or something like it, to let it link to a browser."
+B5.6 An MCP adapter over the API: it gives a headless the calls of the API as tools, so that a headless that is not free to run commands can still reach the web app.  ← R3.6 R3.5 R5.2
+Context · OWNER WORDS, L39: "We might need an MCP adapter, or something like it, to let it link to a browser." OWNER WORDS, chat 12-20 02:30, not yet in the prose: "mcp adapter if needed, and api can't do it or mcp is better?" BOT WORDS, the answer of the seat: the API can do all of it and stays the one door. But a headless reaches an API only by running a command, and a headless that is run tight may not (R5.2, R5.3). An MCP adapter is a thin layer over the same API that hands the headless a fixed set of tools and nothing else. So it is needed for the tight case, and the seat puts it in the first version.
 
 B5.7 Worker to worker: a flag or a nudge, carried by the router. A worker can talk out; the workers generally do not talk back and forth with each other directly.  ← R4.19 R3.13 R3.3
 Context · BOT WORDS, the design of the seat: the prose does not say how a worker talks out or how a nudge is carried. OWNER WORDS, the recording of 12-20, not in the prose: "They can talk out right ... well I don't know how that works that that'll be on y'all".
@@ -263,7 +277,7 @@ Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: "I think audit p
 B6.15 If the audit does not pass the commit, it writes provenance that says what was done wrong and why, nothing is pushed, and the block is run again.  ← R3.33 R4.18 R4.16
 Context · BOT WORDS, the reading of the seat: the prose has the audit pass the commit (L63) and does not say what follows when it does not.
 
-B6.16 The judge brings the pushed outcome back from git and runs it live, normally in the sandbox.  ← R4.11 R4.27 R3.43 (changed)
+B6.16 The judge brings the pushed outcome back from git and runs it live.  ← R4.11 R4.27
 
 B6.17 The judge judges the block against the expected output, writes the verdict, and writes provenance if it needs to; its job ends there.  ← R3.36 R3.38 R3.42
 
@@ -326,7 +340,7 @@ B7.5 Every worker relies on an orch for its handler and its hydration.  ← R3.1
 
 B7.6 The builder relies on the spec: the engineering spec is its file, and the hydration block and the pins have to be enough to build the block.  ← R3.22 R6.6 R6.7 R4.18
 
-B7.7 The audit relies on the commit. The push relies on the audit. The judge relies on the push and on the expected output, and normally on the sandbox.  ← R3.31 R4.10 R4.11 R3.37 R3.43 (changed)
+B7.7 The audit relies on the commit. The push relies on the audit. The judge relies on the push and on the expected output.  ← R3.31 R4.10 R4.11 R3.37
 
 B7.8 The next block relies on the build passing the expected output.  ← R4.12
 
@@ -385,8 +399,8 @@ B8.16 The person acts only at the start, or when the observer or the orch goes t
 B8.17 How free a headless is to run commands is set by the user. The tighter the user runs them, the more the user has to be involved, with an IDE watching, to answer their questions.  ← R5.2 R5.3
 Context · OWNER WORDS, L132: "Mine run with dangerously bypass permissions on, or Codex YOLO, because I handle most of my governance through the stack."
 
-B8.18 In theory the orch and the observer are stationary.  ← R3.21 (changed)
-Context · BOT WORDS, open: the seat does not know what "stationary" decides in the design. In the recording it follows a question of whether the workers "actually go off". Nothing in this blueprint is built on it.
+B8.18 In theory the orch and the observer are stationary: the orch does not move around a lot. It goes to the handlers, to the spec stack and to the headless workers it spun up, and its paths are simpler than those of the builder, the audit and the judge.  ← R3.21
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stationary they don't run like a runner.. I would think that that the observer might run more.. stationary means that the orch doesn't move around alot. it goes to the handlers files, and the spec stack and to the spun up headless workers.. where as the builder, audit, judge all have things that require reading, maybe writing, going to git, calling git, testing and things... the orch has a very busy job, but it's paths are simler than the other agents... is all I was saying."
 
 B8.19 An agent a user adds has its own role and its own handler, and is signed in to Arch.  ← R2.17 R5.5
 
@@ -444,7 +458,7 @@ B10.9 Keel is not tried with a fake headless: faking live is a workaround. Keel 
 B10.10 Keel is done when it is a build stack that can build a spec file and get an output that is correct and finished.  ← R1.16
 
 B10.11 The first version is built, and the work goes on from there.  ← R8.4
-Context · BOT WORDS, open: the prose does not say which of the things it gives as can, may, could, probably or might are in the first version: the Arch reader, a live architect, waiting for the Arch stack to be ratified, the GitHub apps, the stop button, the MCP adapter, the learning and the library of workers.
+Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: in the first version by his words: a copy of the Arch reader, the connection to GitHub and GitLab ("if that means building a gh app then now is the time"), the stop button, and the MCP adapter "if needed". BOT WORDS, still not said: whether a live architect and waiting for the Arch stack to be ratified are in the first version.
 
 B10.12 Keel is built first; then the Bridge or Pulse is built.  ← R8.1
 
