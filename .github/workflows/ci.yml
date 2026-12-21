@@ -76,7 +76,17 @@ jobs:
           out=$(deploy/ship.sh release 2>&1)
           cd=$?
           ssh-agent -k > /dev/null
-          for secret in "$DEPLOY_HOST" "$DEPLOY_USER"; do
+          # The repo is public: the report names no secret and nothing of the
+          # host-key line, as GitHub masks the secrets in the log.
+          masks=("$DEPLOY_HOST" "$DEPLOY_USER" "$DEPLOY_KEY")
+          read -r hosts _ key _ <<< "$DEPLOY_KNOWN_HOSTS"
+          IFS=, read -ra names <<< "$hosts"
+          for name in "${names[@]}"; do
+            name=${name#[}
+            masks+=("${name%%]*}")
+          done
+          masks+=("$key")
+          for secret in "${masks[@]}"; do
             [ -z "$secret" ] || out=${out//"$secret"/***}
           done
           printf '%s\n' "$out" | tee -a "$report"
