@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 105,
+ "rev": 106,
  "author": "James",
- "action": "Ratified Prose · section 2 · Every feature, end to end, and why it matters",
- "stamp": "2026-12-21 05:11:09",
+ "action": "Ratified Prose · section 3 · The shape of the output",
+ "stamp": "2026-12-21 05:11:13",
  "rows": [
   {
    "id": "L1",
@@ -18371,7 +18371,8 @@
  "ratified": {
   "L": [
    0,
-   1
+   1,
+   2
   ]
  }
 }
