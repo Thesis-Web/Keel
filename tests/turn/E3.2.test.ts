@@ -215,3 +215,43 @@ test("E3.2: with --under and --level it makes an agent under that account", () =
   assert.equal(agent.off, false);
   assert.ok(hashedWith(agent, password));
 });
+
+// The architect's ruling for the owner (L411), 12-21: the first form on the
+// name of an agent sets that agent's password again, and nothing else.
+test("E3.2: <name> --pass-file on the name of an agent sets its password again, and its account, level and off stay as they were", () => {
+  const before = signIn("cora-builder");
+  const others = JSON.stringify(
+    objects(JSON.parse(kept())).filter(
+      (object) => "kind" in object && object.name !== "cora-builder",
+    ),
+  );
+  const settings = readFileSync(join(data, "settings.json"), "utf8");
+  const password = "the-builder-under-cora-again";
+  const again = account(
+    "cora-builder",
+    "--pass-file",
+    passFile("cora-builder-2", password),
+  );
+  assert.equal(again.status, 0, again.out);
+  const agent = signIn("cora-builder");
+  assert.equal(agent.kind, "agent");
+  assert.equal(agent.account, before.account);
+  assert.equal(agent.level, before.level);
+  assert.equal(agent.off, before.off);
+  assert.ok(hashedWith(agent, password), "the new password is not set");
+  assert.ok(!hashedWith(agent, "the-builder-under-cora"));
+  assert.equal(
+    JSON.stringify(
+      objects(JSON.parse(kept())).filter(
+        (object) => "kind" in object && object.name !== "cora-builder",
+      ),
+    ),
+    others,
+    "another sign-in changed",
+  );
+  assert.equal(
+    readFileSync(join(data, "settings.json"), "utf8"),
+    settings,
+    "settings.json changed",
+  );
+});
