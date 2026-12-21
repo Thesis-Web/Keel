@@ -68,6 +68,7 @@ R1.22 Keel and Arch can be plugged together and used without Helm; Helm can be p
 → B1.21
 
 R1.23 Keel is stand-alone, and the only way a user gets it is paying for it.  ← L306
+→ B1.25
 
 R2.1 The web app: some runtime code, an array and some HTML.  ← L34 L37
 Context · BOT WORDS: the order of this section is the seat's build order, each piece needing only the pieces above it. The prose gives no build order.
@@ -431,39 +432,56 @@ R3.85 When Arch and Keel are plugged together, the git setup has to work as one;
 → B1.22 B2.32
 
 R3.86 Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: they are just turned off, or functions of them are turned off. That might be easier as a whole.  ← L304
+→ B1.25
 
 R3.87 The owner likes the idea of just turning something off and on, versus trying to plug in.  ← L305
+→ B1.25
 
 R3.88 A user with Keel alone still needs expected outputs, verdicts, provenance and pinning. That is tricky, because the Arch reader is not an editor.  ← L307
+→ B2.37
 
 R3.89 Maybe that user gets a very light version of Arch that allows adding expected outputs, verdicts and provenance, and pinning, but not all the other stuff: Arch with a lot of the functions of Arch just not there.  ← L308
 Context · BOT WORDS: L205 has Keel alone build from a stack loaded into the copy of the Arch reader, with the verdicts and the provenance in a log file. L307 to L310, added by the owner later on 12-20, are his maybes over that. Both are carried; neither is decided.
+→ B2.37
 
 R3.90 For the spec stack a user brings to Keel alone, the owner thinks the markdown download does it.  ← L309
+→ B2.37
 
 R3.91 The owner does not know on the expected output for a build alone: maybe it runs without one.  ← L310
+→ B2.37
 
 R3.92 The owner still thinks a manifold, because Helm is coming: the manifold will help when new things are built that plug in to the system, like a persistent memory, state, and so on.  ← L311 L312
+→ B1.26
 
 R3.93 The owner thinks a Cortex-like system (maybe Net), a persistent memory system, can be plugged in.  ← L313
+→ B1.26
 
 R3.94 A copy of a user's git or GitHub is never kept on the server: some people have git trees that are hundreds of terabytes.  ← L315
+→ B4.27
 
 R3.95 Just the tree is stored, not the files: just pointers to those files. The files themselves are not needed; they live on GitHub, GitLab, or the git on the local machine.  ← L316
+→ B4.27
 
 R3.96 Click the file and the file opens on the local machine, or a GitHub window pops up.  ← L317
+→ B5.48
 
 R3.97 The beta users do not get an SSH to the owner's hub or to his droplet directly, and they need access to their git on their machine, or their GitHub.  ← L318
+→ B5.47
 
 R3.98 The git on the personal machine is a user name and password with permission: the git calls the Arch, or the Keel when it is built, or the Helm if Helm needs git (it probably does), by way of the user name and password system there is already. That way the droplet is protected by the permission and the user name and password system.  ← L319 L320
+→ B5.43 B5.47
 
 R3.99 The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file.  ← L321
+→ B5.47
 
 R3.100 For GitHub the owner thinks the SSH works, but everyone else just has the user sign in to GitHub with their creds and verify that the app has permission to their GitHub.  ← L322
+→ B5.48
 
 R3.101 Sending the tree after each commit is the owner's choice for now.  ← L323
+→ B5.49
 
 R3.102 The always connected application for the local git needs to be built too, with a download button for it on the git card.  ← L324
+→ B5.49
 
 R4.1 Keel only runs when it is started.  ← L45
 → B6.1 B9.10 B10.1

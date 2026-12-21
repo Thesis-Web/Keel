@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 78,
+ "rev": 79,
  "author": "Claude-arch",
- "action": "Outline: adjusted to the prose L303 to L338: 18 lines written, 13 re-pinned or mended",
- "stamp": "2026-12-21 02:30:09",
+ "action": "Blueprint: the prose L181 to L301 carried in: 7 lines written, 2 mended in place",
+ "stamp": "2026-12-21 02:31:47",
  "rows": [
   {
    "id": "L1",
@@ -7597,6 +7597,41 @@
    "g": 0
   },
   {
+   "id": "B1.25",
+   "text": "Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: an app, or functions of it, are just turned off or on, which might be easier as a whole. The owner likes that idea, versus trying to plug in. Keel is stand-alone, and the only way a user gets it is paying for it.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.86"
+    },
+    {
+     "id": "R3.87"
+    },
+    {
+     "id": "R1.23"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "B1.26",
+   "text": "The owner still thinks a manifold, because Helm is coming: it will help when new things are built that plug in to the system, like a persistent memory, state, and so on. He thinks a Cortex-like system (maybe Net), a persistent memory system, can be plugged in.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.92"
+    },
+    {
+     "id": "R3.93"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
    "id": "B2.1",
    "text": "The web app: the page, the API the workers reach, and the router.",
    "note": "BOT WORDS: the router as code in the web app is the design of the seat; see the note on the router line in section 1.",
@@ -8221,6 +8256,28 @@
     },
     {
      "id": "R3.77"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.37",
+   "text": "What a user with Keel alone has for the stack: they still need expected outputs, verdicts, provenance and pinning, which is tricky, because the Arch reader is not an editor. Maybe that user gets a very light version of Arch that allows adding those, but not all the other stuff: Arch with a lot of the functions of Arch just not there. For the spec stack the user brings, the owner thinks the markdown download does it. He does not know on the expected output for a build alone: maybe it runs without one.",
+   "note": "BOT WORDS: none of this is decided: these are his maybes of L307 to L310. The lines written from L205 (the copy of the Arch reader, the log file for the verdicts and the provenance) stand beside them.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.88"
+    },
+    {
+     "id": "R3.89"
+    },
+    {
+     "id": "R3.90"
+    },
+    {
+     "id": "R3.91"
     }
    ],
    "src": "Created by Claude-arch",
@@ -9016,6 +9073,22 @@
    "g": 3
   },
   {
+   "id": "B4.27",
+   "text": "Of the git of a user, just the tree is stored: pointers to the files, not the files, and never a copy of the user's git or GitHub, since some people have git trees that are hundreds of terabytes. The files live on GitHub, GitLab, or the git on the local machine.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.94"
+    },
+    {
+     "id": "R3.95"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
    "id": "B5.1",
    "text": "The page, to the user: a button that spins up the first orch.",
    "note": "",
@@ -9653,15 +9726,14 @@
   {
    "id": "B5.37",
    "text": "The builder, to the build: writing its files, using the tools it needs, setting up and running the CI and CD and setting up the atomic pins, and pinning its work to the lines it built.",
-   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"git would run it. so the git runners that are built when the ci cd if made\". BOT WORDS: the builder sets the CI and CD up, and git runs them at the push, by its runners.",
+   "note": "OWNER WORDS, L326: \"Git runs the CI and CD: the git runners are built when the CI and CD are made.\" BOT WORDS: the builder sets the CI and CD up (L260), and git runs them at the push, by its runners.",
    "review": "",
    "pins": [
     {
      "id": "R5.45"
     },
     {
-     "id": "R5.46",
-     "stale": true
+     "id": "R5.46"
     },
     {
      "id": "R5.48"
@@ -9746,19 +9818,21 @@
   },
   {
    "id": "B5.43",
-   "text": "The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What \"plugged in\" is for the git is not decided, and the owner asks for advisement.",
-   "note": "BOT WORDS, the advisement of the seat, his to rule: make it a call from one server to the other over the API each app has already, the same HTTPS the workers use, with the sign-in of the user. The app that holds the git connection answers with the remote and the branch, and it alone writes with its key; nothing is installed on a machine. A plug in, a webhook and MCP each need something set up on the machine or on the git host of every user, and so differ between Mac, Windows, Debian and Arch Linux; a call between the two servers is the same on all of them, and the machine of the user needs only git and SSH, which all four have. Arch connects to any git host this way today, by a deploy key made for one repository (read from the README of the Arch server, build 33).",
+   "text": "The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What \"plugged in\" is for the git was not decided when the owner asked for advisement; his later word is that the git on the personal machine calls each app by way of the user name and password system there is already.",
+   "note": "BOT WORDS: L319, added by the owner later on 12-20, is his later word over the question of L206. How \"one connection, and the user connects once\" is made when the git calls two apps is not said. The reading of the seat, written in the spec: plugged at the sign-in seam the same user name and password serve both apps, so the user sets the git up once, and the tree is sent to Arch with that sign-in.",
    "review": "",
    "pins": [
     {
      "id": "R3.79"
     },
     {
-     "id": "R3.80",
-     "stale": true
+     "id": "R3.80"
+    },
+    {
+     "id": "R3.98"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
@@ -9808,6 +9882,57 @@
     },
     {
      "id": "R4.33"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.47",
+   "text": "The git on the personal machine, to the app: a user name and password with permission. The git calls the Arch, or the Keel, or the Helm if Helm needs git, by way of the user name and password system there is already. The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file. The beta users get no SSH to the owner's hub or droplet, and the droplet is protected by the permission and the user name and password system.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.98"
+    },
+    {
+     "id": "R3.99"
+    },
+    {
+     "id": "R3.97"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.48",
+   "text": "A file, to the user: click the file and it opens on the local machine, or a GitHub window pops up. For GitHub the owner thinks the SSH works, but everyone else just has the user sign in to GitHub with their creds and verify that the app has permission to their GitHub.",
+   "note": "BOT WORDS: the prose gives the page of the build stack not much to look at (L26) and no tree of files. The spec gives Keel no file view and no GitHub sign-in of its own in the first version: Keel holds no file and no tree to click.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.96"
+    },
+    {
+     "id": "R3.100"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.49",
+   "text": "The tree, to the app: sent after each commit, which is the owner's choice for now. The always connected application for the local git needs to be built too, with a download button for it on the git card. In Keel, the part on the machine of the user is the one that is always connected: it calls out to the web app and stays on the line.",
+   "note": "BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.101"
+    },
+    {
+     "id": "R3.102"
     }
    ],
    "src": "Created by Claude-arch",
@@ -12270,7 +12395,8 @@
      "id": "B3.17"
     },
     {
-     "id": "B5.37"
+     "id": "B5.37",
+     "stale": true
     },
     {
      "id": "B10.20"
@@ -12432,7 +12558,8 @@
      "id": "B10.21"
     },
     {
-     "id": "B5.37"
+     "id": "B5.37",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -13689,7 +13816,8 @@
      "id": "B2.32"
     },
     {
-     "id": "B5.43"
+     "id": "B5.43",
+     "stale": true
     },
     {
      "id": "B1.22"
@@ -14889,7 +15017,8 @@
      "id": "B8.7"
     },
     {
-     "id": "B5.37"
+     "id": "B5.37",
+     "stale": true
     },
     {
      "id": "B10.19"

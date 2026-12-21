@@ -80,6 +80,10 @@ Context · BOT WORDS, open: L200 says of the server of each app, or of the manif
 B1.24 Keel has a login of its own, very similar to the login that is in Arch already. It protects the user from having someone hijack their build stack, and through it the Keel governs what each worker is allowed to do: the LLM is not relied on to follow the handler rules.  ← R2.21 R5.13 R5.20
 → E3.2
 
+B1.25 Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: an app, or functions of it, are just turned off or on, which might be easier as a whole. The owner likes that idea, versus trying to plug in. Keel is stand-alone, and the only way a user gets it is paying for it.  ← R3.86 R3.87 R1.23
+
+B1.26 The owner still thinks a manifold, because Helm is coming: it will help when new things are built that plug in to the system, like a persistent memory, state, and so on. He thinks a Cortex-like system (maybe Net), a persistent memory system, can be plugged in.  ← R3.92 R3.93
+
 B2.1 The web app: the page, the API the workers reach, and the router.  ← R2.1 R3.5 R3.3
 Context · BOT WORDS: the router as code in the web app is the design of the seat; see the note on the router line in section 1.
 → E1.5 E2.2 E2.3 E2.4
@@ -197,6 +201,9 @@ B2.35 The outside things: the live host, and later a db, a CRM and so on, each w
 B2.36 The copy of the Arch spec reader inside Keel is turned on when Keel is stand-alone, and Arch takes its place when Keel is plugged in: use the Arch editor, or load your docs into the Arch reader. The git tree section that is part of Arch from release 30 on will have to be added to it.  ← R3.75 R3.76 R3.77
 Context · BOT WORDS, the reading of the seat: the git tree section is read as the Code page of Arch, which came in its builds 31 to 33: the repository of the stack with its branches and its tree of files, and the pins from lines of code to spec lines. Read from the README of the Arch server, build 33. Open: the prose does not say how much of that page the copy inside Keel must have.
 → E2.10
+
+B2.37 What a user with Keel alone has for the stack: they still need expected outputs, verdicts, provenance and pinning, which is tricky, because the Arch reader is not an editor. Maybe that user gets a very light version of Arch that allows adding those, but not all the other stuff: Arch with a lot of the functions of Arch just not there. For the spec stack the user brings, the owner thinks the markdown download does it. He does not know on the expected output for a build alone: maybe it runs without one.  ← R3.88 R3.89 R3.90 R3.91
+Context · BOT WORDS: none of this is decided: these are his maybes of L307 to L310. The lines written from L205 (the copy of the Arch reader, the log file for the verdicts and the provenance) stand beside them.
 
 B3.1 The name is written Keel. All caps is fine.  ← R1.2
 → E0.14
@@ -353,6 +360,8 @@ B4.25 The creds of a build are saved in the copies of the handlers made for that
 B4.26 What is happening now in a build, which belongs to Keel: which agents are alive, where they are working and what they are working on, and every nudge and every flag that passes.  ← R5.59 R5.60 R3.82
 → E3.3 E4.5 E4.7
 
+B4.27 Of the git of a user, just the tree is stored: pointers to the files, not the files, and never a copy of the user's git or GitHub, since some people have git trees that are hundreds of terabytes. The files live on GitHub, GitLab, or the git on the local machine.  ← R3.94 R3.95
+
 B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2
 → E4.8 E6.1
 
@@ -470,8 +479,8 @@ B5.35 The observer, to Keel: seeing which agents are alive, where they are worki
 B5.36 The Arch agent, to Keel: editing the turn check list, nudging and flagging. It touches nothing in the git and nothing on the machine; in Arch it holds its Arch level and writes the lines.  ← R5.65 R5.66
 → E7.23
 
-B5.37 The builder, to the build: writing its files, using the tools it needs, setting up and running the CI and CD and setting up the atomic pins, and pinning its work to the lines it built.  ← R5.45 R5.46 (changed) R5.48
-Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "git would run it. so the git runners that are built when the ci cd if made". BOT WORDS: the builder sets the CI and CD up, and git runs them at the push, by its runners.
+B5.37 The builder, to the build: writing its files, using the tools it needs, setting up and running the CI and CD and setting up the atomic pins, and pinning its work to the lines it built.  ← R5.45 R5.46 R5.48
+Context · OWNER WORDS, L326: "Git runs the CI and CD: the git runners are built when the CI and CD are made." BOT WORDS: the builder sets the CI and CD up (L260), and git runs them at the push, by its runners.
 → E1.4 E1.10 E7.14
 
 B5.38 The audit, from the Arch stack: the lines, the expected outputs, the verdicts and the history. The audit, to the Arch stack: provenance on any line; no verdict, and no change to a line.  ← R5.52
@@ -489,8 +498,8 @@ B5.41 The orch, to the build: any logs that a build requires it to write, and it
 B5.42 Keel, to the app it is plugged into: the seams, built the same way in all three apps, so that Helm needs nothing new from Arch or Keel when it is plugged in. At the watch seam Helm reads what is happening now from each app it is plugged into.  ← R3.83 R3.84
 → E4.7 E4.19
 
-B5.43 The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What "plugged in" is for the git is not decided, and the owner asks for advisement.  ← R3.79 R3.80 (changed)
-Context · BOT WORDS, the advisement of the seat, his to rule: make it a call from one server to the other over the API each app has already, the same HTTPS the workers use, with the sign-in of the user. The app that holds the git connection answers with the remote and the branch, and it alone writes with its key; nothing is installed on a machine. A plug in, a webhook and MCP each need something set up on the machine or on the git host of every user, and so differ between Mac, Windows, Debian and Arch Linux; a call between the two servers is the same on all of them, and the machine of the user needs only git and SSH, which all four have. Arch connects to any git host this way today, by a deploy key made for one repository (read from the README of the Arch server, build 33).
+B5.43 The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What "plugged in" is for the git was not decided when the owner asked for advisement; his later word is that the git on the personal machine calls each app by way of the user name and password system there is already.  ← R3.79 R3.80 R3.98
+Context · BOT WORDS: L319, added by the owner later on 12-20, is his later word over the question of L206. How "one connection, and the user connects once" is made when the git calls two apps is not said. The reading of the seat, written in the spec: plugged at the sign-in seam the same user name and password serve both apps, so the user sets the git up once, and the tree is sent to Arch with that sign-in.
 → E4.12
 
 B5.44 Keel, to each headless at spin up: its own permission settings, written by the part of Keel on the machine of the user, as a setting the user can adjust, turn on, or off; the default is on.  ← R2.29 R5.29 (changed)
@@ -502,6 +511,14 @@ B5.45 Later, the turn check list connects to the command center: maybe the sheet
 B5.46 A secure spot in the Keel for the creds, so that the LLM does not handle them and a headless is pointed to where its creds are, with only its own creds visible to it, is not designed in this blueprint: the creds are written by the orch into the handler for each agent.  ← R5.23 R4.33
 Context · BOT WORDS: L185 has the secure spot as "If we made"; L228, written after it on 12-20, gives the best case as the orch writing the creds into the handler for each agent. The copy of a handler that holds creds is seen by the orch and by the one headless that is started with it.
 → E3.10
+
+B5.47 The git on the personal machine, to the app: a user name and password with permission. The git calls the Arch, or the Keel, or the Helm if Helm needs git, by way of the user name and password system there is already. The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file. The beta users get no SSH to the owner's hub or droplet, and the droplet is protected by the permission and the user name and password system.  ← R3.98 R3.99 R3.97
+
+B5.48 A file, to the user: click the file and it opens on the local machine, or a GitHub window pops up. For GitHub the owner thinks the SSH works, but everyone else just has the user sign in to GitHub with their creds and verify that the app has permission to their GitHub.  ← R3.96 R3.100
+Context · BOT WORDS: the prose gives the page of the build stack not much to look at (L26) and no tree of files. The spec gives Keel no file view and no GitHub sign-in of its own in the first version: Keel holds no file and no tree to click.
+
+B5.49 The tree, to the app: sent after each commit, which is the owner's choice for now. The always connected application for the local git needs to be built too, with a download button for it on the git card. In Keel, the part on the machine of the user is the one that is always connected: it calls out to the web app and stays on the line.  ← R3.101 R3.102
+Context · BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8.
 
 B6.1 Keel runs nothing until it is started.  ← R4.1
 → E5.1
