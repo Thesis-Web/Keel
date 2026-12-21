@@ -22,7 +22,7 @@ The seven folders and the empty files of the planned tree came into git with the
 
 ### Outside block 9 · noted, not changed
 
-- README.md says under Status that every file but README.md and LICENSE is empty. That is no longer so; README.md is named by no line of block 9.
+- E2.1, silent on this point (by the builder's reading of block 10: the Status of README.md speaks of the files of the tree that E2.1 lays out, and README.md pins its lines 12-20 to E2.1; no line names its Status): README.md says under Status that every file but README.md and LICENSE is empty. That is no longer so; README.md is named by no line of block 9.
 - handlers/arch/ holds the four empty files of the Arch handlers from the pin-test commit. E2.1 names the folder; the copy of the four documents is E7.23's, not a line of block 9.
 
 ### E2.10 · ruled (a), built
