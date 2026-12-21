@@ -81,7 +81,7 @@ B1.24 Keel has a login of its own, very similar to the login that is in Arch alr
 → E3.2
 
 B1.25 Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: an app, or functions of it, are just turned off or on, which might be easier as a whole. The owner likes that idea, versus trying to plug in. Keel is stand-alone, and the only way a user gets it is paying for it.  ← R3.86 R3.87 R1.23
-→ E3.16
+→ E3.2 E3.16
 
 B1.26 The owner still thinks a manifold, because Helm is coming: it will help when new things are built that plug in to the system, like a persistent memory, state, and so on. He thinks a Cortex-like system (maybe Net), a persistent memory system, can be plugged in.  ← R3.92 R3.93
 → E3.16
@@ -92,7 +92,7 @@ Context · BOT WORDS: the router as code in the web app is the design of the sea
 
 B2.2 The page of the build stack: in the ExNulla environment, with the same feel as ExNulla and as Arch, with the shortcuts visible. It holds the button to start a build and a button to stop one.  ← R2.2 R3.2
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "stop button is a good thing to have". The prose has "There can be" (L149).
-→ E2.5
+→ E2.5 E7.1
 
 B2.3 There is not much to look at on the page of the build stack.  ← R8.9
 → E7.1
@@ -131,7 +131,7 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I said we norma
 
 B2.14 The atomic pin, as in the ExNulla site: every push makes a release of its own, named by the git commit it was built from, and one pointer says which release is live. Pushing live moves the pointer to the new release in one act; moving the pin back points it at the release before. The owner wants to say it is a SHA-256 pin.  ← R2.13 R3.60 R3.61
 Context · BOT WORDS: read from the git of the ExNulla site, as L157 says to: site/scripts/deploy-to-droplet.sh and .github/workflows/deploy.yml keep a folder for each release, named by the commit, and repoint one link named current. OWNER WORDS, L157: "I want to say it is a SHA-256 pin." OWNER WORDS, L77 and L107: "Generally we use atomic pins", "My builds use atomic pins". BOT WORDS, after the audit of r81: his words on SHA-256 stood only in this note; they are in the line now. Read as: a release is named by the full ID of its commit, which has 64 characters in a repository of the SHA-256 form and 40 otherwise.
-→ E1.6 E1.8
+→ E1.6 E1.8 E4.18
 
 B2.15 The link to the GitHub, git or GitLab of the user, set up by the user.  ← R2.3
 → E4.11
@@ -364,7 +364,7 @@ B4.26 What is happening now in a build, which belongs to Keel: which agents are 
 → E3.3 E4.5 E4.7
 
 B4.27 Of the git of a user, the owner sees just the tree being stored: pointers to the files, not the files, and never a copy of the user's git or GitHub, since some people have git trees that are hundreds of terabytes. The files live on GitHub, GitLab, or the git on the local machine.  ← R3.94 R3.95
-→ E4.12
+→ E4.12 E4.18 E5.8 E7.1
 
 B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2
 → E4.8 E6.1
@@ -521,7 +521,7 @@ B5.47 The git on the personal machine, to the app: the owner sees it as a user n
 
 B5.48 A file, to the user: click the file and it opens on the local machine, or a GitHub window pops up. For GitHub the owner thinks the SSH works, but everyone else just has the user sign in to GitHub with their creds and verify that the app has permission to their GitHub.  ← R3.96 R3.100
 Context · BOT WORDS, after the audit of r81: the spec had given Keel no file view and no tree, which was the design of the seat and the reverse of L316 and L317; that is taken out. With the git seam at own, Keel holds the tree as pointers and its page opens a file; plugged at the git seam, Arch does. A GitHub app or a sign-in to GitHub for the web app is still not written: open, his to rule.
-→ E4.12
+→ E4.12 E4.18 E5.8 E7.1
 
 B5.49 The tree, to the app: sent after each commit, which is the owner's choice for now. The always connected application for the local git needs to be built too, with a download button for it on the git card. In Keel, the part on the machine of the user is the one that is always connected: it calls out to the web app and stays on the line.  ← R3.101 R3.102
 Context · BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8. Open after the audit of r81, his to rule: no line gives a user of Keel a download of the part of Keel for their machine; whether the git card of L324 is the card in Arch or a card of Keel is not said.
