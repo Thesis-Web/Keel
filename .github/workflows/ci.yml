@@ -1,24 +1,33 @@
 # The runner of Keel (E1.10, E1.9), the one GitHub gives.
-# At every push to main, on a runner of GitHub, it fetches main with its whole
-# history, the notes under refs/notes/ci, the branch arch-stack and the switch
-# of the pushed commit; it runs npm ci, ci/lock.mjs and the script ci and, when
-# the lock held and the CI passed, the CD. The report of all of it is printed
-# into the log of the run and saved as a note on the pushed commit under
-# refs/notes/ci; there is no other record. The token of the run is given only
-# to the steps that fetch and that save the note, and the secrets only to the
-# CD.
+# At every push to main, on a runner of GitHub, the job ci fetches main with
+# its whole history, the notes under refs/notes/ci, the branch arch-stack and
+# the switch of the pushed commit, and runs npm ci, ci/lock.mjs and the script
+# ci; when the lock held and the CI passed, the job cd runs the CD. The job
+# note saves the report of all of it, printed into the log of the run, as a
+# note on the pushed commit under refs/notes/ci; there is no other record.
+#
+# The jobs are apart so that each holds only what it needs: the token of the
+# run can read in ci and cd and can write only in note, which runs no code of
+# the repo; the secrets are only in the step of cd that runs the release. Node
+# 20 is taken from nodejs.org and checked against its SHASUMS256; no action of
+# another is used.
 name: ci
 
 on:
   push:
     branches: [main]
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   ci:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      lock: ${{ steps.ci.outputs.lock }}
+      ci: ${{ steps.ci.outputs.ci }}
+      report: ${{ steps.ci.outputs.report }}
     steps:
       - name: Fetch main, the notes, arch-stack and the switch
         env:
@@ -34,9 +43,13 @@ jobs:
           done
 
       - name: Node 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
+        run: |
+          cd "$RUNNER_TEMP"
+          n=node-v20.20.2-linux-x64
+          curl -fsSLO "https://nodejs.org/dist/v20.20.2/$n.tar.xz"
+          curl -fsSL https://nodejs.org/dist/v20.20.2/SHASUMS256.txt | grep " $n.tar.xz\$" | sha256sum -c --quiet -
+          tar -xJf "$n.tar.xz"
+          echo "$RUNNER_TEMP/$n/bin" >> "$GITHUB_PATH"
 
       - name: The CI
         id: ci
@@ -52,13 +65,48 @@ jobs:
           }
           step npm ci
           step node ci/lock.mjs
-          echo "lock=$?" >> "$GITHUB_OUTPUT"
+          lock=$?
           step npm run ci
-          echo "ci=$?" >> "$GITHUB_OUTPUT"
+          ci=$?
+          echo "report=$(gzip -9c "$report" | base64 -w0)" >> "$GITHUB_OUTPUT"
+          echo "lock=$lock" >> "$GITHUB_OUTPUT"
+          echo "ci=$ci" >> "$GITHUB_OUTPUT"
+
+  cd:
+    needs: ci
+    if: needs.ci.outputs.lock == '0' && needs.ci.outputs.ci == '0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      cd: ${{ steps.cd.outputs.cd }}
+      report: ${{ steps.cd.outputs.report }}
+    steps:
+      - name: Fetch main at the pushed commit
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" clone -q --no-tags --single-branch --branch main "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git reset -q --hard "$GITHUB_SHA"
+
+      - name: Node 20
+        run: |
+          cd "$RUNNER_TEMP"
+          n=node-v20.20.2-linux-x64
+          curl -fsSLO "https://nodejs.org/dist/v20.20.2/$n.tar.xz"
+          curl -fsSL https://nodejs.org/dist/v20.20.2/SHASUMS256.txt | grep " $n.tar.xz\$" | sha256sum -c --quiet -
+          tar -xJf "$n.tar.xz"
+          echo "$RUNNER_TEMP/$n/bin" >> "$GITHUB_PATH"
+
+      - name: The packages the build needs
+        run: |
+          echo '$ npm ci' | tee -a "$RUNNER_TEMP/report"
+          npm ci 2>&1 | tee -a "$RUNNER_TEMP/report"
 
       - name: The CD, when the lock held and the CI passed
         id: cd
-        if: steps.ci.outputs.lock == '0' && steps.ci.outputs.ci == '0'
+        if: needs.ci.outputs.lock == '0' && needs.ci.outputs.ci == '0'
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
@@ -90,16 +138,31 @@ jobs:
             [ -z "$secret" ] || out=${out//"$secret"/***}
           done
           printf '%s\n' "$out" | tee -a "$report"
+          echo "report=$(gzip -9c "$report" | base64 -w0)" >> "$GITHUB_OUTPUT"
           echo "cd=$cd" >> "$GITHUB_OUTPUT"
 
+  note:
+    needs: [ci, cd]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
       - name: The report, as a note on the pushed commit under refs/notes/ci
         if: always()
         env:
           TOKEN: ${{ github.token }}
+          CI_REPORT: ${{ needs.ci.outputs.report }}
+          CD_REPORT: ${{ needs.cd.outputs.report }}
         run: |
           set +e
           report="$RUNNER_TEMP/report"
+          for part in "$CI_REPORT" "$CD_REPORT"; do
+            [ -z "$part" ] || printf '%s' "$part" | base64 -d | gunzip
+          done > "$report"
           auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" clone -q --bare --no-tags --single-branch --branch main "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$RUNNER_TEMP/keel.git"
+          cd "$RUNNER_TEMP/keel.git" || exit 1
           bot=(-c "user.name=github-actions[bot]" -c "user.email=41898282+github-actions[bot]@users.noreply.github.com")
           for try in 1 2 3; do
             if git -c http.extraheader="$auth" ls-remote --exit-code origin refs/notes/ci > /dev/null; then
@@ -115,7 +178,7 @@ jobs:
       - name: The outcome of the run
         if: always()
         env:
-          LOCK: ${{ steps.ci.outputs.lock }}
-          CI_EXIT: ${{ steps.ci.outputs.ci }}
-          CD_EXIT: ${{ steps.cd.outputs.cd }}
+          LOCK: ${{ needs.ci.outputs.lock }}
+          CI_EXIT: ${{ needs.ci.outputs.ci }}
+          CD_EXIT: ${{ needs.cd.outputs.cd }}
         run: test "$LOCK" = 0 && test "$CI_EXIT" = 0 && test "$CD_EXIT" = 0
