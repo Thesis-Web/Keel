@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 67,
+ "rev": 68,
  "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 14 lines written, 60 mended or saved again · E0.10 to E8.1",
- "stamp": "2026-12-21 00:37:42",
+ "action": "Outline: the owner's answers of 12-20 19:25 carried in (git runs the CI and CD, the order of the tests, machine settings",
+ "stamp": "2026-12-21 01:29:59",
  "rows": [
   {
    "id": "L1",
@@ -5605,15 +5605,15 @@
   },
   {
    "id": "R5.29",
-   "text": "The machine place is the files and the commands on the computer. The Keel's credential system should cover this: Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off.",
-   "note": "",
+   "text": "The machine place is the files and the commands on the computer. The Keel's credential system should cover this: Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings hold comes from the permissions of the roles.",
+   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"well you can use the permissions in prose that we added to answer these questions, default is on, and user can switch or adjust\"",
    "review": "",
    "pins": [
     {
      "id": "L218"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
@@ -5851,14 +5851,14 @@
   {
    "id": "R5.46",
    "text": "The builder sets up and runs the CI and CD, and sets up the atomic pins.",
-   "note": "BOT WORDS, open: L183 has no runners for this build, L266 gives the builder no creds to an outside thing, and L279 has the judge read the CI and CD reports after the push, when the builder is dead. The prose does not say what runs the CI and the CD after the push.",
+   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"git would run it. so the git runners that are built when the ci cd if made... how else does git test code, lint, ts strict, prettier, etc????\" BOT WORDS: asked what runs the CI and the CD after the push when L183 has no runners for this build; L183 speaks of the runners of GitHub, and the runners here are those of git.",
    "review": "",
    "pins": [
     {
      "id": "L260"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
@@ -6565,6 +6565,113 @@
    "pins": [
     {
      "id": "L131"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.7",
+   "text": "Git runs the CI and CD: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on.",
+   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"git would run it. so the git runners that are built when the ci cd if made... how else does git test code, lint, ts strict, prettier, etc????\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L260"
+    },
+    {
+     "id": "L279"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.8",
+   "text": "Git is the choice because it takes faking the tests out of the hands of the agents.",
+   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"the reason git is the choice is it takes faking test out of the hands of the agents\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L260"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.9",
+   "text": "The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its own code.",
+   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"the ci tests are made and put in git, and then the builder makes all the code .. in that order, such that the builder isn't making the test to past it's code\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L260"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.10",
+   "text": "Once the test is made, the builder cannot change it without permission from the owner.",
+   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"and once the test is made the builder cannot change it without permission from the owner\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L260"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.11",
+   "text": "The owner does not like tests that take a year to finish: in his builds, often more tests are written for each block, such that the block has its own test, and the global end to end is run only at the end of the sections, so that a turn does not have to wait on the end to end.",
+   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"for my builds I don't like tests that take a year to finish , so often we write more tests for each block such that block has it's own test and only run the global end to end at the end of the sections so that we don't have to wait on the end to end every turn\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L260"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.12",
+   "text": "The order is the git tests for each turn, additive, then the git tests for that section; the end to end is the section tests.",
+   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"this is the order, git tests for each turn, additive, then the git tests for that section,,, the end to end is the section tests\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L260"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.13",
+   "text": "The section tests are designed to test that the section works correct to the form, fit and function of that section: when the section is, say, a middleware router, its test is that the router does everything it is supposed to do. The section test is run only once the turn tests turn green.",
+   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"the section tests are designed to test that section works correct to form, fit and function of that section, say that the sections is a middleware router ,,, when the section is complete the test for that section is that router does everything it is supposed to do.. (we don't rerun ever turn test here just he section test and the section test is only ran once the turn tests turn green)\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L260"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.14",
+   "text": "From then on the turn tests in that section are not run, only the section test, unless the section test turns red: then the turn tests are run to see which turn or turns are broken and need to be fixed.",
+   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"from then on we don't run the turn tests in that section only the section test unless the section test turns read then we run the turn tests to see which turn or turns are broken and need to be fixed.\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L260"
     }
    ],
    "src": "Created by Claude-arch",
@@ -7805,7 +7912,8 @@
      "id": "R2.29"
     },
     {
-     "id": "R5.29"
+     "id": "R5.29",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -9280,7 +9388,8 @@
      "id": "R5.45"
     },
     {
-     "id": "R5.46"
+     "id": "R5.46",
+     "stale": true
     },
     {
      "id": "R5.48"
@@ -9389,7 +9498,8 @@
      "id": "R2.29"
     },
     {
-     "id": "R5.29"
+     "id": "R5.29",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -10788,7 +10898,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R5.29"
+     "id": "R5.29",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",

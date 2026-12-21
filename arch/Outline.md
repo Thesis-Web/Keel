@@ -624,7 +624,8 @@ R5.27 The git place is the commit, the push, the pin and the roll back. The push
 R5.28 The outside things are the live host, and later a db, a CRM and so on. Keel hands the creds of an outside thing only to a level that is allowed to use it.  ← L217
 → B2.35 B5.32 B8.23
 
-R5.29 The machine place is the files and the commands on the computer. The Keel's credential system should cover this: Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off.  ← L218
+R5.29 The machine place is the files and the commands on the computer. The Keel's credential system should cover this: Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings hold comes from the permissions of the roles.  ← L218
+Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "well you can use the permissions in prose that we added to answer these questions, default is on, and user can switch or adjust"
 → B2.34 B5.44 B8.24
 
 R5.30 The save of the creds into a handler is specific to that build: it is not in the global file. The copy of a handler that holds creds stays on the machine and never goes into the git; the handlers in the repo hold no creds.  ← L229 L234
@@ -676,7 +677,7 @@ R5.45 The builder writes the files of the build and uses the tools it needs to b
 → B5.37
 
 R5.46 The builder sets up and runs the CI and CD, and sets up the atomic pins.  ← L260
-Context · BOT WORDS, open: L183 has no runners for this build, L266 gives the builder no creds to an outside thing, and L279 has the judge read the CI and CD reports after the push, when the builder is dead. The prose does not say what runs the CI and the CD after the push.
+Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "git would run it. so the git runners that are built when the ci cd if made... how else does git test code, lint, ts strict, prettier, etc????" BOT WORDS: asked what runs the CI and the CD after the push when L183 has no runners for this build; L183 speaks of the runners of GitHub, and the runners here are those of git.
 → B5.37
 
 R5.47 The builder reads what it is handed and looks things up through its pins only. It reads provenance, and it never sees an expected output.  ← L261 L262
@@ -823,6 +824,30 @@ R7.5 Keel is not tried with a fake headless: faking live is a workaround, and Ke
 
 R7.6 From the Bridge the person can see that somebody is over budget, or that something is wrong in the build.  ← L131
 → B5.22 B7.13
+
+R7.7 Git runs the CI and CD: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on.  ← L260 L279
+Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "git would run it. so the git runners that are built when the ci cd if made... how else does git test code, lint, ts strict, prettier, etc????"
+
+R7.8 Git is the choice because it takes faking the tests out of the hands of the agents.  ← L260
+Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "the reason git is the choice is it takes faking test out of the hands of the agents"
+
+R7.9 The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its own code.  ← L260
+Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "the ci tests are made and put in git, and then the builder makes all the code .. in that order, such that the builder isn't making the test to past it's code"
+
+R7.10 Once the test is made, the builder cannot change it without permission from the owner.  ← L260
+Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "and once the test is made the builder cannot change it without permission from the owner"
+
+R7.11 The owner does not like tests that take a year to finish: in his builds, often more tests are written for each block, such that the block has its own test, and the global end to end is run only at the end of the sections, so that a turn does not have to wait on the end to end.  ← L260
+Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "for my builds I don't like tests that take a year to finish , so often we write more tests for each block such that block has it's own test and only run the global end to end at the end of the sections so that we don't have to wait on the end to end every turn"
+
+R7.12 The order is the git tests for each turn, additive, then the git tests for that section; the end to end is the section tests.  ← L260
+Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "this is the order, git tests for each turn, additive, then the git tests for that section,,, the end to end is the section tests"
+
+R7.13 The section tests are designed to test that the section works correct to the form, fit and function of that section: when the section is, say, a middleware router, its test is that the router does everything it is supposed to do. The section test is run only once the turn tests turn green.  ← L260
+Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "the section tests are designed to test that section works correct to form, fit and function of that section, say that the sections is a middleware router ,,, when the section is complete the test for that section is that router does everything it is supposed to do.. (we don't rerun ever turn test here just he section test and the section test is only ran once the turn tests turn green)"
+
+R7.14 From then on the turn tests in that section are not run, only the section test, unless the section test turns red: then the turn tests are run to see which turn or turns are broken and need to be fixed.  ← L260
+Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "from then on we don't run the turn tests in that section only the section test unless the section test turns read then we run the turn tests to see which turn or turns are broken and need to be fixed."
 
 R8.1 Keel is built first; then the Bridge or Pulse is built.  ← L151
 → B10.12
