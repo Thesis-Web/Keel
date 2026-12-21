@@ -234,7 +234,7 @@ L80 ## L80 The block and the section
 L81 L81 A block is whatever has to be built so that the judge has something to judge.
 → R6.8
 
-L82 L82 A block is normally just one line. Sometimes one line cannot be built by itself and six or ten lines have to be built together, and sometimes a whole section. That is why we call it a block.
+L82 L82 A block can be one line when the build requires. Sometimes one line cannot be built or should not be built by itself and six or ten lines have to be built together, and sometimes it makes more sense to build a whole section. That is why we call it a block. It's the block that orch decides is the most logical next part of the build that should be built. It might be because many lines require the same service to restart, or many lines require the same basic  testing, or they all belong to the same type of function.
 → R6.9
 
 L83 L83 We like to keep it line by line if we can.

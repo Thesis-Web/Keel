@@ -882,7 +882,7 @@ R6.7 Every section and every line is pinned together, so that a worker can go fr
 R6.8 A block is whatever has to be built so that the judge has something to judge.  ← L81
 → B3.8
 
-R6.9 A block is normally one line, kept line by line where it can be; sometimes six or ten lines have to be built together, and sometimes a whole section.  ← L82 L83
+R6.9 A block is normally one line, kept line by line where it can be; sometimes six or ten lines have to be built together, and sometimes a whole section.  ← L82 (changed) L83
 → B4.5 B6.9
 
 R6.10 A section is normally a full section of the spec, like S1, S2 or S3, often a component, a middleware, a front end or a piece of the back end; a section can be whatever the spec says.  ← L85
