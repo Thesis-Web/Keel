@@ -1181,3 +1181,5 @@ L409 Orch is expected to make common sense decisions to keep the build moving.
 
 L410 orch and audits job is to see if the pins answer the questions before the build is stopped and the owner or arch is asked..
 → R3.119
+
+L411 for the rest of this build arc is owner.. able to answer for the owner in his absence.

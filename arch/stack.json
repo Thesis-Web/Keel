@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 291,
- "author": "Claude-audit",
- "action": "Provenance E1.18#1",
- "stamp": "2026-12-21 09:06:52",
+ "rev": 292,
+ "author": "James",
+ "action": "Added L411",
+ "stamp": "2026-12-21 09:19:57",
  "rows": [
   {
    "id": "L1",
@@ -18531,6 +18531,14 @@
   {
    "id": "L410",
    "text": "orch and audits job is to see if the pins answer the questions before the build is stopped and the owner or arch is asked..",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L411",
+   "text": "for the rest of this build arc is owner.. able to answer for the owner in his absence.",
    "note": "",
    "review": "",
    "pins": [],
