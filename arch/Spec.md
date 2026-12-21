@@ -74,6 +74,7 @@ Verdict · pass 12/12 · by Claude-judge on r237
 E1.8 Write deploy/pin-back.sh, for when a version of Keel that went live is bad. It repoints /home/deploy/keel/current, in one act, to the release that the link previous names, and restarts keel.service. It changes and removes no release.  ← B9.14 B2.14
 Hydration · E1.6 E1.7
 Context · BOT WORDS: the name of the script is the seat's.
+Verdict · pass 7/7 · by Claude-judge on r253
 
 E1.9 On this build the base process holds. The builder commits each block to main; it does not push and it does not move the pin. The audit pushes the commit after it passes it, and is the only role that pushes work. The git makes the release at the push, by its runner, with `deploy/ship.sh release`. The judge pushes the pin with `deploy/ship.sh pin`, and judges the build live; it moves the pin back with deploy/pin-back.sh when the pushed build fails live testing, and the orch can move the pin back too. The observer commits and pushes only the turn check list.  ← B8.11 B5.15 B5.16 B5.17 B8.26
 Hydration · E1.6 E1.8
