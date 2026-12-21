@@ -468,7 +468,7 @@ R3.96 Click the file and the file opens on the local machine, or a GitHub window
 R3.97 The beta users do not get an SSH to the owner's hub or to his droplet directly, and they need access to their git on their machine, or their GitHub.  ← L318
 → B5.47
 
-R3.98 The git on the personal machine is a user name and password with permission: the git calls the Arch, or the Keel when it is built, or the Helm if Helm needs git (it probably does), by way of the user name and password system there is already. That way the droplet is protected by the permission and the user name and password system.  ← L319 L320
+R3.98 The owner sees the git on the personal machine as a user name and password with permission: the git calls the Arch, or the Keel when it is built, or the Helm if Helm needs git (it probably does), by way of the user name and password system there is already. That way the droplet is protected by the permission and the user name and password system.  ← L319 L320
 → B5.43 B5.47
 
 R3.99 The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file.  ← L321

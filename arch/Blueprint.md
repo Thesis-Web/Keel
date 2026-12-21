@@ -502,7 +502,7 @@ B5.41 The orch, to the build: any logs that a build requires it to write, and it
 B5.42 Keel, to the app it is plugged into: the seams, built the same way in all three apps, so that Helm needs nothing new from Arch or Keel when it is plugged in. At the watch seam Helm reads what is happening now from each app it is plugged into.  ← R3.83 R3.84
 → E4.7 E4.19
 
-B5.43 The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What "plugged in" is for the git was not decided when the owner asked for advisement; his later word is that the git on the personal machine calls each app by way of the user name and password system there is already.  ← R3.79 R3.80 R3.98
+B5.43 The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What "plugged in" is for the git was not decided when the owner asked for advisement; his later word is that the git on the personal machine calls each app by way of the user name and password system there is already.  ← R3.79 R3.80 R3.98 (changed)
 Context · BOT WORDS: L319, added by the owner later on 12-20, is his later word over the question of L206. How "one connection, and the user connects once" is made when the git calls two apps is not said. The reading of the seat, written in the spec: plugged at the sign-in seam the same user name and password serve both apps, so the user sets the git up once, and the tree is sent to Arch with that sign-in.
 → E4.12
 
@@ -516,7 +516,7 @@ B5.46 A secure spot in the Keel for the creds, so that the LLM does not handle t
 Context · BOT WORDS: L185 has the secure spot as "If we made"; L228, written after it on 12-20, gives the best case as the orch writing the creds into the handler for each agent. The copy of a handler that holds creds is seen by the orch and by the one headless that is started with it.
 → E3.10
 
-B5.47 The git on the personal machine, to the app: a user name and password with permission. The git calls the Arch, or the Keel, or the Helm if Helm needs git, by way of the user name and password system there is already. The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file. The beta users get no SSH to the owner's hub or droplet, and the droplet is protected by the permission and the user name and password system.  ← R3.98 R3.99 R3.97
+B5.47 The git on the personal machine, to the app: a user name and password with permission. The git calls the Arch, or the Keel, or the Helm if Helm needs git, by way of the user name and password system there is already. The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file. The beta users get no SSH to the owner's hub or droplet, and the droplet is protected by the permission and the user name and password system.  ← R3.98 (changed) R3.99 R3.97
 → E4.12
 
 B5.48 A file, to the user: click the file and it opens on the local machine, or a GitHub window pops up. For GitHub the owner thinks the SSH works, but everyone else just has the user sign in to GitHub with their creds and verify that the app has permission to their GitHub.  ← R3.96 R3.100
