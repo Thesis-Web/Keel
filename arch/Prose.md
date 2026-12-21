@@ -452,7 +452,7 @@ L156 L156 Keel has a git. It goes live with atomic pins, and it is pinned back a
 → R6.14 R7.3
 
 L157 L157 The atomic pin is what we use in the ExNulla site. I want to say it is a SHA-256 pin. Look at the git of the ExNulla site to explain it. We may have used it in the Thesis web or Thesis coin site too.
-→ R3.61 R3.61
+→ R3.61
 
 L158 L158 Keel does not use the Nexus orch. The Nexus orch was a lexicon, database-driven, deterministic runtime engine, with verbs. It should work, but the LLMs could not build it very well. It is complicated, and it would make this build a lot harder than it needs to be. We can always add it later if we want to.
 → R8.5

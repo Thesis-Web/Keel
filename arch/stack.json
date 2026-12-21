@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 81,
+ "rev": 82,
  "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 14 mended or saved again · E1.4 to E8.1",
- "stamp": "2026-12-21 02:32:47",
+ "action": "Outline: adjusted to the prose L303 to L338: 0 lines written, 4 re-pinned or mended",
+ "stamp": "2026-12-21 03:45:48",
  "rows": [
   {
    "id": "L1",
@@ -3619,7 +3619,7 @@
   },
   {
    "id": "R3.6",
-   "text": "The model builds whatever it builds on the user's machine; an MCP adapter, or something like it, might be needed to let it link to a browser.",
+   "text": "The owner thinks the model builds whatever it builds on the user's machine; an MCP adapter, or something like it, might be needed to let it link to a browser.",
    "note": "OWNER WORDS, L39: \"I think\" and \"I have never done it this way.\" OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"mcp adapter if needed, and api can't do it or mcp is better?\"",
    "review": "",
    "pins": [
@@ -4393,22 +4393,15 @@
   },
   {
    "id": "R3.61",
-   "text": "The atomic pin is what is used in the ExNulla site; the git of the ExNulla site is where to look to explain it.",
-   "note": "OWNER WORDS, L157: \"I want to say it is a SHA-256 pin.\" and \"We may have used it in the Thesis web or Thesis coin site too.\"",
+   "text": "The atomic pin is what is used in the ExNulla site, and the owner wants to say it is a SHA-256 pin; the git of the ExNulla site is where to look to explain it.",
+   "note": "OWNER WORDS, L157: \"We may have used it in the Thesis web or Thesis coin site too.\"",
    "review": "",
    "pins": [
     {
-     "id": "L157",
-     "quote": "The atomic pin is what we use in the ExNulla site.",
-     "start": 5
-    },
-    {
-     "id": "L157",
-     "quote": "Look at the git of the ExNulla site to explain it.",
-     "start": 91
+     "id": "L157"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 2
   },
   {
@@ -4874,7 +4867,7 @@
   },
   {
    "id": "R3.95",
-   "text": "Just the tree is stored, not the files: just pointers to those files. The files themselves are not needed; they live on GitHub, GitLab, or the git on the local machine.",
+   "text": "The owner sees just the tree being stored, not the files: just pointers to those files. The files themselves are not needed; they live on GitHub, GitLab, or the git on the local machine.",
    "note": "",
    "review": "",
    "pins": [
@@ -4882,7 +4875,7 @@
      "id": "L316"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 2
   },
   {
@@ -6093,8 +6086,8 @@
   },
   {
    "id": "R5.46",
-   "text": "The builder sets up and runs the CI and CD, and sets up the atomic pins.",
-   "note": "BOT WORDS: L326, added by the owner later on 12-20, has git run the CI and CD, by the git runners that are built when the CI and CD are made; the builder sets them up.",
+   "text": "The builder sets up the CI and CD, which git runs, and sets up the atomic pins.",
+   "note": "BOT WORDS: L260 has \"sets up and runs the CI and CD\"; L326, added by the owner later on 12-20, has git run the CI and CD, by the git runners that are built when the CI and CD are made. The line is written under the later prose: the builder sets them up and git runs them. L260 is his to edit.",
    "review": "",
    "pins": [
     {
@@ -7297,7 +7290,8 @@
      "id": "R3.5"
     },
     {
-     "id": "R3.6"
+     "id": "R3.6",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -7875,7 +7869,8 @@
      "id": "R3.60"
     },
     {
-     "id": "R3.61"
+     "id": "R3.61",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -9081,7 +9076,8 @@
      "id": "R3.94"
     },
     {
-     "id": "R3.95"
+     "id": "R3.95",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -9171,7 +9167,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R3.6"
+     "id": "R3.6",
+     "stale": true
     },
     {
      "id": "R3.5"
@@ -9732,7 +9729,8 @@
      "id": "R5.45"
     },
     {
-     "id": "R5.46"
+     "id": "R5.46",
+     "stale": true
     },
     {
      "id": "R5.48"

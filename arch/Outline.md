@@ -179,7 +179,7 @@ R3.5 The model lives on the user's machine and reaches the web app through an AP
 Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "the user cannot use an ide that spins up the agents under it... we have used daemons, but as of late it seems we use sysctl or something and the instance of the headless is not owned by the ide the user is using... each instance of the headless is different instance so tokens context windows don't build on the ide nor on the headless workers... so how that happens from a web app I don't know... so I dunno the "correct" way to handle it." BOT WORDS, open: the prose does not say what starts a headless on the machine of the user from the web app.
 → B1.6 B1.7 B1.8 B2.1 B2.4 B5.4 B5.5 B5.6
 
-R3.6 The model builds whatever it builds on the user's machine; an MCP adapter, or something like it, might be needed to let it link to a browser.  ← L39 L39
+R3.6 The owner thinks the model builds whatever it builds on the user's machine; an MCP adapter, or something like it, might be needed to let it link to a browser.  ← L39 L39
 Context · OWNER WORDS, L39: "I think" and "I have never done it this way." OWNER WORDS, chat 12-20 02:30, not yet in the prose: "mcp adapter if needed, and api can't do it or mcp is better?"
 → B1.7 B5.6
 
@@ -352,8 +352,8 @@ R3.59 The pre-written observer handler is correct, because of this spec stack; i
 R3.60 Generally atomic pins are used in the git: a build is pushed live, and rolled back if it fails.  ← L77
 → B2.14 B9.1
 
-R3.61 The atomic pin is what is used in the ExNulla site; the git of the ExNulla site is where to look to explain it.  ← L157 L157
-Context · OWNER WORDS, L157: "I want to say it is a SHA-256 pin." and "We may have used it in the Thesis web or Thesis coin site too."
+R3.61 The atomic pin is what is used in the ExNulla site, and the owner wants to say it is a SHA-256 pin; the git of the ExNulla site is where to look to explain it.  ← L157
+Context · OWNER WORDS, L157: "We may have used it in the Thesis web or Thesis coin site too."
 → B2.14
 
 R3.62 Many different handlers can be built; the base handlers are the ones the owner typically uses.  ← L16 L14
@@ -459,7 +459,7 @@ R3.93 The owner thinks a Cortex-like system (maybe Net), a persistent memory sys
 R3.94 A copy of a user's git or GitHub is never kept on the server: some people have git trees that are hundreds of terabytes.  ← L315
 → B4.27
 
-R3.95 Just the tree is stored, not the files: just pointers to those files. The files themselves are not needed; they live on GitHub, GitLab, or the git on the local machine.  ← L316
+R3.95 The owner sees just the tree being stored, not the files: just pointers to those files. The files themselves are not needed; they live on GitHub, GitLab, or the git on the local machine.  ← L316
 → B4.27
 
 R3.96 Click the file and the file opens on the local machine, or a GitHub window pops up.  ← L317
@@ -731,8 +731,8 @@ R5.44 The orch, the builder, the audit and the judge each tick their own tasks o
 R5.45 The builder writes the files of the build and uses the tools it needs to build.  ← L258
 → B5.37
 
-R5.46 The builder sets up and runs the CI and CD, and sets up the atomic pins.  ← L260 L326
-Context · BOT WORDS: L326, added by the owner later on 12-20, has git run the CI and CD, by the git runners that are built when the CI and CD are made; the builder sets them up.
+R5.46 The builder sets up the CI and CD, which git runs, and sets up the atomic pins.  ← L260 L326
+Context · BOT WORDS: L260 has "sets up and runs the CI and CD"; L326, added by the owner later on 12-20, has git run the CI and CD, by the git runners that are built when the CI and CD are made. The line is written under the later prose: the builder sets them up and git runs them. L260 is his to edit.
 → B5.37
 
 R5.47 The builder reads what it is handed and looks things up through its pins only. It reads provenance, and it never sees an expected output.  ← L261 L262
