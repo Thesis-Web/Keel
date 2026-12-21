@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 223,
+ "rev": 224,
  "author": "Claude-builder",
- "action": "Code pin · deploy/keel.service:1–16 → E1.7",
- "stamp": "2026-12-21 07:02:28",
+ "action": "Code pin · deploy/nginx-keel.conf:1–15 → E1.7",
+ "stamp": "2026-12-21 07:02:32",
  "rows": [
   {
    "id": "L1",
@@ -18692,6 +18692,20 @@
    "commit": "7115be5008dc59c815d4a1ab27577821062f17abc74052e594d420b545d0bd26",
    "branch": "main",
    "blob": "b79e0f6f52c3b0b23c51a9877c430b5d561ff76180b4ee4215e7b7d1c24fd81a"
+  },
+  {
+   "id": "C15",
+   "path": "deploy/nginx-keel.conf",
+   "start": 1,
+   "end": 15,
+   "ids": [
+    "E1.7"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 07:02:32",
+   "commit": "7115be5008dc59c815d4a1ab27577821062f17abc74052e594d420b545d0bd26",
+   "branch": "main",
+   "blob": "c5e6c4ef9dd34d76f798ebceda02dfb2b8516a470e0d314e4465d867ad193e7a"
   }
  ]
 }
