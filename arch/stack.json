@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 93,
- "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 4 lines written, 17 mended or saved again · E0.16 to E8.1",
- "stamp": "2026-12-21 04:51:26",
+ "rev": 94,
+ "author": "James",
+ "action": "Edited L183",
+ "stamp": "2026-12-21 04:54:26",
  "rows": [
   {
    "id": "L1",
@@ -6738,7 +6738,7 @@
     {
      "id": "L183",
      "quote": "When finished we can checkout remote to gh that is fine",
-     "start": 434
+     "start": 454
     }
    ],
    "src": "Created by Claude-arch",
@@ -16056,11 +16056,11 @@
   },
   {
    "id": "L183",
-   "text": "Where is the remote of the repo Keel? The git name for the repo will be Keel , second for Keel it will be on the git on the hp or hp2... my username for gh is Thesis-web and the machines have an ssh to it via an alias... I genuinely us git not github unless I need the runners or github apps specifically for a build. In this case I don't think I need them so the while the build is being build it's commits and pushes are in git.... When finished we can checkout remote to gh that is fine...",
+   "text": "Where is the remote of the repo Keel? The git name for the repo will be Keel , second for Keel it will be on the git on the hp or hp2... my username for gh is Thesis-web and the machines have an ssh to it via an alias... I genuinely us git not github unless I need the runners or github apps specifically for a build. In this case I don't think I need them so the while the build is being build it's commits and pushes are in git hub thesis-web/Keel.... When finished we can checkout remote to gh that is fine...",
    "note": "",
    "review": "",
    "pins": [],
-   "src": "Created by James"
+   "src": "Edited by James"
   },
   {
    "id": "L184",
