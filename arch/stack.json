@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 117,
+ "rev": 118,
  "author": "James",
- "action": "Ratified Outline · section 6 · Data that must exist",
- "stamp": "2026-12-21 05:11:49",
+ "action": "Ratified Outline · section 4 · Flows",
+ "stamp": "2026-12-21 05:11:54",
  "rows": [
   {
    "id": "L1",
@@ -18384,6 +18384,7 @@
    0,
    1,
    2,
+   3,
    4,
    5
   ]
