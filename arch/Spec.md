@@ -134,6 +134,7 @@ Verdict · progress 11/12 · by Claude-judge on r341
 E2.1 Lay the repo Keel out in seven folders at its top, and put the code of Keel nowhere else: app/, the web app with its page; local/, the part of Keel on the machine of the user; mcp/, the MCP adapter; handlers/, the base handlers and the copy of the Arch handlers; arch-reader/, the copy of the arch-reader app; deploy/, what puts Keel on the droplet; log/, the logs of this build. The lines of this section name the files of each. Keep dist/ and node_modules/ out of the git.  ← B3.18 B3.15
 Hydration · E1.1 E1.4
 Context · BOT WORDS: the names of the folders and of every file in this section are the seat's. OWNER WORDS, 12-20 about 10:44, asked who names the folders and files of the repo Keel: he chose "Architect names", each name his to change before he ratifies.
+Verdict · pass 5/5 · by Claude-judge on r467
 
 E2.2 app/server.ts holds the start of the web app and nothing else: it listens, serves the page, and hands every path under /keel/api/ to app/api.ts.  ← B2.1
 Hydration · E1.5 E2.1
