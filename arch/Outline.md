@@ -947,6 +947,7 @@ R6.25 The audit runs on Sonnet 5.5: Prettier, lint, types, push, and watching th
 → B2.38
 
 R6.26 The block is what the orch decides is the most logical next part of the build that should be built: it might be because many lines require the same service to restart, or many lines require the same basic testing, or they all belong to the same type of function.  ← L82
+→ B6.47
 
 R7.1 Before the push, the audit looks for whether the commit is set up to pass the git: it reads the commit and runs the Prettier, lint and type checks on it, not the tests; it just makes sure the commit will go in in the correct form factor.  ← L64 L181 L269
 → B6.13 B10.2

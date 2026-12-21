@@ -301,7 +301,7 @@ B4.3 In the spec: the hydration blocks. They are in the spec already.  ← R6.6
 B4.4 Every section and every line of the Arch stack is pinned together: a worker goes from one document to another by the pins, without having to read all of the documents.  ← R6.7
 → E3.5
 
-B4.5 A block is named by a spec line number. A block is normally one line; sometimes it is six or ten lines built together, and sometimes a whole section.  ← R3.23 R6.9 (changed)
+B4.5 A block is named by a spec line number. A block can be one line when the build requires; sometimes it is six or ten lines built together, and sometimes a whole section.  ← R3.23 R6.9
 → E0.1
 
 B4.6 The expected output: the judge has one, or more than one when it judges a block of more than one line.  ← R3.37
@@ -700,6 +700,8 @@ B6.45 The orch is expected to make common sense decisions to keep the build movi
 
 B6.46 Before the build is stopped and the person or the architect is asked, the orch and the audit see if the pins answer the question: that is their job.  ← R3.119
 → E7.24
+
+B6.47 The block is the most logical next part of the build that should be built, as the orch decides it: it might be that many lines require the same service to restart, or the same basic testing, or that they all belong to the same type of function.  ← R6.26
 
 B7.1 A build relies on the Arch stack: if Arch cannot be reached, nothing can be built, unless there is a copy of the files of the Arch stack and an Arch reader to load them into.  ← R8.12
 → E4.13

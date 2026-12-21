@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 283,
+ "rev": 284,
  "author": "Claude-arch",
- "action": "Outline: carried to the newest prose: 1 lines written, 1 re-pinned or mended",
- "stamp": "2026-12-21 08:52:57",
+ "action": "Blueprint: the prose L181 to L301 carried in: 1 lines written, 1 mended in place",
+ "stamp": "2026-12-21 08:53:09",
  "rows": [
   {
    "id": "L1",
@@ -9294,7 +9294,7 @@
   },
   {
    "id": "B4.5",
-   "text": "A block is named by a spec line number. A block is normally one line; sometimes it is six or ten lines built together, and sometimes a whole section.",
+   "text": "A block is named by a spec line number. A block can be one line when the build requires; sometimes it is six or ten lines built together, and sometimes a whole section.",
    "note": "",
    "review": "",
    "pins": [
@@ -9302,11 +9302,10 @@
      "id": "R3.23"
     },
     {
-     "id": "R6.9",
-     "stale": true
+     "id": "R6.9"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 3
   },
   {
@@ -11330,6 +11329,19 @@
    "g": 5
   },
   {
+   "id": "B6.47",
+   "text": "The block is the most logical next part of the build that should be built, as the orch decides it: it might be that many lines require the same service to restart, or the same basic testing, or that they all belong to the same type of function.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R6.26"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
    "id": "B7.1",
    "text": "A build relies on the Arch stack: if Arch cannot be reached, nothing can be built, unless there is a copy of the files of the Arch stack and an Arch reader to load them into.",
    "note": "",
@@ -12887,7 +12899,8 @@
      "id": "B7.14"
     },
     {
-     "id": "B4.5"
+     "id": "B4.5",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",

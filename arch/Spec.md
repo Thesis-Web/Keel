@@ -1,6 +1,6 @@
 # Keel · Spec
 
-E0.1 Build in ID order. A block is normally one line. The order of the lines is the build order: no line needs what a later line makes.  ← B7.14 B4.5
+E0.1 Build in ID order. A block is normally one line. The order of the lines is the build order: no line needs what a later line makes.  ← B7.14 B4.5 (changed)
 Context · BOT WORDS: the build order is the order of the seat (the note on R2.1); the prose gives no build order.
 
 E0.2 Build the first version: what the lines of this spec name, and nothing beside them. The work goes on from there.  ← B10.11 B4.19
