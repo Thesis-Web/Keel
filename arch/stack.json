@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 180,
+ "rev": 181,
  "author": "Claude-arch",
- "action": "Handler · Orch handler · changed",
- "stamp": "2026-12-21 05:55:01",
+ "action": "Handler · Observer handler · changed",
+ "stamp": "2026-12-21 05:55:06",
  "rows": [
   {
    "id": "L1",
