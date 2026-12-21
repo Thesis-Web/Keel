@@ -47,7 +47,7 @@ E3.13 says "no code names a level but owner", and E3.3 "no code holds a list of 
 
 ### E3.14 · silent: the starting values of the creds of a thing, the git setup and machine
 
-The line gives the things (keel, arch, git, live-host) but not their starting creds, gives the remote and the branch of the git setup but not their starting values, and gives the field machine of a flow but not what typical starts with. They start empty: creds "", remote "" and branch "", machine {} (BOT WORDS: nothing given, nothing set). Put to the architect: whether the orch's machine entry and its settings (block 8 reading 2) should start filled.
+The line gives the things (keel, arch, git, live-host) but not their starting creds, gives the remote and the branch of the git setup but not their starting values, and gives the field machine of a flow but not what typical starts with. They start empty: creds "", remote "" and branch "" (BOT WORDS: nothing given, nothing set). Put to the architect: whether the orch's machine entry and its settings (block 8 reading 2) should start filled. Brought up to date in block 10: machine starts filled, with the entry of every role of app/typical.json, on (E5.7: "in the first flow the entry of every role is on"); and filled() in app/settings.ts fills the machine of an existing typical flow that holds no entries with those of app/typical.json, on every read of the settings of an account, for an account made before as well. Ruled: filled() stands (his parked E3.14 ruling B31).
 
 ### E3.14, E3.15 and E3.4 · held for the routes
 
@@ -120,3 +120,27 @@ Built: a start whose role has no entry in machine is treated as off: no settings
 ### E5.2 · silent until section 6: {model} in KEEL_HEADLESS
 
 {model} is left as written: putting the model of a role into the command is the line of section 6. A start live before it passes "--model {model}" through as it is. Ruled: kept.
+
+## Block 10, second try · builder · 2026-12-21
+
+Five points the judge noted at its close of block 10 that no entry named. The architect ruled for the owner (L409, L411), relayed by orch 1 at 23:5x UTC: all five stand as built, each with one entry here naming its line.
+
+### E5.6 and E5.7 · silent: the event begin carries machine
+
+No line names machine on the event begin. Built: build/start sends the machine the event begin with the entry of the role orch in machine of the flow in force (app/api.ts:414), as start carries the entry of its role (E5.7), and the part starts the first orch with it (local/main.ts:183): E5.6 starts the first orch as any headless is started, and E5.7 gives every headless its settings. Ruled: kept.
+
+### E3.14 and E5.7 · silent: filled() fills an empty machine of the flow typical
+
+No line says how the flow typical of an account made before E5.7 comes to hold the starting entries of machine. Built: filled() in app/settings.ts gives a flow named typical whose machine holds no entries the entries of app/typical.json, on every read of the settings of an account; a flow whose machine holds entries keeps them as they are. Ruled: stands (his parked E3.14 ruling B31; E5.7: "in the first flow the entry of every role is on"). The E3.14 entry of block 9 above says so now.
+
+### E3.13 · spoke: "orch" as a value at app/api.ts:429, app/api.ts:923 and local/main.ts:183
+
+Each is a value its own line orders: build/stop with now false puts a Saying to the role orch (E4.9); a caught login is told to the role orch (E4.14); the first orch is started with role orch and handler orch (E5.6). None is in a condition, a type or a switch, and E3.13 is judged by its test, which passes. Ruled: kept.
+
+### E3.11 · ruled in block 9: a headless program name in the locked tests
+
+tests/section/5.test.ts and tests/section/6.test.ts hold a headless program name, model IDs and its flags as test data; app/, local/, mcp/, app/typical.json, handlers/, package.json and README.md hold none. Ruled in block 9 (E3.11 against E6.8): the locked tests are test data. Kept.
+
+### E3.4 · spoke: the array waits of app/router.ts
+
+app/router.ts:33 holds waits, the requests held open by E4.6. It is not exported, holds no saying and is kept in memory only: the router's runtime state that E2.4 puts in that file, not a second store of sayings. Ruled: E3.4 passes. Kept.
