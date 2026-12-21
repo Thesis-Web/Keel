@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 314,
+ "rev": 315,
  "author": "James",
- "action": "Ratified Outline · section 3 · What each piece must do",
- "stamp": "2026-12-21 17:12:14",
+ "action": "Unratified Spec · section 3 · Shape of the file system",
+ "stamp": "2026-12-21 17:13:46",
  "rows": [
   {
    "id": "L1",
@@ -18714,7 +18714,6 @@
    9
   ],
   "E": [
-   2,
    3,
    4,
    5,
