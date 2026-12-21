@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 88,
+ "rev": 89,
  "author": "James",
- "action": "Added 32 lines · L350 to L381",
- "stamp": "2026-12-21 04:40:58",
+ "action": "Added L382",
+ "stamp": "2026-12-21 04:43:56",
  "rows": [
   {
    "id": "L1",
@@ -17163,6 +17163,14 @@
   {
    "id": "L381",
    "text": "mechanical.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L382",
+   "text": "since the build is build live... as the parts of the build are live. audit, judge, observer, builder, orch... that are put into the build process of the system and used to build the rest of the system ... this is the first live deployed friction test... it actually finishing the build of itself... the ide's will stick around to help if needed.",
    "note": "",
    "review": "",
    "pins": [],

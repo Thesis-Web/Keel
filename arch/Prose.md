@@ -1063,3 +1063,5 @@ L379 Why: Prettier, lint, types, push, and
 L380 watching the judge finish: mostly
 
 L381 mechanical.
+
+L382 since the build is build live... as the parts of the build are live. audit, judge, observer, builder, orch... that are put into the build process of the system and used to build the rest of the system ... this is the first live deployed friction test... it actually finishing the build of itself... the ide's will stick around to help if needed.
