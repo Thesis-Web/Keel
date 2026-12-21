@@ -2,10 +2,26 @@
   "name": "keel",
   "private": true,
   "packageManager": "npm@10.8.2",
+  "engines": {
+    "node": "20.x"
+  },
   "scripts": {
-    "build": "tsc"
+    "build": "tsc && git rev-parse HEAD > dist/commit",
+    "typecheck": "tsc --noEmit",
+    "format:check": "prettier --check .",
+    "lint": "eslint . && npm run format:check",
+    "gate": "npm run lint && npm run typecheck && npm run build",
+    "test:turn": "t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f \"tests/turn/$i.test.ts\" ]; then f=\"$f dist/tests/turn/$i.test.js\"; else m=\"$m $i\"; fi; done; [ -z \"$m\" ] || { echo \"test:turn: no turn test for$m\"; return 1; }; npm run build && node --test $f; }; t",
+    "test:section": "t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f \"tests/section/$i.test.ts\" ]; then f=\"$f dist/tests/section/$i.test.js\"; else m=\"$m $i\"; fi; done; [ -z \"$m\" ] || { echo \"test:section: no section test for$m\"; return 1; }; npm run build && node --test $f; }; t",
+    "ci": "c() { npm run gate && t=$(node ci/order.mjs turn) && s=$(node ci/order.mjs section) && { [ -z \"$t\" ] || npm run test:turn -- $t; } && { [ -z \"$s\" ] || npm run test:section -- $s; }; }; if c; then echo 'ci passed'; else echo 'ci failed'; exit 1; fi",
+    "start": "node dist/app/server.js"
   },
   "devDependencies": {
-    "typescript": "^7.1.2"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^20.19.43",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
   }
 }

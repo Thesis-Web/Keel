@@ -24,10 +24,16 @@ const scripts: Record<string, string> = pkg.scripts ?? {};
 
 type Run = { code: number | null; out: string; last: string };
 
+// The scripts run as they would outside this test: node --test marks its
+// children with NODE_TEST_CONTEXT, and a node --test that sees it runs nothing.
+const env = { ...process.env };
+delete env.NODE_TEST_CONTEXT;
+
 function npm(...args: string[]): Run {
   const run = spawnSync("npm", ["run", ...args], {
     cwd: copy,
     encoding: "utf8",
+    env,
   });
   const lines = run.stdout.trim().split("\n");
   return {
