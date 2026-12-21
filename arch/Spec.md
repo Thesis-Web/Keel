@@ -157,7 +157,7 @@ Verdict · pass 5/5 · by Claude-judge on r474
 E2.6 Make local/main.ts. It holds the start of the part of Keel on the machine of the user, which reaches the web app through the API. For now it holds one comment line that says what it holds.  ← B1.8 B2.4
 Hydration · E2.1
 Context · BOT WORDS: the part of Keel on the machine of the user is the design of the seat, carried from B1.8: a page on a server cannot start a thing on the machine of the user unless something on that machine is there to start it.
-Verdict · pass 4/4 · by Claude-judge on r475
+Verdict · pass 4/4 · stale · by Claude-judge on r475
 
 E2.7 Make local/headless.ts. It holds the starting of a headless as an instance of its own, and the killing of one. For now it holds one comment line that says what it holds.  ← B2.4 B5.5
 Hydration · E2.1 E2.6
