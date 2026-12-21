@@ -202,7 +202,7 @@ Verdict · pass 5/5 · by Claude-judge on r489
 
 E3.5 Give Keel no record of where a build stands. The state of a build is read from the Arch stack and the git: the block it is on, and the provenance and the verdicts on that block. In the Arch stack are the prose, the outline, the blueprint and the engineering spec: prose is law, the outline is law under the prose, the blueprint is law under the outline, and the engineering spec is the build sheet of the builders. Every section and every line there is pinned together, so that a worker goes from one document to another by the pins, without having to read all of the documents. Keel copies none of it: declare no type for a stack line, a pin, a verdict or a provenance entry. Of a block Keel holds only its name, the IDs the orch gave, on the worker that was started on it and on the turn check list of its turn, and nothing reads that name to find where the build stands.  ← B4.16 B4.2 B4.4
 Hydration · E0.7 E3.1
-Verdict · pass 5/5 · by Claude-judge on r490
+Verdict · pass 5/5 · stale · by Claude-judge on r490
 
 E3.6 What the workers read and write in the Arch stack is used as Arch gives it. The hydration blocks are in the spec already. The expected output is with the judge: one, or more than one when it judges a block of more than one line. The provenance is written into the Arch stack by the audit, the judge and the architect: it says what was done wrong and why, and it is what the LLMs are hydrated with, so that they know they have done this before. The context is written by those that can write provenance, when there needs to be. Make no store in Keel for any of the four.  ← B4.3 B4.6 B4.9 B4.10
 Hydration · E3.5
