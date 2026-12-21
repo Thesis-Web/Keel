@@ -138,6 +138,7 @@ Verdict · pass 5/5 · by Claude-judge on r467
 
 E2.2 app/server.ts holds the start of the web app and nothing else: it listens, serves the page, and hands every path under /keel/api/ to app/api.ts.  ← B2.1
 Hydration · E1.5 E2.1
+Verdict · pass 5/5 · by Claude-judge on r469
 
 E2.3 Make app/api.ts. It holds the API the workers reach: every route under /keel/api/, and nothing that is not a route. Move the version route into it.  ← B2.1 B5.4
 Hydration · E1.5 E2.1
