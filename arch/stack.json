@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 266,
- "author": "James",
- "action": "Unratified Spec · section 8 · Front end and back end, part by part",
- "stamp": "2026-12-21 08:36:25",
+ "rev": 267,
+ "author": "Claude-arch",
+ "action": "Outline: carried to the newest prose: 3 lines written, 0 re-pinned or mended",
+ "stamp": "2026-12-21 08:36:41",
  "rows": [
   {
    "id": "L1",
@@ -5150,6 +5150,45 @@
    "pins": [
     {
      "id": "L393"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.117",
+   "text": "Lines that are judged by the same live act, or need the same yes from the person, are one block. This is part of the job of the orch.",
+   "note": "OWNER WORDS, L408: \"lines that are judged by the same live act, or need the same yes from you, are one block. this is part of orchs job.\" BOT WORDS: \"you\" is read as the person whose yes the build needs.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L408"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.118",
+   "text": "The orch is expected to make common sense decisions to keep the build moving.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L409"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.119",
+   "text": "It is the job of the orch and of the audit to see if the pins answer the questions before the build is stopped and the owner or the architect is asked.",
+   "note": "OWNER WORDS, L410: \"orch and audits job is to see if the pins answer the questions before the build is stopped and the owner or arch is asked..\" BOT WORDS: \"arch\" is read as the architect (L97).",
+   "review": "",
+   "pins": [
+    {
+     "id": "L410"
     }
    ],
    "src": "Created by Claude-arch",
