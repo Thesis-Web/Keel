@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 298,
+ "rev": 299,
  "author": "Claude-builder",
- "action": "Code pin · ci/order.mjs:1–4 → E1.4 · in place of C7 (stale)",
- "stamp": "2026-12-21 17:05:33",
+ "action": "Code pin · ci/order.mjs:38–42 → E1.4",
+ "stamp": "2026-12-21 17:05:37",
  "rows": [
   {
    "id": "L1",
@@ -18989,6 +18989,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-21 17:05:33",
+   "commit": "95051bf15d57fdbd2f15878775742b1d9d93843380a7c172fbc6920d5e6ef33c",
+   "branch": "main",
+   "blob": "19c0ed007c5fa4a04be72dff8b5f580abc47c27e8174d4856fc0ec175ae78921"
+  },
+  {
+   "id": "C24",
+   "path": "ci/order.mjs",
+   "start": 38,
+   "end": 42,
+   "ids": [
+    "E1.4"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 17:05:37",
    "commit": "95051bf15d57fdbd2f15878775742b1d9d93843380a7c172fbc6920d5e6ef33c",
    "branch": "main",
    "blob": "19c0ed007c5fa4a04be72dff8b5f580abc47c27e8174d4856fc0ec175ae78921"
