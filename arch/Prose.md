@@ -999,3 +999,67 @@ L347 The things we want to catch every time with git are orphans (not wired), st
 L348 There is more than this on different builds, such as scope drift.
 
 L349 We aim to catch these with the Arch, Keel and git processes. That is one of the purposes of the entire system.
+
+L350 Role: Builder
+
+L351 Model: Opus 5.5
+
+L352 Why: It burns the most tokens (L122) and
+
+L353 writes the tests first, so it needs
+
+L354 strong coding at half the Fable price.
+
+L355 ────────────────────────────────────────
+
+L356 Role: Judge
+
+L357 Model: Fable 5.2
+
+L358 Why: It is the gate: a wrong pass is the
+
+L359 most expensive mistake in the build, and
+
+L360 it burns less than the builder.
+
+L361 ────────────────────────────────────────
+
+L362 Role: Observer
+
+L363 Model: Opus 5.5
+
+L364 Why: It lives longest (about 100,000
+
+L365 tokens, L116) and has to catch cheating,
+
+L366 so it needs judgement, but the burn
+
+L367 rules out Fable.
+
+L368 ────────────────────────────────────────
+
+L369 Role: Orch
+
+L370 Model: Sonnet 5.5
+
+L371 Why: Its paths are simple (your
+
+L372 "stationary" words), though it still
+
+L373 decides the block and the hydration.
+
+L374 Move it to Opus if builders start
+
+L375 failing on thin hydration.
+
+L376 ────────────────────────────────────────
+
+L377 Role: Audit
+
+L378 Model: Sonnet 5.5
+
+L379 Why: Prettier, lint, types, push, and
+
+L380 watching the judge finish: mostly
+
+L381 mechanical.

@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 87,
+ "rev": 88,
  "author": "James",
- "action": "Hash session v10 · added 11 lines (L339–L349) to Prose · editor lines",
- "stamp": "2026-12-21 04:37:18",
+ "action": "Added 32 lines · L350 to L381",
+ "stamp": "2026-12-21 04:40:58",
  "rows": [
   {
    "id": "L1",
@@ -16911,6 +16911,262 @@
    "review": "",
    "src": "Hash session v10 · James",
    "note": ""
+  },
+  {
+   "id": "L350",
+   "text": "Role: Builder",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L351",
+   "text": "Model: Opus 5.5",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L352",
+   "text": "Why: It burns the most tokens (L122) and",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L353",
+   "text": "writes the tests first, so it needs",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L354",
+   "text": "strong coding at half the Fable price.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L355",
+   "text": "────────────────────────────────────────",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L356",
+   "text": "Role: Judge",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L357",
+   "text": "Model: Fable 5.2",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L358",
+   "text": "Why: It is the gate: a wrong pass is the",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L359",
+   "text": "most expensive mistake in the build, and",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L360",
+   "text": "it burns less than the builder.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L361",
+   "text": "────────────────────────────────────────",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L362",
+   "text": "Role: Observer",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L363",
+   "text": "Model: Opus 5.5",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L364",
+   "text": "Why: It lives longest (about 100,000",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L365",
+   "text": "tokens, L116) and has to catch cheating,",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L366",
+   "text": "so it needs judgement, but the burn",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L367",
+   "text": "rules out Fable.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L368",
+   "text": "────────────────────────────────────────",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L369",
+   "text": "Role: Orch",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L370",
+   "text": "Model: Sonnet 5.5",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L371",
+   "text": "Why: Its paths are simple (your",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L372",
+   "text": "\"stationary\" words), though it still",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L373",
+   "text": "decides the block and the hydration.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L374",
+   "text": "Move it to Opus if builders start",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L375",
+   "text": "failing on thin hydration.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L376",
+   "text": "────────────────────────────────────────",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L377",
+   "text": "Role: Audit",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L378",
+   "text": "Model: Sonnet 5.5",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L379",
+   "text": "Why: Prettier, lint, types, push, and",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L380",
+   "text": "watching the judge finish: mostly",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L381",
+   "text": "mechanical.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
   }
  ],
  "shelf": []
