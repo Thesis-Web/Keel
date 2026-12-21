@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 89,
- "author": "James",
- "action": "Added L382",
- "stamp": "2026-12-21 04:43:56",
+ "rev": 90,
+ "author": "Claude-arch",
+ "action": "Outline: carried to the newest prose: 16 lines written, 7 re-pinned or mended",
+ "stamp": "2026-12-21 04:48:04",
  "rows": [
   {
    "id": "L1",
@@ -4748,14 +4748,14 @@
   {
    "id": "R3.86",
    "text": "Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: they are just turned off, or functions of them are turned off. That might be easier as a whole.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"well if we are leaving them all plugged in and just turning things off like most of arch, and helm.. such that a user can turn on/off pieces arch and helm .... we can use the app that arch already has.. again a user could choose not to use git. but if they do we don't have to remake the git system we already have working... yes before I said stand alone.. but it just makes sense to me for the web app we plug the \"new\" apps in and then just disable things behind the pay wall, for the beta it's all just selectable. Later it will be behind a pay wall.\"",
    "review": "",
    "pins": [
     {
      "id": "L304"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 2
   },
   {
@@ -4949,24 +4949,89 @@
   {
    "id": "R3.101",
    "text": "Sending the tree after each commit is the owner's choice for now.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"the tree in keel should be automatic just like arch... git via the constant connection (phone like application) or hosted git through the ssh automatically update the tree ... i would think it would look just like archs.\"",
    "review": "",
    "pins": [
     {
      "id": "L323"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 2
   },
   {
    "id": "R3.102",
    "text": "The always connected application for the local git needs to be built too, with a download button for it on the git card.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: of a download button for the part of Keel: \"6. it's in arch right now... probably not your job, it's the web app, page, site, server agent I will hand off to him.\"",
    "review": "",
    "pins": [
     {
      "id": "L324"
+    }
+   ],
+   "src": "Edited by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.103",
+   "text": "Arch can pin the stack to GitHub.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L340"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.104",
+   "text": "If a file tree is made in the architecture phase, the files can be pinned to the spec, the outline and the blueprint if wanted.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L341"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.105",
+   "text": "Think of a touch file tree: just blank files. The tree can be built and pinned to in the architecture phase.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L342"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.106",
+   "text": "When a new feature or an update is added to a repo, the specs can be pinned to the current build state.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L343"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.107",
+   "text": "The planned file tree is saved with the stack.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L344"
     }
    ],
    "src": "Created by Claude-arch",
@@ -5839,7 +5904,7 @@
   {
    "id": "R5.29",
    "text": "The machine place is the files and the commands on the computer. The Keel's credential system should cover this: Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings hold comes from the permissions of the roles.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: asked whether the doors must hold when a user turns the machine settings off: \"yeah that's personal preferance.. I run you bypass permission on always... personal preferance,,,, I would rather govern than permit... other users might be different.\"",
    "review": "",
    "pins": [
     {
@@ -6330,7 +6395,7 @@
   {
    "id": "R5.62",
    "text": "The observer can spin up an orch only, and only when no orch is alive. It cannot spin down anyone.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"I don't think git ever kills a headless? orch starts and can kill headless, observer can kill a headless and the headless themselves can kill themselves... I think it's a mute point claude -p die on output I think...\" BOT WORDS: L293 has \"The observer cannot spin down anyone\", and this line stands under it; L293 is his to edit.",
    "review": "",
    "pins": [
     {
@@ -6340,7 +6405,7 @@
      "id": "L293"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
@@ -6719,6 +6784,140 @@
    "g": 5
   },
   {
+   "id": "R6.21",
+   "text": "The builder runs on Opus 5.5: it burns the most tokens and writes the tests first, so it needs strong coding at half the Fable price.",
+   "note": "BOT WORDS: L350 to L381 came into the prose as a table, one prose line for each line of it; the rule lines between the roles (L355, L361, L368, L376) are pinned by nothing.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L350"
+    },
+    {
+     "id": "L351"
+    },
+    {
+     "id": "L352"
+    },
+    {
+     "id": "L353"
+    },
+    {
+     "id": "L354"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.22",
+   "text": "The judge runs on Fable 5.2: it is the gate, a wrong pass is the most expensive mistake in the build, and it burns less than the builder.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L356"
+    },
+    {
+     "id": "L357"
+    },
+    {
+     "id": "L358"
+    },
+    {
+     "id": "L359"
+    },
+    {
+     "id": "L360"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.23",
+   "text": "The observer runs on Opus 5.5: it lives longest, about 100,000 tokens, and has to catch cheating, so it needs judgement, but the burn rules out Fable.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L362"
+    },
+    {
+     "id": "L363"
+    },
+    {
+     "id": "L364"
+    },
+    {
+     "id": "L365"
+    },
+    {
+     "id": "L366"
+    },
+    {
+     "id": "L367"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.24",
+   "text": "The orch runs on Sonnet 5.5: its paths are simple, though it still decides the block and the hydration. It is moved to Opus if builders start failing on thin hydration.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L369"
+    },
+    {
+     "id": "L370"
+    },
+    {
+     "id": "L371"
+    },
+    {
+     "id": "L372"
+    },
+    {
+     "id": "L373"
+    },
+    {
+     "id": "L374"
+    },
+    {
+     "id": "L375"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.25",
+   "text": "The audit runs on Sonnet 5.5: Prettier, lint, types, push, and watching the judge finish are mostly mechanical.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L377"
+    },
+    {
+     "id": "L378"
+    },
+    {
+     "id": "L379"
+    },
+    {
+     "id": "L380"
+    },
+    {
+     "id": "L381"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
    "id": "R7.1",
    "text": "Before the push, the audit looks for whether the commit is set up to pass the git: it reads the commit and runs the Prettier, lint and type checks on it, not the tests; it just makes sure the commit will go in in the correct form factor.",
    "note": "",
@@ -6838,7 +7037,7 @@
   {
    "id": "R7.9",
    "text": "The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its own code.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"tests in git... this is a spec file line not a program file, it should be in the guide list and cut list as something different builders should try... as for a program path that is availible to turn on and off ...yes I agree.. in the keel spec that is fine. but it needs an on off switch in settings.\"",
    "review": "",
    "pins": [
     {
@@ -6851,7 +7050,7 @@
   {
    "id": "R7.10",
    "text": "Once the test is made, the builder cannot change it without permission from the owner.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"yes orch would have to come to me via the ide or helm to tell me that a test is made wrong they cannot fix without a user okay\"",
    "review": "",
    "pins": [
     {
@@ -6940,6 +7139,58 @@
     }
    ],
    "src": "Edited by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.17",
+   "text": "A spec line never passes when it is pinned only to a blank file or a stub. The owner is not sure how that would ever happen, but no.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L345"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.18",
+   "text": "The things to catch every time with git are orphans (not wired), stubs, faked, wrong code (outside spec), invented (beyond spec) and placeholders.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L347"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.19",
+   "text": "There is more than this on different builds, such as scope drift.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L348"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.20",
+   "text": "The aim is to catch these with the Arch, Keel and git processes. That is one of the purposes of the entire system.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L349"
+    }
+   ],
+   "src": "Created by Claude-arch",
    "g": 6
   },
   {
@@ -7171,6 +7422,32 @@
      "id": "L182",
      "quote": "and maybe reactive such that later when the command center (doesn't have naming yet, likely Helm) is built a change in the sheet in the builders stack reacts to a change on the \"Helm\" ... that is later though...",
      "start": 491
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.18",
+   "text": "The build is built live: as the parts of the build are live, the audit, the judge, the observer, the builder and the orch, they are put into the build process of the system and used to build the rest of the system.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L382"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.19",
+   "text": "This is the first live deployed friction test: Keel actually finishing the build of itself. The IDEs will stick around to help if needed.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L382"
     }
    ],
    "src": "Created by Claude-arch",
@@ -7596,7 +7873,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R3.86"
+     "id": "R3.86",
+     "stale": true
     },
     {
      "id": "R3.87"
@@ -8212,7 +8490,8 @@
      "id": "R2.29"
     },
     {
-     "id": "R5.29"
+     "id": "R5.29",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -9693,7 +9972,8 @@
      "id": "R5.61"
     },
     {
-     "id": "R5.62"
+     "id": "R5.62",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -9837,7 +10117,8 @@
      "id": "R2.29"
     },
     {
-     "id": "R5.29"
+     "id": "R5.29",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -9920,10 +10201,12 @@
    "review": "",
    "pins": [
     {
-     "id": "R3.101"
+     "id": "R3.101",
+     "stale": true
     },
     {
-     "id": "R3.102"
+     "id": "R3.102",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -11287,7 +11570,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R5.29"
+     "id": "R5.29",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -11330,7 +11614,8 @@
      "id": "R5.61"
     },
     {
-     "id": "R5.62"
+     "id": "R5.62",
+     "stale": true
     },
     {
      "id": "R5.64"
@@ -11981,10 +12266,12 @@
    "review": "",
    "pins": [
     {
-     "id": "R7.9"
+     "id": "R7.9",
+     "stale": true
     },
     {
-     "id": "R7.10"
+     "id": "R7.10",
+     "stale": true
     },
     {
      "id": "R7.15"

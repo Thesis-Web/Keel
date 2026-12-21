@@ -432,6 +432,7 @@ R3.85 When Arch and Keel are plugged together, the git setup has to work as one;
 → B1.22 B2.32
 
 R3.86 Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: they are just turned off, or functions of them are turned off. That might be easier as a whole.  ← L304
+Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "well if we are leaving them all plugged in and just turning things off like most of arch, and helm.. such that a user can turn on/off pieces arch and helm .... we can use the app that arch already has.. again a user could choose not to use git. but if they do we don't have to remake the git system we already have working... yes before I said stand alone.. but it just makes sense to me for the web app we plug the "new" apps in and then just disable things behind the pay wall, for the beta it's all just selectable. Later it will be behind a pay wall."
 → B1.25
 
 R3.87 The owner likes the idea of just turning something off and on, versus trying to plug in.  ← L305
@@ -478,10 +479,22 @@ R3.100 For GitHub the owner thinks the SSH works, but everyone else just has the
 → B5.48
 
 R3.101 Sending the tree after each commit is the owner's choice for now.  ← L323
+Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "the tree in keel should be automatic just like arch... git via the constant connection (phone like application) or hosted git through the ssh automatically update the tree ... i would think it would look just like archs."
 → B5.49
 
 R3.102 The always connected application for the local git needs to be built too, with a download button for it on the git card.  ← L324
+Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: of a download button for the part of Keel: "6. it's in arch right now... probably not your job, it's the web app, page, site, server agent I will hand off to him."
 → B5.49
+
+R3.103 Arch can pin the stack to GitHub.  ← L340
+
+R3.104 If a file tree is made in the architecture phase, the files can be pinned to the spec, the outline and the blueprint if wanted.  ← L341
+
+R3.105 Think of a touch file tree: just blank files. The tree can be built and pinned to in the architecture phase.  ← L342
+
+R3.106 When a new feature or an update is added to a repo, the specs can be pinned to the current build state.  ← L343
+
+R3.107 The planned file tree is saved with the stack.  ← L344
 
 R4.1 Keel only runs when it is started.  ← L45
 → B6.1 B9.10 B10.1
@@ -681,6 +694,7 @@ R5.28 The outside things are the live host, and later a db, a CRM and so on. Kee
 → B2.35 B5.32 B8.23
 
 R5.29 The machine place is the files and the commands on the computer. The Keel's credential system should cover this: Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings hold comes from the permissions of the roles.  ← L218 L338
+Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: asked whether the doors must hold when a user turns the machine settings off: "yeah that's personal preferance.. I run you bypass permission on always... personal preferance,,,, I would rather govern than permit... other users might be different."
 → B2.34 B5.44 B8.24
 
 R5.30 The save of the creds into a handler is specific to that build: it is not in the global file. The copy of a handler that holds creds stays on the machine and never goes into the git; the handlers in the repo hold no creds.  ← L229 L234
@@ -781,6 +795,7 @@ R5.61 The observer can nudge the judge, the builder or the audit if it sees a pr
 → B5.35 B6.42 B8.25
 
 R5.62 The observer can spin up an orch only, and only when no orch is alive. It cannot spin down anyone.  ← L292 L293
+Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "I don't think git ever kills a headless? orch starts and can kill headless, observer can kill a headless and the headless themselves can kill themselves... I think it's a mute point claude -p die on output I think..." BOT WORDS: L293 has "The observer cannot spin down anyone", and this line stands under it; L293 is his to edit.
 → B5.35 B8.25
 
 R5.63 The observer cannot write to Arch: it reads only, and it never sees an expected output.  ← L294
@@ -862,6 +877,17 @@ R6.19 The things a role can be allowed to use are a list: Keel, Arch, the git an
 R6.20 A flow is a saved set of permissions: the owner's typical stack is the first one, and a user can keep several, one for each type of build.  ← L242
 → B2.28 B4.21
 
+R6.21 The builder runs on Opus 5.5: it burns the most tokens and writes the tests first, so it needs strong coding at half the Fable price.  ← L350 L351 L352 L353 L354
+Context · BOT WORDS: L350 to L381 came into the prose as a table, one prose line for each line of it; the rule lines between the roles (L355, L361, L368, L376) are pinned by nothing.
+
+R6.22 The judge runs on Fable 5.2: it is the gate, a wrong pass is the most expensive mistake in the build, and it burns less than the builder.  ← L356 L357 L358 L359 L360
+
+R6.23 The observer runs on Opus 5.5: it lives longest, about 100,000 tokens, and has to catch cheating, so it needs judgement, but the burn rules out Fable.  ← L362 L363 L364 L365 L366 L367
+
+R6.24 The orch runs on Sonnet 5.5: its paths are simple, though it still decides the block and the hydration. It is moved to Opus if builders start failing on thin hydration.  ← L369 L370 L371 L372 L373 L374 L375
+
+R6.25 The audit runs on Sonnet 5.5: Prettier, lint, types, push, and watching the judge finish are mostly mechanical.  ← L377 L378 L379 L380 L381
+
 R7.1 Before the push, the audit looks for whether the commit is set up to pass the git: it reads the commit and runs the Prettier, lint and type checks on it, not the tests; it just makes sure the commit will go in in the correct form factor.  ← L64 L181 L269
 → B6.13 B10.2
 
@@ -887,9 +913,11 @@ R7.8 Git is the choice because it takes faking the tests out of the hands of the
 → B10.18
 
 R7.9 The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its own code.  ← L328
+Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "tests in git... this is a spec file line not a program file, it should be in the guide list and cut list as something different builders should try... as for a program path that is availible to turn on and off ...yes I agree.. in the keel spec that is fine. but it needs an on off switch in settings."
 → B10.19
 
 R7.10 Once the test is made, the builder cannot change it without permission from the owner.  ← L329
+Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "yes orch would have to come to me via the ide or helm to tell me that a test is made wrong they cannot fix without a user okay"
 → B10.19
 
 R7.11 The owner does not like tests that take a year to finish: in his builds, often more tests are written for each block, such that the block has its own test, and the global end to end is run only at the end of the sections, so that a turn does not have to wait on the end to end.  ← L332
@@ -909,6 +937,14 @@ R7.15 For now, the builder makes all the tests first, before it builds any code;
 
 R7.16 Sometimes the owner uses a test building agent for this, in harder builds; this build is not that hard, so the builder does it.  ← L331
 → B10.19
+
+R7.17 A spec line never passes when it is pinned only to a blank file or a stub. The owner is not sure how that would ever happen, but no.  ← L345
+
+R7.18 The things to catch every time with git are orphans (not wired), stubs, faked, wrong code (outside spec), invented (beyond spec) and placeholders.  ← L347
+
+R7.19 There is more than this on different builds, such as scope drift.  ← L348
+
+R7.20 The aim is to catch these with the Arch, Keel and git processes. That is one of the purposes of the entire system.  ← L349
 
 R8.1 Keel is built first; then the Bridge or Pulse is built.  ← L151
 → B10.12
@@ -962,3 +998,7 @@ R8.16 A very simple build might have only one observer; a very complicated build
 
 R8.17 Later the turn check list will connect to the command center, which does not have its naming yet and is likely Helm: maybe the sheet is reactive, so that a change in the sheet in the build stack reacts to a change on the Helm. That is later.  ← L182 L182
 → B3.13 B5.45
+
+R8.18 The build is built live: as the parts of the build are live, the audit, the judge, the observer, the builder and the orch, they are put into the build process of the system and used to build the rest of the system.  ← L382
+
+R8.19 This is the first live deployed friction test: Keel actually finishing the build of itself. The IDEs will stick around to help if needed.  ← L382

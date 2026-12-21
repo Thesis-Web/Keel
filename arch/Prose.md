@@ -981,87 +981,125 @@ L338 What the permission settings of a headless hold comes from the permissions 
 L339 ## Pins to the file tree in the architecture phase
 
 L340 Arch can pin the stack to GitHub.
+→ R3.103
 
 L341 If we make a file tree in the architecture phase, we can pin the files to the spec, the outline and the blueprint if we want.
+→ R3.104
 
 L342 Think of a touch file tree: just blank files. We can build the tree and pin to it in the architecture phase.
+→ R3.105
 
 L343 If we are adding a new feature or an update to a repo, we can pin the specs to the current build state.
+→ R3.106
 
 L344 The planned file tree is saved with the stack.
+→ R3.107
 
 L345 A spec line never passes when it is pinned only to a blank file or a stub. I am not sure how that would ever happen, but no.
+→ R7.17
 
 L346 ## What we catch with git
 
 L347 The things we want to catch every time with git are orphans (not wired), stubs, faked, wrong code (outside spec), invented (beyond spec) and placeholders.
+→ R7.18
 
 L348 There is more than this on different builds, such as scope drift.
+→ R7.19
 
 L349 We aim to catch these with the Arch, Keel and git processes. That is one of the purposes of the entire system.
+→ R7.20
 
 L350 Role: Builder
+→ R6.21
 
 L351 Model: Opus 5.5
+→ R6.21
 
 L352 Why: It burns the most tokens (L122) and
+→ R6.21
 
 L353 writes the tests first, so it needs
+→ R6.21
 
 L354 strong coding at half the Fable price.
+→ R6.21
 
 L355 ────────────────────────────────────────
 
 L356 Role: Judge
+→ R6.22
 
 L357 Model: Fable 5.2
+→ R6.22
 
 L358 Why: It is the gate: a wrong pass is the
+→ R6.22
 
 L359 most expensive mistake in the build, and
+→ R6.22
 
 L360 it burns less than the builder.
+→ R6.22
 
 L361 ────────────────────────────────────────
 
 L362 Role: Observer
+→ R6.23
 
 L363 Model: Opus 5.5
+→ R6.23
 
 L364 Why: It lives longest (about 100,000
+→ R6.23
 
 L365 tokens, L116) and has to catch cheating,
+→ R6.23
 
 L366 so it needs judgement, but the burn
+→ R6.23
 
 L367 rules out Fable.
+→ R6.23
 
 L368 ────────────────────────────────────────
 
 L369 Role: Orch
+→ R6.24
 
 L370 Model: Sonnet 5.5
+→ R6.24
 
 L371 Why: Its paths are simple (your
+→ R6.24
 
 L372 "stationary" words), though it still
+→ R6.24
 
 L373 decides the block and the hydration.
+→ R6.24
 
 L374 Move it to Opus if builders start
+→ R6.24
 
 L375 failing on thin hydration.
+→ R6.24
 
 L376 ────────────────────────────────────────
 
 L377 Role: Audit
+→ R6.25
 
 L378 Model: Sonnet 5.5
+→ R6.25
 
 L379 Why: Prettier, lint, types, push, and
+→ R6.25
 
 L380 watching the judge finish: mostly
+→ R6.25
 
 L381 mechanical.
+→ R6.25
 
 L382 since the build is build live... as the parts of the build are live. audit, judge, observer, builder, orch... that are put into the build process of the system and used to build the rest of the system ... this is the first live deployed friction test... it actually finishing the build of itself... the ide's will stick around to help if needed.
+→ R8.18 R8.19
