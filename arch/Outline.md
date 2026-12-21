@@ -527,11 +527,14 @@ R3.116 The download button is in Arch right now. That is the job of the web app,
 
 R3.117 Lines that are judged by the same live act, or need the same yes from the person, are one block. This is part of the job of the orch.  ← L408
 Context · OWNER WORDS, L408: "lines that are judged by the same live act, or need the same yes from you, are one block. this is part of orchs job." BOT WORDS: "you" is read as the person whose yes the build needs.
+→ B6.44
 
 R3.118 The orch is expected to make common sense decisions to keep the build moving.  ← L409
+→ B6.45
 
 R3.119 It is the job of the orch and of the audit to see if the pins answer the questions before the build is stopped and the owner or the architect is asked.  ← L410
 Context · OWNER WORDS, L410: "orch and audits job is to see if the pins answer the questions before the build is stopped and the owner or arch is asked.." BOT WORDS: "arch" is read as the architect (L97).
+→ B6.46
 
 R4.1 Keel only runs when it is started.  ← L45
 → B6.1 B9.10 B10.1

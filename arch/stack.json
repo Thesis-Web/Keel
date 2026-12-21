@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 268,
- "author": "James",
- "action": "Unratified Blueprint · section 6 · Execution",
- "stamp": "2026-12-21 08:41:30",
+ "rev": 269,
+ "author": "Claude-arch",
+ "action": "Blueprint: the prose L181 to L301 carried in: 3 lines written, 0 mended in place",
+ "stamp": "2026-12-21 08:41:54",
  "rows": [
   {
    "id": "L1",
@@ -11271,6 +11271,45 @@
    "pins": [
     {
      "id": "R8.20"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "B6.44",
+   "text": "Lines that are judged by the same live act, or need the same yes from the person, are one block: the orch puts them together when it decides how much is a block.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.117"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "B6.45",
+   "text": "The orch is expected to make common sense decisions to keep the build moving.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.118"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "B6.46",
+   "text": "Before the build is stopped and the person or the architect is asked, the orch and the audit see if the pins answer the question: that is their job.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.119"
     }
    ],
    "src": "Created by Claude-arch",
