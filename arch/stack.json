@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 397,
+ "rev": 398,
  "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 14 mended or saved again · E0.3 to E3.15",
- "stamp": "2026-12-21 19:17:13",
+ "action": "Handler · Orch handler · changed",
+ "stamp": "2026-12-21 19:26:53",
  "rows": [
   {
    "id": "L1",
