@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 394,
+ "rev": 395,
  "author": "James",
- "action": "Unratified Spec · section 2 · Repo, tools and environment",
- "stamp": "2026-12-21 19:02:16",
+ "action": "Unratified Spec · section 4 · Data",
+ "stamp": "2026-12-21 19:02:17",
  "rows": [
   {
    "id": "L1",
@@ -18831,7 +18831,6 @@
   ],
   "E": [
    2,
-   3,
    4,
    5,
    6,
