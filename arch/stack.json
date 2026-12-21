@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 398,
- "author": "Claude-arch",
- "action": "Handler · Orch handler · changed",
- "stamp": "2026-12-21 19:26:53",
+ "rev": 399,
+ "author": "James",
+ "action": "Ratified Spec · section 1 · Builder rules first",
+ "stamp": "2026-12-21 19:35:22",
  "rows": [
   {
    "id": "L1",
@@ -18838,6 +18838,7 @@
    9
   ],
   "E": [
+   0,
    4,
    5,
    6,
