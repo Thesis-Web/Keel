@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 309,
- "author": "James",
- "action": "Unratified Spec · section 2 · Repo, tools and environment",
- "stamp": "2026-12-21 17:08:01",
+ "rev": 310,
+ "author": "Claude-arch",
+ "action": "Spec: the prose L181 to L301 carried in: 1 lines written, 1 mended or saved again · E0.1 to E0.17",
+ "stamp": "2026-12-21 17:09:31",
  "rows": [
   {
    "id": "L1",
@@ -12915,19 +12915,18 @@
   },
   {
    "id": "E0.1",
-   "text": "Build in ID order. A block is normally one line. The order of the lines is the build order: no line needs what a later line makes.",
-   "note": "BOT WORDS: the build order is the order of the seat (the note on R2.1); the prose gives no build order.",
+   "text": "Build in ID order. A block can be one line when the build requires. The order of the lines is the build order: no line needs what a later line makes.",
+   "note": "BOT WORDS: the build order is the order of the seat (the note on R2.1); the prose gives no build order. OWNER WORDS, L82, as he edited it on 12-21: \"A block can be one line when the build requires.\"",
    "review": "",
    "pins": [
     {
      "id": "B7.14"
     },
     {
-     "id": "B4.5",
-     "stale": true
+     "id": "B4.5"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 0
   },
   {
@@ -13195,6 +13194,19 @@
    "pins": [
     {
      "id": "B10.24"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "E0.17",
+   "text": "For the rest of this build the architect is owner: able to answer for the owner in his absence. Where a question of the build would go to the owner and he is away, the orch and the audit ask the architect, after they have seen that the pins do not answer it, and the answer of the architect stands as the owner's.",
+   "note": "OWNER WORDS, L411: \"for the rest of this build arc is owner.. able to answer for the owner in his absence.\" BOT WORDS: \"arc\" is read as the architect (L97; L410 has \"arch\"). It gives the architect no sign-in of the owner and nothing that Arch keeps for the owner, such as to ratify or unratify.",
+   "review": "",
+   "pins": [
+    {
+     "id": "B6.48"
     }
    ],
    "src": "Created by Claude-arch",

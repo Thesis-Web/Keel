@@ -1,7 +1,7 @@
 # Keel · Spec
 
-E0.1 Build in ID order. A block is normally one line. The order of the lines is the build order: no line needs what a later line makes.  ← B7.14 B4.5 (changed)
-Context · BOT WORDS: the build order is the order of the seat (the note on R2.1); the prose gives no build order.
+E0.1 Build in ID order. A block can be one line when the build requires. The order of the lines is the build order: no line needs what a later line makes.  ← B7.14 B4.5
+Context · BOT WORDS: the build order is the order of the seat (the note on R2.1); the prose gives no build order. OWNER WORDS, L82, as he edited it on 12-21: "A block can be one line when the build requires."
 
 E0.2 Build the first version: what the lines of this spec name, and nothing beside them. The work goes on from there.  ← B10.11 B4.19
 
@@ -37,6 +37,9 @@ E0.15 Use the words of section 3 of the blueprint for the things of a build, eac
 
 E0.16 This build finishes the build of itself. Keel is built live, and as the parts of the build are live, the orch, the builder, the audit, the judge and the observer, each is put into the build process of the system and used to build the rest of the system: from the line that makes a part live, that part does its work in every turn after it, under its handler as it stands then. Until a part is live, its work in a turn is done by an IDE of the owner, under the same lines. It is the first live deployed friction test of Keel, and the IDEs stick around to help if needed.  ← B10.24
 Context · OWNER WORDS, L382: "since the build is build live... as the parts of the build are live. audit, judge, observer, builder, orch... that are put into the build process of the system and used to build the rest of the system ... this is the first live deployed friction test... it actually finishing the build of itself... the ide's will stick around to help if needed." BOT WORDS: that an IDE does the work of a part until that part is live is the reading of the seat.
+
+E0.17 For the rest of this build the architect is owner: able to answer for the owner in his absence. Where a question of the build would go to the owner and he is away, the orch and the audit ask the architect, after they have seen that the pins do not answer it, and the answer of the architect stands as the owner's.  ← B6.48
+Context · OWNER WORDS, L411: "for the rest of this build arc is owner.. able to answer for the owner in his absence." BOT WORDS: "arc" is read as the architect (L97; L410 has "arch"). It gives the architect no sign-in of the owner and nothing that Arch keeps for the owner, such as to ratify or unratify.
 
 E1.1 Make a git repo named Keel, with one branch of the work, main. The files of Keel are kept in it. While Keel is being built, its commits and its pushes are in GitHub, in the repository Thesis-Web/Keel, which the machines of the owner reach over SSH by an alias. The link to that remote is set up by the owner. Add no remote of your own.  ← B3.15 B5.18 B3.20
 Context · OWNER WORDS, L183: "it's commits and pushes are in git hub Thesis-Web/Keel via ssh alias Thesis-Web". BOT WORDS: L183 was edited by the owner at r97; before, the remote was on the git on the hp or hp2. The repository exists: the owner connected the stack Keel to it in Arch, which keeps the saves of the stack on its branch arch-stack. It is of the SHA-256 form. On 12-20 the architect pushed to its main, on the order of the owner, a touch file tree of 27 blank files at the paths this spec names, and a README.md for a test of the pins. The branch name main is the seat's, after the ExNulla site.
