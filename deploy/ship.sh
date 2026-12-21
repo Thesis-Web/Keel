@@ -5,9 +5,10 @@
 #
 #   deploy/ship.sh release
 #     Run in the repo at a commit on main with nothing uncommitted: builds that
-#     commit and copies what the web app needs to run (package.json, dist/app/
-#     and dist/commit) into /home/deploy/keel/releases/<full commit>/. Its last
-#     line is cd passed or cd failed. It repoints nothing.
+#     commit and copies what the web app needs to run (package.json, dist/app/,
+#     dist/commit and the page, app/page/index.html) into
+#     /home/deploy/keel/releases/<full commit>/. Its last line is cd passed or
+#     cd failed. It repoints nothing.
 #
 #   deploy/ship.sh pin <full commit>
 #     Notes the release that was live in the link /home/deploy/keel/previous and
@@ -94,8 +95,8 @@ $open"
   npm run build 2>&1 || fail "the build of $commit failed"
   echo "built $commit"
 
-  echo "copying package.json dist/app/ dist/commit to $DEPLOY_USER@$DEPLOY_HOST:/home/deploy/keel/releases/$commit/"
-  tar -cf - package.json dist/app dist/commit | droplet "$put" "$commit" ||
+  echo "copying package.json dist/app/ dist/commit app/page/index.html to $DEPLOY_USER@$DEPLOY_HOST:/home/deploy/keel/releases/$commit/"
+  tar -cf - package.json dist/app dist/commit app/page/index.html | droplet "$put" "$commit" ||
     fail "the copy to the droplet failed"
   echo "cd passed"
 }
