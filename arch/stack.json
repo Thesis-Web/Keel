@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 330,
+ "rev": 331,
  "author": "James",
- "action": "Ratified Blueprint · section 8 · Roles enforced where",
- "stamp": "2026-12-21 17:15:27",
+ "action": "Ratified Spec · section 8 · Front end and back end, part by part",
+ "stamp": "2026-12-21 17:17:29",
  "rows": [
   {
    "id": "L1",
@@ -18733,6 +18733,7 @@
    4,
    5,
    6,
+   7,
    8,
    9,
    10,
