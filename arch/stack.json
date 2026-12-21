@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 321,
+ "rev": 322,
  "author": "James",
- "action": "Ratified Outline · section 7 · Gates, CI and oversight",
- "stamp": "2026-12-21 17:14:16",
+ "action": "Ratified Outline · section 6 · Data that must exist",
+ "stamp": "2026-12-21 17:14:20",
  "rows": [
   {
    "id": "L1",
@@ -18708,6 +18708,7 @@
    2,
    3,
    4,
+   5,
    6,
    7,
    8
