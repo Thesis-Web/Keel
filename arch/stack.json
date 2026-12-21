@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 111,
+ "rev": 112,
  "author": "James",
- "action": "Ratified Prose · section 9 · References and definitions",
- "stamp": "2026-12-21 05:11:30",
+ "action": "Ratified Prose · section 10 · What done looks like",
+ "stamp": "2026-12-21 05:11:31",
  "rows": [
   {
    "id": "L1",
@@ -18377,7 +18377,8 @@
    5,
    6,
    7,
-   8
+   8,
+   9
   ]
  }
 }
