@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 292,
- "author": "James",
- "action": "Added L411",
- "stamp": "2026-12-21 09:19:57",
+ "rev": 293,
+ "author": "Claude-arch",
+ "action": "Outline: carried to the newest prose: 1 lines written, 0 re-pinned or mended",
+ "stamp": "2026-12-21 09:23:38",
  "rows": [
   {
    "id": "L1",
@@ -5188,6 +5188,19 @@
    "pins": [
     {
      "id": "L410"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.120",
+   "text": "For the rest of this build the architect is owner: able to answer for the owner in his absence.",
+   "note": "OWNER WORDS, L411: \"for the rest of this build arc is owner.. able to answer for the owner in his absence.\" BOT WORDS: \"arc\" is read as the architect (L97, and L410 has \"arch\"). Read as: a question of the build that would go to the owner goes to the architect while the owner is away; it gives the architect no sign-in of the owner.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L411"
     }
    ],
    "src": "Created by Claude-arch",

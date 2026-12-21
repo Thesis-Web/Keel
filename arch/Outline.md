@@ -536,6 +536,9 @@ R3.119 It is the job of the orch and of the audit to see if the pins answer the 
 Context · OWNER WORDS, L410: "orch and audits job is to see if the pins answer the questions before the build is stopped and the owner or arch is asked.." BOT WORDS: "arch" is read as the architect (L97).
 → B6.46
 
+R3.120 For the rest of this build the architect is owner: able to answer for the owner in his absence.  ← L411
+Context · OWNER WORDS, L411: "for the rest of this build arc is owner.. able to answer for the owner in his absence." BOT WORDS: "arc" is read as the architect (L97, and L410 has "arch"). Read as: a question of the build that would go to the owner goes to the architect while the owner is away; it gives the architect no sign-in of the owner.
+
 R4.1 Keel only runs when it is started.  ← L45
 → B6.1 B9.10 B10.1
 
