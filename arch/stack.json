@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 300,
+ "rev": 301,
  "author": "Claude-builder",
- "action": "Code pin · ci/order.mjs:259 → E1.4",
- "stamp": "2026-12-21 17:05:41",
+ "action": "Code pin · .github/workflows/ci.yml:16–18 → E1.9",
+ "stamp": "2026-12-21 17:05:45",
  "rows": [
   {
    "id": "L1",
@@ -19020,6 +19020,20 @@
    "commit": "95051bf15d57fdbd2f15878775742b1d9d93843380a7c172fbc6920d5e6ef33c",
    "branch": "main",
    "blob": "19c0ed007c5fa4a04be72dff8b5f580abc47c27e8174d4856fc0ec175ae78921"
+  },
+  {
+   "id": "C26",
+   "path": ".github/workflows/ci.yml",
+   "start": 16,
+   "end": 18,
+   "ids": [
+    "E1.9"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 17:05:45",
+   "commit": "95051bf15d57fdbd2f15878775742b1d9d93843380a7c172fbc6920d5e6ef33c",
+   "branch": "main",
+   "blob": "df7026a64f04678185223b7e2ce66301777d20452c40246722291fbb56dfd5f3"
   }
  ]
 }
