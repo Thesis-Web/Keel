@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 77,
- "author": "James",
- "action": "Hash session v7 · added 36 lines (L303–L338) to Prose · editor lines",
- "stamp": "2026-12-21 02:27:40",
+ "rev": 78,
+ "author": "Claude-arch",
+ "action": "Outline: adjusted to the prose L303 to L338: 18 lines written, 13 re-pinned or mended",
+ "stamp": "2026-12-21 02:30:09",
  "rows": [
   {
    "id": "L1",
@@ -3028,6 +3028,19 @@
    "g": 0
   },
   {
+   "id": "R1.23",
+   "text": "Keel is stand-alone, and the only way a user gets it is paying for it.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L306"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
    "id": "R2.1",
    "text": "The web app: some runtime code, an array and some HTML.",
    "note": "BOT WORDS: the order of this section is the seat's build order, each piece needing only the pieces above it. The prose gives no build order.",
@@ -4660,7 +4673,7 @@
   {
    "id": "R3.80",
    "text": "What \"plugged in\" is for the git is not decided: a plug in, SSH, a webhook, an API, MCP, an HTML data system like the one in Nexus, or the manifold. The owner wants the best way to do it, one that works correctly every time on any machine that might be encountered, Mac, Windows, Debian, Arch Linux, and needs advisement on it.",
-   "note": "",
+   "note": "BOT WORDS: L315 to L324, added by the owner later on 12-20, are his later word on the git: the lines R3.94 to R3.102 are written under them. L206 is his to edit.",
    "review": "",
    "pins": [
     {
@@ -4669,7 +4682,7 @@
      "start": 124
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 2
   },
   {
@@ -4734,6 +4747,233 @@
      "id": "L197",
      "quote": "When they are plugged together the setup has to work as one. When they are separated each has to work for the application it was designed for.",
      "start": 55
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.86",
+   "text": "Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: they are just turned off, or functions of them are turned off. That might be easier as a whole.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L304"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.87",
+   "text": "The owner likes the idea of just turning something off and on, versus trying to plug in.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L305"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.88",
+   "text": "A user with Keel alone still needs expected outputs, verdicts, provenance and pinning. That is tricky, because the Arch reader is not an editor.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L307"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.89",
+   "text": "Maybe that user gets a very light version of Arch that allows adding expected outputs, verdicts and provenance, and pinning, but not all the other stuff: Arch with a lot of the functions of Arch just not there.",
+   "note": "BOT WORDS: L205 has Keel alone build from a stack loaded into the copy of the Arch reader, with the verdicts and the provenance in a log file. L307 to L310, added by the owner later on 12-20, are his maybes over that. Both are carried; neither is decided.",
+   "review": "",
+   "pins": [
+    {
+     "id": "L308"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.90",
+   "text": "For the spec stack a user brings to Keel alone, the owner thinks the markdown download does it.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L309"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.91",
+   "text": "The owner does not know on the expected output for a build alone: maybe it runs without one.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L310"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.92",
+   "text": "The owner still thinks a manifold, because Helm is coming: the manifold will help when new things are built that plug in to the system, like a persistent memory, state, and so on.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L311"
+    },
+    {
+     "id": "L312"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.93",
+   "text": "The owner thinks a Cortex-like system (maybe Net), a persistent memory system, can be plugged in.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L313"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.94",
+   "text": "A copy of a user's git or GitHub is never kept on the server: some people have git trees that are hundreds of terabytes.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L315"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.95",
+   "text": "Just the tree is stored, not the files: just pointers to those files. The files themselves are not needed; they live on GitHub, GitLab, or the git on the local machine.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L316"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.96",
+   "text": "Click the file and the file opens on the local machine, or a GitHub window pops up.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L317"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.97",
+   "text": "The beta users do not get an SSH to the owner's hub or to his droplet directly, and they need access to their git on their machine, or their GitHub.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L318"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.98",
+   "text": "The git on the personal machine is a user name and password with permission: the git calls the Arch, or the Keel when it is built, or the Helm if Helm needs git (it probably does), by way of the user name and password system there is already. That way the droplet is protected by the permission and the user name and password system.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L319"
+    },
+    {
+     "id": "L320"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.99",
+   "text": "The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L321"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.100",
+   "text": "For GitHub the owner thinks the SSH works, but everyone else just has the user sign in to GitHub with their creds and verify that the app has permission to their GitHub.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L322"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.101",
+   "text": "Sending the tree after each commit is the owner's choice for now.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L323"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.102",
+   "text": "The always connected application for the local git needs to be built too, with a download button for it on the git card.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L324"
     }
    ],
    "src": "Created by Claude-arch",
@@ -5606,11 +5846,14 @@
   {
    "id": "R5.29",
    "text": "The machine place is the files and the commands on the computer. The Keel's credential system should cover this: Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings hold comes from the permissions of the roles.",
-   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"well you can use the permissions in prose that we added to answer these questions, default is on, and user can switch or adjust\"",
+   "note": "",
    "review": "",
    "pins": [
     {
      "id": "L218"
+    },
+    {
+     "id": "L338"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -5851,11 +6094,14 @@
   {
    "id": "R5.46",
    "text": "The builder sets up and runs the CI and CD, and sets up the atomic pins.",
-   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"git would run it. so the git runners that are built when the ci cd if made... how else does git test code, lint, ts strict, prettier, etc????\" BOT WORDS: asked what runs the CI and the CD after the push when L183 has no runners for this build; L183 speaks of the runners of GitHub, and the runners here are those of git.",
+   "note": "BOT WORDS: L326, added by the owner later on 12-20, has git run the CI and CD, by the git runners that are built when the CI and CD are made; the builder sets them up.",
    "review": "",
    "pins": [
     {
      "id": "L260"
+    },
+    {
+     "id": "L326"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -6573,134 +6819,134 @@
   {
    "id": "R7.7",
    "text": "Git runs the CI and CD: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on.",
-   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"git would run it. so the git runners that are built when the ci cd if made... how else does git test code, lint, ts strict, prettier, etc????\"",
+   "note": "",
    "review": "",
    "pins": [
     {
-     "id": "L260"
-    },
-    {
-     "id": "L279"
+     "id": "L326"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 6
   },
   {
    "id": "R7.8",
    "text": "Git is the choice because it takes faking the tests out of the hands of the agents.",
-   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"the reason git is the choice is it takes faking test out of the hands of the agents\"",
+   "note": "",
    "review": "",
    "pins": [
     {
-     "id": "L260"
+     "id": "L327"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 6
   },
   {
    "id": "R7.9",
    "text": "The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its own code.",
-   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"the ci tests are made and put in git, and then the builder makes all the code .. in that order, such that the builder isn't making the test to past it's code\"",
+   "note": "",
    "review": "",
    "pins": [
     {
-     "id": "L260"
+     "id": "L328"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 6
   },
   {
    "id": "R7.10",
    "text": "Once the test is made, the builder cannot change it without permission from the owner.",
-   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"and once the test is made the builder cannot change it without permission from the owner\"",
+   "note": "",
    "review": "",
    "pins": [
     {
-     "id": "L260"
+     "id": "L329"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 6
   },
   {
    "id": "R7.11",
    "text": "The owner does not like tests that take a year to finish: in his builds, often more tests are written for each block, such that the block has its own test, and the global end to end is run only at the end of the sections, so that a turn does not have to wait on the end to end.",
-   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"for my builds I don't like tests that take a year to finish , so often we write more tests for each block such that block has it's own test and only run the global end to end at the end of the sections so that we don't have to wait on the end to end every turn\"",
+   "note": "",
    "review": "",
    "pins": [
     {
-     "id": "L260"
+     "id": "L332"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 6
   },
   {
    "id": "R7.12",
    "text": "The order is the git tests for each turn, additive, then the git tests for that section; the end to end is the section tests.",
-   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"this is the order, git tests for each turn, additive, then the git tests for that section,,, the end to end is the section tests\"",
+   "note": "",
    "review": "",
    "pins": [
     {
-     "id": "L260"
+     "id": "L333"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 6
   },
   {
    "id": "R7.13",
    "text": "The section tests are designed to test that the section works correct to the form, fit and function of that section: when the section is, say, a middleware router, its test is that the router does everything it is supposed to do. The section test is run only once the turn tests turn green.",
-   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"the section tests are designed to test that section works correct to form, fit and function of that section, say that the sections is a middleware router ,,, when the section is complete the test for that section is that router does everything it is supposed to do.. (we don't rerun ever turn test here just he section test and the section test is only ran once the turn tests turn green)\"",
+   "note": "",
    "review": "",
    "pins": [
     {
-     "id": "L260"
+     "id": "L334"
+    },
+    {
+     "id": "L335"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 6
   },
   {
    "id": "R7.14",
    "text": "From then on the turn tests in that section are not run, only the section test, unless the section test turns red: then the turn tests are run to see which turn or turns are broken and need to be fixed.",
-   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"from then on we don't run the turn tests in that section only the section test unless the section test turns read then we run the turn tests to see which turn or turns are broken and need to be fixed.\"",
+   "note": "",
    "review": "",
    "pins": [
     {
-     "id": "L260"
+     "id": "L336"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 6
   },
   {
    "id": "R7.15",
    "text": "For now, the builder makes all the tests first, before it builds any code; then it builds the code and commits it. It can use its own tests to check its own code before it commits it.",
-   "note": "OWNER WORDS, chat 12-20 about 19:45, not yet in the prose: \"The builder makes all tests first before it builds any code, then it builds the code and commits it, it can use it's own tests to check it own code before it commits it.. for now...\"",
+   "note": "",
    "review": "",
    "pins": [
     {
-     "id": "L260"
+     "id": "L330"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 6
   },
   {
    "id": "R7.16",
    "text": "Sometimes the owner uses a test building agent for this, in harder builds; this build is not that hard, so the builder does it.",
-   "note": "OWNER WORDS, chat 12-20 about 19:45, not yet in the prose: \"Sometimes I use a test building agent for this in harder builds but this build is not that hard. so we will let the builder do it..\"",
+   "note": "",
    "review": "",
    "pins": [
     {
-     "id": "L260"
+     "id": "L331"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 6
   },
   {
@@ -7938,7 +8184,8 @@
      "id": "R2.29"
     },
     {
-     "id": "R5.29"
+     "id": "R5.29",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -9413,7 +9660,8 @@
      "id": "R5.45"
     },
     {
-     "id": "R5.46"
+     "id": "R5.46",
+     "stale": true
     },
     {
      "id": "R5.48"
@@ -9506,7 +9754,8 @@
      "id": "R3.79"
     },
     {
-     "id": "R3.80"
+     "id": "R3.80",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -9522,7 +9771,8 @@
      "id": "R2.29"
     },
     {
-     "id": "R5.29"
+     "id": "R5.29",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -10921,7 +11171,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R5.29"
+     "id": "R5.29",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -11599,10 +11850,12 @@
    "review": "",
    "pins": [
     {
-     "id": "R7.7"
+     "id": "R7.7",
+     "stale": true
     },
     {
-     "id": "R7.8"
+     "id": "R7.8",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -11615,16 +11868,20 @@
    "review": "",
    "pins": [
     {
-     "id": "R7.9"
+     "id": "R7.9",
+     "stale": true
     },
     {
-     "id": "R7.10"
+     "id": "R7.10",
+     "stale": true
     },
     {
-     "id": "R7.15"
+     "id": "R7.15",
+     "stale": true
     },
     {
-     "id": "R7.16"
+     "id": "R7.16",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -11637,10 +11894,12 @@
    "review": "",
    "pins": [
     {
-     "id": "R7.11"
+     "id": "R7.11",
+     "stale": true
     },
     {
-     "id": "R7.12"
+     "id": "R7.12",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -11653,10 +11912,12 @@
    "review": "",
    "pins": [
     {
-     "id": "R7.13"
+     "id": "R7.13",
+     "stale": true
     },
     {
-     "id": "R7.14"
+     "id": "R7.14",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",

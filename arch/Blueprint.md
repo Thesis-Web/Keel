@@ -188,7 +188,7 @@ B2.32 The git setup of Keel: its own git connection, which works for Keel when K
 B2.33 The creds of a build: the user names and passwords of its agents, held by the orch and, best case, written into the handler for each agent.  ← R2.28 R5.43 R4.33
 → E3.10 E7.4
 
-B2.34 The permission settings of a headless: Keel writes each headless its own at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings of a role hold comes from the permissions of that role. It is how the credential system of the Keel covers the machine place, the files and the commands on the computer.  ← R2.29 R5.29
+B2.34 The permission settings of a headless: Keel writes each headless its own at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings of a role hold comes from the permissions of that role. It is how the credential system of the Keel covers the machine place, the files and the commands on the computer.  ← R2.29 R5.29 (changed)
 → E5.7
 
 B2.35 The outside things: the live host, and later a db, a CRM and so on, each with its creds.  ← R5.28 R6.19
@@ -470,7 +470,7 @@ B5.35 The observer, to Keel: seeing which agents are alive, where they are worki
 B5.36 The Arch agent, to Keel: editing the turn check list, nudging and flagging. It touches nothing in the git and nothing on the machine; in Arch it holds its Arch level and writes the lines.  ← R5.65 R5.66
 → E7.23
 
-B5.37 The builder, to the build: writing its files, using the tools it needs, setting up and running the CI and CD and setting up the atomic pins, and pinning its work to the lines it built.  ← R5.45 R5.46 R5.48
+B5.37 The builder, to the build: writing its files, using the tools it needs, setting up and running the CI and CD and setting up the atomic pins, and pinning its work to the lines it built.  ← R5.45 R5.46 (changed) R5.48
 Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "git would run it. so the git runners that are built when the ci cd if made". BOT WORDS: the builder sets the CI and CD up, and git runs them at the push, by its runners.
 → E1.4 E1.10 E7.14
 
@@ -489,11 +489,11 @@ B5.41 The orch, to the build: any logs that a build requires it to write, and it
 B5.42 Keel, to the app it is plugged into: the seams, built the same way in all three apps, so that Helm needs nothing new from Arch or Keel when it is plugged in. At the watch seam Helm reads what is happening now from each app it is plugged into.  ← R3.83 R3.84
 → E4.7 E4.19
 
-B5.43 The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What "plugged in" is for the git is not decided, and the owner asks for advisement.  ← R3.79 R3.80
+B5.43 The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What "plugged in" is for the git is not decided, and the owner asks for advisement.  ← R3.79 R3.80 (changed)
 Context · BOT WORDS, the advisement of the seat, his to rule: make it a call from one server to the other over the API each app has already, the same HTTPS the workers use, with the sign-in of the user. The app that holds the git connection answers with the remote and the branch, and it alone writes with its key; nothing is installed on a machine. A plug in, a webhook and MCP each need something set up on the machine or on the git host of every user, and so differ between Mac, Windows, Debian and Arch Linux; a call between the two servers is the same on all of them, and the machine of the user needs only git and SSH, which all four have. Arch connects to any git host this way today, by a deploy key made for one repository (read from the README of the Arch server, build 33).
 → E4.12
 
-B5.44 Keel, to each headless at spin up: its own permission settings, written by the part of Keel on the machine of the user, as a setting the user can adjust, turn on, or off; the default is on.  ← R2.29 R5.29
+B5.44 Keel, to each headless at spin up: its own permission settings, written by the part of Keel on the machine of the user, as a setting the user can adjust, turn on, or off; the default is on.  ← R2.29 R5.29 (changed)
 → E5.7
 
 B5.45 Later, the turn check list connects to the command center: maybe the sheet is reactive, so that a change in the sheet in the build stack reacts to a change on the Helm. And later the user can set up the user names and passwords of an agentic team in the Helm, copy them all and hand them over to the IDE to start the first orch, and change the permissions there. None of that is in this build.  ← R8.17 R5.22 R5.21
@@ -779,7 +779,7 @@ B8.22 The git place: the commit, the push, the pin and the roll back. The push a
 B8.23 The outside things: Keel hands the creds of an outside thing only to a level that is allowed to use it.  ← R5.28
 → E4.16
 
-B8.24 The machine place: the files and the commands on the computer. The credential system of the Keel should cover it, through the permission settings Keel writes each headless at spin up.  ← R5.29
+B8.24 The machine place: the files and the commands on the computer. The credential system of the Keel should cover it, through the permission settings Keel writes each headless at spin up.  ← R5.29 (changed)
 → E5.7
 
 B8.25 What each level is allowed to do in Keel is a table the user can change in settings. It starts as the prose gives it for the orch, the builder, the audit, the judge, the observer, the Arch agent and the user.  ← R5.21 R5.37 R5.38 R5.42 R5.49 R5.51 R5.53 R5.56 R5.58 R5.61 R5.62 R5.64 R5.66 R5.67
@@ -911,14 +911,14 @@ B10.16 Before the audit closes: the judge has closed.  ← R4.28 R4.10
 B10.17 On every turn check list: each tick is on the own task of the one that ticked it, and the observer reads every tick.  ← R5.44 R5.60
 → E4.17 E8.1
 
-B10.18 Git runs the CI and CD of a build: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on. Git is the choice because it takes faking the tests out of the hands of the agents.  ← R7.7 R7.8
+B10.18 Git runs the CI and CD of a build: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on. Git is the choice because it takes faking the tests out of the hands of the agents.  ← R7.7 (changed) R7.8 (changed)
 → E1.10 E8.1
 
-B10.19 Before the code of a block: its CI tests are made and put in git. For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it, and it can use its own tests to check its own code before it commits it. It is in that order so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner. In harder builds the owner sometimes uses a test building agent for this.  ← R7.9 R7.10 R7.15 R7.16
+B10.19 Before the code of a block: its CI tests are made and put in git. For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it, and it can use its own tests to check its own code before it commits it. It is in that order so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner. In harder builds the owner sometimes uses a test building agent for this.  ← R7.9 (changed) R7.10 (changed) R7.15 (changed) R7.16 (changed)
 → E1.10 E7.14 E8.1
 
-B10.20 The tests of a build, as the owner often has them: each block has its own test, the turn test, and the tests are additive; the section tests are the end to end, and they are run at the end of the sections, so that no turn has to wait on the end to end.  ← R7.11 R7.12
+B10.20 The tests of a build, as the owner often has them: each block has its own test, the turn test, and the tests are additive; the section tests are the end to end, and they are run at the end of the sections, so that no turn has to wait on the end to end.  ← R7.11 (changed) R7.12 (changed)
 → E1.4 E1.11 E1.12 E1.13 E1.14 E1.15 E1.16 E1.17
 
-B10.21 Before the next section: the section test, which tests that the section works correct to its form, fit and function, has run, and it is run only once the turn tests of that section turn green. From then on only the section test is run for that section, unless it turns red: then its turn tests are run to see which turn or turns are broken and need to be fixed.  ← R7.13 R7.14
+B10.21 Before the next section: the section test, which tests that the section works correct to its form, fit and function, has run, and it is run only once the turn tests of that section turn green. From then on only the section test is run for that section, unless it turns red: then its turn tests are run to see which turn or turns are broken and need to be fixed.  ← R7.13 (changed) R7.14 (changed)
 → E1.10 E1.11 E1.12 E1.13 E1.14 E1.15 E1.16 E1.17 E8.1

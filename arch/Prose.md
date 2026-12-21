@@ -751,7 +751,7 @@ L259 The builder commits. It does not push and it does not move the pin.
 → R3.30
 
 L260 The builder sets up and runs the CI and CD, and sets up the atomic pins.
-→ R5.46 R7.7 R7.8 R7.9 R7.10 R7.11 R7.12 R7.13 R7.14 R7.15 R7.16
+→ R5.46
 
 L261 The builder reads what it is handed and looks things up through its pins only.
 → R5.47
@@ -806,7 +806,7 @@ L278 The judge can test live. It has the creds to the live host.
 → R5.54
 
 L279 The judge reads that the git accepted the push, and reads the CI and CD reports. It flags or fails them.
-→ R5.55 R7.7
+→ R5.55
 
 L280 The judge can push the pins in the git, and roll back.
 → R5.56
@@ -877,71 +877,103 @@ L302 The test order, "git runs it", who makes the tests and "default is on" are 
 L303 ## Turning on and off, and the manifold
 
 L304 Arch, Keel and Helm are web apps, so maybe we do not have to unplug them from each other: we just turn them off, or turn functions of them off. That might be easier as a whole.
+→ R3.86
 
 L305 I like the idea of just turning something off and on, versus trying to plug in.
+→ R3.87
 
 L306 Keel is stand-alone, and the only way a user gets it is paying for it.
+→ R1.23
 
 L307 A user with Keel alone still needs expected outputs, verdicts, provenance and pinning. That is tricky, because the Arch reader is not an editor.
+→ R3.88
 
 L308 Maybe that user gets a very light version of Arch that allows adding expected outputs, verdicts and provenance, and pinning, but not all the other stuff: Arch with a lot of the functions of Arch just not there.
+→ R3.89
 
 L309 For the spec stack a user brings to Keel alone, I think the markdown download does it.
+→ R3.90
 
 L310 I do not know on the expected output for a build alone: maybe it runs without one.
+→ R3.91
 
 L311 I still think a manifold, because Helm is coming.
+→ R3.92
 
 L312 The manifold will help when we build new things that plug in to the system, like a persistent memory, state, and so on.
+→ R3.92
 
 L313 I think a Cortex-like system (maybe Net), a persistent memory system, can be plugged in.
+→ R3.93
 
 L314 ## The git
 
 L315 We never keep a copy of a user's git or GitHub on the server: some people have git trees that are hundreds of terabytes.
+→ R3.94
 
 L316 I see us just storing the tree, not the files: just pointers to those files. We do not need the files themselves; they live on GitHub, GitLab, or the git on the local machine.
+→ R3.95
 
 L317 Click the file and the file opens on the local machine, or a GitHub window pops up.
+→ R3.96
 
 L318 The beta users do not get an SSH to my hub or to my droplet directly, and they need access to their git on their machine, or their GitHub.
+→ R3.97
 
 L319 I see the git on the personal machine as a user name and password with permission: the git calls the Arch, or the Keel when it is built, or the Helm if Helm needs git (it probably does), by way of the user name and password system we already have.
+→ R3.98
 
 L320 That way the droplet is protected by the permission and the user name and password system.
+→ R3.98
 
 L321 I believe the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file.
+→ R3.99
 
 L322 For GitHub I think the SSH works, but everyone else just has you sign in to GitHub with your creds and verify that the app has permission to your GitHub.
+→ R3.100
 
 L323 Sending the tree after each commit is my choice for now.
+→ R3.101
 
 L324 The always connected application for the local git needs to be built too, with a download button for it on the git card.
+→ R3.102
 
 L325 ## The tests
 
 L326 Git runs the CI and CD: the git runners are built when the CI and CD are made. Git tests the code, the lint, the strict TypeScript, Prettier and so on.
+→ R5.46 R7.7
 
 L327 The reason git is the choice is that it takes faking the tests out of the hands of the agents.
+→ R7.8
 
 L328 The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its code.
+→ R7.9
 
 L329 Once the test is made, the builder cannot change it without permission from the owner.
+→ R7.10
 
 L330 For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it. It can use its own tests to check its own code before it commits it.
+→ R7.15
 
 L331 Sometimes I use a test building agent for this in harder builds. This build is not that hard, so we let the builder do it.
+→ R7.16
 
 L332 For my builds I do not like tests that take a year to finish, so often we write more tests for each block, such that the block has its own test, and only run the global end to end at the end of the sections, so that we do not have to wait on the end to end every turn.
+→ R7.11
 
 L333 This is the order: the git tests for each turn, additive, then the git tests for that section. The end to end is the section tests.
+→ R7.12
 
 L334 The section tests are designed to test that the section works correct to the form, fit and function of that section. Say the section is a middleware router: when the section is complete, the test for that section is that the router does everything it is supposed to do.
+→ R7.13
 
 L335 The section test is only run once the turn tests turn green.
+→ R7.13
 
 L336 From then on we do not run the turn tests in that section, only the section test, unless the section test turns red; then we run the turn tests to see which turn or turns are broken and need to be fixed.
+→ R7.14
 
 L337 ## The permission settings of a headless
 
 L338 What the permission settings of a headless hold comes from the permissions in this prose. The default is on, and the user can switch or adjust.
+→ R5.29

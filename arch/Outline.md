@@ -67,6 +67,8 @@ R1.21 A user can design their Arch stack and then build it with their own system
 R1.22 Keel and Arch can be plugged together and used without Helm; Helm can be plugged into Arch, into Keel or into both, and watch or oversee the whole process from the Helm.  ← L195 L196
 → B1.21
 
+R1.23 Keel is stand-alone, and the only way a user gets it is paying for it.  ← L306
+
 R2.1 The web app: some runtime code, an array and some HTML.  ← L34 L37
 Context · BOT WORDS: the order of this section is the seat's build order, each piece needing only the pieces above it. The prose gives no build order.
 → B1.1 B1.4 B2.1 B3.17 B3.18 B7.14
@@ -410,6 +412,7 @@ R3.79 The git seam: each app alone has its own git connection; plugged together 
 → B2.32 B5.43
 
 R3.80 What "plugged in" is for the git is not decided: a plug in, SSH, a webhook, an API, MCP, an HTML data system like the one in Nexus, or the manifold. The owner wants the best way to do it, one that works correctly every time on any machine that might be encountered, Mac, Windows, Debian, Arch Linux, and needs advisement on it.  ← L206
+Context · BOT WORDS: L315 to L324, added by the owner later on 12-20, are his later word on the git: the lines R3.94 to R3.102 are written under them. L206 is his to edit.
 → B5.43
 
 R3.81 The handlers seam: each app keeps its own handlers, plugged in or not.  ← L207
@@ -426,6 +429,41 @@ R3.84 The seams are built the same way in all three apps, so that Helm needs not
 
 R3.85 When Arch and Keel are plugged together, the git setup has to work as one; when they are separated, each has to work for the application it was designed for.  ← L197
 → B1.22 B2.32
+
+R3.86 Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: they are just turned off, or functions of them are turned off. That might be easier as a whole.  ← L304
+
+R3.87 The owner likes the idea of just turning something off and on, versus trying to plug in.  ← L305
+
+R3.88 A user with Keel alone still needs expected outputs, verdicts, provenance and pinning. That is tricky, because the Arch reader is not an editor.  ← L307
+
+R3.89 Maybe that user gets a very light version of Arch that allows adding expected outputs, verdicts and provenance, and pinning, but not all the other stuff: Arch with a lot of the functions of Arch just not there.  ← L308
+Context · BOT WORDS: L205 has Keel alone build from a stack loaded into the copy of the Arch reader, with the verdicts and the provenance in a log file. L307 to L310, added by the owner later on 12-20, are his maybes over that. Both are carried; neither is decided.
+
+R3.90 For the spec stack a user brings to Keel alone, the owner thinks the markdown download does it.  ← L309
+
+R3.91 The owner does not know on the expected output for a build alone: maybe it runs without one.  ← L310
+
+R3.92 The owner still thinks a manifold, because Helm is coming: the manifold will help when new things are built that plug in to the system, like a persistent memory, state, and so on.  ← L311 L312
+
+R3.93 The owner thinks a Cortex-like system (maybe Net), a persistent memory system, can be plugged in.  ← L313
+
+R3.94 A copy of a user's git or GitHub is never kept on the server: some people have git trees that are hundreds of terabytes.  ← L315
+
+R3.95 Just the tree is stored, not the files: just pointers to those files. The files themselves are not needed; they live on GitHub, GitLab, or the git on the local machine.  ← L316
+
+R3.96 Click the file and the file opens on the local machine, or a GitHub window pops up.  ← L317
+
+R3.97 The beta users do not get an SSH to the owner's hub or to his droplet directly, and they need access to their git on their machine, or their GitHub.  ← L318
+
+R3.98 The git on the personal machine is a user name and password with permission: the git calls the Arch, or the Keel when it is built, or the Helm if Helm needs git (it probably does), by way of the user name and password system there is already. That way the droplet is protected by the permission and the user name and password system.  ← L319 L320
+
+R3.99 The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file.  ← L321
+
+R3.100 For GitHub the owner thinks the SSH works, but everyone else just has the user sign in to GitHub with their creds and verify that the app has permission to their GitHub.  ← L322
+
+R3.101 Sending the tree after each commit is the owner's choice for now.  ← L323
+
+R3.102 The always connected application for the local git needs to be built too, with a download button for it on the git card.  ← L324
 
 R4.1 Keel only runs when it is started.  ← L45
 → B6.1 B9.10 B10.1
@@ -624,8 +662,7 @@ R5.27 The git place is the commit, the push, the pin and the roll back. The push
 R5.28 The outside things are the live host, and later a db, a CRM and so on. Keel hands the creds of an outside thing only to a level that is allowed to use it.  ← L217
 → B2.35 B5.32 B8.23
 
-R5.29 The machine place is the files and the commands on the computer. The Keel's credential system should cover this: Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings hold comes from the permissions of the roles.  ← L218
-Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "well you can use the permissions in prose that we added to answer these questions, default is on, and user can switch or adjust"
+R5.29 The machine place is the files and the commands on the computer. The Keel's credential system should cover this: Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings hold comes from the permissions of the roles.  ← L218 L338
 → B2.34 B5.44 B8.24
 
 R5.30 The save of the creds into a handler is specific to that build: it is not in the global file. The copy of a handler that holds creds stays on the machine and never goes into the git; the handlers in the repo hold no creds.  ← L229 L234
@@ -676,8 +713,8 @@ R5.44 The orch, the builder, the audit and the judge each tick their own tasks o
 R5.45 The builder writes the files of the build and uses the tools it needs to build.  ← L258
 → B5.37
 
-R5.46 The builder sets up and runs the CI and CD, and sets up the atomic pins.  ← L260
-Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "git would run it. so the git runners that are built when the ci cd if made... how else does git test code, lint, ts strict, prettier, etc????" BOT WORDS: asked what runs the CI and the CD after the push when L183 has no runners for this build; L183 speaks of the runners of GitHub, and the runners here are those of git.
+R5.46 The builder sets up and runs the CI and CD, and sets up the atomic pins.  ← L260 L326
+Context · BOT WORDS: L326, added by the owner later on 12-20, has git run the CI and CD, by the git runners that are built when the CI and CD are made; the builder sets them up.
 → B5.37
 
 R5.47 The builder reads what it is handed and looks things up through its pins only. It reads provenance, and it never sees an expected output.  ← L261 L262
@@ -825,44 +862,34 @@ R7.5 Keel is not tried with a fake headless: faking live is a workaround, and Ke
 R7.6 From the Bridge the person can see that somebody is over budget, or that something is wrong in the build.  ← L131
 → B5.22 B7.13
 
-R7.7 Git runs the CI and CD: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on.  ← L260 L279
-Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "git would run it. so the git runners that are built when the ci cd if made... how else does git test code, lint, ts strict, prettier, etc????"
+R7.7 Git runs the CI and CD: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on.  ← L326
 → B10.18
 
-R7.8 Git is the choice because it takes faking the tests out of the hands of the agents.  ← L260
-Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "the reason git is the choice is it takes faking test out of the hands of the agents"
+R7.8 Git is the choice because it takes faking the tests out of the hands of the agents.  ← L327
 → B10.18
 
-R7.9 The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its own code.  ← L260
-Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "the ci tests are made and put in git, and then the builder makes all the code .. in that order, such that the builder isn't making the test to past it's code"
+R7.9 The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its own code.  ← L328
 → B10.19
 
-R7.10 Once the test is made, the builder cannot change it without permission from the owner.  ← L260
-Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "and once the test is made the builder cannot change it without permission from the owner"
+R7.10 Once the test is made, the builder cannot change it without permission from the owner.  ← L329
 → B10.19
 
-R7.11 The owner does not like tests that take a year to finish: in his builds, often more tests are written for each block, such that the block has its own test, and the global end to end is run only at the end of the sections, so that a turn does not have to wait on the end to end.  ← L260
-Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "for my builds I don't like tests that take a year to finish , so often we write more tests for each block such that block has it's own test and only run the global end to end at the end of the sections so that we don't have to wait on the end to end every turn"
+R7.11 The owner does not like tests that take a year to finish: in his builds, often more tests are written for each block, such that the block has its own test, and the global end to end is run only at the end of the sections, so that a turn does not have to wait on the end to end.  ← L332
 → B10.20
 
-R7.12 The order is the git tests for each turn, additive, then the git tests for that section; the end to end is the section tests.  ← L260
-Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "this is the order, git tests for each turn, additive, then the git tests for that section,,, the end to end is the section tests"
+R7.12 The order is the git tests for each turn, additive, then the git tests for that section; the end to end is the section tests.  ← L333
 → B10.20
 
-R7.13 The section tests are designed to test that the section works correct to the form, fit and function of that section: when the section is, say, a middleware router, its test is that the router does everything it is supposed to do. The section test is run only once the turn tests turn green.  ← L260
-Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "the section tests are designed to test that section works correct to form, fit and function of that section, say that the sections is a middleware router ,,, when the section is complete the test for that section is that router does everything it is supposed to do.. (we don't rerun ever turn test here just he section test and the section test is only ran once the turn tests turn green)"
+R7.13 The section tests are designed to test that the section works correct to the form, fit and function of that section: when the section is, say, a middleware router, its test is that the router does everything it is supposed to do. The section test is run only once the turn tests turn green.  ← L334 L335
 → B10.21
 
-R7.14 From then on the turn tests in that section are not run, only the section test, unless the section test turns red: then the turn tests are run to see which turn or turns are broken and need to be fixed.  ← L260
-Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "from then on we don't run the turn tests in that section only the section test unless the section test turns read then we run the turn tests to see which turn or turns are broken and need to be fixed."
+R7.14 From then on the turn tests in that section are not run, only the section test, unless the section test turns red: then the turn tests are run to see which turn or turns are broken and need to be fixed.  ← L336
 → B10.21
 
-R7.15 For now, the builder makes all the tests first, before it builds any code; then it builds the code and commits it. It can use its own tests to check its own code before it commits it.  ← L260
-Context · OWNER WORDS, chat 12-20 about 19:45, not yet in the prose: "The builder makes all tests first before it builds any code, then it builds the code and commits it, it can use it's own tests to check it own code before it commits it.. for now..."
+R7.15 For now, the builder makes all the tests first, before it builds any code; then it builds the code and commits it. It can use its own tests to check its own code before it commits it.  ← L330
 → B10.19
 
-R7.16 Sometimes the owner uses a test building agent for this, in harder builds; this build is not that hard, so the builder does it.  ← L260
-Context · OWNER WORDS, chat 12-20 about 19:45, not yet in the prose: "Sometimes I use a test building agent for this in harder builds but this build is not that hard. so we will let the builder do it.."
+R7.16 Sometimes the owner uses a test building agent for this, in harder builds; this build is not that hard, so the builder does it.  ← L331
 → B10.19
 
 R8.1 Keel is built first; then the Bridge or Pulse is built.  ← L151
