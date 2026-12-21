@@ -11,9 +11,14 @@
 //          pushed commits name, each in a line `Spec: <ID>`, less those of a
 //          section whose section test has gone green; then the turn tests of a
 //          section whose section test turned red.
-// section  a section whose turn tests have all gone green waits for the
-//          owner's word on how git knows the end of a section (G6, block 7);
-//          until then no section test is named.
+// section  for a section whose turn tests have all gone green and whose
+//          section test has not, the section test of that section, and with
+//          it the section tests that went green before. A section's turn
+//          tests are one per spec line of that section (the owner, 12-21,
+//          G6): the entries of the list rows in arch/stack.json on the
+//          remote's branch arch-stack whose id is E<section>.<number>. The
+//          sections whose section test is named are those with a
+//          section-test line, 2 to 8 (orch 2, 12-21).
 //
 // A result is read from the notes under refs/notes/ci, along main, oldest
 // first: in each note, the lines `turn <ID>: green|red` and
@@ -211,6 +216,44 @@ for (const n of red) {
   for (const id of turnTests(n)) {
     if (!order.turn.includes(id)) order.turn.push(id);
   }
+}
+
+// The spec lines of each section, or null where the lines are not here.
+function specLines() {
+  let stack;
+  try {
+    stack = JSON.parse(
+      git("show", "refs/remotes/origin/arch-stack:arch/stack.json"),
+    );
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(stack?.rows)) return null;
+  const by = new Map();
+  for (const row of stack.rows) {
+    const n = typeof row?.id === "string" ? section(row.id) : null;
+    if (n === null) continue;
+    if (!by.has(n)) by.set(n, []);
+    by.get(n).push(row.id);
+  }
+  return by;
+}
+
+const sections = ["2", "3", "4", "5", "6", "7", "8"];
+const spec = specLines();
+const ready =
+  spec === null
+    ? []
+    : sections.filter(
+        (n) =>
+          of(n) !== "green" &&
+          (spec.get(n) ?? []).length > 0 &&
+          spec.get(n).every((id) => state.get(`turn ${id}`) === "green"),
+      );
+if (ready.length > 0) {
+  order.section = sections.filter(
+    (n) => ready.includes(n) || of(n) === "green",
+  );
 }
 
 console.log(order[kind].join(" "));
