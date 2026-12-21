@@ -915,10 +915,10 @@ B10.18 Git runs the CI and CD of a build: the git runners are built when the CI 
 → E1.10 E8.1
 
 B10.19 Before the code of a block: its CI tests are made and put in git. For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it, and it can use its own tests to check its own code before it commits it. It is in that order so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner. In harder builds the owner sometimes uses a test building agent for this.  ← R7.9 R7.10 R7.15 R7.16
-→ E1.10 E1.11 E1.12 E1.13 E1.14 E1.15 E1.16 E1.17 E7.14 E8.1
+→ E1.10 E7.14 E8.1
 
 B10.20 The tests of a build, as the owner often has them: each block has its own test, the turn test, and the tests are additive; the section tests are the end to end, and they are run at the end of the sections, so that no turn has to wait on the end to end.  ← R7.11 R7.12
 → E1.4 E1.11 E1.12 E1.13 E1.14 E1.15 E1.16 E1.17
 
 B10.21 Before the next section: the section test, which tests that the section works correct to its form, fit and function, has run, and it is run only once the turn tests of that section turn green. From then on only the section test is run for that section, unless it turns red: then its turn tests are run to see which turn or turns are broken and need to be fixed.  ← R7.13 R7.14
-→ E1.10 E8.1
+→ E1.10 E1.11 E1.12 E1.13 E1.14 E1.15 E1.16 E1.17 E8.1
