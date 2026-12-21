@@ -210,6 +210,7 @@ Context · BOT WORDS: none of this is decided: these are his maybes of L307 to L
 
 B2.38 The model of each role: the builder on Opus 5.5, the judge on Fable 5.2, the observer on Opus 5.5, the orch on Sonnet 5.5 and the audit on Sonnet 5.5. The orch is moved to Opus if builders start failing on thin hydration.  ← R6.21 R6.22 R6.23 R6.24 R6.25
 Context · BOT WORDS: Keel still supplies no model (B1.6): these are the models of the user that the headless of each role is started on. The design of the seat: the model of a role is a text in the flow, the first flow starts with these five, the user changes one in settings, and the part on the machine puts it into the headless command of the user at spin up. Who moves the orch to Opus is read as the user.
+→ E6.8
 
 B3.1 The name is written Keel. All caps is fine.  ← R1.2
 → E0.14
@@ -371,6 +372,7 @@ B4.27 Of the git of a user, the owner sees just the tree being stored: pointers 
 
 B4.28 The planned file tree: a file tree can be made in the architecture phase, a touch file tree of just blank files, and the files pinned to the spec, the outline and the blueprint if wanted; where a new feature or an update is added to a repo, the specs can be pinned to the current build state. The planned file tree is saved with the stack. Arch can pin the stack to GitHub.  ← R3.103 R3.104 R3.105 R3.106 R3.107
 Context · BOT WORDS: read as a thing of Arch, which has it since its build 39: the planned tree, kept with the versions of the stack, and pins from all four files. Nothing of it is built in Keel. The planned tree of the stack of Keel itself is made in Arch, by a level that has the code right there.
+→ E1.18
 
 B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2
 → E4.8 E6.1
@@ -947,7 +949,7 @@ B10.18 Git runs the CI and CD of a build: the git runners are built when the CI 
 
 B10.19 Before the code of a block: its CI tests are made and put in git. For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it, and it can use its own tests to check its own code before it commits it. It is in that order so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner. In harder builds the owner sometimes uses a test building agent for this.  ← R7.9 R7.10 R7.15 R7.16
 Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "tests in git... this is a spec file line not a program file, it should be in the guide list and cut list as something different builders should try... as for a program path that is availible to turn on and off ...yes I agree.. in the keel spec that is fine. but it needs an on off switch in settings." BOT WORDS: read as: that a build has its tests first is a line of the spec stack of that build; the check of git that they came first is the program path, and it gets a switch in the settings of Keel, on at the start. The guide list and the cut list are things of Arch, and nothing for them is built here. Of a test that is made wrong: "yes orch would have to come to me via the ide or helm to tell me that a test is made wrong they cannot fix without a user okay".
-→ E1.10 E7.14 E8.1
+→ E1.10 E6.9 E7.14 E8.1
 
 B10.20 The tests of a build, as the owner often has them: each block has its own test, the turn test, and the tests are additive; the section tests are the end to end, and they are run at the end of the sections, so that no turn has to wait on the end to end.  ← R7.11 R7.12
 → E1.4 E1.11 E1.12 E1.13 E1.14 E1.15 E1.16 E1.17
@@ -957,9 +959,12 @@ B10.21 Before the next section: the section test, which tests that the section w
 
 B10.22 Before a pass: a spec line never passes when it is pinned only to a blank file or a stub.  ← R7.17
 Context · OWNER WORDS, L345: "I am not sure how that would ever happen, but no." BOT WORDS: read from Arch build 39, which holds this door: on a stack with a tree it gives no pass to a line with no pin, a stale pin, a pin to a planned file, a pin to a whole file only, a pin to an empty file, or pinned lines that carry a stub mark. In Keel the judge meets that door and does not go around it.
+→ E7.18
 
 B10.23 At every push, git is to catch orphans (not wired), stubs, faked, wrong code (outside spec), invented (beyond spec) and placeholders. There is more than this on different builds, such as scope drift. The aim is to catch these with the Arch, Keel and git processes: that is one of the purposes of the entire system.  ← R7.18 R7.19 R7.20
 Context · BOT WORDS, the split of the seat, not his. Git, by the CI it runs at the push: a file nothing is wired to, a blank file, a mark of a stub, a test that is skipped or runs nothing, a file of work that the planned tree does not name, and a commit of work with no test before it. Arch: no pass on a line pinned only to a planned file, a blank file or a stub, and the lines and the files that have no pin. Keel: the tests before the code and locked, the judge live against the expected output, the gap and contra-diff log, and the watch of the observer. Scope drift is given no check of its own.
+→ E1.18
 
 B10.24 The order of the build of Keel itself: it is built live, and as the parts of the build are live, the audit, the judge, the observer, the builder and the orch, they are put into the build process of the system and used to build the rest of the system. It is the first live deployed friction test: Keel actually finishing the build of itself. The IDEs stick around to help if needed.  ← R8.18 R8.19
 Context · BOT WORDS: read as: until a part is live, its work in a turn is done by an IDE of the owner under the same lines; from the line that makes a part live, that part does its work in the turns after it.
+→ E0.16
