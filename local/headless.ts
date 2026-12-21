@@ -46,8 +46,14 @@ export type Start = {
 };
 
 // A headless this part started: the Worker, and how the system holds it,
-// its unit under systemd or its process group, and its prompt file.
-type Started = Worker & { unit: string | null; group: number; prompt: string };
+// its unit under systemd or its process group, its prompt file, and its
+// settings file, or "" where it has none.
+type Started = Worker & {
+  unit: string | null;
+  group: number;
+  prompt: string;
+  settings: string;
+};
 const started: Started[] = [];
 
 // How many headless this part has started.
@@ -189,6 +195,7 @@ export async function start(
     unit,
     group,
     prompt,
+    settings,
   });
   return { ok: true, worker };
 }
@@ -227,10 +234,11 @@ async function isAlive(one: Started): Promise<boolean> {
   }
 }
 
-// Forgets a headless, and removes its prompt file.
+// Forgets a headless, and removes its prompt file and its settings file.
 function forget(one: Started): void {
   started.splice(started.indexOf(one), 1);
   rmSync(one.prompt, { force: true });
+  if (one.settings !== "") rmSync(one.settings, { force: true });
 }
 
 const asWorker = ({
@@ -275,16 +283,58 @@ export async function tokens(worker: unknown, count: unknown): Promise<Reply> {
   return { ok: true };
 }
 
-// Ends a headless at once, its unit or its whole process group, and forgets
-// it: nothing of it is saved.
-async function end(one: Started): Promise<void> {
+// The processes of the machine at this moment, each with its parent and its
+// process group.
+type Process = { pid: number; parent: number; group: number };
+async function processes(): Promise<Process[]> {
+  const { output } = await ran("ps", [
+    "-A",
+    "-o",
+    "pid=",
+    "-o",
+    "ppid=",
+    "-o",
+    "pgid=",
+  ]);
+  return output
+    .split("\n")
+    .map((line) => line.trim().split(/\s+/).map(Number))
+    .filter((three) => three.length === 3 && three.every(Number.isInteger))
+    .map(([pid, parent, group]) => ({ pid, parent, group }));
+}
+
+// Every descendant of a headless run in a process group, found by parent
+// PID: the children of the processes of its group, theirs, and so on. A
+// command its tools started in a session of its own is one of them.
+function descendants(one: Started, all: Process[]): number[] {
+  const found = new Set<number>();
+  let next = all
+    .filter(({ group }) => group === one.group)
+    .map(({ pid }) => pid);
+  while (next.length > 0) {
+    const parents = new Set(next);
+    next = all
+      .filter(({ pid, parent }) => parents.has(parent) && !found.has(pid))
+      .map(({ pid }) => pid);
+    for (const pid of next) found.add(pid);
+  }
+  return [...found];
+}
+
+// Ends a headless at once, and forgets it: nothing of it is saved. Under
+// systemd its unit, with every process of the unit; or else its whole process
+// group and every descendant of it, found before anything is ended.
+async function end(one: Started, all: Process[]): Promise<void> {
   if (one.unit !== null) {
     await ran("systemctl", ["--user", "kill", "--signal=SIGKILL", one.unit]);
   } else {
-    try {
-      process.kill(-one.group, "SIGKILL");
-    } catch {
-      // ended already
+    const found = descendants(one, all);
+    for (const target of [-one.group, ...found]) {
+      try {
+        process.kill(target, "SIGKILL");
+      } catch {
+        // ended already
+      }
     }
   }
   forget(one);
@@ -294,7 +344,7 @@ async function end(one: Started): Promise<void> {
 export async function kill(worker: unknown): Promise<Reply> {
   const one = await living(worker);
   if (!one) return fail(`No living worker named ${String(worker)}.`);
-  await end(one);
+  await end(one, await processes());
   return { ok: true };
 }
 
@@ -302,6 +352,7 @@ export async function kill(worker: unknown): Promise<Reply> {
 export async function killAll(): Promise<Reply> {
   await list();
   const killed = started.map(({ worker }) => worker);
-  for (const one of [...started]) await end(one);
+  const all = await processes();
+  for (const one of [...started]) await end(one, all);
   return { ok: true, killed };
 }
