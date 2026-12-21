@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 630,
+ "rev": 631,
  "author": "Claude-builder",
- "action": "Code pin · app/records.ts:140–145 → E3.16",
- "stamp": "2026-12-21 22:51:21",
+ "action": "Code pin removed · arch-reader/arch-read.mjs:1–967 → E2.10",
+ "stamp": "2026-12-21 22:51:34",
  "rows": [
   {
    "id": "L1",
@@ -19769,20 +19769,6 @@
    "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
    "branch": "main",
    "blob": "3af0ac4c467afff2e1a28ed8e76827b5fe52d089466cb7ba5f00b017ee8a0165"
-  },
-  {
-   "id": "C62",
-   "path": "arch-reader/arch-read.mjs",
-   "start": 1,
-   "end": 967,
-   "ids": [
-    "E2.10"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 19:59:21",
-   "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
-   "branch": "main",
-   "blob": "00deb56bf8bbf863e048cf53de575cd4eab816cf74e4dc668707957689f06f95"
   },
   {
    "id": "C63",
