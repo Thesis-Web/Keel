@@ -893,7 +893,7 @@ R6.7 Every section and every line is pinned together, so that a worker can go fr
 R6.8 A block is whatever has to be built so that the judge has something to judge.  ← L81
 → B3.8
 
-R6.9 A block is normally one line, kept line by line where it can be; sometimes six or ten lines have to be built together, and sometimes a whole section.  ← L82 (changed) L83
+R6.9 A block can be one line when the build requires, kept line by line if it can be; sometimes one line cannot be built or should not be built by itself and six or ten lines have to be built together, and sometimes it makes more sense to build a whole section.  ← L82 L83
 → B4.5 B6.9
 
 R6.10 A section is normally a full section of the spec, like S1, S2 or S3, often a component, a middleware, a front end or a piece of the back end; a section can be whatever the spec says.  ← L85
@@ -945,6 +945,8 @@ R6.24 The orch runs on Sonnet 5.5: its paths are simple, though it still decides
 
 R6.25 The audit runs on Sonnet 5.5: Prettier, lint, types, push, and watching the judge finish are mostly mechanical.  ← L377 L378 L379 L380 L381
 → B2.38
+
+R6.26 The block is what the orch decides is the most logical next part of the build that should be built: it might be because many lines require the same service to restart, or many lines require the same basic testing, or they all belong to the same type of function.  ← L82
 
 R7.1 Before the push, the audit looks for whether the commit is set up to pass the git: it reads the commit and runs the Prettier, lint and type checks on it, not the tests; it just makes sure the commit will go in in the correct form factor.  ← L64 L181 L269
 → B6.13 B10.2

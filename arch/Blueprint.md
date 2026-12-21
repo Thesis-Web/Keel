@@ -301,7 +301,7 @@ B4.3 In the spec: the hydration blocks. They are in the spec already.  ← R6.6
 B4.4 Every section and every line of the Arch stack is pinned together: a worker goes from one document to another by the pins, without having to read all of the documents.  ← R6.7
 → E3.5
 
-B4.5 A block is named by a spec line number. A block is normally one line; sometimes it is six or ten lines built together, and sometimes a whole section.  ← R3.23 R6.9
+B4.5 A block is named by a spec line number. A block is normally one line; sometimes it is six or ten lines built together, and sometimes a whole section.  ← R3.23 R6.9 (changed)
 → E0.1
 
 B4.6 The expected output: the judge has one, or more than one when it judges a block of more than one line.  ← R3.37
@@ -574,7 +574,7 @@ Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: asked who spins 
 B6.8 Then the first orch starts the build: it spins up the builder of the first block.  ← R4.7 R4.9
 → E7.4
 
-B6.9 The orch decides how much is a block, line by line where it can, and what the builder has to be hydrated on so that it can complete a build to an expected output that can pass.  ← R3.17 R6.9
+B6.9 The orch decides how much is a block, line by line where it can, and what the builder has to be hydrated on so that it can complete a build to an expected output that can pass.  ← R3.17 R6.9 (changed)
 → E7.5
 
 B6.10 The orch gives every new headless the handler it is supposed to have, and whatever little hydration it needs to understand what it is supposed to do; the handler handles most of that.  ← R3.15 R3.16

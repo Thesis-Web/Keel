@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 282,
- "author": "James",
- "action": "Edited L343",
- "stamp": "2026-12-21 08:51:03",
+ "rev": 283,
+ "author": "Claude-arch",
+ "action": "Outline: carried to the newest prose: 1 lines written, 1 re-pinned or mended",
+ "stamp": "2026-12-21 08:52:57",
  "rows": [
   {
    "id": "L1",
@@ -6825,19 +6825,18 @@
   },
   {
    "id": "R6.9",
-   "text": "A block is normally one line, kept line by line where it can be; sometimes six or ten lines have to be built together, and sometimes a whole section.",
+   "text": "A block can be one line when the build requires, kept line by line if it can be; sometimes one line cannot be built or should not be built by itself and six or ten lines have to be built together, and sometimes it makes more sense to build a whole section.",
    "note": "",
    "review": "",
    "pins": [
     {
-     "id": "L82",
-     "stale": true
+     "id": "L82"
     },
     {
      "id": "L83"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 5
   },
   {
@@ -7128,6 +7127,19 @@
     },
     {
      "id": "L381"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "R6.26",
+   "text": "The block is what the orch decides is the most logical next part of the build that should be built: it might be because many lines require the same service to restart, or many lines require the same basic testing, or they all belong to the same type of function.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L82"
     }
    ],
    "src": "Created by Claude-arch",
@@ -9290,7 +9302,8 @@
      "id": "R3.23"
     },
     {
-     "id": "R6.9"
+     "id": "R6.9",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -10717,7 +10730,8 @@
      "id": "R3.17"
     },
     {
-     "id": "R6.9"
+     "id": "R6.9",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
