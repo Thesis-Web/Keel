@@ -12,8 +12,9 @@
 #   deploy/ship.sh pin <full commit>
 #     Notes the release that was live in the link /home/deploy/keel/previous and
 #     repoints /home/deploy/keel/current to the release folder of that commit in
-#     one act: a rename over the link. It refuses a commit with no release
-#     folder.
+#     one act: a rename over the link. Then it restarts keel.service, so that
+#     the release current points at is the one that runs. It refuses a commit
+#     with no release folder.
 #
 # The droplet is reached as $DEPLOY_USER@$DEPLOY_HOST over ssh, with the keys
 # of whoever runs it: no cred and no host are in the repo. A release that is
@@ -60,7 +61,12 @@ if [ -n "$live" ]; then
 fi
 ln -sfn "$k/releases/$1" "$k/current.new"
 mv -T "$k/current.new" "$k/current"
-echo "current -> $k/releases/$1"'
+echo "current -> $k/releases/$1"
+if ! sudo -n systemctl restart keel.service; then
+  echo "current is repointed, but the restart of keel.service failed"
+  exit 1
+fi
+echo "restarted keel.service"'
 
 droplet() {
   ssh -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST" "bash -c '$1' ship $2"

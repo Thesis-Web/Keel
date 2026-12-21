@@ -1,0 +1,16 @@
+# Keel on the droplet: the web app, one Node process, run by systemd as the
+# user deploy from the release that the link current points at, on 127.0.0.1
+# and the port 8795 that the web app takes when KEEL_PORT is not set.
+# deploy/ship.sh pin restarts it after it repoints current.
+[Unit]
+Description=Keel, the web app at exnulla.com/keel/
+
+[Service]
+User=deploy
+WorkingDirectory=/home/deploy/keel/current
+Environment=KEEL_HOST=127.0.0.1
+ExecStart=node dist/app/server.js
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
