@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 140,
+ "rev": 141,
  "author": "James",
- "action": "Ratified Spec · section 10 · Hydration on each block",
- "stamp": "2026-12-21 05:13:20",
+ "action": "Ratified Spec · section 11 · Expected output on each block",
+ "stamp": "2026-12-21 05:13:23",
  "rows": [
   {
    "id": "L1",
@@ -18412,7 +18412,8 @@
    6,
    7,
    8,
-   9
+   9,
+   10
   ]
  }
 }
