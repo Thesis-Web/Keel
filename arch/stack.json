@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 311,
- "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 1 mended or saved again · E1.10 to E1.10",
- "stamp": "2026-12-21 17:09:50",
+ "rev": 312,
+ "author": "James",
+ "action": "Ratified Outline · section 1 · Purpose",
+ "stamp": "2026-12-21 17:12:06",
  "rows": [
   {
    "id": "L1",
@@ -18703,6 +18703,7 @@
    9
   ],
   "R": [
+   0,
    7,
    8
   ],
