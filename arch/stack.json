@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 108,
+ "rev": 109,
  "author": "James",
- "action": "Ratified Prose · section 6 · Tests, CI and gates you expect",
- "stamp": "2026-12-21 05:11:20",
+ "action": "Ratified Prose · section 7 · What it must never do",
+ "stamp": "2026-12-21 05:11:23",
  "rows": [
   {
    "id": "L1",
@@ -18374,7 +18374,8 @@
    1,
    2,
    4,
-   5
+   5,
+   6
   ]
  }
 }
