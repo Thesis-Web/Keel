@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 410,
+ "rev": 411,
  "author": "Claude-builder",
- "action": "Code pin · eslint.config.mjs:1–16 → E1.4 · in place of C8 (stale)",
- "stamp": "2026-12-21 19:57:54",
+ "action": "Code pin · package.json:8–19 → E1.4 · in place of C22 (stale)",
+ "stamp": "2026-12-21 19:57:58",
  "rows": [
   {
    "id": "L1",
@@ -19066,20 +19066,6 @@
    "branch": "main"
   },
   {
-   "id": "C22",
-   "path": "package.json",
-   "start": 8,
-   "end": 18,
-   "ids": [
-    "E1.4"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 17:05:23",
-   "commit": "95051bf15d57fdbd2f15878775742b1d9d93843380a7c172fbc6920d5e6ef33c",
-   "branch": "main",
-   "blob": "facf752a05f6fe5cb239e5f8140a400418b038b36f251e7299f51db9fcf83830"
-  },
-  {
    "id": "C23",
    "path": "ci/order.mjs",
    "start": 1,
@@ -19358,6 +19344,20 @@
    "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
    "branch": "main",
    "blob": "98f91da7a50ac1f174d9714b8274aad71ac0421d33c84a6b79d3759acb61dddc"
+  },
+  {
+   "id": "C43",
+   "path": "package.json",
+   "start": 8,
+   "end": 19,
+   "ids": [
+    "E1.4"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 19:57:58",
+   "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
+   "branch": "main",
+   "blob": "bd4b00a93b667ac40be3721aadb96a5c9e69ffc421e0729b23742f57e25b62cc"
   }
  ]
 }
