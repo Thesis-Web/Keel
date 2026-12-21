@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 222,
- "author": "Claude-judge",
- "action": "Provenance E1.6#6",
- "stamp": "2026-12-21 06:49:06",
+ "rev": 223,
+ "author": "Claude-builder",
+ "action": "Code pin · deploy/keel.service:1–16 → E1.7",
+ "stamp": "2026-12-21 07:02:28",
  "rows": [
   {
    "id": "L1",
@@ -18678,6 +18678,20 @@
    "commit": "f6114771d39ffb4a9266014667ef102e00093676f57f4f638613b605f192dfc4",
    "branch": "main",
    "blob": "d9428fe4adc2abbd4829db17b01b9e0bbcfe7188dae9042b369f9bdb91d3da98"
+  },
+  {
+   "id": "C14",
+   "path": "deploy/keel.service",
+   "start": 1,
+   "end": 16,
+   "ids": [
+    "E1.7"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 07:02:28",
+   "commit": "7115be5008dc59c815d4a1ab27577821062f17abc74052e594d420b545d0bd26",
+   "branch": "main",
+   "blob": "b79e0f6f52c3b0b23c51a9877c430b5d561ff76180b4ee4215e7b7d1c24fd81a"
   }
  ]
 }
