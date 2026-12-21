@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 195,
+ "rev": 196,
  "author": "Claude-builder",
- "action": "Code pin · eslint.config.mjs:1–15 → E1.4",
- "stamp": "2026-12-21 06:15:23",
+ "action": "Code pin · tsconfig.json:6 → E1.4",
+ "stamp": "2026-12-21 06:15:27",
  "rows": [
   {
    "id": "L1",
@@ -18568,6 +18568,20 @@
    "commit": "1380c29b3c6c5de9fe8cec9335a21825d09d23a65c51ae3041f177bad193d52b",
    "branch": "main",
    "blob": "040ff9d08b953ea6d7819db32ef24ce5cbe86b3239c8bba87f247ac716e4c4f2"
+  },
+  {
+   "id": "C9",
+   "path": "tsconfig.json",
+   "start": 6,
+   "end": 6,
+   "ids": [
+    "E1.4"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 06:15:27",
+   "commit": "1380c29b3c6c5de9fe8cec9335a21825d09d23a65c51ae3041f177bad193d52b",
+   "branch": "main",
+   "blob": "5389769d9fbcd99ed06f56dfc28519800f630b62da6fde61658e9ea268e359ba"
   }
  ]
 }
