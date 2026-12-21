@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 401,
+ "rev": 402,
  "author": "James",
- "action": "Ratified Spec · section 3 · Shape of the file system",
- "stamp": "2026-12-21 19:35:31",
+ "action": "Ratified Spec · section 4 · Data",
+ "stamp": "2026-12-21 19:35:35",
  "rows": [
   {
    "id": "L1",
@@ -18841,6 +18841,7 @@
    0,
    1,
    2,
+   3,
    4,
    5,
    6,
