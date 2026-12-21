@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 212,
+ "rev": 213,
  "author": "James",
- "action": "Edited L343",
- "stamp": "2026-12-21 06:38:09",
+ "action": "Ratified Prose · section 4 · How it is delivered",
+ "stamp": "2026-12-21 06:38:39",
  "rows": [
   {
    "id": "L1",
@@ -18441,6 +18441,7 @@
    0,
    1,
    2,
+   3,
    4,
    5,
    6,
