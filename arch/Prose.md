@@ -751,7 +751,7 @@ L259 The builder commits. It does not push and it does not move the pin.
 → R3.30
 
 L260 The builder sets up and runs the CI and CD, and sets up the atomic pins.
-→ R5.46 R7.7 R7.8 R7.9 R7.10 R7.11 R7.12 R7.13 R7.14
+→ R5.46 R7.7 R7.8 R7.9 R7.10 R7.11 R7.12 R7.13 R7.14 R7.15 R7.16
 
 L261 The builder reads what it is handed and looks things up through its pins only.
 → R5.47

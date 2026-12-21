@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 71,
+ "rev": 72,
  "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 8 lines written, 9 mended or saved again · E1.4 to E8.1",
- "stamp": "2026-12-21 01:31:55",
+ "action": "Outline: the owner's answers of 12-20 carried in (git runs the CI and CD, the order of the tests, who makes the tests, m",
+ "stamp": "2026-12-21 02:13:35",
  "rows": [
   {
    "id": "L1",
@@ -6668,6 +6668,32 @@
    "id": "R7.14",
    "text": "From then on the turn tests in that section are not run, only the section test, unless the section test turns red: then the turn tests are run to see which turn or turns are broken and need to be fixed.",
    "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"from then on we don't run the turn tests in that section only the section test unless the section test turns read then we run the turn tests to see which turn or turns are broken and need to be fixed.\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L260"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.15",
+   "text": "For now, the builder makes all the tests first, before it builds any code; then it builds the code and commits it. It can use its own tests to check its own code before it commits it.",
+   "note": "OWNER WORDS, chat 12-20 about 19:45, not yet in the prose: \"The builder makes all tests first before it builds any code, then it builds the code and commits it, it can use it's own tests to check it own code before it commits it.. for now...\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "L260"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.16",
+   "text": "Sometimes the owner uses a test building agent for this, in harder builds; this build is not that hard, so the builder does it.",
+   "note": "OWNER WORDS, chat 12-20 about 19:45, not yet in the prose: \"Sometimes I use a test building agent for this in harder builds but this build is not that hard. so we will let the builder do it..\"",
    "review": "",
    "pins": [
     {

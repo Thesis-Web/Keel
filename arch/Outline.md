@@ -857,6 +857,12 @@ R7.14 From then on the turn tests in that section are not run, only the section 
 Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "from then on we don't run the turn tests in that section only the section test unless the section test turns read then we run the turn tests to see which turn or turns are broken and need to be fixed."
 → B10.21
 
+R7.15 For now, the builder makes all the tests first, before it builds any code; then it builds the code and commits it. It can use its own tests to check its own code before it commits it.  ← L260
+Context · OWNER WORDS, chat 12-20 about 19:45, not yet in the prose: "The builder makes all tests first before it builds any code, then it builds the code and commits it, it can use it's own tests to check it own code before it commits it.. for now..."
+
+R7.16 Sometimes the owner uses a test building agent for this, in harder builds; this build is not that hard, so the builder does it.  ← L260
+Context · OWNER WORDS, chat 12-20 about 19:45, not yet in the prose: "Sometimes I use a test building agent for this in harder builds but this build is not that hard. so we will let the builder do it.."
+
 R8.1 Keel is built first; then the Bridge or Pulse is built.  ← L151
 → B10.12
 
