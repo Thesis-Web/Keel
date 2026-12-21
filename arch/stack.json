@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 188,
+ "rev": 189,
  "author": "Claude-builder",
- "action": "Code pin · package.json:2–3 → E1.2",
- "stamp": "2026-12-21 06:14:54",
+ "action": "Code pin · tsconfig.json:3 → E1.3",
+ "stamp": "2026-12-21 06:14:58",
  "rows": [
   {
    "id": "L1",
@@ -13145,7 +13145,8 @@
     "stamp": "2026-12-21 05:47:20",
     "met": 4,
     "of": 5,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -18469,6 +18470,20 @@
    "commit": "1380c29b3c6c5de9fe8cec9335a21825d09d23a65c51ae3041f177bad193d52b",
    "branch": "main",
    "blob": "f97fe7040affebdd8a6ea704108c1b26be18d0bd5bd20e63a62d4cb0b17bf3ab"
+  },
+  {
+   "id": "C2",
+   "path": "tsconfig.json",
+   "start": 3,
+   "end": 3,
+   "ids": [
+    "E1.3"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 06:14:58",
+   "commit": "1380c29b3c6c5de9fe8cec9335a21825d09d23a65c51ae3041f177bad193d52b",
+   "branch": "main",
+   "blob": "5389769d9fbcd99ed06f56dfc28519800f630b62da6fde61658e9ea268e359ba"
   }
  ]
 }
