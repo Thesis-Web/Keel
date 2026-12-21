@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 400,
+ "rev": 401,
  "author": "James",
- "action": "Ratified Spec · section 2 · Repo, tools and environment",
- "stamp": "2026-12-21 19:35:26",
+ "action": "Ratified Spec · section 3 · Shape of the file system",
+ "stamp": "2026-12-21 19:35:31",
  "rows": [
   {
    "id": "L1",
@@ -18840,6 +18840,7 @@
   "E": [
    0,
    1,
+   2,
    4,
    5,
    6,
