@@ -472,7 +472,7 @@ B5.36 The Arch agent, to Keel: editing the turn check list, nudging and flagging
 
 B5.37 The builder, to the build: writing its files, using the tools it needs, setting up and running the CI and CD and setting up the atomic pins, and pinning its work to the lines it built.  ← R5.45 R5.46 R5.48
 Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "git would run it. so the git runners that are built when the ci cd if made". BOT WORDS: the builder sets the CI and CD up, and git runs them at the push, by its runners.
-→ E1.4 E7.14
+→ E1.4 E1.10 E7.14
 
 B5.38 The audit, from the Arch stack: the lines, the expected outputs, the verdicts and the history. The audit, to the Arch stack: provenance on any line; no verdict, and no change to a line.  ← R5.52
 → E7.16
@@ -912,10 +912,14 @@ B10.17 On every turn check list: each tick is on the own task of the one that ti
 → E4.17 E8.1
 
 B10.18 Git runs the CI and CD of a build: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on. Git is the choice because it takes faking the tests out of the hands of the agents.  ← R7.7 R7.8
+→ E1.10 E8.1
 
 B10.19 Before the code of a block: its CI tests are made and put in git. The builder then makes the code, in that order, so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner.  ← R7.9 R7.10
 Context · BOT WORDS, open: the words of the owner do not say which worker makes the tests, or whether they are made for a whole build before any code or block by block. Written meanwhile in the spec: a builder makes them, as L260 has the builder set up the CI, and the tests of a section are in git before any code of that section.
+→ E1.10 E1.11 E1.12 E1.13 E1.14 E1.15 E1.16 E1.17 E7.14 E8.1
 
 B10.20 The tests of a build, as the owner often has them: each block has its own test, the turn test, and the tests are additive; the section tests are the end to end, and they are run at the end of the sections, so that no turn has to wait on the end to end.  ← R7.11 R7.12
+→ E1.4 E1.11 E1.12 E1.13 E1.14 E1.15 E1.16 E1.17
 
 B10.21 Before the next section: the section test, which tests that the section works correct to its form, fit and function, has run, and it is run only once the turn tests of that section turn green. From then on only the section test is run for that section, unless it turns red: then its turn tests are run to see which turn or turns are broken and need to be fixed.  ← R7.13 R7.14
+→ E1.10 E8.1
