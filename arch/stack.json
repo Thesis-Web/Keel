@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 637,
- "author": "Claude-builder",
- "action": "Code pin removed · app/records.ts:136–141 → E3.16",
- "stamp": "2026-12-21 22:52:02",
+ "rev": 638,
+ "author": "Claude-judge",
+ "action": "Verdict E4.1 · pass 6/6",
+ "stamp": "2026-12-21 23:35:13",
  "rows": [
   {
    "id": "L1",
@@ -14893,7 +14893,17 @@
      "id": "E3.14"
     }
    ],
-   "g": 4
+   "g": 4,
+   "verdict": {
+    "v": "pass",
+    "by": "Claude-judge",
+    "level": "Judge",
+    "rev": 637,
+    "stamp": "2026-12-21 23:35:12",
+    "met": 6,
+    "of": 6,
+    "word": 0
+   }
   },
   {
    "id": "E4.2",
