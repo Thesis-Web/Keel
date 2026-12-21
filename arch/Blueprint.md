@@ -64,16 +64,21 @@ B1.19 Keel is built for the agentic workers, to work together on the project, an
 → E3.3
 
 B1.20 Arch, Keel and Helm are three stand-alone web applications: each can run completely on its own, or plugged into one or more of the other apps in the system, and plugging them in or not is a user setting. Helm is not built yet.  ← R1.17 R1.18 R1.19
+→ E3.16
 
 B1.21 Arch and Keel are designed to be plugged into each other and run as an agentic build system, with Helm or without it. Each also serves a user alone: a user can build an Arch stack with their own system or by hand, and a user can bring their own spec stack and use Keel to run the agentic build.  ← R1.20 R1.21 R1.22
+→ E3.16
 
 B1.22 Each app is whole on its own: Keel has its own handlers, its own sign-in and its own git setup, and each of them works for Keel when Keel is alone.  ← R1.17 R3.81 R3.85 R2.27 R3.74
 Context · OWNER WORDS, typed 12-20 17:22, to the seat of Arch that had written otherwise: "not a true statement!!!!! carry the git module, or that its handlers will live in Arch.----- ARCH = STAND ALONE WEB APPLICATION IT HAS IT'S OWN HANDLERS FOR IT.... KEEL = STAND ALONE WEB APPLICATION IT HAS IT'S OWN HANDLERS IN IT... IT ALSO HAS A COPY OF ARCH HANDLERS"
+→ E4.12 E4.19
 
 B1.23 Plugging the apps together might take a manifold, like the one done in Nexus. The owner thinks it lives in the server of each app; it is not a separate application, because then none of the apps could run alone. Keel has its part of it.  ← R2.25 R3.69 R3.70
 Context · BOT WORDS, open: L200 says of the server of each app, or of the manifold in it, "(which is not part of the keel build spec) The web agent will build the server out, but keel will need it's part of the manifold to plug in". Read as: the part of the manifold in Keel, the list of the seams and what Keel does at each, is in this build; what the servers of Arch and of Helm do at their end is not.
+→ E3.16
 
 B1.24 Keel has a login of its own, very similar to the login that is in Arch already. It protects the user from having someone hijack their build stack, and through it the Keel governs what each worker is allowed to do: the LLM is not relied on to follow the handler rules.  ← R2.21 R5.13 R5.20
+→ E3.2
 
 B2.1 The web app: the page, the API the workers reach, and the router.  ← R2.1 R3.5 R3.3
 Context · BOT WORDS: the router as code in the web app is the design of the seat; see the note on the router line in section 1.
@@ -157,29 +162,41 @@ Context · OWNER WORDS, L17: "We will probably have learning on how to build the
 → E0.12
 
 B2.25 The login: accounts and their children. An account is a person. Under it are its children: the agents, each with a user name and a password the user sets, and people who have their own account. A child who is human must have Beta sign-in creds.  ← R2.21 R5.15 R5.14
+→ E3.2
 
 B2.26 The levels: each sign-in has one, as in Arch, and the level says what that sign-in is allowed to do. Keel starts with owner, arch, orch, builder, audit, judge and observer.  ← R2.22 R5.16
+→ E3.13
 
 B2.27 The settings, a feature in the login: there the user changes the permissions and adds to them, so that a user can set up different agentic flows, with different permissions for different types of builds.  ← R2.23 R5.21 R5.34
+→ E4.15 E6.6
 
 B2.28 The permissions: the list of the roles, the list of the things a role can be allowed to use, one permission for one role and one thing, and the flows, each a saved set of permissions.  ← R6.18 R6.19 R5.35 R6.20
+→ E3.14
 
 B2.29 The turn check list, which it might be easier to have: a sheet with ticks on it, a new one for each turn. As the turn goes on each handler ticks its finished task; nothing is written on it by the handlers.  ← R2.24 R3.67 R3.68 R4.29
+→ E3.15 E6.7
 
 B2.30 The part of the manifold in Keel: the one list of the seams where the apps plug into each other, the sign-in, the stack, the git, the handlers, the build and the watch. For each seam it says whether Keel uses its own, or uses the one in the app it is plugged into.  ← R2.25 R3.71 R3.73
+→ E3.16
 
 B2.31 The copy of the Arch handlers, beside the own handlers of Keel, for a user who desires to go full agentic for the Arch process from Keel.  ← R2.26 R4.31
+→ E7.23
 
 B2.32 The git setup of Keel: its own git connection, which works for Keel when Keel is alone.  ← R2.27 R3.79 R3.85
+→ E4.12
 
 B2.33 The creds of a build: the user names and passwords of its agents, held by the orch and, best case, written into the handler for each agent.  ← R2.28 R5.43 R4.33
+→ E3.10 E7.4
 
 B2.34 The permission settings of a headless: Keel writes each headless its own at spin up, as a setting the user can adjust, turn on, or off. It is how the credential system of the Keel covers the machine place, the files and the commands on the computer.  ← R2.29 R5.29
+→ E5.7
 
 B2.35 The outside things: the live host, and later a db, a CRM and so on, each with its creds.  ← R5.28 R6.19
+→ E3.14
 
 B2.36 The copy of the Arch spec reader inside Keel is turned on when Keel is stand-alone, and Arch takes its place when Keel is plugged in: use the Arch editor, or load your docs into the Arch reader. The git tree section that is part of Arch from release 30 on will have to be added to it.  ← R3.75 R3.76 R3.77
 Context · BOT WORDS, the reading of the seat: the git tree section is read as the Code page of Arch, which came in its builds 31 to 33: the repository of the stack with its branches and its tree of files, and the pins from lines of code to spec lines. Read from the README of the Arch server, build 33. Open: the prose does not say how much of that page the copy inside Keel must have.
+→ E2.10
 
 B3.1 The name is written Keel. All caps is fine.  ← R1.2
 → E0.14
@@ -244,11 +261,14 @@ Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "also it should 
 → E2.10
 
 B3.20 While Keel is being built, the remote of the repo Keel is on the git on the hp or hp2, and its commits and pushes are in git: the owner does not think this build needs the runners or the GitHub apps. When Keel is finished, the remote can be checked out to GitHub, under his user name there, Thesis-web, which the machines reach by an SSH alias.  ← R6.15 R6.16 R6.17
+→ E1.1
 
 B3.21 A level carries the name of the role whose permissions it holds: orch, builder, audit, judge and observer. Owner and arch are the two levels that are not roles of the base process.  ← R2.22 R6.18 R5.33
 Context · BOT WORDS, the reading of the seat: L233 sets the role a worker was spun up as against the level of its creds, so a role and its level are read as carrying one name.
+→ E3.13
 
 B3.22 The seams are named the sign-in, the stack, the git, the handlers, the build and the watch. The five places of a permission are named the Keel, the Arch, the git, the outside things and the machine.  ← R3.73 R5.24
+→ E3.16
 
 B4.1 Every record a build needs to go on is in the Arch stack or in the git: the build stack does not really hold persistent state.  ← R6.1 R6.2
 → E0.7
@@ -313,18 +333,25 @@ B4.19 The outcome of a build is derived from the prose, the outline, the bluepri
 → E0.2
 
 B4.20 The accounts, kept by Keel: each account a person, with its children under it; each sign-in a user name, a password and a level.  ← R5.15 R5.16 R5.17
+→ E3.2
 
 B4.21 The roles, each with the name of its handler; the things, each with its creds; the permissions, each one role and one thing, allowed or not, and for some things read or write; and the flows, each a saved set of permissions. The typical stack of the owner is the first flow, and a user can keep several, one for each type of build.  ← R6.18 R6.19 R5.35 R6.20
+→ E3.14
 
 B4.22 The turn check list sheets: a new sheet for each turn, with the tasks and their ticks. At the end of the turn the sheets can be committed and pushed to git by the observer, as basically a log of the turn.  ← R4.29 R4.30 R3.68
+→ E3.15 E5.8
 
 B4.23 The manifold: one list, with one entry for each of the six seams, which says own, or the one in the app plugged into. It authorizes nothing: the app that owns a thing governs it.  ← R3.71 R3.72 R3.73
+→ E3.16
 
 B4.24 Keel alone: the verdicts and the provenance go to a log file, or where the user specifies. Plugged into Arch: the stack is the Arch stack, and the verdicts and the provenance are written in Arch.  ← R3.78 R5.57
+→ E4.13
 
 B4.25 The creds of a build are saved in the copies of the handlers made for that build, not in the global file. Those copies stay on the machine and never go into the git: the handlers in the repo hold no creds. When something is built again later, the user can use different creds, and the orch overwrites them.  ← R5.30 R4.33 R4.34
+→ E0.10 E5.6
 
 B4.26 What is happening now in a build, which belongs to Keel: which agents are alive, where they are working and what they are working on, and every nudge and every flag that passes.  ← R5.59 R5.60 R3.82
+→ E3.3 E4.5 E4.7
 
 B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2
 → E4.8 E6.1
@@ -410,50 +437,71 @@ B5.25 The user, to Keel: adding agents, and adjusting the process in the build s
 → E0.11
 
 B5.26 Every caller, to Keel: a sign-in. Each worker signs in with its own user name and password, the workers do not share one key, and Keel checks the sign-in and its level on every call.  ← R5.17 R5.18 R5.25
+→ E4.1 E6.2
 
 B5.27 Keel alone has its own sign-in. Plugged together with Arch, one sign-in works across them, with one tree of the user and the children of the user: a worker signs in to both with the same user name and password.  ← R3.74 R5.19
+→ E4.10
 
 B5.28 The user, to Keel, in settings: signing in, making the sign-ins, setting every permission, cancelling creds, editing the turn check list, and starting and stopping the build. A person under the user gets what the user gives.  ← R5.67 R5.68 R5.31 R5.21
+→ E4.15 E6.6
 
 B5.29 Each role, to the turn check list: a tick on its own task. The user and the Arch agent can edit the list.  ← R3.67 R5.44 R5.66 R5.67
+→ E4.17 E6.7
 
 B5.30 The observer, to the git: reading all of it, and committing and pushing only the check list.  ← R5.64 R4.30
+→ E4.17 E5.8 E7.21
 
 B5.31 The push and the pin are doors of Keel: a worker asks Keel for them, Keel checks its level, and the part of Keel on the machine of the user carries them out. The commit is made by the builder on the machine.  ← R5.27 R5.51 R5.56
 Context · BOT WORDS, the design of the seat: L216 makes the push and the pin doors of Keel where the level decides who goes through, and does not say how Keel holds a door on a git that is reached from the machine of the user. So the push, the pin and the pin moved back are calls to Keel, carried out on that machine by the part of Keel there, as Arch writes to the repository of a stack with its own connection, so that no key reaches an agent.
+→ E4.18 E5.8
 
 B5.32 Keel, to a worker: the creds of an outside thing, handed only to a level that is allowed to use it. The judge has the creds to the live host. The builder has none, unless the build needs one, such as a db for a db build.  ← R5.28 R5.54 R5.50
+→ E4.16
 
 B5.33 The orch, to Keel: spinning up agents with their handler and their hydration, spinning down agents that hung or did not die, seeing which workers are alive, nudging and flagging all workers, and stopping the build.  ← R5.37 R5.38
+→ E4.2
 
 B5.34 The builder, the audit and the judge, to Keel: nudges and flags. The builder can nudge the audit and the orch, the audit can nudge the builder, the judge and the orch, and the judge can nudge the audit and the orch; each can flag. The builder cannot spin up or spin down anyone.  ← R5.49 R5.53 R5.58
+→ E4.5
 
 B5.35 The observer, to Keel: seeing which agents are alive, where they are working and what they are working on; reading every nudge and every flag that passes, every turn check list and every tick; nudging the judge, the builder, the audit or the orch; and spinning up an orch only, and only when no orch is alive. It cannot spin down anyone.  ← R5.59 R5.60 R5.61 R5.62
+→ E7.20
 
 B5.36 The Arch agent, to Keel: editing the turn check list, nudging and flagging. It touches nothing in the git and nothing on the machine; in Arch it holds its Arch level and writes the lines.  ← R5.65 R5.66
+→ E7.23
 
 B5.37 The builder, to the build: writing its files, using the tools it needs, setting up and running the CI and CD and setting up the atomic pins, and pinning its work to the lines it built.  ← R5.45 R5.46 R5.48
 Context · BOT WORDS, open: L183 has no runners for this build, L266 gives the builder no creds to an outside thing, and L279 has the judge read the CI and CD reports after the push, when the builder is dead. The prose does not say what runs the CI and the CD after the push.
+→ E1.4 E7.14
 
 B5.38 The audit, from the Arch stack: the lines, the expected outputs, the verdicts and the history. The audit, to the Arch stack: provenance on any line; no verdict, and no change to a line.  ← R5.52
+→ E7.16
 
 B5.39 The judge, alone or plugged: its judgement and its provenance go in Arch, on the line or lines that need it, or in a log file in a standalone build.  ← R5.57 R3.78
+→ E4.13 E7.18
 
 B5.40 The observer, from the Arch stack: reading only. It cannot write to Arch, and it never sees an expected output; neither does the builder, which reads what it is handed, provenance, and what its pins lead to.  ← R5.63 R5.47
+→ E6.3
 
 B5.41 The orch, to the build: any logs that a build requires it to write, and its hand-off.  ← R5.41
+→ E7.9
 
 B5.42 Keel, to the app it is plugged into: the seams, built the same way in all three apps, so that Helm needs nothing new from Arch or Keel when it is plugged in. At the watch seam Helm reads what is happening now from each app it is plugged into.  ← R3.83 R3.84
+→ E4.7 E4.19
 
 B5.43 The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What "plugged in" is for the git is not decided, and the owner asks for advisement.  ← R3.79 R3.80
 Context · BOT WORDS, the advisement of the seat, his to rule: make it a call from one server to the other over the API each app has already, the same HTTPS the workers use, with the sign-in of the user. The app that holds the git connection answers with the remote and the branch, and it alone writes with its key; nothing is installed on a machine. A plug in, a webhook and MCP each need something set up on the machine or on the git host of every user, and so differ between Mac, Windows, Debian and Arch Linux; a call between the two servers is the same on all of them, and the machine of the user needs only git and SSH, which all four have. Arch connects to any git host this way today, by a deploy key made for one repository (read from the README of the Arch server, build 33).
+→ E4.12
 
 B5.44 Keel, to each headless at spin up: its own permission settings, written by the part of Keel on the machine of the user, as a setting the user can adjust, turn on, or off.  ← R2.29 R5.29
+→ E5.7
 
 B5.45 Later, the turn check list connects to the command center: maybe the sheet is reactive, so that a change in the sheet in the build stack reacts to a change on the Helm. And later the user can set up the user names and passwords of an agentic team in the Helm, copy them all and hand them over to the IDE to start the first orch, and change the permissions there. None of that is in this build.  ← R8.17 R5.22 R5.21
+→ E6.5
 
 B5.46 A secure spot in the Keel for the creds, so that the LLM does not handle them and a headless is pointed to where its creds are, with only its own creds visible to it, is not designed in this blueprint: the creds are written by the orch into the handler for each agent.  ← R5.23 R4.33
 Context · BOT WORDS: L185 has the secure spot as "If we made"; L228, written after it on 12-20, gives the best case as the orch writing the creds into the handler for each agent. The copy of a handler that holds creds is seen by the orch and by the one headless that is started with it.
+→ E3.10
 
 B6.1 Keel runs nothing until it is started.  ← R4.1
 → E5.1
@@ -579,16 +627,22 @@ B6.36 A stop in the middle of a turn either waits until the builder or the judge
 → E4.9 E5.5
 
 B6.37 The order of the finished turn: the builder finishes by committing its work; the audit audits it and pushes it; then the audit finishes by making sure the judge finishes its job; the judge makes sure the git accepted the push without errors, flags or fails the CI and CD reports, then pushes the pin, writes its verdict and any provenance, and closes; then the audit closes.  ← R4.28
+→ E7.18 E8.1
 
 B6.38 At the start of a turn a new turn check list sheet is made. As the turn goes on, the orch, the builder, the audit and the judge each tick their own tasks. At the end of the turn the observer can commit the sheet and push it to git.  ← R4.29 R5.44 R4.30
+→ E4.17 E7.6
 
 B6.39 When the first orch gets the creds for the build, best case it writes the creds into the handler for each agent, so that an agent that is spun up and given its handler has its creds. Every worker then signs in to Keel with its own creds.  ← R4.32 R4.33 R5.17
+→ E7.4
 
 B6.40 A user who goes full agentic for the Arch process starts it from Keel: the Arch agent of Arch does the architecture and the audit of Arch audits that process. When that is done, the orchs, the builders, the observer, the audit and the judge of Keel, and the custom agents of the user, spin up and start building.  ← R4.31 R5.65
+→ E7.23
 
 B6.41 The user can cancel creds from settings at any time, and can change a permission: a cancel and a change each work on the next call of the worker.  ← R5.31 R5.36
+→ E4.15
 
 B6.42 The observer nudges the judge, the builder or the audit when it sees a problem that needs to be corrected in the process of that turn: an agent skipped a tick on the check list, did something that was not asked for, or clicked a tick that was not completely finished.  ← R5.61
+→ E7.20
 
 B7.1 A build relies on the Arch stack: if Arch cannot be reached, nothing can be built, unless there is a copy of the files of the Arch stack and an Arch reader to load them into.  ← R8.12
 → E4.13
@@ -640,12 +694,16 @@ B7.16 How many observers a build has relies on the build: a very simple build mi
 → E7.21
 
 B7.17 What a worker can do in Keel relies on its sign-in and on the level of that sign-in, not on its handler.  ← R5.18 R5.20 R5.16
+→ E4.1
 
 B7.18 A worker relies on the orch for its creds: the orch has permission to the user names and passwords of the agents of that build. The orch is likely not to forget them, but it might give the wrong agent the wrong creds.  ← R5.43 R5.32
+→ E4.14 E7.4
 
 B7.19 Plugged in, Keel relies on the app it is plugged into for each seam that the manifold says is not its own. Alone, it relies on its own at every seam.  ← R3.71 R1.19
+→ E3.16
 
 B7.20 The judge relies on the push having been accepted by the git and on the CI and CD reports; the pin relies on the judge.  ← R5.55 R5.56 R4.28
+→ E4.18 E7.18
 
 B8.1 The Arch stack governs the Arch stack parts, and the Keel governs the parts of the Keel that need governance. A permission sits in one of five places: the Keel, the Arch, the git, the outside things and the machine.  ← R5.4 R5.24
 → E6.3
@@ -710,25 +768,35 @@ B8.19 An agent a user adds has its own role and its own handler, and is signed i
 → E7.10
 
 B8.20 The Keel place: spin up, spin down, who is alive, the nudges, the flags, starting and stopping the build, and the turn check list. Keel holds that door: it checks the sign-in and its level on every call.  ← R5.25 R5.18
+→ E4.1
 
 B8.21 The Arch place: the lines, the hydration, the expected outputs, the verdicts and the provenance. Arch holds that door, by user name and password.  ← R5.26
+→ E6.3
 
 B8.22 The git place: the commit, the push, the pin and the roll back. The push and the pin are doors of Keel, and the level decides who goes through.  ← R5.27
+→ E4.18
 
 B8.23 The outside things: Keel hands the creds of an outside thing only to a level that is allowed to use it.  ← R5.28
+→ E4.16
 
 B8.24 The machine place: the files and the commands on the computer. The credential system of the Keel should cover it, through the permission settings Keel writes each headless at spin up.  ← R5.29
+→ E5.7
 
 B8.25 What each level is allowed to do in Keel is a table the user can change in settings. It starts as the prose gives it for the orch, the builder, the audit, the judge, the observer, the Arch agent and the user.  ← R5.21 R5.37 R5.38 R5.42 R5.49 R5.51 R5.53 R5.56 R5.58 R5.61 R5.62 R5.64 R5.66 R5.67
 Context · BOT WORDS, the design of the seat: the level as a row of a table of doors is how Arch has it (its levels are a table the owner edits, in Menu, Settings); L220 and L237 say the login of Keel is very similar to the login that is in Arch already.
+→ E3.13
 
 B8.26 The builder commits and does not push or move the pin. The audit pushes the work and is the only role that does; it does not commit work, does not move the pin and changes no file of the build. The judge pushes the pins and rolls back and changes no file of the build. The orch can move the pin back and does not commit work or push. The observer commits and pushes only the check list and changes no file of the build.  ← R3.30 R5.51 R5.56 R5.58 R5.42 R5.64
+→ E1.9
 
 B8.27 Among the workers only the judge and the audit see an expected output. The orch never sees one, because the orch hydrates the builder and what the orch sees can reach the builder; the builder never sees one, and the observer never sees one.  ← R5.40 R5.47 R5.63 R5.54 R5.52
+→ E6.3 E7.5
 
 B8.28 Keel catches the wrong creds: when a worker spun up as one role signs in with creds of another level, Keel refuses it and tells the orch.  ← R5.33
+→ E4.14
 
 B8.29 The user can do everything in Keel. A person under the user gets what the user gives.  ← R5.67 R5.68
+→ E3.13 E4.15 E6.6
 
 B9.1 A pushed build fails live testing: with atomic pins, its pin is moved back, and the block is run again.  ← R4.15 R3.60
 → E7.8
@@ -778,13 +846,17 @@ B9.15 A failed turn leaves no stray orphan files: the outcome of a turn is in gi
 → E3.9
 
 B9.16 The orch gave the wrong agent the wrong creds: the worker signs in with creds of a level that is not the role it was spun up as, Keel refuses it, and Keel tells the orch.  ← R5.32 R5.33
+→ E4.14
 
 B9.17 Creds are cancelled, or a permission is changed, while a worker is alive: its next call is refused or allowed by what is in force then.  ← R5.31 R5.36
+→ E4.15
 
 B9.18 An agent hung or did not die for whatever reason: the orch spins it down.  ← R5.37
+→ E4.3
 
 B9.19 The git did not accept the push, or the CI or CD reports show a failure: the judge flags or fails them, and no pin is pushed.  ← R5.55 R4.28
 Context · BOT WORDS, the reading of the seat: L181 has the judge push the pin after it made sure of the push and the reports; that no pin is pushed on a failure is read from that order.
+→ E7.18
 
 B10.1 Before a build starts: the user says go.  ← R4.2 R4.1
 → E4.8
@@ -828,9 +900,13 @@ B10.13 Nothing in this blueprint is built on the earlier line about the hand-don
 → E0.13
 
 B10.14 On every call to Keel: the sign-in is checked, and the level is enforced there.  ← R5.18
+→ E4.1 E8.1
 
 B10.15 Before the pin is pushed: the judge has made sure the git accepted the push without errors, and has read the CI and CD reports.  ← R4.28 R5.55
+→ E7.18 E8.1
 
 B10.16 Before the audit closes: the judge has closed.  ← R4.28 R4.10
+→ E7.17 E8.1
 
 B10.17 On every turn check list: each tick is on the own task of the one that ticked it, and the observer reads every tick.  ← R5.44 R5.60
+→ E4.17 E8.1
