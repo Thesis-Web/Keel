@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 97,
+ "rev": 98,
  "author": "James",
- "action": "Hash session v12 · added 25 lines (L383–L407) to Prose · editor lines",
- "stamp": "2026-12-21 04:57:02",
+ "action": "Levels · Adds the level Orch.",
+ "stamp": "2026-12-21 05:00:22",
  "rows": [
   {
    "id": "L1",
@@ -17856,5 +17856,92 @@
    "note": ""
   }
  ],
- "shelf": []
+ "shelf": [],
+ "levels": {
+  "arch": {
+   "name": "Arch",
+   "rank": 1,
+   "verdict": "read",
+   "writeProv": "",
+   "scope": "RBE",
+   "about": "Writes the stack, its expected outputs and its handlers",
+   "sees": true,
+   "expect": true,
+   "lines": true,
+   "readProv": true,
+   "history": false,
+   "dispute": false,
+   "hash": true,
+   "handlers": true,
+   "code": false
+  },
+  "judge": {
+   "name": "Judge",
+   "rank": 2,
+   "verdict": "write",
+   "writeProv": "E",
+   "scope": "",
+   "about": "Reads the stack and expected outputs. Writes verdicts and provenance on spec lines",
+   "sees": true,
+   "expect": false,
+   "lines": false,
+   "readProv": false,
+   "history": false,
+   "dispute": false,
+   "hash": false,
+   "handlers": false,
+   "code": false
+  },
+  "audit": {
+   "name": "Audit",
+   "rank": 2,
+   "verdict": "read",
+   "writeProv": "LRBE",
+   "scope": "",
+   "about": "Reads the stack, expected outputs and history. Writes provenance on every file",
+   "sees": true,
+   "expect": false,
+   "lines": false,
+   "readProv": false,
+   "history": true,
+   "dispute": true,
+   "hash": false,
+   "handlers": false,
+   "code": false
+  },
+  "builder": {
+   "name": "Builder",
+   "rank": 3,
+   "verdict": "read",
+   "writeProv": "",
+   "scope": "",
+   "about": "Never sees expected outputs. Writes work to the repository and pins its lines to the spec. Edits no line of the stack",
+   "sees": false,
+   "expect": false,
+   "lines": false,
+   "readProv": true,
+   "history": false,
+   "dispute": false,
+   "hash": false,
+   "handlers": false,
+   "code": true
+  },
+  "orch": {
+   "name": "Orch",
+   "rank": 4,
+   "verdict": "read",
+   "writeProv": "",
+   "scope": "",
+   "about": "",
+   "sees": false,
+   "expect": false,
+   "lines": false,
+   "readProv": true,
+   "history": false,
+   "dispute": false,
+   "hash": false,
+   "handlers": false,
+   "code": false
+  }
+ }
 }
