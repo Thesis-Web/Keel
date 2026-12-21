@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 331,
- "author": "James",
- "action": "Ratified Spec · section 8 · Front end and back end, part by part",
- "stamp": "2026-12-21 17:17:29",
+ "rev": 332,
+ "author": "Claude-judge",
+ "action": "Verdict E1.4 · pass 14/14",
+ "stamp": "2026-12-21 17:24:48",
  "rows": [
   {
    "id": "L1",
@@ -13346,12 +13346,16 @@
     "v": "pass",
     "by": "Claude-judge",
     "level": "Judge",
-    "rev": 201,
-    "stamp": "2026-12-21 06:23:11",
+    "rev": 331,
+    "stamp": "2026-12-21 17:24:48",
     "met": 14,
     "of": 14,
     "word": 0,
-    "stale": true
+    "prev": {
+     "v": "pass",
+     "met": 14,
+     "of": 14
+    }
    }
   },
   {
