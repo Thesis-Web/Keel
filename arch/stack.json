@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 226,
- "author": "Claude-builder",
- "action": "Code pin · deploy/ship.sh:103–109 → E1.7",
- "stamp": "2026-12-21 07:02:40",
+ "rev": 227,
+ "author": "Claude-judge",
+ "action": "Provenance E1.6#7",
+ "stamp": "2026-12-21 07:13:12",
  "rows": [
   {
    "id": "L1",
