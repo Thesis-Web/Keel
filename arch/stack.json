@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 626,
+ "rev": 627,
  "author": "Claude-builder",
- "action": "Code pin · app/settings.ts:1–117 → E3.14 · in place of C80 (stale)",
- "stamp": "2026-12-21 22:51:05",
+ "action": "Code pin · app/typical.json:152–189 → E3.14",
+ "stamp": "2026-12-21 22:51:09",
  "rows": [
   {
    "id": "L1",
@@ -21601,6 +21601,20 @@
    "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
    "branch": "main",
    "blob": "fe05de5d479cd8c591bbf91dc6b7d84434bd7776ed4d96deacf8c97f8de76f19"
+  },
+  {
+   "id": "C199",
+   "path": "app/typical.json",
+   "start": 152,
+   "end": 189,
+   "ids": [
+    "E3.14"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 22:51:09",
+   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
+   "branch": "main",
+   "blob": "a9029a096f9daa9665ba21a42d08961fecc0aecb9c4b6ca9539c9cfb4190bda8"
   }
  ]
 }
