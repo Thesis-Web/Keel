@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 76,
- "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 2 mended or saved again · E2.10 to E7.14",
- "stamp": "2026-12-21 02:23:52",
+ "rev": 77,
+ "author": "James",
+ "action": "Hash session v7 · added 36 lines (L303–L338) to Prose · editor lines",
+ "stamp": "2026-12-21 02:27:40",
  "rows": [
   {
    "id": "L1",
@@ -16097,6 +16097,294 @@
    "review": "",
    "pins": [],
    "src": "Created by James"
+  },
+  {
+   "id": "L303",
+   "text": "## Turning on and off, and the manifold",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L304",
+   "text": "Arch, Keel and Helm are web apps, so maybe we do not have to unplug them from each other: we just turn them off, or turn functions of them off. That might be easier as a whole.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L305",
+   "text": "I like the idea of just turning something off and on, versus trying to plug in.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L306",
+   "text": "Keel is stand-alone, and the only way a user gets it is paying for it.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L307",
+   "text": "A user with Keel alone still needs expected outputs, verdicts, provenance and pinning. That is tricky, because the Arch reader is not an editor.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L308",
+   "text": "Maybe that user gets a very light version of Arch that allows adding expected outputs, verdicts and provenance, and pinning, but not all the other stuff: Arch with a lot of the functions of Arch just not there.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L309",
+   "text": "For the spec stack a user brings to Keel alone, I think the markdown download does it.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L310",
+   "text": "I do not know on the expected output for a build alone: maybe it runs without one.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L311",
+   "text": "I still think a manifold, because Helm is coming.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L312",
+   "text": "The manifold will help when we build new things that plug in to the system, like a persistent memory, state, and so on.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L313",
+   "text": "I think a Cortex-like system (maybe Net), a persistent memory system, can be plugged in.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L314",
+   "text": "## The git",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L315",
+   "text": "We never keep a copy of a user's git or GitHub on the server: some people have git trees that are hundreds of terabytes.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L316",
+   "text": "I see us just storing the tree, not the files: just pointers to those files. We do not need the files themselves; they live on GitHub, GitLab, or the git on the local machine.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L317",
+   "text": "Click the file and the file opens on the local machine, or a GitHub window pops up.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L318",
+   "text": "The beta users do not get an SSH to my hub or to my droplet directly, and they need access to their git on their machine, or their GitHub.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L319",
+   "text": "I see the git on the personal machine as a user name and password with permission: the git calls the Arch, or the Keel when it is built, or the Helm if Helm needs git (it probably does), by way of the user name and password system we already have.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L320",
+   "text": "That way the droplet is protected by the permission and the user name and password system.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L321",
+   "text": "I believe the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L322",
+   "text": "For GitHub I think the SSH works, but everyone else just has you sign in to GitHub with your creds and verify that the app has permission to your GitHub.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L323",
+   "text": "Sending the tree after each commit is my choice for now.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L324",
+   "text": "The always connected application for the local git needs to be built too, with a download button for it on the git card.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L325",
+   "text": "## The tests",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L326",
+   "text": "Git runs the CI and CD: the git runners are built when the CI and CD are made. Git tests the code, the lint, the strict TypeScript, Prettier and so on.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L327",
+   "text": "The reason git is the choice is that it takes faking the tests out of the hands of the agents.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L328",
+   "text": "The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its code.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L329",
+   "text": "Once the test is made, the builder cannot change it without permission from the owner.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L330",
+   "text": "For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it. It can use its own tests to check its own code before it commits it.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L331",
+   "text": "Sometimes I use a test building agent for this in harder builds. This build is not that hard, so we let the builder do it.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L332",
+   "text": "For my builds I do not like tests that take a year to finish, so often we write more tests for each block, such that the block has its own test, and only run the global end to end at the end of the sections, so that we do not have to wait on the end to end every turn.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L333",
+   "text": "This is the order: the git tests for each turn, additive, then the git tests for that section. The end to end is the section tests.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L334",
+   "text": "The section tests are designed to test that the section works correct to the form, fit and function of that section. Say the section is a middleware router: when the section is complete, the test for that section is that the router does everything it is supposed to do.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L335",
+   "text": "The section test is only run once the turn tests turn green.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L336",
+   "text": "From then on we do not run the turn tests in that section, only the section test, unless the section test turns red; then we run the turn tests to see which turn or turns are broken and need to be fixed.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L337",
+   "text": "## The permission settings of a headless",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L338",
+   "text": "What the permission settings of a headless hold comes from the permissions in this prose. The default is on, and the user can switch or adjust.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v7 · James",
+   "note": ""
   }
  ],
  "shelf": []
