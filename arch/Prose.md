@@ -846,7 +846,7 @@ L291 The observer can nudge the orch.
 L292 The observer can spin up an orch only, and only when no orch is alive.
 → R5.62
 
-L293 The observer cannot spin down anyone.
+L293 The observer cannot spin down anyone unless all orchs are dead.
 → R5.62
 
 L294 The observer cannot write to Arch. It reads only, and it never sees an expected output.

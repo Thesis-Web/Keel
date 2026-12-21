@@ -799,7 +799,7 @@ R5.60 The observer reads every nudge and every flag that passes, so that it can 
 R5.61 The observer can nudge the judge, the builder or the audit if it sees a problem that needs to be corrected in the process of that turn: an agent skipped a tick on the check list, did something that was not asked for, or clicked a tick that was not completely finished. It can nudge the orch.  ← L290 L291
 → B5.35 B6.42 B8.25
 
-R5.62 The observer can spin up an orch only, and only when no orch is alive. It cannot spin down anyone.  ← L292 L293
+R5.62 The observer can spin up an orch only, and only when no orch is alive. It cannot spin down anyone.  ← L292 L293 (changed)
 Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "I don't think git ever kills a headless? orch starts and can kill headless, observer can kill a headless and the headless themselves can kill themselves... I think it's a mute point claude -p die on output I think..." BOT WORDS: L293 has "The observer cannot spin down anyone", and this line stands under it; L293 is his to edit.
 → B5.35 B8.25
 

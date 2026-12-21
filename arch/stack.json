@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 95,
+ "rev": 96,
  "author": "James",
- "action": "Edited L183",
- "stamp": "2026-12-21 04:55:17",
+ "action": "Edited L293",
+ "stamp": "2026-12-21 04:56:29",
  "rows": [
   {
    "id": "L1",
@@ -6402,7 +6402,8 @@
      "id": "L292"
     },
     {
-     "id": "L293"
+     "id": "L293",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -16936,11 +16937,11 @@
   },
   {
    "id": "L293",
-   "text": "The observer cannot spin down anyone.",
-   "pins": [],
+   "text": "The observer cannot spin down anyone unless all orchs are dead.",
+   "note": "",
    "review": "",
-   "src": "Hash session v5 · James",
-   "note": ""
+   "pins": [],
+   "src": "Edited by James"
   },
   {
    "id": "L294",
