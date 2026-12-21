@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 545,
+ "rev": 546,
  "author": "Claude-builder",
- "action": "Code pin · app/router.ts:25–58 → E4.6",
- "stamp": "2026-12-21 22:45:11",
+ "action": "Code pin · app/router.ts:97–116 → E4.6",
+ "stamp": "2026-12-21 22:45:15",
  "rows": [
   {
    "id": "L1",
@@ -20608,6 +20608,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-21 22:45:10",
+   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
+   "branch": "main",
+   "blob": "176379d23c8be2e20f6b445a5574d295240e129784a5ece56a29895e6241a2c9"
+  },
+  {
+   "id": "C118",
+   "path": "app/router.ts",
+   "start": 97,
+   "end": 116,
+   "ids": [
+    "E4.6"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 22:45:15",
    "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
    "branch": "main",
    "blob": "176379d23c8be2e20f6b445a5574d295240e129784a5ece56a29895e6241a2c9"
