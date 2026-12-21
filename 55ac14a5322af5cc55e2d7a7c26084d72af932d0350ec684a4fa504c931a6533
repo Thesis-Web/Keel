@@ -1,0 +1,734 @@
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 99 packages, and audited 100 packages in 2s
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ node ci/lock.mjs
+lock held
+$ npm run ci
+
+> ci
+> c() { npm run gate && node ci/catch.mjs && t=$(node ci/order.mjs turn) && s=$(node ci/order.mjs section) || return 1; g=; x=0; for i in $t; do v turn $i; done; [ $x != 0 ] || for i in $s; do v section $i; done; [ -z "$g" ] || printf 'tests:%b\n' "$g"; return $x; }; v() { k=green; npm run test:$1 -- $2 >"$r" 2>&1 || k=red; cat "$r"; node ci/catch.mjs ran "$r" "tests/$1/$2.test.ts" || k=red; [ $k = green ] || x=1; g="$g\n$1 $2: $k"; }; r=$(mktemp) || exit 1; if c; then rm -f "$r"; echo 'ci passed'; else rm -f "$r"; echo 'ci failed'; exit 1; fi
+
+> gate
+> npm run lint && npm run typecheck && npm run build
+
+> lint
+> eslint . && npm run format:check
+
+> format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> typecheck
+> tsc --noEmit
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+planned tree: not here
+local/headless.ts: orphan
+local/main.ts: orphan
+mcp/adapter.ts: orphan
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.1
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.1: login answers 200 with a token and the level, and 401 on wrong creds
+ok 1 - E4.1: login answers 200 with a token and the level, and 401 on wrong creds
+  ---
+  duration_ms: 355.166075
+  ...
+# Subtest: E4.1: every route but version and login takes the token, and logout ends it
+ok 2 - E4.1: every route but version and login takes the token, and logout ends it
+  ---
+  duration_ms: 59.33252
+  ...
+# Subtest: E4.1: every answer of the API that is not 200 has the body { error }
+ok 3 - E4.1: every answer of the API that is not 200 has the body { error }
+  ---
+  duration_ms: 1.724064
+  ...
+# Subtest: E4.1: a level without the door is refused with 403, and a role with no on keel at its login
+ok 4 - E4.1: a level without the door is refused with 403, and a role with no on keel at its login
+  ---
+  duration_ms: 92.207292
+  ...
+# Subtest: E4.1: the stream of the owner is text/event-stream; a second one ends the first; each order holds ask, counting up
+ok 5 - E4.1: the stream of the owner is text/event-stream; a second one ends the first; each order holds ask, counting up
+  ---
+  duration_ms: 20.397856
+  ...
+# Subtest: E4.1: a token is held in memory only, and the web app logs no password, token or body
+ok 6 - E4.1: a token is held in memory only, and the web app logs no password, token or body
+  ---
+  duration_ms: 217.05021
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1192.079219
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.2
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.2: with no machine connected, start answers 409
+ok 1 - E4.2: with no machine connected, start answers 409
+  ---
+  duration_ms: 319.583321
+  ...
+# Subtest: E4.2: start sends the machine what the caller named, by and ask, and answers a refusal with 502
+ok 2 - E4.2: start sends the machine what the caller named, by and ask, and answers a refusal with 502
+  ---
+  duration_ms: 11.08485
+  ...
+# Subtest: E4.2: the door is spinUp, and reply is for the level owner
+ok 3 - E4.2: the door is spinUp, and reply is for the level owner
+  ---
+  duration_ms: 5.946771
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 798.451187
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.3
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.3: the type Level has spinDownWhenNoneAlive: string | null
+ok 1 - E4.3: the type Level has spinDownWhenNoneAlive: string | null
+  ---
+  duration_ms: 285.082286
+  ...
+# Subtest: E4.3: in the starting table it is orch for observer and null for every other level
+ok 2 - E4.3: in the starting table it is orch for observer and null for every other level
+  ---
+  duration_ms: 2.689242
+  ...
+# Subtest: E4.3: kill sends the machine kill with the worker, by and ask, and answers a refusal with 502
+ok 3 - E4.3: kill sends the machine kill with the worker, by and ask, and answers a refusal with 502
+  ---
+  duration_ms: 10.224841
+  ...
+# Subtest: E4.3: the observer goes through after list names no orch; a level with neither door gets 403
+ok 4 - E4.3: the observer goes through after list names no orch; a level with neither door gets 403
+  ---
+  duration_ms: 89.825796
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1207.316326
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.4
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.4: workers sends the machine list with ask, and answers the list of the reply
+ok 1 - E4.4: workers sends the machine list with ask, and answers the list of the reply
+  ---
+  duration_ms: 285.814166
+  ...
+# Subtest: E4.4: its door is alive
+ok 2 - E4.4: its door is alive
+  ---
+  duration_ms: 45.076249
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 777.674674
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.5
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.5: say refuses a body that lacks one of the three, and another kind
+ok 1 - E4.5: say refuses a body that lacks one of the three, and another kind
+  ---
+  duration_ms: 322.136008
+  ...
+# Subtest: E4.5: say puts a Saying with the next n, from the caller; said reads them above n, taken or not
+ok 2 - E4.5: say puts a Saying with the next n, from the caller; said reads them above n, taken or not
+  ---
+  duration_ms: 12.336002
+  ...
+# Subtest: E4.5: a nudge outside the nudge list of the level is refused, and said has the door said
+ok 3 - E4.5: a nudge outside the nudge list of the level is refused, and said has the door said
+  ---
+  duration_ms: 8.341838
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 792.056521
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.6
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.6: wait answers at once what is there for the role, oldest first, and takes it once
+ok 1 - E4.6: wait answers at once what is there for the role, oldest first, and takes it once
+  ---
+  duration_ms: 329.394468
+  ...
+# Subtest: E4.6: wait is held until somebody says something
+ok 2 - E4.6: wait is held until somebody says something
+  ---
+  duration_ms: 306.590466
+  ...
+# Subtest: E4.6: the page waits with the sign-in of the user for the sayings to person
+ok 3 - E4.6: the page waits with the sign-in of the user for the sayings to person
+  ---
+  duration_ms: 304.945554
+  ...
+# Subtest: E4.6: a wait that ends before it is answered takes nothing
+ok 4 - E4.6: a wait that ends before it is answered takes nothing
+  ---
+  duration_ms: 609.493039
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1985.568642
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.7
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.7: status with no machine: not connected, no workers, the sayings nobody took
+ok 1 - E4.7: status with no machine: not connected, no workers, the sayings nobody took
+  ---
+  duration_ms: 283.913083
+  ...
+# Subtest: E4.7: status with a machine reads its list; its door is alive
+ok 2 - E4.7: status with a machine reads its list; its door is alive
+  ---
+  duration_ms: 53.903096
+  ...
+# Subtest: E4.7: tokens sends the machine tokens with the number and ask, and needs the number
+ok 3 - E4.7: tokens sends the machine tokens with the number and ask, and needs the number
+  ---
+  duration_ms: 8.124261
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 790.824326
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.8
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.8: with no machine connected, build/start answers 409
+ok 1 - E4.8: with no machine connected, build/start answers 409
+  ---
+  duration_ms: 278.907973
+  ...
+# Subtest: E4.8: build/start empties both lists and sends begin with ask
+ok 2 - E4.8: build/start empties both lists and sends begin with ask
+  ---
+  duration_ms: 20.179392
+  ...
+# Subtest: E4.8: its door is start
+ok 3 - E4.8: its door is start
+  ---
+  duration_ms: 44.67519
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 785.393725
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.9
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.9: without now, 400
+ok 1 - E4.9: without now, 400
+  ---
+  duration_ms: 282.068217
+  ...
+# Subtest: E4.9: now false flags the orch with stop, from the caller
+ok 2 - E4.9: now false flags the orch with stop, from the caller
+  ---
+  duration_ms: 12.434451
+  ...
+# Subtest: E4.9: now true sends killall, empties the first list and answers the workers killed
+ok 3 - E4.9: now true sends killall, empties the first list and answers the workers killed
+  ---
+  duration_ms: 10.276528
+  ...
+# Subtest: E4.9: its door is stop
+ok 4 - E4.9: its door is stop
+  ---
+  duration_ms: 45.371758
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 799.94452
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.10
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.10: the Arch reader is in the repo Keel and takes the password from a variable
+ok 1 - E4.10: the Arch reader is in the repo Keel and takes the password from a variable
+  ---
+  duration_ms: 1.547199
+  ...
+# Subtest: E4.10: no route of Keel stands between a worker and Arch
+ok 2 - E4.10: no route of Keel stands between a worker and Arch
+  ---
+  duration_ms: 0.602104
+  ...
+# Subtest: E4.10: the web app makes no call out of its own
+ok 3 - E4.10: the web app makes no call out of its own
+  ---
+  duration_ms: 1.387398
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52.42528
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.11
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.11: the push and the pin are doors of Keel
+ok 1 - E4.11: the push and the pin are doors of Keel
+  ---
+  duration_ms: 1.5397
+  ...
+# Subtest: E4.11: the web app runs no command, and the part changes no setting of git
+ok 2 - E4.11: the web app runs no command, and the part changes no setting of git
+  ---
+  duration_ms: 0.998003
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53.330219
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.12
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.12: no door of Keel takes a tree or opens a file of the git
+ok 1 - E4.12: no door of Keel takes a tree or opens a file of the git
+  ---
+  duration_ms: 2.12789
+  ...
+# Subtest: E4.12: the web app never calls a git, a git host or the machine of the user
+ok 2 - E4.12: the web app never calls a git, a git host or the machine of the user
+  ---
+  duration_ms: 0.619483
+  ...
+# Subtest: E4.12: Keel holds its doors of the git, and the remote and the branch of its settings
+ok 3 - E4.12: Keel holds its doors of the git, and the remote and the branch of its settings
+  ---
+  duration_ms: 0.984882
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50.355011
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.13
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.13: the copy of the Arch reader is inside Keel
+ok 1 - E4.13: the copy of the Arch reader is inside Keel
+  ---
+  duration_ms: 1.278464
+  ...
+# Subtest: E4.13: Keel builds no upload of a stack, and no route for a verdict or a provenance
+ok 2 - E4.13: Keel builds no upload of a stack, and no route for a verdict or a provenance
+  ---
+  duration_ms: 0.593518
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46.931188
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.14
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.14: an agent must give the name of the worker it was spun up as
+ok 1 - E4.14: an agent must give the name of the worker it was spun up as
+  ---
+  duration_ms: 273.535874
+  ...
+# Subtest: E4.14: Keel asks the machine for its list, and refuses a worker that is not alive
+ok 2 - E4.14: Keel asks the machine for its list, and refuses a worker that is not alive
+  ---
+  duration_ms: 85.986193
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 810.138495
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.15
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.15: GET settings answers the settings of the account, the things without their creds
+ok 1 - E4.15: GET settings answers the settings of the account, the things without their creds
+  ---
+  duration_ms: 283.448477
+  ...
+# Subtest: E4.15: signin makes an agent, and puts a person who has an account under the user
+ok 2 - E4.15: signin makes an agent, and puts a person who has an account under the user
+  ---
+  duration_ms: 91.569519
+  ...
+# Subtest: E4.15: signin refuses a name taken, a person with no account and a level the flow does not have
+ok 3 - E4.15: signin refuses a name taken, a person with no account and a level the flow does not have
+  ---
+  duration_ms: 9.432794
+  ...
+# Subtest: E4.15: a cancel works on the next call, and the creds can be given back
+ok 4 - E4.15: a cancel works on the next call, and the creds can be given back
+  ---
+  duration_ms: 87.91427
+  ...
+# Subtest: E4.15: a flow saved under its name and put in force; the git setup; the seams
+ok 5 - E4.15: a flow saved under its name and put in force; the git setup; the seams
+  ---
+  duration_ms: 21.247243
+  ...
+# Subtest: E4.15: their door is settings
+ok 6 - E4.15: their door is settings
+  ---
+  duration_ms: 39.999972
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1157.13672
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.16
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.16: the judge has the creds to the live host in the first flow
+ok 1 - E4.16: the judge has the creds to the live host in the first flow
+  ---
+  duration_ms: 331.309466
+  ...
+# Subtest: E4.16: the builder has none, until the user changes that permission
+ok 2 - E4.16: the builder has none, until the user changes that permission
+  ---
+  duration_ms: 48.332081
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1008.228948
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.17
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.17: a new sheet each turn from the tasks of the flow in force; status carries turn
+ok 1 - E4.17: a new sheet each turn from the tasks of the flow in force; status carries turn
+  ---
+  duration_ms: 337.788353
+  ...
+# Subtest: E4.17: the builder ticks its own tasks on the newest sheet, and reads its own role only
+ok 2 - E4.17: the builder ticks its own tasks on the newest sheet, and reads its own role only
+  ---
+  duration_ms: 17.0606
+  ...
+# Subtest: E4.17: a sheet edited, and committed through the machine
+ok 3 - E4.17: a sheet edited, and committed through the machine
+  ---
+  duration_ms: 14.505791
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 814.304266
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.18
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.18: a commit that is not full gives 400; a push with no remote saved 409
+ok 1 - E4.18: a commit that is not full gives 400; a push with no remote saved 409
+  ---
+  duration_ms: 299.601096
+  ...
+# Subtest: E4.18: push sends the machine push, and pushed holds the last answer for the commit
+ok 2 - E4.18: push sends the machine push, and pushed holds the last answer for the commit
+  ---
+  duration_ms: 97.45672
+  ...
+# Subtest: E4.18: pin and pin-back send the creds of live-host with the order
+ok 3 - E4.18: pin and pin-back send the creds of live-host with the order
+  ---
+  duration_ms: 9.000489
+  ...
+# Subtest: E4.18: the doors push, pin and pinBack are held by the level
+ok 4 - E4.18: the doors push, pin and pinBack are held by the level
+  ---
+  duration_ms: 40.434289
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 895.658752
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E4.19
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E4.19: manifold answers any sign-in with the Manifold of the account
+ok 1 - E4.19: manifold answers any sign-in with the Manifold of the account
+  ---
+  duration_ms: 329.718663
+  ...
+# Subtest: E4.19: the web app makes no call to Helm or to the server of Arch
+ok 2 - E4.19: the web app makes no call to Helm or to the server of Arch
+  ---
+  duration_ms: 0.790448
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 768.053266
+tests:
+turn E4.1: green
+turn E4.2: green
+turn E4.3: green
+turn E4.4: green
+turn E4.5: green
+turn E4.6: green
+turn E4.7: green
+turn E4.8: green
+turn E4.9: green
+turn E4.10: green
+turn E4.11: green
+turn E4.12: green
+turn E4.13: green
+turn E4.14: green
+turn E4.15: green
+turn E4.16: green
+turn E4.17: green
+turn E4.18: green
+turn E4.19: green
+ci passed
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 99 packages, and audited 100 packages in 1s
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ deploy/ship.sh release
+release of 55ac14a5322af5cc55e2d7a7c26084d72af932d0350ec684a4fa504c931a6533, on main, nothing uncommitted
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+built 55ac14a5322af5cc55e2d7a7c26084d72af932d0350ec684a4fa504c931a6533
+copying package.json dist/app/ dist/commit app/page/index.html app/typical.json to ***@***:/home/deploy/keel/releases/55ac14a5322af5cc55e2d7a7c26084d72af932d0350ec684a4fa504c931a6533/
+copied into /home/deploy/keel/releases/55ac14a5322af5cc55e2d7a7c26084d72af932d0350ec684a4fa504c931a6533/
+cd passed
