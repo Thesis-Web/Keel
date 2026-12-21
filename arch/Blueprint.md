@@ -81,8 +81,10 @@ B1.24 Keel has a login of its own, very similar to the login that is in Arch alr
 → E3.2
 
 B1.25 Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: an app, or functions of it, are just turned off or on, which might be easier as a whole. The owner likes that idea, versus trying to plug in. Keel is stand-alone, and the only way a user gets it is paying for it.  ← R3.86 R3.87 R1.23
+→ E3.16
 
 B1.26 The owner still thinks a manifold, because Helm is coming: it will help when new things are built that plug in to the system, like a persistent memory, state, and so on. He thinks a Cortex-like system (maybe Net), a persistent memory system, can be plugged in.  ← R3.92 R3.93
+→ E3.16
 
 B2.1 The web app: the page, the API the workers reach, and the router.  ← R2.1 R3.5 R3.3
 Context · BOT WORDS: the router as code in the web app is the design of the seat; see the note on the router line in section 1.
@@ -204,6 +206,7 @@ Context · BOT WORDS, the reading of the seat: the git tree section is read as t
 
 B2.37 What a user with Keel alone has for the stack: they still need expected outputs, verdicts, provenance and pinning, which is tricky, because the Arch reader is not an editor. Maybe that user gets a very light version of Arch that allows adding those, but not all the other stuff: Arch with a lot of the functions of Arch just not there. For the spec stack the user brings, the owner thinks the markdown download does it. He does not know on the expected output for a build alone: maybe it runs without one.  ← R3.88 R3.89 R3.90 R3.91
 Context · BOT WORDS: none of this is decided: these are his maybes of L307 to L310. The lines written from L205 (the copy of the Arch reader, the log file for the verdicts and the provenance) stand beside them.
+→ E4.13
 
 B3.1 The name is written Keel. All caps is fine.  ← R1.2
 → E0.14
@@ -361,6 +364,7 @@ B4.26 What is happening now in a build, which belongs to Keel: which agents are 
 → E3.3 E4.5 E4.7
 
 B4.27 Of the git of a user, just the tree is stored: pointers to the files, not the files, and never a copy of the user's git or GitHub, since some people have git trees that are hundreds of terabytes. The files live on GitHub, GitLab, or the git on the local machine.  ← R3.94 R3.95
+→ E4.12
 
 B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2
 → E4.8 E6.1
@@ -513,12 +517,15 @@ Context · BOT WORDS: L185 has the secure spot as "If we made"; L228, written af
 → E3.10
 
 B5.47 The git on the personal machine, to the app: a user name and password with permission. The git calls the Arch, or the Keel, or the Helm if Helm needs git, by way of the user name and password system there is already. The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file. The beta users get no SSH to the owner's hub or droplet, and the droplet is protected by the permission and the user name and password system.  ← R3.98 R3.99 R3.97
+→ E4.12
 
 B5.48 A file, to the user: click the file and it opens on the local machine, or a GitHub window pops up. For GitHub the owner thinks the SSH works, but everyone else just has the user sign in to GitHub with their creds and verify that the app has permission to their GitHub.  ← R3.96 R3.100
 Context · BOT WORDS: the prose gives the page of the build stack not much to look at (L26) and no tree of files. The spec gives Keel no file view and no GitHub sign-in of its own in the first version: Keel holds no file and no tree to click.
+→ E4.12
 
 B5.49 The tree, to the app: sent after each commit, which is the owner's choice for now. The always connected application for the local git needs to be built too, with a download button for it on the git card. In Keel, the part on the machine of the user is the one that is always connected: it calls out to the web app and stays on the line.  ← R3.101 R3.102
 Context · BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8.
+→ E5.1 E7.14
 
 B6.1 Keel runs nothing until it is started.  ← R4.1
 → E5.1

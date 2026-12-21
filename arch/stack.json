@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 80,
+ "rev": 81,
  "author": "Claude-arch",
- "action": "Blueprint: 7 lines read again against outline lines whose note changed, and saved unchanged",
- "stamp": "2026-12-21 02:31:55",
+ "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 14 mended or saved again · E1.4 to E8.1",
+ "stamp": "2026-12-21 02:32:47",
  "rows": [
   {
    "id": "L1",
@@ -12369,7 +12369,7 @@
   {
    "id": "E1.4",
    "text": "Give package.json these scripts. `build` compiles the TypeScript into dist/. `typecheck` checks the types and writes nothing. `format:check` runs Prettier in check mode over the repo. `lint` runs ESLint over the code and then `format:check`. `gate` runs `lint`, `typecheck` and `build`, in that order, and stops at the first that fails. A turn test is the file tests/turn/<the ID of a spec line>.test.ts, and a section test the file tests/section/<the number of a section>.test.ts. `test:turn` takes IDs of spec lines and runs the turn tests of those lines, compiled, with the test runner of Node, `node --test`; `test:section` takes numbers of sections and runs the section tests of those sections; each exits 0 where a line or a section it is given has no test. `ci` is what git runs at a push: it runs `gate`, then the tests that ci/order.mjs names for that push, and prints what they printed, with a last line `ci passed` or `ci failed`. For now ci/order.mjs names no test. `start` starts the web app from dist/. The checks of the audit are `lint` and `typecheck`: Prettier, lint and the types, not the tests.",
-   "note": "OWNER WORDS, L181: \"looks for the prettier, lint, type things, not the tests\". OWNER WORDS, L64: \"does it have Prettier, does it have lint, does it have whatever it needs to pass the git\". OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"git would run it. so the git runners that are built when the ci cd if made... how else does git test code, lint, ts strict, prettier, etc????\" BOT WORDS: ESLint, the test runner and the names of the scripts, the folders and the files are the seat's; format:check, lint and gate are the names the ExNulla site uses.",
+   "note": "OWNER WORDS, L181: \"looks for the prettier, lint, type things, not the tests\". OWNER WORDS, L64: \"does it have Prettier, does it have lint, does it have whatever it needs to pass the git\". OWNER WORDS, L326: \"Git runs the CI and CD: the git runners are built when the CI and CD are made. Git tests the code, the lint, the strict TypeScript, Prettier and so on.\" BOT WORDS: ESLint, the test runner and the names of the scripts, the folders and the files are the seat's; format:check, lint and gate are the names the ExNulla site uses.",
    "review": "",
    "pins": [
     {
@@ -12382,8 +12382,7 @@
      "id": "B3.17"
     },
     {
-     "id": "B5.37",
-     "stale": true
+     "id": "B5.37"
     },
     {
      "id": "B10.20"
@@ -12499,7 +12498,7 @@
   {
    "id": "E1.9",
    "text": "On this build the base process holds. The builder commits each block to main; it does not push and it does not move the pin. The audit pushes the commit after it passes it, and is the only role that pushes work. The git makes the release at the push, by its runner, with `deploy/ship.sh release`. The judge pushes the pin with `deploy/ship.sh pin`, and judges the build live; it moves the pin back with deploy/pin-back.sh when the pushed build fails live testing, and the orch can move the pin back too. The observer commits and pushes only the turn check list.",
-   "note": "BOT WORDS: L181, L259, L270, L280, L254 and L295, added by the owner on 12-20, have it in the prose: the builder commits, the audit pushes, the judge pushes the pin and rolls back, the orch can move the pin back, the observer commits and pushes only the check list. L135 still has the builders push and roll back; it is his to edit. OWNER WORDS, typed 12-20 14:53: \"Builders commit, audit pushes, judge deploys\". OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"git would run it. so the git runners that are built when the ci cd if made\". BOT WORDS: the builder sets the CI and the CD up, and git runs them at the push, by its runner.",
+   "note": "BOT WORDS: L181, L259, L270, L280, L254 and L295, added by the owner on 12-20, have it in the prose: the builder commits, the audit pushes, the judge pushes the pin and rolls back, the orch can move the pin back, the observer commits and pushes only the check list. L135 still has the builders push and roll back; it is his to edit. OWNER WORDS, typed 12-20 14:53: \"Builders commit, audit pushes, judge deploys\". OWNER WORDS, L326: \"Git runs the CI and CD: the git runners are built when the CI and CD are made.\" BOT WORDS: the builder sets the CI and the CD up (L260), and git runs them at the push, by its runner.",
    "review": "",
    "pins": [
     {
@@ -12532,7 +12531,7 @@
   {
    "id": "E1.10",
    "text": "Make the runner of git for this build. Git runs the CI and the CD: on the git on the hp or hp2 the runner is a hook of the repository on the remote, and it is built here, when the CI and CD are made. Write two hooks in ci/, each a shell script. ci/pre-receive holds the lock on the tests: it refuses a push that changes or removes a file under tests/ or ci/ that the remote has already, and one that a commit of the same push added and a later commit of that push changes, and lets a push add new ones, so that the tests are additive; it lets such a change through only for a path the owner has written in the file test-changes-allowed in the folder of the repository on the remote, and takes the path out of that file when it has let it through once. ci/post-receive runs at every push to main: it checks the pushed commit out into a work folder of its own on that machine, runs `npm ci` and `npm run ci` there and, when the CI passed, `deploy/ship.sh release`, the CD; it prints the report of both, so that the push shows it, and saves the same report in git, as a note on the pushed commit under refs/notes/ci. It keeps no other record. Write ci/order.mjs to name the tests of a push in the order of the owner: first the turn tests of the spec lines that the messages of the pushed commits name, each in a line of the form `Spec: <ID>`; then, for a section whose turn tests have all gone green in the notes and whose section test has not, the section test of that section, and with it the section tests that went green before; and where a section test turns red, the turn tests of that section, so that the report names which turn or turns are broken. The turn tests of a section whose section test has gone green are run at no other time. The owner puts the two hooks on the remote, with the settings DEPLOY_HOST and DEPLOY_USER of that machine: no worker has creds to that machine, and a hook there changes only when the owner puts it there again.",
-   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"git would run it. so the git runners that are built when the ci cd if made... how else does git test code, lint, ts strict, prettier, etc????\" OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"the ci tests are made and put in git, and then the builder makes all the code .. in that order, such that the builder isn't making the test to past it's code and once the test is made the builder cannot change it without permission from the owner\" OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"this is the order, git tests for each turn, additive, then the git tests for that section,,, the end to end is the section tests, we don't rerun the tests for each turn unless a section test breaks and we need to see what turn is now broken\" BOT WORDS: on plain git, what git itself runs at a push is a hook of the repository on the remote; the runners of GitHub and GitLab are the hosted form of the same. The names of the hooks, of the file of the owner, of the note and of the line `Spec: <ID>` are the seat's; so is the reading of \"the end of the sections\" as the push at which every turn test of a section has gone green. Open, with the seats that are settling the git with the owner (his words to Arch seat one, 12-20 18:59: \"the git calls the Arch or the Keel (when it's built) ... by way of the user name p/w system we already have\"): whether the runner also reports to Keel through a sign-in. Nothing of that is written here.",
+   "note": "OWNER WORDS, L326: \"Git runs the CI and CD: the git runners are built when the CI and CD are made. Git tests the code, the lint, the strict TypeScript, Prettier and so on.\" OWNER WORDS, L328 and L329: \"The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its code.\" \"Once the test is made, the builder cannot change it without permission from the owner.\" OWNER WORDS, L333, L335 and L336: \"This is the order: the git tests for each turn, additive, then the git tests for that section. The end to end is the section tests.\" \"The section test is only run once the turn tests turn green.\" \"From then on we do not run the turn tests in that section, only the section test, unless the section test turns red; then we run the turn tests to see which turn or turns are broken and need to be fixed.\" BOT WORDS: on plain git, what git itself runs at a push is a hook of the repository on the remote; the runners of GitHub and GitLab are the hosted form of the same. The names of the hooks, of the file of the owner, of the note and of the line `Spec: <ID>` are the seat's; so is the reading of \"the end of the sections\" as the push at which every turn test of a section has gone green. L319 has the git call the Keel by way of the user name and password system: here the report of the runner reaches Keel in the answer of the push, which the part of Keel on the machine sends with the sign-in of the user; the hook itself holds no creds.",
    "review": "",
    "pins": [
     {
@@ -12545,8 +12544,7 @@
      "id": "B10.21"
     },
     {
-     "id": "B5.37",
-     "stale": true
+     "id": "B5.37"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -12569,7 +12567,7 @@
   {
    "id": "E1.11",
    "text": "Make the section test of section 2, and put it in git before any code of that section is made: tests/section/2.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 2 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 2 changes this test.",
-   "note": "OWNER WORDS, chat 12-20 about 19:45, not yet in the prose: \"The builder makes all tests first before it builds any code, then it builds the code and commits it, it can use it's own tests to check it own code before it commits it.. for now...\" \"Sometimes I use a test building agent for this in harder builds but this build is not that hard. so we will let the builder do it..\" BOT WORDS, the same for the lines of the sections after this one: the turn tests are made by the builder of each line, first, in its own turn. His words do not say which builder makes the section test; written here: a builder, in a block of its own, before any code of the section, so that the section test is not made to pass code that is there already. Section 1 has no section test: it is the making of the CI, the CD and the runner. That a test imports no code is the design of the seat.",
+   "note": "OWNER WORDS, L330 and L331: \"For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it. It can use its own tests to check its own code before it commits it.\" \"Sometimes I use a test building agent for this in harder builds. This build is not that hard, so we let the builder do it.\" BOT WORDS, the same for the lines of the sections after this one: the turn tests are made by the builder of each line, first, in its own turn. His words do not say which builder makes the section test; written here: a builder, in a block of its own, before any code of the section, so that the section test is not made to pass code that is there already. Section 1 has no section test: it is the making of the CI, the CD and the runner. That a test imports no code is the design of the seat.",
    "review": "",
    "pins": [
     {
@@ -12947,7 +12945,7 @@
   {
    "id": "E2.10",
    "text": "Put a copy of the arch-reader app in arch-reader/: the file arch-read.mjs as Arch gives it from its build 36 on, unchanged. That file has the git tree section of Arch in it: the commands code-sync, code, code-pins, code-pin, code-unpin, code-file and code-write. By it Arch holds the tree of a repository as pointers, the path of each file, its commit and the id of its content, and never the content of a file: a checkout on the machine of the user sends its tree with code-sync, with the sign-in, and nothing reaches into that machine. Leave the folder out of ESLint and Prettier, so that the copy stays as it is, and commit the same file to the repo arch-reader-app, so that the two do not part.",
-   "note": "OWNER WORDS, L205: \"The Arch spec reader is built already and just needs a copy inside of keel\" and \"you will have to add the git tree section that is now part of the arch release 30+++\". OWNER WORDS, typed to Arch seat one 12-20 19:06, not yet in the prose: \"I see us just storing the tree, not the files just pointers to those files... we don't need the files themselves they live on gh,gl, or git on the local\". BOT WORDS: the git tree section is read from Arch build 36, live on exnulla.com since 12-20 19:44, which Arch seat one built on those words; the always connected application for the local git, which he ordered the same evening, is not in this line. The repo arch-reader-app is on the machine of the owner, at ~/repos/arch-reader-app, with no remote. Open: these commands work against an Arch server; what a build with no Arch server does for them waits on his ruling on Keel alone.",
+   "note": "OWNER WORDS, L205: \"The Arch spec reader is built already and just needs a copy inside of keel\" and \"you will have to add the git tree section that is now part of the arch release 30+++\". OWNER WORDS, L316: \"I see us just storing the tree, not the files: just pointers to those files. We do not need the files themselves; they live on GitHub, GitLab, or the git on the local machine.\". BOT WORDS: the git tree section is read from Arch build 36, live on exnulla.com since 12-20 19:44, which Arch seat one built on those words; the always connected application for the local git (L324) is not in this line. The repo arch-reader-app is on the machine of the owner, at ~/repos/arch-reader-app, with no remote. Open: these commands work against an Arch server; what a build with no Arch server does for them waits on his ruling on Keel alone.",
    "review": "",
    "pins": [
     {
@@ -13405,8 +13403,8 @@
   },
   {
    "id": "E3.16",
-   "text": "Add the type Manifold, the part of the manifold in Keel: `{ app: \"keel\"; seams: Record<\"sign-in\" | \"stack\" | \"git\" | \"handlers\" | \"build\" | \"watch\", { use: \"own\" | \"plugged\"; app: string | null }> }`. It is the one list of the seams where the apps plug into each other, and for each seam it says whether Keel uses its own, or uses the one in the app it is plugged into; app is the name of that app, arch or helm, and null for own. Arch, Keel and Helm can each run completely on their own, and plugging them in or not is a user setting: every seam starts at own, and the user sets it. The handlers seam and the build seam are always own: each app keeps its own handlers, plugged in or not, and the workers, the nudges, the flags and the turn check lists belong to Keel. The manifold authorizes nothing: no door of Keel reads it to let a caller in, and the app that owns a thing governs it. It is kept in the settings of the account, not in a separate application.",
-   "note": "OWNER WORDS, L199: \"Plugging the apps together might take a manifold setup, like the one we did in Nexus.\" and L200: \"I think the manifold lives in the server of each app\". BOT WORDS: the shape is the seat's, and it is the proposal of the seat for the same list in Arch and in Helm (L210). Open: L200 says \"(which is not part of the keel build spec) The web agent will build the server out, but keel will need it's part of the manifold to plug in\". Read as: this list and what Keel does at each seam are in this build; what the servers of Arch and of Helm do at their end is not.",
+   "text": "Add the type Manifold, the part of the manifold in Keel: `{ app: \"keel\"; seams: Record<string, { use: \"own\" | \"plugged\"; app: string | null }> }`. It is the one list of the seams where the apps plug into each other, and it starts with six: sign-in, stack, git, handlers, build and watch. For each seam it says whether Keel uses its own, or uses the one in the app it is plugged into; app is the name of that app, arch or helm, and null for own. Arch, Keel and Helm can each run completely on their own, and plugging them in or not is a user setting. Each seam is a switch: turning it is all that plugging in or unplugging is, and nothing is installed and nothing is taken out for it. Every seam starts at own, and the user sets it. The handlers seam and the build seam are always own: each app keeps its own handlers, plugged in or not, and the workers, the nudges, the flags and the turn check lists belong to Keel. The list can grow: a new thing that plugs in to the system later, like a persistent memory or state, gets a seam of its own in it, and nothing is built for such a thing now. The manifold authorizes nothing: no door of Keel reads it to let a caller in, and the app that owns a thing governs it. It is kept in the settings of the account, not in a separate application.",
+   "note": "OWNER WORDS, L199: \"Plugging the apps together might take a manifold setup, like the one we did in Nexus.\" OWNER WORDS, L304 and L305: \"maybe we do not have to unplug them from each other: we just turn them off, or turn functions of them off\" and \"I like the idea of just turning something off and on, versus trying to plug in.\" OWNER WORDS, L312: \"The manifold will help when we build new things that plug in to the system, like a persistent memory, state, and so on.\" BOT WORDS: the shape is the seat's, and it is the proposal of the seat for the same list in Arch and in Helm (L210). That a seam is a switch, and that the list can grow by a seam, is the reading of the seat of L304 to L313; which functions of an app can be turned off one by one is not said, and nothing is built for it. Open: L200 says \"(which is not part of the keel build spec) The web agent will build the server out, but keel will need it's part of the manifold to plug in\". Read as: this list and what Keel does at each seam are in this build; what the servers of Arch and of Helm do at their end is not.",
    "review": "",
    "pins": [
     {
@@ -13429,9 +13427,15 @@
     },
     {
      "id": "B7.19"
+    },
+    {
+     "id": "B1.25"
+    },
+    {
+     "id": "B1.26"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E3.14"
@@ -13792,8 +13796,8 @@
   },
   {
    "id": "E4.12",
-   "text": "The git setup of Keel is its own, and it works for Keel when Keel is alone: the user names, in the settings of Keel, the remote and the branch of the repo of a build, and the push goes from the machine of the user to that remote with the creds the user set up there. That is the git connection of Keel at the git seam, and the user connects it once. Plugged together with Arch it is one connection, and the user connects once: how the two apps plug at the git is not decided, so build the own side and the switch of the seam, and nothing for the plugged side. The web app does nothing on the git of a build, and no GitHub app is made for this build.",
-   "note": "OWNER WORDS, L206: \"I don't know what makes the most since here for \\\"plugged in\\\" ... I want the best way to do this that works correctly every time on any machines that we might encounter, mac,windows, debian, arch linux, need advisement on this.\" BOT WORDS, the advisement of the seat, his to rule: a call from one server to the other over the API each app has already, with the sign-in of the user; the app that holds the connection answers with the remote and the branch and alone writes with its key; nothing is installed on a machine, which needs only git and SSH. A line that builds the plugged side takes a new number at the end of this section when he has ruled. OWNER WORDS, L183: \"I genuinely us git not github unless I need the runners or github apps specifically for a build. In this case I don't think I need them\".",
+   "text": "The git setup of Keel is its own, and it works for Keel when Keel is alone: the user names, in the settings of Keel, the remote and the branch of the repo of a build, and the push goes from the machine of the user to that remote with the creds the user set up there. The git is reached from its own side only: the part of Keel on the machine of the user calls Keel, with the user name and the password of the user, and Keel never calls a git, a git host or that machine, so that no user gets an SSH to a server of the owner and the server is protected by the sign-in. Keel keeps no copy of the git of a user: no file of it and no tree of it. What Keel holds of the git of a build is the remote and the branch of the settings, and the last answer of a push, in memory. The page shows no tree of files and opens no file. Plugged together with Arch at the git seam it is one connection, and the user connects once: the same user name and password serve both apps, the workers send the tree of the repo to Arch after each commit, with the reader, and Arch holds the pointers and the pins. With the git seam at own, nothing of the git goes to Arch. No GitHub app and no sign-in to GitHub is made for Keel in this build.",
+   "note": "OWNER WORDS, L319: \"I see the git on the personal machine as a user name and password with permission: the git calls the Arch, or the Keel when it is built, or the Helm if Helm needs git (it probably does), by way of the user name and password system we already have.\" OWNER WORDS, L321: \"I believe the API has to be called from the local machine\". OWNER WORDS, L315: \"We never keep a copy of a user's git or GitHub on the server\". BOT WORDS: L206 asked what \"plugged in\" is for the git, and L315 to L324 are his later word. The reading of the seat of \"one connection, and the user connects once\": one sign-in for both apps, and the tree sent to Arch by the workers after each commit (L323), which Arch takes from a checkout since its build 36. That Keel itself holds no tree is the design of the seat: nothing in Keel reads one, and the prose gives its page not much to look at (L26).",
    "review": "",
    "pins": [
     {
@@ -13803,11 +13807,19 @@
      "id": "B2.32"
     },
     {
-     "id": "B5.43",
-     "stale": true
+     "id": "B5.43"
     },
     {
      "id": "B1.22"
+    },
+    {
+     "id": "B4.27"
+    },
+    {
+     "id": "B5.47"
+    },
+    {
+     "id": "B5.48"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -13817,6 +13829,9 @@
     },
     {
      "id": "E3.16"
+    },
+    {
+     "id": "E4.1"
     }
    ],
    "g": 4
@@ -13824,7 +13839,7 @@
   {
    "id": "E4.13",
    "text": "A build relies on the Arch stack: if Arch cannot be reached, nothing can be built, unless there is a copy of the files of the Arch stack and an Arch reader to load them into. Keel alone builds from a spec stack the user brings, loaded into the copy of the Arch reader inside Keel: the user gives it the stack as a file on their machine, and the creds file names the path of that file as arch. Build no upload in Keel for it: the file stays on the machine of the user. Keel alone, the verdicts and the provenance go to a log file, the one the creds file names as log, or log/verdicts-and-provenance.md in the repo of the build where it names none: one entry for each, with the ID of the spec line, the time, the worker, and the verdict word or the provenance text. Plugged into Arch, the stack is the Arch stack, and the verdicts and the provenance are written in Arch.",
-   "note": "BOT WORDS: \"upload\" in L28 is read as giving the Arch reader the file on the machine of the user, which is what the arch-reader app as built takes: a stack file, an editor saved with Save HTML, or a reader file. The default name of the log file and the shape of an entry are the seat's. Open: the prose does not say what form a spec stack the user brings has, or how the judge of a build alone gets expected outputs that the builder cannot read from the same file. OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"um I think md down does it, and I dunno on the epected output, maybe it runs without one... tricky because the reader is not an editor\". BOT WORDS: \"md down\" is read as the stack in the .md form Arch gives. Whether a build alone has expected outputs, and through what, is his to rule: he is weighing a very light Arch, or Arch plugged in with functions of it turned off.",
+   "note": "BOT WORDS: \"upload\" in L28 is read as giving the Arch reader the file on the machine of the user, which is what the arch-reader app as built takes: a stack file, an editor saved with Save HTML, or a reader file. The default name of the log file and the shape of an entry are the seat's. OWNER WORDS, L309: \"For the spec stack a user brings to Keel alone, I think the markdown download does it.\" OWNER WORDS, L308 and L310: \"Maybe that user gets a very light version of Arch that allows adding expected outputs, verdicts and provenance, and pinning, but not all the other stuff\" and \"I do not know on the expected output for a build alone: maybe it runs without one.\" BOT WORDS, open: whether the reader as built loads the markdown download is not checked: where it does not, the builder writes the gap and does not change the reader. Whether a build alone has expected outputs, and through what, is not decided, and nothing is built for it: this line stands on L205 until he rules.",
    "review": "",
    "pins": [
     {
@@ -13841,6 +13856,9 @@
     },
     {
      "id": "B5.39"
+    },
+    {
+     "id": "B2.37"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -13988,7 +14006,7 @@
   },
   {
    "id": "E4.18",
-   "text": "Make the doors of the git. The push and the pin are doors of Keel, and the level decides who goes through. `POST /keel/api/git/push`, whose door is push, takes `{ \"commit\": string }`, sends the machine the event push with the commit, the remote and the branch of the settings, and ask, and answers 200 with `{ \"accepted\": boolean, \"output\": string }` from the reply: whether the git accepted the push, and what it printed. `GET /keel/api/git/pushed?commit=<commit>` answers any worker with the last such answer for that commit, held in memory, or 404 with \"No push of that commit.\" `POST /keel/api/git/pin`, whose door is pin, takes `{ \"commit\": string }`, sends the machine the event pin with the commit, the creds of the thing live-host, and ask, and answers 200 with `{ \"ok\": boolean, \"output\": string }`. `POST /keel/api/git/pin-back`, whose door is pinBack, takes `{}`, sends the event pinback with those creds and ask, and answers the same way. A commit that is not 40 small hex characters gives 400 with \"Send the full commit.\" With no remote saved, push gives 409 with \"Name the remote and the branch in settings first.\" While the git seam of the manifold is set to plugged, the three doors give 409 with \"The git seam is set to plugged, and how the apps plug at the git is not decided yet.\"",
+   "text": "Make the doors of the git. The push and the pin are doors of Keel, and the level decides who goes through. `POST /keel/api/git/push`, whose door is push, takes `{ \"commit\": string }`, sends the machine the event push with the commit, the remote and the branch of the settings, and ask, and answers 200 with `{ \"accepted\": boolean, \"output\": string }` from the reply: whether the git accepted the push, and what it printed. `GET /keel/api/git/pushed?commit=<commit>` answers any worker with the last such answer for that commit, held in memory, or 404 with \"No push of that commit.\" `POST /keel/api/git/pin`, whose door is pin, takes `{ \"commit\": string }`, sends the machine the event pin with the commit, the creds of the thing live-host, and ask, and answers 200 with `{ \"ok\": boolean, \"output\": string }`. `POST /keel/api/git/pin-back`, whose door is pinBack, takes `{}`, sends the event pinback with those creds and ask, and answers the same way. A commit that is not 40 small hex characters gives 400 with \"Send the full commit.\" With no remote saved, push gives 409 with \"Name the remote and the branch in settings first.\"",
    "note": "BOT WORDS: the design of the seat: L216 makes the push and the pin doors of Keel where the level decides who goes through, and does not say how Keel holds a door on a git that is reached from the machine of the user. So they are calls to Keel, carried out on that machine by the part of Keel there, as Arch writes to the repository of a stack with its own connection, so that no key reaches an agent.",
    "review": "",
    "pins": [
@@ -14002,7 +14020,7 @@
      "id": "B7.20"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E4.1"
@@ -14057,6 +14075,9 @@
     },
     {
      "id": "B1.8"
+    },
+    {
+     "id": "B5.49"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -14229,7 +14250,7 @@
   {
    "id": "E5.7",
    "text": "Make Keel write each headless its own permission settings at spin up. The machine place is the files and the commands on the computer, and the credential system of the Keel should cover it. The web app adds to the event start the entry of the role in machine of the flow in force. When it is on, the part writes its settings to the file <worker>.settings in the folder of that worker, with the word {repo} in them replaced by the folder of the build, and puts the path of that file in the place of {settings} in KEEL_HEADLESS; when it is on and KEEL_HEADLESS has no {settings}, the part replies ok false with \"Put {settings} in KEEL_HEADLESS, or turn the machine settings of <role> off.\"; when it is off, it writes no file and puts nothing in that place. The default is on: in the first flow the entry of every role is on, and the user can switch it or adjust it, role by role, in the settings of Keel. What the settings of a role hold comes from the permissions of that role, and what a role is not given is refused. orch: it reads the handlers, the spec stack and the git, writes its logs, its hand-off and the copies of the handlers, and runs the calls to Keel and the Arch reader; no commit and no push by git. builder: it writes the files of the build inside the repo, runs the tools it needs to build, and commits; no push by git, and nothing outside the repo. audit: it reads the commit and runs the form checks; it changes no file of the build, and no commit and no push by git. judge: it reads the git and runs the build live; it changes no file of the build, and no commit and no push by git. observer: it reads all of the git; it changes no file, and no commit and no push by git. The text of a role is in the form the headless of the user reads: the starting texts are in the form the headless of the owner reads, a JSON object with the lists permissions.allow and permissions.deny, and a user of another headless puts in the text of their own.",
-   "note": "OWNER WORDS, L218: \"Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off.\" OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"well you can use the permissions in prose that we added to answer these questions, default is on, and user can switch or adjust\". BOT WORDS: what each role is given here is the reading of the seat of L244 to L297. The form of the starting texts is that of Claude Code, the headless whose flag L132 names (\"dangerously bypass permissions\"). The seat wrote the names permissions.allow and permissions.deny from its own knowledge and did not look them up on 12-20: the builder checks them against the docs of that program and writes a gap if they differ. No name of a headless program goes into the code.",
+   "note": "OWNER WORDS, L218: \"Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off.\" OWNER WORDS, L338: \"What the permission settings of a headless hold comes from the permissions in this prose. The default is on, and the user can switch or adjust.\" BOT WORDS: what each role is given here is the reading of the seat of L244 to L297. The form of the starting texts is that of Claude Code, the headless whose flag L132 names (\"dangerously bypass permissions\"). The seat wrote the names permissions.allow and permissions.deny from its own knowledge and did not look them up on 12-20: the builder checks them against the docs of that program and writes a gap if they differ. No name of a headless program goes into the code.",
    "review": "",
    "pins": [
     {
@@ -14984,8 +15005,8 @@
   },
   {
    "id": "E7.14",
-   "text": "In handlers/builder.md, after the sections that are the same in all five, write the part \"Your block\". The builder is the worker that builds the spec; a build has one, or sometimes two. You are hydrated on a spec line number, with what the orch copied for you. You go to Arch and hydrate on that line: its wording, the hydration block there, and whatever the pins lead to. You read what you are handed and look things up through your pins only: you never read an entire document and never the entire spec document. You read provenance. You never see an expected output, and you ask for none. You build only the spec: you cannot build off spec. You write the files of the build and use the tools you need to build; you may not go rummaging around in all the files or in the git. You set up the CI and the CD of the build, with the runners of its git, and its atomic pins, where your block is to make them: git runs them, at the push. The CI tests are made and put in git before the code, and for now you make them: you make all the tests of your block first, before you build any code, from the wording of the lines you were given, and you commit them in a commit of their own that holds no code. Then you build the code. You can use your own tests to check your own code before you commit it, on this build with `npm run test:turn`. Once a test is made you do not change it: a test that is in git is changed only with the permission of the owner, and that holds for the tests that were there before you too. You write in the gap and contra-diff log where you met a gap or built other than your line. You commit the block to git, and end the message of the commit with a line `Spec: <ID>` for each spec line the commit built. You do not push and you do not move the pin. You pin your work to the lines you built: after your commit you send the tree of the repo to Arch from the checkout, with the code-sync command of the Arch reader, and then you pin the lines of code to the spec lines they satisfy, with its code-pin command. Arch holds the pointer and never the file. Where a build has no Arch server, that line of the message is the pin. You have no creds to an outside thing unless the build needs one for your block, and then you get them from Keel with thing. You can nudge the audit and the orch, and flag; you cannot spin up or spin down anyone. You tick your tasks, say to the orch that the block is committed, with the full commit, and die.",
-   "note": "OWNER WORDS, L258 to L266, what the builder is allowed to do. OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"the ci tests are made and put in git, and then the builder makes all the code .. in that order, such that the builder isn't making the test to past it's code and once the test is made the builder cannot change it without permission from the owner\" OWNER WORDS, chat 12-20 about 19:45, not yet in the prose: \"The builder makes all tests first before it builds any code, then it builds the code and commits it, it can use it's own tests to check it own code before it commits it.. for now...\" \"Sometimes I use a test building agent for this in harder builds but this build is not that hard. so we will let the builder do it..\" BOT WORDS: the commit of the tests on their own, before the code, is the design of the seat, so that the git shows the order. OWNER WORDS, typed to Arch seat one 12-20 19:06, not yet in the prose: \"I see us just storing the tree, not the files just pointers to those files... we don't need the files themselves they live on gh,gl, or git on the local\", and at 19:48: \"I think send the tree after each commit... is my choice for now\". BOT WORDS: read from Arch build 36, live since 12-20 19:44: a checkout sends its tree with code-sync, with the sign-in, and a code pin is a pointer. That is how the builder pins (L263) while the repo is on the hp or hp2.",
+   "text": "In handlers/builder.md, after the sections that are the same in all five, write the part \"Your block\". The builder is the worker that builds the spec; a build has one, or sometimes two. You are hydrated on a spec line number, with what the orch copied for you. You go to Arch and hydrate on that line: its wording, the hydration block there, and whatever the pins lead to. You read what you are handed and look things up through your pins only: you never read an entire document and never the entire spec document. You read provenance. You never see an expected output, and you ask for none. You build only the spec: you cannot build off spec. You write the files of the build and use the tools you need to build; you may not go rummaging around in all the files or in the git. You set up the CI and the CD of the build, with the runners of its git, and its atomic pins, where your block is to make them: git runs them, at the push. The CI tests are made and put in git before the code, and for now you make them: you make all the tests of your block first, before you build any code, from the wording of the lines you were given, and you commit them in a commit of their own that holds no code. Then you build the code. You can use your own tests to check your own code before you commit it, on this build with `npm run test:turn`. Once a test is made you do not change it: a test that is in git is changed only with the permission of the owner, and that holds for the tests that were there before you too. You write in the gap and contra-diff log where you met a gap or built other than your line. You commit the block to git, and end the message of the commit with a line `Spec: <ID>` for each spec line the commit built. You do not push and you do not move the pin. You pin your work to the lines you built: after your commit you send the tree of the repo to Arch from the checkout, with the code-sync command of the Arch reader, and then you pin the lines of code to the spec lines they satisfy, with its code-pin command. Arch holds the pointer and never the file. Where the git seam of the build is at own, or the build has no Arch server, that line of the message is the pin. You have no creds to an outside thing unless the build needs one for your block, and then you get them from Keel with thing. You can nudge the audit and the orch, and flag; you cannot spin up or spin down anyone. You tick your tasks, say to the orch that the block is committed, with the full commit, and die.",
+   "note": "OWNER WORDS, L258 to L266, what the builder is allowed to do. OWNER WORDS, L328 and L329: \"The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its code.\" \"Once the test is made, the builder cannot change it without permission from the owner.\" OWNER WORDS, L330 and L331: \"For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it. It can use its own tests to check its own code before it commits it.\" \"Sometimes I use a test building agent for this in harder builds. This build is not that hard, so we let the builder do it.\" BOT WORDS: the commit of the tests on their own, before the code, is the design of the seat, so that the git shows the order. OWNER WORDS, L316: \"I see us just storing the tree, not the files: just pointers to those files. We do not need the files themselves; they live on GitHub, GitLab, or the git on the local machine.\" OWNER WORDS, L323: \"Sending the tree after each commit is my choice for now.\" BOT WORDS: read from Arch build 36, live since 12-20 19:44: a checkout sends its tree with code-sync, with the sign-in, and a code pin is a pointer. That is how the builder pins (L263) while the repo is on the hp or hp2.",
    "review": "",
    "pins": [
     {
@@ -15004,11 +15025,13 @@
      "id": "B8.7"
     },
     {
-     "id": "B5.37",
-     "stale": true
+     "id": "B5.37"
     },
     {
      "id": "B10.19"
+    },
+    {
+     "id": "B5.49"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -15133,7 +15156,7 @@
   {
    "id": "E7.18",
    "text": "In handlers/judge.md, after the sections that are the same in all five, write the part \"The verdict\". The judge is the worker that judges the block live against the expected output and writes the verdict. You wait for the nudge of the audit that the commit is pushed. First you make sure the git accepted the push without errors, with git/pushed. Then you bring the pushed outcome back from git, and judge that and not the working files of the builder. You read the CI and CD reports: on this build the runner of git printed them into the push, so git/pushed gives them to you, and they are kept in git as a note on the commit. You flag or fail them: where the push was not accepted or a report shows a failure, you push no pin, and the verdict is a fail. Then you push the pin, with git/pin. You run the build live: on this build, at https://exnulla.com/keel/ and on a real machine with a real headless. You read the expected output of each line of your block in the Arch stack with your own creds, and you show it to nobody. You judge the block against it and write the verdict on each line: one of five words, regression, progression, correct, superseded or wrong, given to Arch by the table of the spec line on the verdict words. You write provenance on the line or lines that need it: what was wrong and why, and never the expected output. In a standalone build you write your judgement and your provenance in the log file your hydration names, one entry for each, with the ID of the line, the time and your worker name. You change no file of the build. You tick your tasks, nudge the audit that you are done, and close. Your job ends there.",
-   "note": "OWNER WORDS, L181: \"makes sure the git accepted the push without errors, flags or fails the ci cd reports, then the judge pushes the pin, writes his verdict and any providence, closes\". BOT WORDS, the reading of the seat: \"pushes the pin\" is read as the act that puts the pushed build live, which his words of 12-20 14:53 called \"judge deploys\"; with atomic pins, pushing live is moving the pin (L77). That no pin is pushed on a failure is read from the order of L181. OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"git would run it. so the git runners that are built when the ci cd if made\". BOT WORDS: the builder sets the CI and the CD up, and git runs them at the push, by its runner.",
+   "note": "OWNER WORDS, L181: \"makes sure the git accepted the push without errors, flags or fails the ci cd reports, then the judge pushes the pin, writes his verdict and any providence, closes\". BOT WORDS, the reading of the seat: \"pushes the pin\" is read as the act that puts the pushed build live, which his words of 12-20 14:53 called \"judge deploys\"; with atomic pins, pushing live is moving the pin (L77). That no pin is pushed on a failure is read from the order of L181. OWNER WORDS, L326: \"Git runs the CI and CD: the git runners are built when the CI and CD are made.\" BOT WORDS: the builder sets the CI and the CD up (L260), and git runs them at the push, by its runner.",
    "review": "",
    "pins": [
     {
@@ -15388,7 +15411,7 @@
   {
    "id": "E8.1",
    "text": "The gates of a block of this build, in the order of the finished turn. On every call to Keel: the sign-in is checked, and the level is enforced there. Before the code of a block: the builder has made all the tests of the block, in a commit of their own, and changes none of them after. Before a push: the audit has passed the commit as set up to pass the git, by the Prettier, lint and type checks, not the tests. At the push: git runs the CI and the CD, by its runner. Before the pin is pushed: the judge has made sure the git accepted the push without errors, and has read the CI and CD reports. Before a verdict: the judge has run the pushed build live. Before the audit closes: the judge has closed. Before the next block: the build does what it is supposed to do and passes the expected output. Before the next section: the section test has run, once the turn tests of the section turned green. On every turn check list: each tick is on the own task of the one that ticked it, and the observer reads every tick. The builder sets up the CI and CD of a build and its atomic pins. On this build the git is the git on the hp or hp2, and its runner is the hook on that remote: there is no runner of GitHub and no workflow file. The gates are held by git, by the workers and by the doors of Keel.",
-   "note": "OWNER WORDS, L181, the order of the finished turn. OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"git would run it. so the git runners that are built when the ci cd if made... how else does git test code, lint, ts strict, prettier, etc????\" OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"this is the order, git tests for each turn, additive, then the git tests for that section,,, the end to end is the section tests, we don't rerun the tests for each turn unless a section test breaks and we need to see what turn is now broken\" BOT WORDS: this line had a workflow file for GitHub. L183 has no runners of GitHub for this build; on plain git, what git itself runs at a push is a hook of the repository on the remote.",
+   "note": "OWNER WORDS, L181, the order of the finished turn. OWNER WORDS, L326: \"Git runs the CI and CD: the git runners are built when the CI and CD are made. Git tests the code, the lint, the strict TypeScript, Prettier and so on.\" OWNER WORDS, L333, L335 and L336: \"This is the order: the git tests for each turn, additive, then the git tests for that section. The end to end is the section tests.\" \"The section test is only run once the turn tests turn green.\" \"From then on we do not run the turn tests in that section, only the section test, unless the section test turns red; then we run the turn tests to see which turn or turns are broken and need to be fixed.\" BOT WORDS: this line had a workflow file for GitHub. L183 has no runners of GitHub for this build; on plain git, what git itself runs at a push is a hook of the repository on the remote.",
    "review": "",
    "pins": [
     {
