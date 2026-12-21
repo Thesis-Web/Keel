@@ -190,7 +190,7 @@
   "machine": {
     "arch": {
       "on": true,
-      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\"], \"deny\": [\"Edit\", \"Bash(git:*)\"]}}"
+      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\"], \"deny\": [\"Edit\", \"Write\", \"NotebookEdit\", \"Bash(git:*)\"]}}"
     },
     "orch": {
       "on": true,
