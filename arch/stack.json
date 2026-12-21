@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 96,
+ "rev": 97,
  "author": "James",
- "action": "Edited L293",
- "stamp": "2026-12-21 04:56:29",
+ "action": "Hash session v12 · added 25 lines (L383–L407) to Prose · editor lines",
+ "stamp": "2026-12-21 04:57:02",
  "rows": [
   {
    "id": "L1",
@@ -17654,6 +17654,206 @@
    "review": "",
    "pins": [],
    "src": "Created by James"
+  },
+  {
+   "id": "L383",
+   "text": "## Plugged in, and turning things off and on",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L384",
+   "text": "Before I said stand alone, yes. But for the web app it just makes sense to me that we plug the new apps in and then just disable things.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L385",
+   "text": "We leave them all plugged in and just turn things off, like most of Arch and Helm, such that a user can turn pieces of Arch and Helm on and off.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L386",
+   "text": "For the beta it is all just selectable. Later it will be behind a pay wall.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L387",
+   "text": "## The git, plugged in",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L388",
+   "text": "We can use the app that Arch already has.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L389",
+   "text": "A user could choose not to use git. But if they do, we do not have to remake the git system we already have working.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L390",
+   "text": "The tree in Keel should be automatic, just like Arch.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L391",
+   "text": "Git via the constant connection (the phone-like application), or hosted git through the SSH, automatically updates the tree.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L392",
+   "text": "I would think the tree in Keel would look just like the one in Arch.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L393",
+   "text": "The download button is in Arch right now. That is the job of the web app, page, site and server agent.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L394",
+   "text": "## The tests in git, on and off",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L395",
+   "text": "Tests in git is a spec file line, not a program file.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L396",
+   "text": "It should be in the guide list and the cut list, as something different builders should try.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L397",
+   "text": "As a program path that is available to turn on and off, I agree: in the Keel spec that is fine. But it needs an on off switch in settings.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L398",
+   "text": "The orch has to come to me, via the IDE or the Helm, to tell me that a test is made wrong: they cannot fix it without a user okay.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L399",
+   "text": "## The turn check list",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L400",
+   "text": "The turn check list was my ask. It is one of the things the observer and the Helm watch.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L401",
+   "text": "## Govern or permit",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L402",
+   "text": "Whether the doors hold when a user turns the machine settings off is personal preference.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L403",
+   "text": "I always run with bypass permissions on. I would rather govern than permit. Other users might be different.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L404",
+   "text": "## Who kills a headless",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L405",
+   "text": "I do not think git ever kills a headless.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L406",
+   "text": "The orch starts a headless and can kill a headless. The observer can kill a headless. The headless can kill themselves.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
+  },
+  {
+   "id": "L407",
+   "text": "I think it is a moot point: I think claude -p dies on output.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v12 · James",
+   "note": ""
   }
  ],
  "shelf": []

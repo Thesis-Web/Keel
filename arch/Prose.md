@@ -1103,3 +1103,53 @@ L381 mechanical.
 
 L382 since the build is build live... as the parts of the build are live. audit, judge, observer, builder, orch... that are put into the build process of the system and used to build the rest of the system ... this is the first live deployed friction test... it actually finishing the build of itself... the ide's will stick around to help if needed.
 → R8.18 R8.19
+
+L383 ## Plugged in, and turning things off and on
+
+L384 Before I said stand alone, yes. But for the web app it just makes sense to me that we plug the new apps in and then just disable things.
+
+L385 We leave them all plugged in and just turn things off, like most of Arch and Helm, such that a user can turn pieces of Arch and Helm on and off.
+
+L386 For the beta it is all just selectable. Later it will be behind a pay wall.
+
+L387 ## The git, plugged in
+
+L388 We can use the app that Arch already has.
+
+L389 A user could choose not to use git. But if they do, we do not have to remake the git system we already have working.
+
+L390 The tree in Keel should be automatic, just like Arch.
+
+L391 Git via the constant connection (the phone-like application), or hosted git through the SSH, automatically updates the tree.
+
+L392 I would think the tree in Keel would look just like the one in Arch.
+
+L393 The download button is in Arch right now. That is the job of the web app, page, site and server agent.
+
+L394 ## The tests in git, on and off
+
+L395 Tests in git is a spec file line, not a program file.
+
+L396 It should be in the guide list and the cut list, as something different builders should try.
+
+L397 As a program path that is available to turn on and off, I agree: in the Keel spec that is fine. But it needs an on off switch in settings.
+
+L398 The orch has to come to me, via the IDE or the Helm, to tell me that a test is made wrong: they cannot fix it without a user okay.
+
+L399 ## The turn check list
+
+L400 The turn check list was my ask. It is one of the things the observer and the Helm watch.
+
+L401 ## Govern or permit
+
+L402 Whether the doors hold when a user turns the machine settings off is personal preference.
+
+L403 I always run with bypass permissions on. I would rather govern than permit. Other users might be different.
+
+L404 ## Who kills a headless
+
+L405 I do not think git ever kills a headless.
+
+L406 The orch starts a headless and can kill a headless. The observer can kill a headless. The headless can kill themselves.
+
+L407 I think it is a moot point: I think claude -p dies on output.
