@@ -44,7 +44,7 @@ Context · OWNER WORDS, L183: "it's commits and pushes are in git hub Thesis-Web
 E1.2 Keel is its own package: one package.json at the top of the repo, named keel and marked private. It takes no code and no installed package from the repo of the ExNulla site.  ← B1.3 B1.4
 Hydration · E1.1
 Context · OWNER WORDS, chat 12-20 02:13, not yet in the prose: "I would think that it's basically it's own package so it's not putting strain on the page itself which doesn't have a backend... just my thoughts, but there might be a better way"
-Verdict · progress 3/4 · by Claude-judge on r168
+Verdict · progress 3/4 · stale · by Claude-judge on r168
 
 E1.3 Write the code of Keel in TypeScript, with strict on in tsconfig.json at the top of the repo and no strict check turned off. Build and run on Node 20 with npm, as the ExNulla site does.  ← B3.17
 Hydration · E1.2
