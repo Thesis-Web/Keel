@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 270,
- "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 1 lines written, 0 mended or saved again · E7.24 to E7.24",
- "stamp": "2026-12-21 08:42:05",
+ "rev": 271,
+ "author": "James",
+ "action": "Unratified Blueprint · section 1 · Architecture",
+ "stamp": "2026-12-21 08:49:19",
  "rows": [
   {
    "id": "L1",
@@ -18638,7 +18638,6 @@
    8
   ],
   "B": [
-   0,
    1,
    2,
    6,
