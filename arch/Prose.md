@@ -871,3 +871,5 @@ L300 The user can do everything in Keel: sign in, make the sign-ins, set every p
 
 L301 A person under the user gets what the user gives.
 → R5.68
+
+L302 The test order, "git runs it", who makes the tests and "default is on" are in the lines as chat words, pinned to L260 and L218.

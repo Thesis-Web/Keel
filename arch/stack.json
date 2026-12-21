@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 74,
- "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 11 mended or saved again · E1.10 to E8.1",
- "stamp": "2026-12-21 02:14:04",
+ "rev": 75,
+ "author": "James",
+ "action": "Added L302",
+ "stamp": "2026-12-21 02:18:30",
  "rows": [
   {
    "id": "L1",
@@ -16089,6 +16089,14 @@
    "review": "",
    "src": "Hash session v5 · James",
    "note": ""
+  },
+  {
+   "id": "L302",
+   "text": "The test order, \"git runs it\", who makes the tests and \"default is on\" are in the lines as chat words, pinned to L260 and L218.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
   }
  ],
  "shelf": []
