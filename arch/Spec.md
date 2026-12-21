@@ -40,6 +40,7 @@ Context · OWNER WORDS, L382: "since the build is build live... as the parts of 
 
 E1.1 Make a git repo named Keel, with one branch of the work, main. The files of Keel are kept in it. While Keel is being built, its commits and its pushes are in GitHub, in the repository Thesis-Web/Keel, which the machines of the owner reach over SSH by an alias. The link to that remote is set up by the owner. Add no remote of your own.  ← B3.15 B5.18 B3.20
 Context · OWNER WORDS, L183: "it's commits and pushes are in git hub Thesis-Web/Keel via ssh alias Thesis-Web". BOT WORDS: L183 was edited by the owner at r97; before, the remote was on the git on the hp or hp2. The repository exists: the owner connected the stack Keel to it in Arch, which keeps the saves of the stack on its branch arch-stack. It is of the SHA-256 form. On 12-20 the architect pushed to its main, on the order of the owner, a touch file tree of 27 blank files at the paths this spec names, and a README.md for a test of the pins. The branch name main is the seat's, after the ExNulla site.
+Verdict · pass 6/6 · 1 on the builder’s word · by Claude-judge on r256
 
 E1.2 Keel is its own package: one package.json at the top of the repo, named keel and marked private. It takes no code and no installed package from the repo of the ExNulla site.  ← B1.3 B1.4
 Hydration · E1.1
