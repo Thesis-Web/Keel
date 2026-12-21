@@ -1,0 +1,484 @@
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 99 packages, and audited 100 packages in 2s
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ node ci/lock.mjs
+lock held
+$ npm run ci
+
+> ci
+> c() { npm run gate && node ci/catch.mjs && t=$(node ci/order.mjs turn) && s=$(node ci/order.mjs section) || return 1; g=; x=0; for i in $t; do v turn $i; done; [ $x != 0 ] || for i in $s; do v section $i; done; [ -z "$g" ] || printf 'tests:%b\n' "$g"; return $x; }; v() { k=green; npm run test:$1 -- $2 >"$r" 2>&1 || k=red; cat "$r"; node ci/catch.mjs ran "$r" "tests/$1/$2.test.ts" || k=red; [ $k = green ] || x=1; g="$g\n$1 $2: $k"; }; r=$(mktemp) || exit 1; if c; then rm -f "$r"; echo 'ci passed'; else rm -f "$r"; echo 'ci failed'; exit 1; fi
+
+> gate
+> npm run lint && npm run typecheck && npm run build
+
+> lint
+> eslint . && npm run format:check
+
+> format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> typecheck
+> tsc --noEmit
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+planned tree: not here
+app/router.ts: orphan
+local/headless.ts: orphan
+local/main.ts: orphan
+mcp/adapter.ts: orphan
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E2.1
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E2.1: the seven folders are at the top of the repo, in git
+ok 1 - E2.1: the seven folders are at the top of the repo, in git
+  ---
+  duration_ms: 16.840525
+  ...
+# Subtest: E2.1: the code of Keel is in the seven folders and nowhere else
+ok 2 - E2.1: the code of Keel is in the seven folders and nowhere else
+  ---
+  duration_ms: 3.092543
+  ...
+# Subtest: E2.1: dist/ and node_modules/ are kept out of the git
+ok 3 - E2.1: dist/ and node_modules/ are kept out of the git
+  ---
+  duration_ms: 9.401717
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.795227
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E2.2
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E2.2: app/server.ts is in git and takes app/api.ts in
+ok 1 - E2.2: app/server.ts is in git and takes app/api.ts in
+  ---
+  duration_ms: 5.570615
+  ...
+# Subtest: E2.2: app/server.ts holds no route of the API and not the page
+ok 2 - E2.2: app/server.ts holds no route of the API and not the page
+  ---
+  duration_ms: 0.443667
+  ...
+# Subtest: E2.2: it listens, serves the page at /keel/, and /keel/api/version is answered
+ok 3 - E2.2: it listens, serves the page at /keel/, and /keel/api/version is answered
+  ---
+  duration_ms: 266.171502
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 558.330528
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E2.3
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E2.3: app/api.ts is in git and not blank
+ok 1 - E2.3: app/api.ts is in git and not blank
+  ---
+  duration_ms: 5.69133
+  ...
+# Subtest: E2.3: every route it holds is under /keel/api/, the version route among them
+ok 2 - E2.3: every route it holds is under /keel/api/, the version route among them
+  ---
+  duration_ms: 11.271258
+  ...
+# Subtest: E2.3: the version route is not left in app/server.ts
+ok 3 - E2.3: the version route is not left in app/server.ts
+  ---
+  duration_ms: 3.523675
+  ...
+# Subtest: E2.3: /keel/api/version answers the full commit of the build
+ok 4 - E2.3: /keel/api/version answers the full commit of the build
+  ---
+  duration_ms: 265.211227
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 564.009112
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E2.4
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E2.4: app/router.ts is in git, not blank and no mark of work not done
+ok 1 - E2.4: app/router.ts is in git, not blank and no mark of work not done
+  ---
+  duration_ms: 6.454753
+  ...
+# Subtest: E2.4: it begins with a comment line that says what it holds
+ok 2 - E2.4: it begins with a comment line that says what it holds
+  ---
+  duration_ms: 0.233815
+  ...
+# Subtest: E2.4: it imports nothing from app/api.ts or app/server.ts
+ok 3 - E2.4: it imports nothing from app/api.ts or app/server.ts
+  ---
+  duration_ms: 3.405758
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 253.153858
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E2.5
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E2.5: app/page/ holds one file, index.html, in git and not blank
+ok 1 - E2.5: app/page/ holds one file, index.html, in git and not blank
+  ---
+  duration_ms: 5.296683
+  ...
+# Subtest: E2.5: its styles and its script are inside it
+ok 2 - E2.5: its styles and its script are inside it
+  ---
+  duration_ms: 0.463272
+  ...
+# Subtest: E2.5: app/server.ts serves it at /keel/
+ok 3 - E2.5: app/server.ts serves it at /keel/
+  ---
+  duration_ms: 260.702129
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 378.615962
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E2.6
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E2.6: local/main.ts is in git, not blank and no mark of work not done
+ok 1 - E2.6: local/main.ts is in git, not blank and no mark of work not done
+  ---
+  duration_ms: 4.845329
+  ...
+# Subtest: E2.6: it begins with a comment line that says what it holds
+ok 2 - E2.6: it begins with a comment line that says what it holds
+  ---
+  duration_ms: 0.244594
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.45847
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E2.7
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E2.7: local/headless.ts is in git, not blank and no mark of work not done
+ok 1 - E2.7: local/headless.ts is in git, not blank and no mark of work not done
+  ---
+  duration_ms: 4.78825
+  ...
+# Subtest: E2.7: it begins with a comment line that says what it holds
+ok 2 - E2.7: it begins with a comment line that says what it holds
+  ---
+  duration_ms: 0.252546
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.459827
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E2.8
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E2.8: mcp/adapter.ts is in git, not blank and no mark of work not done
+ok 1 - E2.8: mcp/adapter.ts is in git, not blank and no mark of work not done
+  ---
+  duration_ms: 4.790861
+  ...
+# Subtest: E2.8: it begins with a comment line that says what it holds
+ok 2 - E2.8: it begins with a comment line that says what it holds
+  ---
+  duration_ms: 0.232529
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.183991
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E2.9
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E2.9: handlers/ holds one document for each role, in git
+ok 1 - E2.9: handlers/ holds one document for each role, in git
+  ---
+  duration_ms: 14.338501
+  ...
+# Subtest: E2.9: the two orchs run on the one orch.md
+ok 2 - E2.9: the two orchs run on the one orch.md
+  ---
+  duration_ms: 1.004327
+  ...
+# Subtest: E2.9: each document begins with one heading, the name of its role
+ok 3 - E2.9: each document begins with one heading, the name of its role
+  ---
+  duration_ms: 0.52557
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68.277796
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E2.10
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E2.10: arch-reader/arch-read.mjs is in git and not blank
+ok 1 - E2.10: arch-reader/arch-read.mjs is in git and not blank
+  ---
+  duration_ms: 5.353042
+  ...
+# Subtest: E2.10: it holds the git tree section, its seven commands
+ok 2 - E2.10: it holds the git tree section, its seven commands
+  ---
+  duration_ms: 0.7642
+  ...
+# Subtest: E2.10: the folder is left out of ESLint and Prettier
+ok 3 - E2.10: the folder is left out of ESLint and Prettier
+  ---
+  duration_ms: 463.008836
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 602.551828
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E2.11
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E2.11: log/gap-and-contra-diff.md is in git
+ok 1 - E2.11: log/gap-and-contra-diff.md is in git
+  ---
+  duration_ms: 4.485782
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54.671287
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E1.6
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E1.6: deploy/ship.sh is in git as a script that runs
+ok 1 - E1.6: deploy/ship.sh is in git as a script that runs
+  ---
+  duration_ms: 3.243643
+  ...
+# Subtest: E1.6: it reaches the droplet by DEPLOY_HOST and DEPLOY_USER
+ok 2 - E1.6: it reaches the droplet by DEPLOY_HOST and DEPLOY_USER
+  ---
+  duration_ms: 17.976466
+  ...
+# Subtest: E1.6: it puts no cred and no host in the repo
+ok 3 - E1.6: it puts no cred and no host in the repo
+  ---
+  duration_ms: 4.720782
+  ...
+# Subtest: E1.6: release refuses anything uncommitted
+ok 4 - E1.6: release refuses anything uncommitted
+  ---
+  duration_ms: 38.558048
+  ...
+# Subtest: E1.6: release refuses a commit that is not on main
+ok 5 - E1.6: release refuses a commit that is not on main
+  ---
+  duration_ms: 30.918714
+  ...
+# Subtest: E1.6: release builds the commit, then copies it to its release folder on the droplet
+ok 6 - E1.6: release builds the commit, then copies it to its release folder on the droplet
+  ---
+  duration_ms: 4100.945169
+  ...
+# Subtest: E1.6: pin takes the full commit and goes to the droplet with it
+ok 7 - E1.6: pin takes the full commit and goes to the droplet with it
+  ---
+  duration_ms: 29.483786
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4336.979533
+tests:
+turn E2.1: green
+turn E2.2: green
+turn E2.3: green
+turn E2.4: green
+turn E2.5: green
+turn E2.6: green
+turn E2.7: green
+turn E2.8: green
+turn E2.9: green
+turn E2.10: green
+turn E2.11: green
+turn E1.6: green
+ci passed
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 99 packages, and audited 100 packages in 2s
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ deploy/ship.sh release
+release of ab48eb10a7e063a8a608a8695cef23a8ffa66d0bf54ff8d518d94c00a4999752, on main, nothing uncommitted
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+built ab48eb10a7e063a8a608a8695cef23a8ffa66d0bf54ff8d518d94c00a4999752
+copying package.json dist/app/ dist/commit app/page/index.html to ***@***:/home/deploy/keel/releases/ab48eb10a7e063a8a608a8695cef23a8ffa66d0bf54ff8d518d94c00a4999752/
+copied into /home/deploy/keel/releases/ab48eb10a7e063a8a608a8695cef23a8ffa66d0bf54ff8d518d94c00a4999752/
+cd passed
