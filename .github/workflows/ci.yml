@@ -1,0 +1,111 @@
+# The runner of Keel (E1.10, E1.9), the one GitHub gives.
+# At every push to main, on a runner of GitHub, it fetches main with its whole
+# history, the notes under refs/notes/ci, the branch arch-stack and the switch
+# of the pushed commit; it runs npm ci, ci/lock.mjs and the script ci and, when
+# the lock held and the CI passed, the CD. The report of all of it is printed
+# into the log of the run and saved as a note on the pushed commit under
+# refs/notes/ci; there is no other record. The token of the run is given only
+# to the steps that fetch and that save the note, and the secrets only to the
+# CD.
+name: ci
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch main, the notes, arch-stack and the switch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" clone -q --no-tags --single-branch --branch main "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git reset -q --hard "$GITHUB_SHA"
+          for ref in refs/notes/ci:refs/notes/ci refs/heads/arch-stack:refs/remotes/origin/arch-stack "refs/keel/tests-first-off/$GITHUB_SHA:refs/keel/tests-first-off/$GITHUB_SHA"; do
+            if git -c http.extraheader="$auth" ls-remote --exit-code origin "${ref%%:*}" > /dev/null; then
+              git -c http.extraheader="$auth" fetch -q origin "+$ref"
+            fi
+          done
+
+      - name: Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: The CI
+        id: ci
+        env:
+          TEST_CHANGES_ALLOWED: ${{ vars.TEST_CHANGES_ALLOWED }}
+        run: |
+          set +e
+          report="$RUNNER_TEMP/report"
+          step() {
+            echo "\$ $*" | tee -a "$report"
+            "$@" 2>&1 | tee -a "$report"
+            return "${PIPESTATUS[0]}"
+          }
+          step npm ci
+          step node ci/lock.mjs
+          echo "lock=$?" >> "$GITHUB_OUTPUT"
+          step npm run ci
+          echo "ci=$?" >> "$GITHUB_OUTPUT"
+
+      - name: The CD, when the lock held and the CI passed
+        id: cd
+        if: steps.ci.outputs.lock == '0' && steps.ci.outputs.ci == '0'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set +e
+          report="$RUNNER_TEMP/report"
+          mkdir -p -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' 'Host *' '  BatchMode yes' '  StrictHostKeyChecking yes' '  UserKnownHostsFile ~/.ssh/known_hosts' '  GlobalKnownHostsFile /dev/null' > ~/.ssh/config
+          eval "$(ssh-agent -s)" > /dev/null
+          printf '%s\n' "$DEPLOY_KEY" | ssh-add -q -
+          echo '$ deploy/ship.sh release' | tee -a "$report"
+          out=$(deploy/ship.sh release 2>&1)
+          cd=$?
+          ssh-agent -k > /dev/null
+          for secret in "$DEPLOY_HOST" "$DEPLOY_USER"; do
+            [ -z "$secret" ] || out=${out//"$secret"/***}
+          done
+          printf '%s\n' "$out" | tee -a "$report"
+          echo "cd=$cd" >> "$GITHUB_OUTPUT"
+
+      - name: The report, as a note on the pushed commit under refs/notes/ci
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          report="$RUNNER_TEMP/report"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          bot=(-c "user.name=github-actions[bot]" -c "user.email=41898282+github-actions[bot]@users.noreply.github.com")
+          for try in 1 2 3; do
+            if git -c http.extraheader="$auth" ls-remote --exit-code origin refs/notes/ci > /dev/null; then
+              git -c http.extraheader="$auth" fetch -q origin +refs/notes/ci:refs/notes/ci
+            fi
+            git "${bot[@]}" notes --ref=ci add -f -F "$report" "$GITHUB_SHA"
+            git -c http.extraheader="$auth" push -q origin refs/notes/ci
+            [ $? = 0 ] && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: The outcome of the run
+        if: always()
+        env:
+          LOCK: ${{ steps.ci.outputs.lock }}
+          CI_EXIT: ${{ steps.ci.outputs.ci }}
+          CD_EXIT: ${{ steps.cd.outputs.cd }}
+        run: test "$LOCK" = 0 && test "$CI_EXIT" = 0 && test "$CD_EXIT" = 0
