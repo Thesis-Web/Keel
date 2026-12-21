@@ -6,7 +6,8 @@
 // is made on the server by the script account of package.json:
 //
 //   npm run account -- <name> --pass-file <file>
-//     makes the account of a person, or sets its password again;
+//     makes the account of a person, or sets the password of a sign-in
+//     again, a person's or an agent's, and changes nothing else of it;
 //   npm run account -- <name> --pass-file <file> --under <account> --level <level>
 //     makes an agent under that account.
 //
@@ -87,17 +88,15 @@ function account(args: string[]): string {
   const found = all.find((one) => one.name === name);
 
   if (under === undefined || level === undefined) {
-    if (found && found.kind !== "person") {
-      throw new Error(
-        `${name} is an agent under ${found.account}, not the account of a person: nothing done.`,
-      );
-    }
-    keepSettings(folder, name);
+    // On a name that is signed in already, the password is set again and
+    // nothing else: an agent keeps its account, its level and off.
     if (found) {
+      if (found.kind === "person") keepSettings(folder, name);
       Object.assign(found, hashed(password));
       writeKept(accountsFile(folder), all);
       return `The password of ${name} is set again.`;
     }
+    keepSettings(folder, name);
     all.push({
       name,
       kind: "person",
@@ -111,7 +110,9 @@ function account(args: string[]): string {
   }
 
   if (found) {
-    throw new Error(`${name} is a sign-in already: nothing done.`);
+    throw new Error(
+      `${name} is a sign-in already: nothing done. To set its password again: npm run account -- ${name} --pass-file <file>`,
+    );
   }
   if (!all.some((one) => one.name === under && one.kind === "person")) {
     throw new Error(`${under} is not the account of a person: nothing done.`);

@@ -64,3 +64,7 @@ The architect ruled for the owner (L411), relayed by orch 1: the starting flow t
 ### E3.4 · ruled: the comment line of E2.4 goes
 
 The architect ruled for the owner (L411), relayed by orch 1: E2.4's comment line goes from app/router.ts, and the array takes its place. The file now begins with the comment of the array, which says what the file holds, so the turn test of E2.4 (which asks the file to begin with a comment line that says what it holds) stays as it is.
+
+### E3.2 · ruled: the first form on the name of an agent
+
+The architect ruled for the owner (L411, 1a = (A)), relayed by orch 1: `npm run account -- <name> --pass-file <file>` on the name of an agent sets that agent's password again and nothing else; its account, level and off stay as they were, and it gets no settings. The case came first into the turn test of E3.2 by a commit of its own (ef9a8801ab939ebfc90fe94968f0380fc8bc9766338b777b50a27bc0c084ebca), let in by TEST_CHANGES_ALLOWED. The other cases stand as built: the second form on a name already signed in does nothing and now points to the first form for a new password; --under a name that is not the account of a person, a level not in that account's flow in force, and one of --under and --level without the other, do nothing, with exit code 1.
