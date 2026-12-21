@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 271,
+ "rev": 272,
  "author": "James",
- "action": "Unratified Blueprint · section 1 · Architecture",
- "stamp": "2026-12-21 08:49:19",
+ "action": "Unratified Blueprint · section 2 · Components",
+ "stamp": "2026-12-21 08:49:23",
  "rows": [
   {
    "id": "L1",
@@ -18638,7 +18638,6 @@
    8
   ],
   "B": [
-   1,
    2,
    6,
    7,
