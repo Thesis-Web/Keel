@@ -180,7 +180,7 @@ Verdict · pass 5/5 · by Claude-judge on r678
 
 E2.11 Make log/gap-and-contra-diff.md, the gap and contra-diff log of this build. A builder can normally write in it: a gap it met, or a place where what it built differs from its line. It is committed to git with the block. A build log is fine too: when one is kept, it is log/build.md.  ← B2.18 B4.14 B8.13
 Hydration · E2.1
-Verdict · progress 4/5 · by Claude-judge on r480
+Verdict · pass 5/5 · by Claude-judge on r680
 
 E3.1 Make app/records.ts. It holds the shapes of what crosses the API, as TypeScript types, and no code that runs: it imports nothing. app/, local/ and mcp/ take their shapes from it. Keel is made of three things, a web app, the handlers and the workers the handlers run, and its data is of those three only.  ← B1.1 B5.4
 Hydration · E2.1 E2.3
