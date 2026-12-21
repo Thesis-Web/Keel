@@ -989,7 +989,7 @@ L341 If we make a file tree in the architecture phase, we can pin the files to t
 L342 Think of a touch file tree: just blank files. We can build the tree and pin to it in the architecture phase.
 → R3.105
 
-L343 If we are adding a new feature or an update to a repo, we can pin the specs to the current build state.
+L343 If we are adding a new feature or an update to a repo, we can pin the specs to the current build state. .we can pin the specs to the current build state
 → R3.106
 
 L344 The planned file tree is saved with the stack.
