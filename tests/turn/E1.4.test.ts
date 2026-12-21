@@ -206,38 +206,95 @@ test("E1.4: test:section runs the section tests of the sections it is given", ()
   assert.match(missing.out, /99/);
 });
 
-test("E1.4: ci/order.mjs names no test for now", () => {
+// ci/order.mjs names the tests of a push (E1.10). A push is given here in
+// GitHub's own form, the event file that GITHUB_EVENT_PATH names, at commits
+// made in the copy; outside a push, ci/order.mjs names no test.
+const event = `${copy}.event.json`;
+after(() => rmSync(event, { force: true }));
+
+const head = (): string =>
+  execFileSync("git", ["rev-parse", "HEAD"], {
+    cwd: copy,
+    encoding: "utf8",
+  }).trim();
+
+function commit(message: string): string {
+  execFileSync("git", ["add", "-A"], { cwd: copy });
+  execFileSync(
+    "git",
+    [
+      "-c",
+      "user.name=E1.4",
+      "-c",
+      "user.email=E1.4@localhost",
+      "-c",
+      "commit.gpgsign=false",
+      "commit",
+      "-q",
+      "-m",
+      message,
+    ],
+    { cwd: copy },
+  );
+  return head();
+}
+
+function outside(): void {
+  for (const name of Object.keys(env)) {
+    if (name.startsWith("GITHUB_")) delete env[name];
+  }
+}
+
+function pushed(before: string): void {
+  writeFileSync(
+    event,
+    JSON.stringify({ ref: "refs/heads/main", before, after: head() }),
+  );
+  env.GITHUB_EVENT_NAME = "push";
+  env.GITHUB_EVENT_PATH = event;
+}
+
+test("E1.4: outside a push, ci/order.mjs names no test", () => {
+  outside();
   for (const kind of ["turn", "section"]) {
-    const named = execFileSync("node", [join(root, "ci", "order.mjs"), kind], {
+    const named = execFileSync("node", [join(copy, "ci", "order.mjs"), kind], {
+      cwd: copy,
       encoding: "utf8",
+      env,
     });
     assert.equal(named.trim(), "", kind);
   }
 });
 
 test("E1.4: ci runs gate, then the tests ci/order.mjs names", () => {
+  outside();
   const plain = npm("ci");
   assert.equal(plain.code, 0, plain.out);
   assert.ok(ran(plain, "gate") >= 0);
   assert.equal(ran(plain, "test:turn"), -1);
   assert.equal(plain.last, "ci passed");
 
-  const order = join(copy, "ci", "order.mjs");
-  const none = readFileSync(order, "utf8");
-  assert.match(none, /turn: \[\]/);
-  writeFileSync(order, none.replace("turn: []", 'turn: ["T1"]'));
+  put("tests/turn/T1.test.ts", passing);
+  put("tests/turn/T2.test.ts", failing);
+  const before = commit("the turn tests T1 and T2");
+  put("probe.txt", "work\n");
+  commit("work\n\nSpec: T1");
+  pushed(before);
   const named = npm("ci");
   assert.equal(named.code, 0, named.out);
   assert.ok(ran(named, "gate") < ran(named, "test:turn"));
   assert.match(named.out, /pass 1/);
   assert.equal(named.last, "ci passed");
 
-  writeFileSync(order, none.replace("turn: []", 'turn: ["T2"]'));
+  const start = head();
+  put("probe.txt", "more work\n");
+  commit("more work\n\nSpec: T2");
+  pushed(start);
   const failed = npm("ci");
   assert.notEqual(failed.code, 0);
   assert.match(failed.out, /fail 1/);
   assert.equal(failed.last, "ci failed");
-  writeFileSync(order, none);
+  outside();
 
   put("probe.ts", lintError);
   const broken = npm("ci");
