@@ -523,3 +523,131 @@ test("E1.10: a result is read only from the lines the report of ci ends with, no
   });
   assert.equal(push.named("turn", push.base), "E9.1");
 });
+
+// The rule of a section that is ready (G6, the owner's ruling of 12-21): a
+// section's turn tests are one per spec line of that section, the lines read
+// from arch/stack.json on the remote's branch arch-stack: the entries of its
+// list rows whose id starts with E, E<section>.<number>. The sections whose
+// section test can be named are those with a section-test line, 2 to 8.
+
+// The branch arch-stack of the remote, its arch/stack.json listing these IDs.
+function stackOf(push: Push, ids: string[]): void {
+  const put = (input: string, ...args: string[]): string =>
+    execFileSync("git", args, { cwd: push.dir, encoding: "utf8", input })
+      .toString()
+      .trim();
+  const rows = [
+    { id: "L1", text: "a line of prose", pins: [] },
+    { id: "B9.1", text: "a line of blueprint", pins: [{ id: "L1" }] },
+    ...ids.map((id) => ({
+      id,
+      text: `The line ${id}.`,
+      note: "",
+      review: "",
+      pins: [{ id: "B9.1" }],
+      hyd: [],
+      src: "made for the test",
+      g: Number(/^E(\d+)\./.exec(id)?.[1]),
+    })),
+  ];
+  const blob = put(JSON.stringify({ rows }), "hash-object", "-w", "--stdin");
+  const arch = put(`100644 blob ${blob}\tstack.json\n`, "mktree");
+  const top = put(`040000 tree ${arch}\tarch\n`, "mktree");
+  const saved = push.git("commit-tree", top, "-m", "the stack");
+  push.git("update-ref", "refs/remotes/origin/arch-stack", saved);
+}
+
+// A push whose repo holds the turn tests of section 6 and 7 too.
+function sections(): Push {
+  const push = new Push();
+  push.base = push.commit("the turn tests of sections 6 and 7", {
+    "tests/turn/E6.1.test.ts": passing,
+    "tests/turn/E7.1.test.ts": passing,
+    "tests/turn/E7.2.test.ts": passing,
+  });
+  return push;
+}
+
+test("E1.10: a section whose turn tests have all gone green, and whose section test has not, has its section test named, and with it those that went green before", () => {
+  const push = sections();
+  stackOf(push, ["E0.1", "E6.1", "E7.1", "E7.2", "E8.1"]);
+  push.note(push.base, [
+    "turn E7.1: green",
+    "turn E7.2: green",
+    "section 6: green",
+  ]);
+  push.commit("work\n\nSpec: E8.1", {
+    "app/server.ts": "export const a = 1;\n",
+  });
+  assert.equal(push.named("section", push.base), "6 7");
+  assert.equal(push.named("turn", push.base), "E8.1");
+});
+
+test("E1.10: a section is not ready while a spec line of it has no turn test gone green", () => {
+  const push = sections();
+  stackOf(push, ["E7.1", "E7.2", "E7.3"]);
+  push.note(push.base, ["turn E7.1: green", "turn E7.2: green"]);
+  push.commit("work\n\nSpec: E8.1", {
+    "app/server.ts": "export const a = 1;\n",
+  });
+  assert.equal(push.named("section", push.base), "");
+
+  const red = sections();
+  stackOf(red, ["E7.1", "E7.2"]);
+  red.note(red.base, ["turn E7.1: green", "turn E7.2: red"]);
+  red.commit("work\n\nSpec: E8.1", {
+    "app/server.ts": "export const a = 1;\n",
+  });
+  assert.equal(red.named("section", red.base), "");
+});
+
+test("E1.10: with no section newly ready, no section test is named", () => {
+  const push = sections();
+  stackOf(push, ["E6.1", "E7.1", "E7.2"]);
+  push.note(push.base, [
+    "turn E7.1: green",
+    "turn E7.2: green",
+    "section 6: green",
+    "section 7: green",
+  ]);
+  push.commit("work\n\nSpec: E8.1", {
+    "app/server.ts": "export const a = 1;\n",
+  });
+  assert.equal(push.named("section", push.base), "");
+});
+
+test("E1.10: a section test that turned red is named again once the turn tests of its section have all gone green", () => {
+  const push = sections();
+  stackOf(push, ["E7.1", "E7.2"]);
+  push.note(push.base, ["section 7: red"]);
+  const fixed = push.commit("a fix\n\nSpec: E7.2", {
+    "app/server.ts": "export const a = 1;\n",
+  });
+  push.note(fixed, ["turn E7.1: green", "turn E7.2: green"]);
+  push.commit("work\n\nSpec: E8.1", {
+    "app/server.ts": "export const a = 2;\n",
+  });
+  assert.equal(push.named("section", fixed), "7");
+  assert.equal(push.named("turn", fixed), "E8.1 E7.1 E7.2");
+});
+
+test("E1.10: no section test is named for a section that has no section-test line, nor where the lines are not here", () => {
+  const push = sections();
+  stackOf(push, ["E1.1", "E9.1", "E9.2"]);
+  push.note(push.base, [
+    "turn E1.1: green",
+    "turn E9.1: green",
+    "turn E9.2: green",
+  ]);
+  push.commit("work\n\nSpec: E8.1", {
+    "app/server.ts": "export const a = 1;\n",
+  });
+  assert.equal(push.named("section", push.base), "");
+
+  const none = sections();
+  none.note(none.base, ["turn E7.1: green", "turn E7.2: green"]);
+  none.commit("work\n\nSpec: E8.1", {
+    "app/server.ts": "export const a = 1;\n",
+  });
+  assert.equal(none.named("section", none.base), "");
+});
