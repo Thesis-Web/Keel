@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 284,
+ "rev": 285,
  "author": "Claude-arch",
- "action": "Blueprint: the prose L181 to L301 carried in: 1 lines written, 1 mended in place",
- "stamp": "2026-12-21 08:53:09",
+ "action": "Blueprint: 1 lines read again against outline lines whose note changed, and saved unchanged",
+ "stamp": "2026-12-21 08:53:14",
  "rows": [
   {
    "id": "L1",
@@ -10729,8 +10729,7 @@
      "id": "R3.17"
     },
     {
-     "id": "R6.9",
-     "stale": true
+     "id": "R6.9"
     }
    ],
    "src": "Created by Claude-arch",

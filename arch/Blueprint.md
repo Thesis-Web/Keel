@@ -574,7 +574,7 @@ Context · OWNER WORDS, chat 12-20 02:00, not yet in the prose: asked who spins 
 B6.8 Then the first orch starts the build: it spins up the builder of the first block.  ← R4.7 R4.9
 → E7.4
 
-B6.9 The orch decides how much is a block, line by line where it can, and what the builder has to be hydrated on so that it can complete a build to an expected output that can pass.  ← R3.17 R6.9 (changed)
+B6.9 The orch decides how much is a block, line by line where it can, and what the builder has to be hydrated on so that it can complete a build to an expected output that can pass.  ← R3.17 R6.9
 → E7.5
 
 B6.10 The orch gives every new headless the handler it is supposed to have, and whatever little hydration it needs to understand what it is supposed to do; the handler handles most of that.  ← R3.15 R3.16
