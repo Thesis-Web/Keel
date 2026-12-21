@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 409,
+ "rev": 410,
  "author": "Claude-builder",
- "action": "Code pin · deploy/ship.sh:72–119 → E1.6",
- "stamp": "2026-12-21 19:57:51",
+ "action": "Code pin · eslint.config.mjs:1–16 → E1.4 · in place of C8 (stale)",
+ "stamp": "2026-12-21 19:57:54",
  "rows": [
   {
    "id": "L1",
@@ -13355,7 +13355,8 @@
      "v": "pass",
      "met": 14,
      "of": 14
-    }
+    },
+    "stale": true
    }
   },
   {
@@ -18925,20 +18926,6 @@
    "blob": "f97fe7040affebdd8a6ea704108c1b26be18d0bd5bd20e63a62d4cb0b17bf3ab"
   },
   {
-   "id": "C8",
-   "path": "eslint.config.mjs",
-   "start": 1,
-   "end": 15,
-   "ids": [
-    "E1.4"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 06:15:23",
-   "commit": "1380c29b3c6c5de9fe8cec9335a21825d09d23a65c51ae3041f177bad193d52b",
-   "branch": "main",
-   "blob": "040ff9d08b953ea6d7819db32ef24ce5cbe86b3239c8bba87f247ac716e4c4f2"
-  },
-  {
    "id": "C9",
    "path": "tsconfig.json",
    "start": 6,
@@ -19357,6 +19344,20 @@
    "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
    "branch": "main",
    "blob": "428721ddc823220c786411b332db550e3ba13bf08dde88b44d8bf4cd7ae9b440"
+  },
+  {
+   "id": "C42",
+   "path": "eslint.config.mjs",
+   "start": 1,
+   "end": 16,
+   "ids": [
+    "E1.4"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 19:57:54",
+   "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
+   "branch": "main",
+   "blob": "98f91da7a50ac1f174d9714b8274aad71ac0421d33c84a6b79d3759acb61dddc"
   }
  ]
 }
