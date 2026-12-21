@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 617,
+ "rev": 618,
  "author": "Claude-builder",
- "action": "Code pin · local/headless.ts:1–8 → E2.7 · in place of C55 (stale)",
- "stamp": "2026-12-21 22:50:28",
+ "action": "Code pin · app/records.ts:1–145 → E3.1 · in place of C66 (stale)",
+ "stamp": "2026-12-21 22:50:32",
  "rows": [
   {
    "id": "L1",
@@ -14311,7 +14311,8 @@
     "stamp": "2026-12-21 20:25:23",
     "met": 5,
     "of": 6,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -19820,20 +19821,6 @@
    "blob": "bdfbf373afc4e5c9268c78b5dee29fe3d1c6374c079a924e74a41512fbcfa38e"
   },
   {
-   "id": "C66",
-   "path": "app/records.ts",
-   "start": 1,
-   "end": 141,
-   "ids": [
-    "E3.1"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 19:59:39",
-   "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
-   "branch": "main",
-   "blob": "98896740da8d69fb7f5eb0dbb8085b1ec3977109a8aa9e92ad216aeb5e7836c8"
-  },
-  {
    "id": "C67",
    "path": "app/records.ts",
    "start": 6,
@@ -21554,6 +21541,20 @@
    "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
    "branch": "main",
    "blob": "3735599854898dd55aef91a5e60d36df502a676f8e70bc8c52300225f5c0461e"
+  },
+  {
+   "id": "C190",
+   "path": "app/records.ts",
+   "start": 1,
+   "end": 145,
+   "ids": [
+    "E3.1"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 22:50:32",
+   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
+   "branch": "main",
+   "blob": "9de3ac03c958c9a6b6149407d216b5bf3d79e5a083b18e1ad0c92b180d582388"
   }
  ]
 }
