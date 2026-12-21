@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 431,
+ "rev": 432,
  "author": "Claude-builder",
- "action": "Code pin · eslint.config.mjs:9 → E2.10",
- "stamp": "2026-12-21 19:59:25",
+ "action": "Code pin · .prettierignore:1–2 → E2.10",
+ "stamp": "2026-12-21 19:59:29",
  "rows": [
   {
    "id": "L1",
@@ -19611,6 +19611,20 @@
    "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
    "branch": "main",
    "blob": "98f91da7a50ac1f174d9714b8274aad71ac0421d33c84a6b79d3759acb61dddc"
+  },
+  {
+   "id": "C64",
+   "path": ".prettierignore",
+   "start": 1,
+   "end": 2,
+   "ids": [
+    "E2.10"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 19:59:29",
+   "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
+   "branch": "main",
+   "blob": "8510f41adef68f3b8b4a3f598db49f1fa43ac67f0ebac48dc341e4b421733d7b"
   }
  ]
 }
