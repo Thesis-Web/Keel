@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 136,
+ "rev": 137,
  "author": "James",
- "action": "Ratified Spec · section 3 · Shape of the file system",
- "stamp": "2026-12-21 05:13:06",
+ "action": "Ratified Spec · section 7 · Wiring",
+ "stamp": "2026-12-21 05:13:09",
  "rows": [
   {
    "id": "L1",
@@ -18408,7 +18408,8 @@
    2,
    3,
    4,
-   5
+   5,
+   6
   ]
  }
 }
