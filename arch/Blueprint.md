@@ -20,7 +20,7 @@ Context · BOT WORDS, the design of the seat: R3.3 names a router and an orchest
 B1.6 The workers are on the machine of the user and run on the models of the user: Keel is the structure and the processes, and supplies no model.  ← R3.5 R1.10
 → E0.9
 
-B1.7 A worker reaches the web app through an API, and builds whatever it builds on the machine of the user.  ← R3.5 R3.6 (changed)
+B1.7 A worker reaches the web app through an API and, the owner thinks, builds whatever it builds on the machine of the user.  ← R3.5 R3.6
 Context · OWNER WORDS, L39: "I think the model builds whatever it builds on the user's machine. I have never done it this way."
 → E3.2 E6.2
 
@@ -129,8 +129,8 @@ B2.13 The sandbox: normally there has been one for the judge to test live in, so
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "I said we normally have a sandbox on my machince that the judge or the llm builds things in,,,, so in this situation I am not sure ... I would guess the judge needs to use his sandbox that he has,, but a headless doesn't have one of it's own.. so yeah.. I dunno... I don't even know if it's needed at all. I just know that is one of the things in the past we have used" OWNER WORDS, L137: "We normally have a sandbox for that in the build stack" and "That sandbox would probably live in the web app."
 → E0.12
 
-B2.14 The atomic pin, as in the ExNulla site: every push makes a release of its own, named by the git commit it was built from, and one pointer says which release is live. Pushing live moves the pointer to the new release in one act; moving the pin back points it at the release before.  ← R2.13 R3.60 R3.61 (changed)
-Context · BOT WORDS: read from the git of the ExNulla site, as L157 says to: site/scripts/deploy-to-droplet.sh and .github/workflows/deploy.yml keep a folder for each release, named by the commit, and repoint one link named current. OWNER WORDS, L157: "I want to say it is a SHA-256 pin." OWNER WORDS, L77 and L107: "Generally we use atomic pins", "My builds use atomic pins".
+B2.14 The atomic pin, as in the ExNulla site: every push makes a release of its own, named by the git commit it was built from, and one pointer says which release is live. Pushing live moves the pointer to the new release in one act; moving the pin back points it at the release before. The owner wants to say it is a SHA-256 pin.  ← R2.13 R3.60 R3.61
+Context · BOT WORDS: read from the git of the ExNulla site, as L157 says to: site/scripts/deploy-to-droplet.sh and .github/workflows/deploy.yml keep a folder for each release, named by the commit, and repoint one link named current. OWNER WORDS, L157: "I want to say it is a SHA-256 pin." OWNER WORDS, L77 and L107: "Generally we use atomic pins", "My builds use atomic pins". BOT WORDS, after the audit of r81: his words on SHA-256 stood only in this note; they are in the line now. Read as: a release is named by the full ID of its commit, which has 64 characters in a repository of the SHA-256 form and 40 otherwise.
 → E1.6 E1.8
 
 B2.15 The link to the GitHub, git or GitLab of the user, set up by the user.  ← R2.3
@@ -363,7 +363,7 @@ B4.25 The creds of a build are saved in the copies of the handlers made for that
 B4.26 What is happening now in a build, which belongs to Keel: which agents are alive, where they are working and what they are working on, and every nudge and every flag that passes.  ← R5.59 R5.60 R3.82
 → E3.3 E4.5 E4.7
 
-B4.27 Of the git of a user, just the tree is stored: pointers to the files, not the files, and never a copy of the user's git or GitHub, since some people have git trees that are hundreds of terabytes. The files live on GitHub, GitLab, or the git on the local machine.  ← R3.94 R3.95 (changed)
+B4.27 Of the git of a user, the owner sees just the tree being stored: pointers to the files, not the files, and never a copy of the user's git or GitHub, since some people have git trees that are hundreds of terabytes. The files live on GitHub, GitLab, or the git on the local machine.  ← R3.94 R3.95
 → E4.12
 
 B5.1 The page, to the user: a button that spins up the first orch.  ← R4.2 R2.2
@@ -483,8 +483,8 @@ B5.35 The observer, to Keel: seeing which agents are alive, where they are worki
 B5.36 The Arch agent, to Keel: editing the turn check list, nudging and flagging. It touches nothing in the git and nothing on the machine; in Arch it holds its Arch level and writes the lines.  ← R5.65 R5.66
 → E7.23
 
-B5.37 The builder, to the build: writing its files, using the tools it needs, setting up and running the CI and CD and setting up the atomic pins, and pinning its work to the lines it built.  ← R5.45 R5.46 (changed) R5.48
-Context · OWNER WORDS, L326: "Git runs the CI and CD: the git runners are built when the CI and CD are made." BOT WORDS: the builder sets the CI and CD up (L260), and git runs them at the push, by its runners.
+B5.37 The builder, to the build: writing its files, using the tools it needs, setting up the CI and CD, which git runs, and setting up the atomic pins, and pinning its work to the lines it built.  ← R5.45 R5.46 R5.48
+Context · OWNER WORDS, L326: "Git runs the CI and CD: the git runners are built when the CI and CD are made." BOT WORDS: L260 has "sets up and runs the CI and CD"; L326 is his later word, so the builder sets the CI and CD up and git runs them at the push, by its runners. L260 is his to edit.
 → E1.4 E1.10 E7.14
 
 B5.38 The audit, from the Arch stack: the lines, the expected outputs, the verdicts and the history. The audit, to the Arch stack: provenance on any line; no verdict, and no change to a line.  ← R5.52
@@ -502,8 +502,8 @@ B5.41 The orch, to the build: any logs that a build requires it to write, and it
 B5.42 Keel, to the app it is plugged into: the seams, built the same way in all three apps, so that Helm needs nothing new from Arch or Keel when it is plugged in. At the watch seam Helm reads what is happening now from each app it is plugged into.  ← R3.83 R3.84
 → E4.7 E4.19
 
-B5.43 The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What "plugged in" is for the git was not decided when the owner asked for advisement; his later word is that the git on the personal machine calls each app by way of the user name and password system there is already.  ← R3.79 R3.80 R3.98 (changed)
-Context · BOT WORDS: L319, added by the owner later on 12-20, is his later word over the question of L206. How "one connection, and the user connects once" is made when the git calls two apps is not said. The reading of the seat, written in the spec: plugged at the sign-in seam the same user name and password serve both apps, so the user sets the git up once, and the tree is sent to Arch with that sign-in.
+B5.43 The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What "plugged in" is for the git was not decided when the owner asked for advisement on the best way to do it, one that works correctly every time on any machine that might be encountered, Mac, Windows, Debian, Arch Linux; his later word is that he sees the git on the personal machine calling each app by way of the user name and password system there is already.  ← R3.79 R3.80 R3.98
+Context · BOT WORDS: L319, added by the owner later on 12-20, is his later word over the question of L206. How "one connection, and the user connects once" is made when the git calls two apps is not said. The reading of the seat, written in the spec: plugged at the sign-in seam the same user name and password serve both apps, so the user sets the git up once, and the tree is sent to Arch with that sign-in. BOT WORDS, after the audit of r81: the machines of L206 and his "I see" of L319 are put back in the line. The advisement of the seat: a part on the machine that calls out to the app over HTTPS with the sign-in needs no SSH, no webhook and no open port on that machine, and is the same on each of those machines.
 → E4.12
 
 B5.44 Keel, to each headless at spin up: its own permission settings, written by the part of Keel on the machine of the user, as a setting the user can adjust, turn on, or off; the default is on.  ← R2.29 R5.29
@@ -516,15 +516,15 @@ B5.46 A secure spot in the Keel for the creds, so that the LLM does not handle t
 Context · BOT WORDS: L185 has the secure spot as "If we made"; L228, written after it on 12-20, gives the best case as the orch writing the creds into the handler for each agent. The copy of a handler that holds creds is seen by the orch and by the one headless that is started with it.
 → E3.10
 
-B5.47 The git on the personal machine, to the app: a user name and password with permission. The git calls the Arch, or the Keel, or the Helm if Helm needs git, by way of the user name and password system there is already. The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file. The beta users get no SSH to the owner's hub or droplet, and the droplet is protected by the permission and the user name and password system.  ← R3.98 (changed) R3.99 R3.97
+B5.47 The git on the personal machine, to the app: the owner sees it as a user name and password with permission. The git calls the Arch, or the Keel, or the Helm if Helm needs git, by way of the user name and password system there is already. The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file. The beta users get no SSH to the owner's hub or droplet, and the droplet is protected by the permission and the user name and password system.  ← R3.98 R3.99 R3.97
 → E4.12
 
 B5.48 A file, to the user: click the file and it opens on the local machine, or a GitHub window pops up. For GitHub the owner thinks the SSH works, but everyone else just has the user sign in to GitHub with their creds and verify that the app has permission to their GitHub.  ← R3.96 R3.100
-Context · BOT WORDS: the prose gives the page of the build stack not much to look at (L26) and no tree of files. The spec gives Keel no file view and no GitHub sign-in of its own in the first version: Keel holds no file and no tree to click.
+Context · BOT WORDS, after the audit of r81: the spec had given Keel no file view and no tree, which was the design of the seat and the reverse of L316 and L317; that is taken out. With the git seam at own, Keel holds the tree as pointers and its page opens a file; plugged at the git seam, Arch does. A GitHub app or a sign-in to GitHub for the web app is still not written: open, his to rule.
 → E4.12
 
 B5.49 The tree, to the app: sent after each commit, which is the owner's choice for now. The always connected application for the local git needs to be built too, with a download button for it on the git card. In Keel, the part on the machine of the user is the one that is always connected: it calls out to the web app and stays on the line.  ← R3.101 R3.102
-Context · BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8.
+Context · BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8. Open after the audit of r81, his to rule: no line gives a user of Keel a download of the part of Keel for their machine; whether the git card of L324 is the card in Arch or a card of Keel is not said.
 → E5.1 E7.14
 
 B6.1 Keel runs nothing until it is started.  ← R4.1

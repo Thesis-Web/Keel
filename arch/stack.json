@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 83,
+ "rev": 84,
  "author": "Claude-arch",
- "action": "Outline: adjusted to the prose L303 to L338: 0 lines written, 1 re-pinned or mended",
- "stamp": "2026-12-21 03:46:07",
+ "action": "Blueprint: the prose L181 to L301 carried in: 0 lines written, 8 mended in place",
+ "stamp": "2026-12-21 03:46:35",
  "rows": [
   {
    "id": "L1",
@@ -7282,7 +7282,7 @@
   },
   {
    "id": "B1.7",
-   "text": "A worker reaches the web app through an API, and builds whatever it builds on the machine of the user.",
+   "text": "A worker reaches the web app through an API and, the owner thinks, builds whatever it builds on the machine of the user.",
    "note": "OWNER WORDS, L39: \"I think the model builds whatever it builds on the user's machine. I have never done it this way.\"",
    "review": "",
    "pins": [
@@ -7290,11 +7290,10 @@
      "id": "R3.5"
     },
     {
-     "id": "R3.6",
-     "stale": true
+     "id": "R3.6"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 0
   },
   {
@@ -7858,8 +7857,8 @@
   },
   {
    "id": "B2.14",
-   "text": "The atomic pin, as in the ExNulla site: every push makes a release of its own, named by the git commit it was built from, and one pointer says which release is live. Pushing live moves the pointer to the new release in one act; moving the pin back points it at the release before.",
-   "note": "BOT WORDS: read from the git of the ExNulla site, as L157 says to: site/scripts/deploy-to-droplet.sh and .github/workflows/deploy.yml keep a folder for each release, named by the commit, and repoint one link named current. OWNER WORDS, L157: \"I want to say it is a SHA-256 pin.\" OWNER WORDS, L77 and L107: \"Generally we use atomic pins\", \"My builds use atomic pins\".",
+   "text": "The atomic pin, as in the ExNulla site: every push makes a release of its own, named by the git commit it was built from, and one pointer says which release is live. Pushing live moves the pointer to the new release in one act; moving the pin back points it at the release before. The owner wants to say it is a SHA-256 pin.",
+   "note": "BOT WORDS: read from the git of the ExNulla site, as L157 says to: site/scripts/deploy-to-droplet.sh and .github/workflows/deploy.yml keep a folder for each release, named by the commit, and repoint one link named current. OWNER WORDS, L157: \"I want to say it is a SHA-256 pin.\" OWNER WORDS, L77 and L107: \"Generally we use atomic pins\", \"My builds use atomic pins\". BOT WORDS, after the audit of r81: his words on SHA-256 stood only in this note; they are in the line now. Read as: a release is named by the full ID of its commit, which has 64 characters in a repository of the SHA-256 form and 40 otherwise.",
    "review": "",
    "pins": [
     {
@@ -7869,11 +7868,10 @@
      "id": "R3.60"
     },
     {
-     "id": "R3.61",
-     "stale": true
+     "id": "R3.61"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 1
   },
   {
@@ -9068,7 +9066,7 @@
   },
   {
    "id": "B4.27",
-   "text": "Of the git of a user, just the tree is stored: pointers to the files, not the files, and never a copy of the user's git or GitHub, since some people have git trees that are hundreds of terabytes. The files live on GitHub, GitLab, or the git on the local machine.",
+   "text": "Of the git of a user, the owner sees just the tree being stored: pointers to the files, not the files, and never a copy of the user's git or GitHub, since some people have git trees that are hundreds of terabytes. The files live on GitHub, GitLab, or the git on the local machine.",
    "note": "",
    "review": "",
    "pins": [
@@ -9076,11 +9074,10 @@
      "id": "R3.94"
     },
     {
-     "id": "R3.95",
-     "stale": true
+     "id": "R3.95"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 3
   },
   {
@@ -9721,16 +9718,15 @@
   },
   {
    "id": "B5.37",
-   "text": "The builder, to the build: writing its files, using the tools it needs, setting up and running the CI and CD and setting up the atomic pins, and pinning its work to the lines it built.",
-   "note": "OWNER WORDS, L326: \"Git runs the CI and CD: the git runners are built when the CI and CD are made.\" BOT WORDS: the builder sets the CI and CD up (L260), and git runs them at the push, by its runners.",
+   "text": "The builder, to the build: writing its files, using the tools it needs, setting up the CI and CD, which git runs, and setting up the atomic pins, and pinning its work to the lines it built.",
+   "note": "OWNER WORDS, L326: \"Git runs the CI and CD: the git runners are built when the CI and CD are made.\" BOT WORDS: L260 has \"sets up and runs the CI and CD\"; L326 is his later word, so the builder sets the CI and CD up and git runs them at the push, by its runners. L260 is his to edit.",
    "review": "",
    "pins": [
     {
      "id": "R5.45"
     },
     {
-     "id": "R5.46",
-     "stale": true
+     "id": "R5.46"
     },
     {
      "id": "R5.48"
@@ -9815,8 +9811,8 @@
   },
   {
    "id": "B5.43",
-   "text": "The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What \"plugged in\" is for the git was not decided when the owner asked for advisement; his later word is that the git on the personal machine calls each app by way of the user name and password system there is already.",
-   "note": "BOT WORDS: L319, added by the owner later on 12-20, is his later word over the question of L206. How \"one connection, and the user connects once\" is made when the git calls two apps is not said. The reading of the seat, written in the spec: plugged at the sign-in seam the same user name and password serve both apps, so the user sets the git up once, and the tree is sent to Arch with that sign-in.",
+   "text": "The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What \"plugged in\" is for the git was not decided when the owner asked for advisement on the best way to do it, one that works correctly every time on any machine that might be encountered, Mac, Windows, Debian, Arch Linux; his later word is that he sees the git on the personal machine calling each app by way of the user name and password system there is already.",
+   "note": "BOT WORDS: L319, added by the owner later on 12-20, is his later word over the question of L206. How \"one connection, and the user connects once\" is made when the git calls two apps is not said. The reading of the seat, written in the spec: plugged at the sign-in seam the same user name and password serve both apps, so the user sets the git up once, and the tree is sent to Arch with that sign-in. BOT WORDS, after the audit of r81: the machines of L206 and his \"I see\" of L319 are put back in the line. The advisement of the seat: a part on the machine that calls out to the app over HTTPS with the sign-in needs no SSH, no webhook and no open port on that machine, and is the same on each of those machines.",
    "review": "",
    "pins": [
     {
@@ -9826,8 +9822,7 @@
      "id": "R3.80"
     },
     {
-     "id": "R3.98",
-     "stale": true
+     "id": "R3.98"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -9886,13 +9881,12 @@
   },
   {
    "id": "B5.47",
-   "text": "The git on the personal machine, to the app: a user name and password with permission. The git calls the Arch, or the Keel, or the Helm if Helm needs git, by way of the user name and password system there is already. The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file. The beta users get no SSH to the owner's hub or droplet, and the droplet is protected by the permission and the user name and password system.",
+   "text": "The git on the personal machine, to the app: the owner sees it as a user name and password with permission. The git calls the Arch, or the Keel, or the Helm if Helm needs git, by way of the user name and password system there is already. The owner believes the API has to be called from the local machine; once the connection is established, the app should be able to carry a pointer to the file. The beta users get no SSH to the owner's hub or droplet, and the droplet is protected by the permission and the user name and password system.",
    "note": "",
    "review": "",
    "pins": [
     {
-     "id": "R3.98",
-     "stale": true
+     "id": "R3.98"
     },
     {
      "id": "R3.99"
@@ -9901,13 +9895,13 @@
      "id": "R3.97"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
    "id": "B5.48",
    "text": "A file, to the user: click the file and it opens on the local machine, or a GitHub window pops up. For GitHub the owner thinks the SSH works, but everyone else just has the user sign in to GitHub with their creds and verify that the app has permission to their GitHub.",
-   "note": "BOT WORDS: the prose gives the page of the build stack not much to look at (L26) and no tree of files. The spec gives Keel no file view and no GitHub sign-in of its own in the first version: Keel holds no file and no tree to click.",
+   "note": "BOT WORDS, after the audit of r81: the spec had given Keel no file view and no tree, which was the design of the seat and the reverse of L316 and L317; that is taken out. With the git seam at own, Keel holds the tree as pointers and its page opens a file; plugged at the git seam, Arch does. A GitHub app or a sign-in to GitHub for the web app is still not written: open, his to rule.",
    "review": "",
    "pins": [
     {
@@ -9917,13 +9911,13 @@
      "id": "R3.100"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
    "id": "B5.49",
    "text": "The tree, to the app: sent after each commit, which is the owner's choice for now. The always connected application for the local git needs to be built too, with a download button for it on the git card. In Keel, the part on the machine of the user is the one that is always connected: it calls out to the web app and stays on the line.",
-   "note": "BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8.",
+   "note": "BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8. Open after the audit of r81, his to rule: no line gives a user of Keel a download of the part of Keel for their machine; whether the git card of L324 is the card in Arch or a card of Keel is not said.",
    "review": "",
    "pins": [
     {
@@ -9933,7 +9927,7 @@
      "id": "R3.102"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
@@ -12382,7 +12376,8 @@
      "id": "B3.17"
     },
     {
-     "id": "B5.37"
+     "id": "B5.37",
+     "stale": true
     },
     {
      "id": "B10.20"
@@ -12430,7 +12425,8 @@
      "id": "B10.7"
     },
     {
-     "id": "B2.14"
+     "id": "B2.14",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -12481,7 +12477,8 @@
      "id": "B9.14"
     },
     {
-     "id": "B2.14"
+     "id": "B2.14",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -12544,7 +12541,8 @@
      "id": "B10.21"
     },
     {
-     "id": "B5.37"
+     "id": "B5.37",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -13027,7 +13025,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B1.7"
+     "id": "B1.7",
+     "stale": true
     },
     {
      "id": "B1.24"
@@ -13807,19 +13806,23 @@
      "id": "B2.32"
     },
     {
-     "id": "B5.43"
+     "id": "B5.43",
+     "stale": true
     },
     {
      "id": "B1.22"
     },
     {
-     "id": "B4.27"
+     "id": "B4.27",
+     "stale": true
     },
     {
-     "id": "B5.47"
+     "id": "B5.47",
+     "stale": true
     },
     {
-     "id": "B5.48"
+     "id": "B5.48",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -14077,7 +14080,8 @@
      "id": "B1.8"
     },
     {
-     "id": "B5.49"
+     "id": "B5.49",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -14362,7 +14366,8 @@
      "id": "B5.4"
     },
     {
-     "id": "B1.7"
+     "id": "B1.7",
+     "stale": true
     },
     {
      "id": "B5.26"
@@ -15025,13 +15030,15 @@
      "id": "B8.7"
     },
     {
-     "id": "B5.37"
+     "id": "B5.37",
+     "stale": true
     },
     {
      "id": "B10.19"
     },
     {
-     "id": "B5.49"
+     "id": "B5.49",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
