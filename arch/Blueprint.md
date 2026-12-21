@@ -693,10 +693,13 @@ B6.43 The turn check list is one of the things the observer and the Helm watch. 
 → E7.20
 
 B6.44 Lines that are judged by the same live act, or need the same yes from the person, are one block: the orch puts them together when it decides how much is a block.  ← R3.117
+→ E7.24
 
 B6.45 The orch is expected to make common sense decisions to keep the build moving.  ← R3.118
+→ E7.24
 
 B6.46 Before the build is stopped and the person or the architect is asked, the orch and the audit see if the pins answer the question: that is their job.  ← R3.119
+→ E7.24
 
 B7.1 A build relies on the Arch stack: if Arch cannot be reached, nothing can be built, unless there is a copy of the files of the Arch stack and an Arch reader to load them into.  ← R8.12
 → E4.13
