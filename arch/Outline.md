@@ -859,9 +859,11 @@ Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "from then on we
 
 R7.15 For now, the builder makes all the tests first, before it builds any code; then it builds the code and commits it. It can use its own tests to check its own code before it commits it.  ← L260
 Context · OWNER WORDS, chat 12-20 about 19:45, not yet in the prose: "The builder makes all tests first before it builds any code, then it builds the code and commits it, it can use it's own tests to check it own code before it commits it.. for now..."
+→ B10.19
 
 R7.16 Sometimes the owner uses a test building agent for this, in harder builds; this build is not that hard, so the builder does it.  ← L260
 Context · OWNER WORDS, chat 12-20 about 19:45, not yet in the prose: "Sometimes I use a test building agent for this in harder builds but this build is not that hard. so we will let the builder do it.."
+→ B10.19
 
 R8.1 Keel is built first; then the Bridge or Pulse is built.  ← L151
 → B10.12

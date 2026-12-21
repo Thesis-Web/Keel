@@ -914,8 +914,7 @@ B10.17 On every turn check list: each tick is on the own task of the one that ti
 B10.18 Git runs the CI and CD of a build: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on. Git is the choice because it takes faking the tests out of the hands of the agents.  ← R7.7 R7.8
 → E1.10 E8.1
 
-B10.19 Before the code of a block: its CI tests are made and put in git. The builder then makes the code, in that order, so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner.  ← R7.9 R7.10
-Context · BOT WORDS, open: the words of the owner do not say which worker makes the tests, or whether they are made for a whole build before any code or block by block. Written meanwhile in the spec: a builder makes them, as L260 has the builder set up the CI, and the tests of a section are in git before any code of that section.
+B10.19 Before the code of a block: its CI tests are made and put in git. For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it, and it can use its own tests to check its own code before it commits it. It is in that order so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner. In harder builds the owner sometimes uses a test building agent for this.  ← R7.9 R7.10 R7.15 R7.16
 → E1.10 E1.11 E1.12 E1.13 E1.14 E1.15 E1.16 E1.17 E7.14 E8.1
 
 B10.20 The tests of a build, as the owner often has them: each block has its own test, the turn test, and the tests are additive; the section tests are the end to end, and they are run at the end of the sections, so that no turn has to wait on the end to end.  ← R7.11 R7.12

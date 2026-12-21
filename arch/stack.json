@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 72,
+ "rev": 73,
  "author": "Claude-arch",
- "action": "Outline: the owner's answers of 12-20 carried in (git runs the CI and CD, the order of the tests, who makes the tests, m",
- "stamp": "2026-12-21 02:13:35",
+ "action": "Blueprint: the prose L181 to L301 carried in: 0 lines written, 1 mended in place",
+ "stamp": "2026-12-21 02:13:44",
  "rows": [
   {
    "id": "L1",
@@ -11610,8 +11610,8 @@
   },
   {
    "id": "B10.19",
-   "text": "Before the code of a block: its CI tests are made and put in git. The builder then makes the code, in that order, so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner.",
-   "note": "BOT WORDS, open: the words of the owner do not say which worker makes the tests, or whether they are made for a whole build before any code or block by block. Written meanwhile in the spec: a builder makes them, as L260 has the builder set up the CI, and the tests of a section are in git before any code of that section.",
+   "text": "Before the code of a block: its CI tests are made and put in git. For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it, and it can use its own tests to check its own code before it commits it. It is in that order so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner. In harder builds the owner sometimes uses a test building agent for this.",
+   "note": "",
    "review": "",
    "pins": [
     {
@@ -11619,9 +11619,15 @@
     },
     {
      "id": "R7.10"
+    },
+    {
+     "id": "R7.15"
+    },
+    {
+     "id": "R7.16"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 9
   },
   {
@@ -12159,7 +12165,8 @@
      "id": "B10.18"
     },
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     },
     {
      "id": "B10.21"
@@ -12192,7 +12199,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     },
     {
      "id": "B10.20"
@@ -12216,7 +12224,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     },
     {
      "id": "B10.20"
@@ -12240,7 +12249,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     },
     {
      "id": "B10.20"
@@ -12264,7 +12274,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     },
     {
      "id": "B10.20"
@@ -12288,7 +12299,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     },
     {
      "id": "B10.20"
@@ -12312,7 +12324,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     },
     {
      "id": "B10.20"
@@ -12336,7 +12349,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     },
     {
      "id": "B10.20"
@@ -14625,7 +14639,8 @@
      "id": "B5.37"
     },
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -15036,7 +15051,8 @@
      "id": "B10.18"
     },
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     },
     {
      "id": "B10.21"
