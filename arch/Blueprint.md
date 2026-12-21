@@ -70,7 +70,7 @@ B1.21 Arch and Keel are designed to be plugged into each other and run as an age
 → E3.16
 
 B1.22 Each app is whole on its own: Keel has its own handlers, its own sign-in and its own git setup, and each of them works for Keel when Keel is alone.  ← R1.17 R3.81 R3.85 R2.27 R3.74
-Context · OWNER WORDS, typed 12-20 17:22, to the seat of Arch that had written otherwise: "not a true statement!!!!! carry the git module, or that its handlers will live in Arch.----- ARCH = STAND ALONE WEB APPLICATION IT HAS IT'S OWN HANDLERS FOR IT.... KEEL = STAND ALONE WEB APPLICATION IT HAS IT'S OWN HANDLERS IN IT... IT ALSO HAS A COPY OF ARCH HANDLERS" OWNER WORDS, chat 12-20 22:37, not yet in the prose: "yes before I said stand alone.. but it just makes sense to me for the web app we plug the "new" apps in and then just disable things behind the pay wall, for the beta it's all just selectable. Later it will be behind a pay wall." BOT WORDS: read as: Keel stays a package and a process of its own (his words in the note of R3.3), mounted in the web app beside Arch; plugged in is how it starts there, and a user turns pieces off and on. No pay wall is built. What the prose says of stand alone is his to edit.
+Context · OWNER WORDS, typed 12-20 17:22, to the seat of Arch that had written otherwise: "not a true statement!!!!! carry the git module, or that its handlers will live in Arch.----- ARCH = STAND ALONE WEB APPLICATION IT HAS IT'S OWN HANDLERS FOR IT.... KEEL = STAND ALONE WEB APPLICATION IT HAS IT'S OWN HANDLERS IN IT... IT ALSO HAS A COPY OF ARCH HANDLERS"
 → E4.12 E4.19
 
 B1.23 Plugging the apps together might take a manifold, like the one done in Nexus. The owner thinks it lives in the server of each app; it is not a separate application, because then none of the apps could run alone. Keel has its part of it.  ← R2.25 R3.69 R3.70
@@ -85,6 +85,9 @@ B1.25 Arch, Keel and Helm are web apps, so maybe they do not have to be unplugge
 
 B1.26 The owner still thinks a manifold, because Helm is coming: it will help when new things are built that plug in to the system, like a persistent memory, state, and so on. He thinks a Cortex-like system (maybe Net), a persistent memory system, can be plugged in.  ← R3.92 R3.93
 → E3.16
+
+B1.27 In the web app the new apps are plugged in and things are then just disabled: they are all left plugged in and just turned off, like most of Arch and Helm, such that a user can turn pieces on and off. For the beta it is all just selectable; later it will be behind a pay wall. The owner said stand alone before.  ← R3.108 R3.109 R3.110
+Context · BOT WORDS: read as: Keel stays a package and a process of its own (his words in the note of R3.3), mounted in the web app beside Arch; plugged in is how it starts there, and a user turns pieces off and on. No pay wall is built. The older prose on each app alone (L187 to L197, L206) is his to edit.
 
 B2.1 The web app: the page, the API the workers reach, and the router.  ← R2.1 R3.5 R3.3
 Context · BOT WORDS: the router as code in the web app is the design of the seat; see the note on the router line in section 1.
@@ -274,7 +277,8 @@ B3.19 The Arch reader is called the arch-reader app, and it has a git repo of it
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "also it should have a git repo so it doesn't get lost... just call it arch-reader app" BOT WORDS: the repo was made on the hub on 12-20, ~/repos/arch-reader-app, holding arch-read.mjs with its five versions as commits; it has no remote.
 → E2.10
 
-B3.20 While Keel is being built, the remote of the repo Keel is on the git on the hp or hp2, and its commits and pushes are in git: the owner does not think this build needs the runners or the GitHub apps. When Keel is finished, the remote can be checked out to GitHub, under his user name there, Thesis-web, which the machines reach by an SSH alias.  ← R6.15 (changed) R6.16 R6.17
+B3.20 While Keel is being built, its commits and pushes are in GitHub, in the repository Thesis-Web/Keel, via the SSH alias Thesis-Web. The owner said it would be on the git on the hp or hp2, and that he genuinely uses git, not GitHub, unless he needs the runners or the GitHub apps specifically for a build; he does not think this build needs them. When Keel is finished, the remote can be checked out to GitHub.  ← R6.15 R6.16 R6.17
+Context · BOT WORDS, 12-20 night: L183 was edited by the owner at r97: the pushes of the build go to GitHub now. Its words on the runners are older than L326, which has git run the CI and CD by runners that are built when the CI and CD are made; on GitHub that runner is the one GitHub gives. L183 is his to edit.
 → E1.1
 
 B3.21 A level carries the name of the role whose permissions it holds: orch, builder, audit, judge and observer. Owner and arch are the two levels that are not roles of the base process.  ← R2.22 R6.18 R5.33
@@ -511,7 +515,7 @@ B5.42 Keel, to the app it is plugged into: the seams, built the same way in all 
 → E4.7 E4.19
 
 B5.43 The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What "plugged in" is for the git was not decided when the owner asked for advisement on the best way to do it, one that works correctly every time on any machine that might be encountered, Mac, Windows, Debian, Arch Linux; his later word is that he sees the git on the personal machine calling each app by way of the user name and password system there is already.  ← R3.79 R3.80 R3.98
-Context · BOT WORDS: L319, added by the owner later on 12-20, is his later word over the question of L206. How "one connection, and the user connects once" is made when the git calls two apps is not said. The reading of the seat, written in the spec: plugged at the sign-in seam the same user name and password serve both apps, so the user sets the git up once, and the tree is sent to Arch with that sign-in. BOT WORDS, after the audit of r81: the machines of L206 and his "I see" of L319 are put back in the line. The advisement of the seat: a part on the machine that calls out to the app over HTTPS with the sign-in needs no SSH, no webhook and no open port on that machine, and is the same on each of those machines. OWNER WORDS, chat 12-20 22:37, not yet in the prose: "we can use the app that arch already has.. again a user could choose not to use git. but if they do we don't have to remake the git system we already have working..." BOT WORDS: read as: in the web app the git seam starts at plugged, and Keel uses the git system Arch has, the connection, the GitHub app, the tree, the commit hook and the always connected application, and remakes none of it. Nothing is built for a build that uses no git.
+Context · BOT WORDS: L319, added by the owner later on 12-20, is his later word over the question of L206. How "one connection, and the user connects once" is made when the git calls two apps is not said. The reading of the seat, written in the spec: plugged at the sign-in seam the same user name and password serve both apps, so the user sets the git up once, and the tree is sent to Arch with that sign-in. BOT WORDS, after the audit of r81: the machines of L206 and his "I see" of L319 are put back in the line. The advisement of the seat: a part on the machine that calls out to the app over HTTPS with the sign-in needs no SSH, no webhook and no open port on that machine, and is the same on each of those machines.
 → E4.12
 
 B5.44 Keel, to each headless at spin up: its own permission settings, written by the part of Keel on the machine of the user, as a setting the user can adjust, turn on, or off; the default is on.  ← R2.29 R5.29 (changed)
@@ -528,12 +532,18 @@ B5.47 The git on the personal machine, to the app: the owner sees it as a user n
 → E4.12
 
 B5.48 A file, to the user: click the file and it opens on the local machine, or a GitHub window pops up. For GitHub the owner thinks the SSH works, but everyone else just has the user sign in to GitHub with their creds and verify that the app has permission to their GitHub.  ← R3.96 R3.100
-Context · BOT WORDS, after the audit of r81: the spec had given Keel no file view and no tree, which was the design of the seat and the reverse of L316 and L317; that is taken out. With the git seam at own, Keel holds the tree as pointers and its page opens a file; plugged at the git seam, Arch does. A GitHub app or a sign-in to GitHub for the web app is still not written: open, his to rule. OWNER WORDS, chat 12-20 22:37, not yet in the prose: "the tree in keel should be automatic just like arch... git via the constant connection (phone like application) or hosted git through the ssh automatically update the tree ... i would think it would look just like archs." BOT WORDS: the design of the seat: the page of Keel shows the tree that Arch holds, read with the sign-in of the user, and Keel stores no tree of its own.
+Context · BOT WORDS, after the audit of r81: the spec had given Keel no file view and no tree, which was the design of the seat and the reverse of L316 and L317; that is taken out. With the git seam at own, Keel holds the tree as pointers and its page opens a file; plugged at the git seam, Arch does. A GitHub app or a sign-in to GitHub for the web app is still not written: open, his to rule.
 → E4.12 E4.18 E5.8 E7.1
 
-B5.49 The tree, to the app: sent after each commit, which is the owner's choice for now. The always connected application for the local git needs to be built too, with a download button for it on the git card. In Keel, the part on the machine of the user is the one that is always connected: it calls out to the web app and stays on the line.  ← R3.101 (changed) R3.102 (changed)
-Context · BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8. Open after the audit of r81, his to rule: no line gives a user of Keel a download of the part of Keel for their machine; whether the git card of L324 is the card in Arch or a card of Keel is not said. OWNER WORDS, chat 12-20 22:37, not yet in the prose: of a download button for the part of Keel: "6. it's in arch right now... probably not your job, it's the web app, page, site, server agent I will hand off to him." BOT WORDS: so no download and no always connected application of the git are built in Keel. The tree is sent by the hook or the application of Arch in the checkout, or read by Arch from the connected repository: no worker sends it.
+B5.49 The tree, to the app: sent after each commit, which is the owner's choice for now. The always connected application for the local git needs to be built too, with a download button for it on the git card. In Keel, the part on the machine of the user is the one that is always connected: it calls out to the web app and stays on the line.  ← R3.101 R3.102
+Context · BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8. Open after the audit of r81, his to rule: no line gives a user of Keel a download of the part of Keel for their machine; whether the git card of L324 is the card in Arch or a card of Keel is not said.
 → E5.1 E7.14
+
+B5.50 The git, in the web app: the app that Arch already has can be used, and the git system that is already working does not have to be remade. A user could choose not to use git.  ← R3.111 R3.112
+Context · BOT WORDS: read as: the git seam starts at plugged, and Keel uses the git system of Arch, the connection, the GitHub app, the tree, the commit hook and the always connected application, and remakes none of it. Nothing is built for a build that uses no git.
+
+B5.51 The tree, to the user: the tree in Keel is automatic, just like Arch, updated by git via the constant connection (the phone-like application) or by hosted git through the SSH, and the owner would think it looks just like the one in Arch. The download button is in Arch right now, and is the job of the web app, page, site and server agent.  ← R3.113 R3.114 R3.115 R3.116
+Context · BOT WORDS: the design of the seat: the page of Keel shows the tree that Arch holds, read with the sign-in of the user, and Keel stores no tree of its own; no worker sends the tree. No download and no always connected application of the git are built in Keel.
 
 B6.1 Keel runs nothing until it is started.  ← R4.1
 → E5.1
@@ -676,6 +686,8 @@ B6.41 The user can cancel creds from settings at any time, and can change a perm
 B6.42 The observer nudges the judge, the builder or the audit when it sees a problem that needs to be corrected in the process of that turn: an agent skipped a tick on the check list, did something that was not asked for, or clicked a tick that was not completely finished.  ← R5.61
 → E7.20
 
+B6.43 The turn check list is one of the things the observer and the Helm watch. It was the ask of the owner.  ← R8.20
+
 B7.1 A build relies on the Arch stack: if Arch cannot be reached, nothing can be built, unless there is a copy of the files of the Arch stack and an Arch reader to load them into.  ← R8.12
 → E4.13
 
@@ -782,7 +794,7 @@ B8.14 A worker gets one turn: as soon as it is done, it dies; while it is alive 
 → E5.4 E7.3
 
 B8.15 A worker that stays alive too long, does not die after its turn or does not do what it is supposed to do is off the ranch: the observer tells the orch, and the orch spins it down.  ← R3.55 R5.9 R5.37
-Context · BOT WORDS: L124 says the worker has to be killed; L246, added by the owner on 12-20, has the orch spin down agents that hung or did not die. OWNER WORDS, chat 12-20 22:37, not yet in the prose: "I don't think git ever kills a headless? orch starts and can kill headless, observer can kill a headless and the headless themselves can kill themselves... I think it's a mute point claude -p die on output I think..." BOT WORDS: L293 has "The observer cannot spin down anyone", and the door stays shut for the observer under the prose; L293 is his to edit. Read for the tests: a test in git starts and kills no headless.
+Context · BOT WORDS: L124 says the worker has to be killed; L246, added by the owner on 12-20, has the orch spin down agents that hung or did not die.
 → E4.3
 
 B8.16 The person acts only at the start, or when the observer or the orch goes to the person with a problem.  ← R5.1
@@ -811,8 +823,7 @@ B8.22 The git place: the commit, the push, the pin and the roll back. The push a
 B8.23 The outside things: Keel hands the creds of an outside thing only to a level that is allowed to use it.  ← R5.28
 → E4.16
 
-B8.24 The machine place: the files and the commands on the computer. The credential system of the Keel should cover it, through the permission settings Keel writes each headless at spin up.  ← R5.29 (changed)
-Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: asked whether the doors must hold when a user turns the machine settings off: "yeah that's personal preferance.. I run you bypass permission on always... personal preferance,,,, I would rather govern than permit... other users might be different." BOT WORDS: read as: turning the machine settings off is the choice of the user; the doors of Keel govern what goes through Keel either way, and nothing more is built to hold a worker on a machine whose user turned them off.
+B8.24 The machine place: the files and the commands on the computer. The credential system of the Keel should cover it, through the permission settings Keel writes each headless at spin up.  ← R5.29
 → E5.7
 
 B8.25 What each level is allowed to do in Keel is a table the user can change in settings. It starts as the prose gives it for the orch, the builder, the audit, the judge, the observer, the Arch agent and the user.  ← R5.21 R5.37 R5.38 R5.42 R5.49 R5.51 R5.53 R5.56 R5.58 R5.61 R5.62 (changed) R5.64 R5.66 R5.67
@@ -830,6 +841,12 @@ B8.28 Keel catches the wrong creds: when a worker spun up as one role signs in w
 
 B8.29 The user can do everything in Keel. A person under the user gets what the user gives.  ← R5.67 R5.68
 → E3.13 E4.15 E6.6
+
+B8.30 Govern or permit: whether the doors hold when a user turns the machine settings off is personal preference. The owner always runs with bypass permissions on and would rather govern than permit; other users might be different.  ← R5.69 R5.70
+Context · BOT WORDS: read as: turning the machine settings off is the choice of the user; the doors of Keel govern what goes through Keel either way, and nothing more is built to hold a worker on a machine whose user turned them off.
+
+B8.31 Who kills a headless: the orch starts a headless and can kill a headless, the observer can kill a headless, and the headless can kill themselves. The observer cannot spin down anyone unless all orchs are dead. The owner does not think git ever kills a headless, and thinks it is a moot point, since he thinks claude -p dies on output.  ← R5.71 R5.72 R5.73 R5.62
+Context · BOT WORDS: L406 ("The observer can kill a headless") and L293 ("The observer cannot spin down anyone unless all orchs are dead") are read together: the door of the kill opens to the observer only while no orch is alive. Read for the tests: a test in git starts and kills no headless.
 
 B9.1 A pushed build fails live testing: with atomic pins, its pin is moved back, and the block is run again.  ← R4.15 R3.60
 → E7.8
@@ -891,6 +908,8 @@ B9.19 The git did not accept the push, or the CI or CD reports show a failure: t
 Context · BOT WORDS, the reading of the seat: L181 has the judge push the pin after it made sure of the push and the reports; that no pin is pushed on a failure is read from that order.
 → E7.18
 
+B9.20 A test is made wrong: the orch has to come to the owner, via the IDE or the Helm, to tell him; they cannot fix it without a user okay.  ← R7.24
+
 B10.1 Before a build starts: the user says go.  ← R4.2 R4.1
 → E4.8
 
@@ -947,8 +966,7 @@ B10.17 On every turn check list: each tick is on the own task of the one that ti
 B10.18 Git runs the CI and CD of a build: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on. Git is the choice because it takes faking the tests out of the hands of the agents.  ← R7.7 R7.8
 → E1.10 E8.1
 
-B10.19 Before the code of a block: its CI tests are made and put in git. For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it, and it can use its own tests to check its own code before it commits it. It is in that order so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner. In harder builds the owner sometimes uses a test building agent for this.  ← R7.9 (changed) R7.10 (changed) R7.15 R7.16
-Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "tests in git... this is a spec file line not a program file, it should be in the guide list and cut list as something different builders should try... as for a program path that is availible to turn on and off ...yes I agree.. in the keel spec that is fine. but it needs an on off switch in settings." BOT WORDS: read as: that a build has its tests first is a line of the spec stack of that build; the check of git that they came first is the program path, and it gets a switch in the settings of Keel, on at the start. The guide list and the cut list are things of Arch, and nothing for them is built here. Of a test that is made wrong: "yes orch would have to come to me via the ide or helm to tell me that a test is made wrong they cannot fix without a user okay".
+B10.19 Before the code of a block: its CI tests are made and put in git. For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it, and it can use its own tests to check its own code before it commits it. It is in that order so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner. In harder builds the owner sometimes uses a test building agent for this.  ← R7.9 R7.10 R7.15 R7.16
 → E1.10 E6.9 E7.14 E8.1
 
 B10.20 The tests of a build, as the owner often has them: each block has its own test, the turn test, and the tests are additive; the section tests are the end to end, and they are run at the end of the sections, so that no turn has to wait on the end to end.  ← R7.11 R7.12
@@ -968,3 +986,6 @@ Context · BOT WORDS, the split of the seat, not his. Git, by the CI it runs at 
 B10.24 The order of the build of Keel itself: it is built live, and as the parts of the build are live, the audit, the judge, the observer, the builder and the orch, they are put into the build process of the system and used to build the rest of the system. It is the first live deployed friction test: Keel actually finishing the build of itself. The IDEs stick around to help if needed.  ← R8.18 R8.19
 Context · BOT WORDS: read as: until a part is live, its work in a turn is done by an IDE of the owner under the same lines; from the line that makes a part live, that part does its work in the turns after it.
 → E0.16
+
+B10.25 The tests in git, on and off: tests in git is a line of a spec file, not a program file, and it should be in the guide list and the cut list as something different builders should try. As a program path it is available to turn on and off, which is fine in the Keel spec; it needs an on off switch in settings.  ← R7.21 R7.22 R7.23
+Context · BOT WORDS: read as: that a build has its tests first is a line of the spec stack of that build; the check of git that they came first is the program path, and it gets a switch in the settings of Keel, on at the start. The guide list and the cut list are things of Arch, and nothing for them is built here.

@@ -499,22 +499,31 @@ R3.107 The planned file tree is saved with the stack.  ← L344
 → B4.28
 
 R3.108 The owner said stand alone before; but for the web app it just makes sense to him that the new apps are plugged in and things are then just disabled.  ← L384
+→ B1.27
 
 R3.109 They are all left plugged in and things are just turned off, like most of Arch and Helm, such that a user can turn pieces of Arch and Helm on and off.  ← L385
+→ B1.27
 
 R3.110 For the beta it is all just selectable. Later it will be behind a pay wall.  ← L386
+→ B1.27
 
 R3.111 The app that Arch already has can be used.  ← L388
+→ B5.50
 
 R3.112 A user could choose not to use git. But if they do, the git system that is already working does not have to be remade.  ← L389
+→ B5.50
 
 R3.113 The tree in Keel should be automatic, just like Arch.  ← L390
+→ B5.51
 
 R3.114 Git via the constant connection (the phone-like application), or hosted git through the SSH, automatically updates the tree.  ← L391
+→ B5.51
 
 R3.115 The owner would think the tree in Keel would look just like the one in Arch.  ← L392
+→ B5.51
 
 R3.116 The download button is in Arch right now. That is the job of the web app, page, site and server agent.  ← L393
+→ B5.51
 
 R4.1 Keel only runs when it is started.  ← L45
 → B6.1 B9.10 B10.1
@@ -814,7 +823,7 @@ R5.61 The observer can nudge the judge, the builder or the audit if it sees a pr
 → B5.35 B6.42 B8.25
 
 R5.62 The observer can spin up an orch only, and only when no orch is alive. It cannot spin down anyone unless all orchs are dead.  ← L292 L293
-→ B5.35 B8.25
+→ B5.35 B8.25 B8.31
 
 R5.63 The observer cannot write to Arch: it reads only, and it never sees an expected output.  ← L294
 → B5.40 B8.27
@@ -835,14 +844,19 @@ R5.68 A person under the user gets what the user gives.  ← L301
 → B5.28 B8.29
 
 R5.69 Whether the doors hold when a user turns the machine settings off is personal preference.  ← L402
+→ B8.30
 
 R5.70 The owner always runs with bypass permissions on. He would rather govern than permit. Other users might be different.  ← L403
+→ B8.30
 
 R5.71 The owner does not think git ever kills a headless.  ← L405
+→ B8.31
 
 R5.72 The orch starts a headless and can kill a headless. The observer can kill a headless. The headless can kill themselves.  ← L406
+→ B8.31
 
 R5.73 The owner thinks it is a moot point: he thinks claude -p dies on output.  ← L407
+→ B8.31
 
 R6.1 The build stack does not really hold persistent state: the persistent state is held in the architecture documents.  ← L30
 → B1.10 B4.1
@@ -982,12 +996,16 @@ R7.20 The aim is to catch these with the Arch, Keel and git processes. That is o
 → B10.23
 
 R7.21 Tests in git is a spec file line, not a program file.  ← L395
+→ B10.25
 
 R7.22 It should be in the guide list and the cut list, as something different builders should try.  ← L396
+→ B10.25
 
 R7.23 As a program path that is available to turn on and off, the owner agrees: in the Keel spec that is fine. But it needs an on off switch in settings.  ← L397
+→ B10.25
 
 R7.24 The orch has to come to the owner, via the IDE or the Helm, to tell him that a test is made wrong: they cannot fix it without a user okay.  ← L398
+→ B9.20
 
 R8.1 Keel is built first; then the Bridge or Pulse is built.  ← L151
 → B10.12
@@ -1049,3 +1067,4 @@ R8.19 This is the first live deployed friction test: Keel actually finishing the
 → B10.24
 
 R8.20 The turn check list was the ask of the owner. It is one of the things the observer and the Helm watch.  ← L400
+→ B6.43
