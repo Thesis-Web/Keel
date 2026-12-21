@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 90,
+ "rev": 91,
  "author": "Claude-arch",
- "action": "Outline: carried to the newest prose: 16 lines written, 7 re-pinned or mended",
- "stamp": "2026-12-21 04:48:04",
+ "action": "Blueprint: the prose L181 to L301 carried in: 5 lines written, 7 mended in place",
+ "stamp": "2026-12-21 04:48:55",
  "rows": [
   {
    "id": "L1",
@@ -7806,7 +7806,7 @@
   {
    "id": "B1.22",
    "text": "Each app is whole on its own: Keel has its own handlers, its own sign-in and its own git setup, and each of them works for Keel when Keel is alone.",
-   "note": "OWNER WORDS, typed 12-20 17:22, to the seat of Arch that had written otherwise: \"not a true statement!!!!! carry the git module, or that its handlers will live in Arch.----- ARCH = STAND ALONE WEB APPLICATION IT HAS IT'S OWN HANDLERS FOR IT.... KEEL = STAND ALONE WEB APPLICATION IT HAS IT'S OWN HANDLERS IN IT... IT ALSO HAS A COPY OF ARCH HANDLERS\"",
+   "note": "OWNER WORDS, typed 12-20 17:22, to the seat of Arch that had written otherwise: \"not a true statement!!!!! carry the git module, or that its handlers will live in Arch.----- ARCH = STAND ALONE WEB APPLICATION IT HAS IT'S OWN HANDLERS FOR IT.... KEEL = STAND ALONE WEB APPLICATION IT HAS IT'S OWN HANDLERS IN IT... IT ALSO HAS A COPY OF ARCH HANDLERS\" OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"yes before I said stand alone.. but it just makes sense to me for the web app we plug the \"new\" apps in and then just disable things behind the pay wall, for the beta it's all just selectable. Later it will be behind a pay wall.\" BOT WORDS: read as: Keel stays a package and a process of its own (his words in the note of R3.3), mounted in the web app beside Arch; plugged in is how it starts there, and a user turns pieces off and on. No pay wall is built. What the prose says of stand alone is his to edit.",
    "review": "",
    "pins": [
     {
@@ -7825,7 +7825,7 @@
      "id": "R3.74"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 0
   },
   {
@@ -8549,6 +8549,31 @@
     },
     {
      "id": "R3.91"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.38",
+   "text": "The model of each role: the builder on Opus 5.5, the judge on Fable 5.2, the observer on Opus 5.5, the orch on Sonnet 5.5 and the audit on Sonnet 5.5. The orch is moved to Opus if builders start failing on thin hydration.",
+   "note": "BOT WORDS: Keel still supplies no model (B1.6): these are the models of the user that the headless of each role is started on. The design of the seat: the model of a role is a text in the flow, the first flow starts with these five, the user changes one in settings, and the part on the machine puts it into the headless command of the user at spin up. Who moves the orch to Opus is read as the user.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R6.21"
+    },
+    {
+     "id": "R6.22"
+    },
+    {
+     "id": "R6.23"
+    },
+    {
+     "id": "R6.24"
+    },
+    {
+     "id": "R6.25"
     }
    ],
    "src": "Created by Claude-arch",
@@ -9360,6 +9385,31 @@
    "g": 3
   },
   {
+   "id": "B4.28",
+   "text": "The planned file tree: a file tree can be made in the architecture phase, a touch file tree of just blank files, and the files pinned to the spec, the outline and the blueprint if wanted; where a new feature or an update is added to a repo, the specs can be pinned to the current build state. The planned file tree is saved with the stack. Arch can pin the stack to GitHub.",
+   "note": "BOT WORDS: read as a thing of Arch, which has it since its build 39: the planned tree, kept with the versions of the stack, and pins from all four files. Nothing of it is built in Keel. The planned tree of the stack of Keel itself is made in Arch, by a level that has the code right there.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.103"
+    },
+    {
+     "id": "R3.104"
+    },
+    {
+     "id": "R3.105"
+    },
+    {
+     "id": "R3.106"
+    },
+    {
+     "id": "R3.107"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
    "id": "B5.1",
    "text": "The page, to the user: a button that spins up the first orch.",
    "note": "",
@@ -10091,7 +10141,7 @@
   {
    "id": "B5.43",
    "text": "The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What \"plugged in\" is for the git was not decided when the owner asked for advisement on the best way to do it, one that works correctly every time on any machine that might be encountered, Mac, Windows, Debian, Arch Linux; his later word is that he sees the git on the personal machine calling each app by way of the user name and password system there is already.",
-   "note": "BOT WORDS: L319, added by the owner later on 12-20, is his later word over the question of L206. How \"one connection, and the user connects once\" is made when the git calls two apps is not said. The reading of the seat, written in the spec: plugged at the sign-in seam the same user name and password serve both apps, so the user sets the git up once, and the tree is sent to Arch with that sign-in. BOT WORDS, after the audit of r81: the machines of L206 and his \"I see\" of L319 are put back in the line. The advisement of the seat: a part on the machine that calls out to the app over HTTPS with the sign-in needs no SSH, no webhook and no open port on that machine, and is the same on each of those machines.",
+   "note": "BOT WORDS: L319, added by the owner later on 12-20, is his later word over the question of L206. How \"one connection, and the user connects once\" is made when the git calls two apps is not said. The reading of the seat, written in the spec: plugged at the sign-in seam the same user name and password serve both apps, so the user sets the git up once, and the tree is sent to Arch with that sign-in. BOT WORDS, after the audit of r81: the machines of L206 and his \"I see\" of L319 are put back in the line. The advisement of the seat: a part on the machine that calls out to the app over HTTPS with the sign-in needs no SSH, no webhook and no open port on that machine, and is the same on each of those machines. OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"we can use the app that arch already has.. again a user could choose not to use git. but if they do we don't have to remake the git system we already have working...\" BOT WORDS: read as: in the web app the git seam starts at plugged, and Keel uses the git system Arch has, the connection, the GitHub app, the tree, the commit hook and the always connected application, and remakes none of it. Nothing is built for a build that uses no git.",
    "review": "",
    "pins": [
     {
@@ -10181,7 +10231,7 @@
   {
    "id": "B5.48",
    "text": "A file, to the user: click the file and it opens on the local machine, or a GitHub window pops up. For GitHub the owner thinks the SSH works, but everyone else just has the user sign in to GitHub with their creds and verify that the app has permission to their GitHub.",
-   "note": "BOT WORDS, after the audit of r81: the spec had given Keel no file view and no tree, which was the design of the seat and the reverse of L316 and L317; that is taken out. With the git seam at own, Keel holds the tree as pointers and its page opens a file; plugged at the git seam, Arch does. A GitHub app or a sign-in to GitHub for the web app is still not written: open, his to rule.",
+   "note": "BOT WORDS, after the audit of r81: the spec had given Keel no file view and no tree, which was the design of the seat and the reverse of L316 and L317; that is taken out. With the git seam at own, Keel holds the tree as pointers and its page opens a file; plugged at the git seam, Arch does. A GitHub app or a sign-in to GitHub for the web app is still not written: open, his to rule. OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"the tree in keel should be automatic just like arch... git via the constant connection (phone like application) or hosted git through the ssh automatically update the tree ... i would think it would look just like archs.\" BOT WORDS: the design of the seat: the page of Keel shows the tree that Arch holds, read with the sign-in of the user, and Keel stores no tree of its own.",
    "review": "",
    "pins": [
     {
@@ -10197,16 +10247,14 @@
   {
    "id": "B5.49",
    "text": "The tree, to the app: sent after each commit, which is the owner's choice for now. The always connected application for the local git needs to be built too, with a download button for it on the git card. In Keel, the part on the machine of the user is the one that is always connected: it calls out to the web app and stays on the line.",
-   "note": "BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8. Open after the audit of r81, his to rule: no line gives a user of Keel a download of the part of Keel for their machine; whether the git card of L324 is the card in Arch or a card of Keel is not said.",
+   "note": "BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8. Open after the audit of r81, his to rule: no line gives a user of Keel a download of the part of Keel for their machine; whether the git card of L324 is the card in Arch or a card of Keel is not said. OWNER WORDS, chat 12-20 22:37, not yet in the prose: of a download button for the part of Keel: \"6. it's in arch right now... probably not your job, it's the web app, page, site, server agent I will hand off to him.\" BOT WORDS: so no download and no always connected application of the git are built in Keel. The tree is sent by the hook or the application of Arch in the checkout, or read by Arch from the connected repository: no worker sends it.",
    "review": "",
    "pins": [
     {
-     "id": "R3.101",
-     "stale": true
+     "id": "R3.101"
     },
     {
-     "id": "R3.102",
-     "stale": true
+     "id": "R3.102"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -11434,7 +11482,7 @@
   {
    "id": "B8.15",
    "text": "A worker that stays alive too long, does not die after its turn or does not do what it is supposed to do is off the ranch: the observer tells the orch, and the orch spins it down.",
-   "note": "BOT WORDS: L124 says the worker has to be killed; L246, added by the owner on 12-20, has the orch spin down agents that hung or did not die.",
+   "note": "BOT WORDS: L124 says the worker has to be killed; L246, added by the owner on 12-20, has the orch spin down agents that hung or did not die. OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"I don't think git ever kills a headless? orch starts and can kill headless, observer can kill a headless and the headless themselves can kill themselves... I think it's a mute point claude -p die on output I think...\" BOT WORDS: L293 has \"The observer cannot spin down anyone\", and the door stays shut for the observer under the prose; L293 is his to edit. Read for the tests: a test in git starts and kills no headless.",
    "review": "",
    "pins": [
     {
@@ -11566,15 +11614,14 @@
   {
    "id": "B8.24",
    "text": "The machine place: the files and the commands on the computer. The credential system of the Keel should cover it, through the permission settings Keel writes each headless at spin up.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: asked whether the doors must hold when a user turns the machine settings off: \"yeah that's personal preferance.. I run you bypass permission on always... personal preferance,,,, I would rather govern than permit... other users might be different.\" BOT WORDS: read as: turning the machine settings off is the choice of the user; the doors of Keel govern what goes through Keel either way, and nothing more is built to hold a worker on a machine whose user turned them off.",
    "review": "",
    "pins": [
     {
-     "id": "R5.29",
-     "stale": true
+     "id": "R5.29"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 7
   },
   {
@@ -12262,16 +12309,14 @@
   {
    "id": "B10.19",
    "text": "Before the code of a block: its CI tests are made and put in git. For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it, and it can use its own tests to check its own code before it commits it. It is in that order so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner. In harder builds the owner sometimes uses a test building agent for this.",
-   "note": "",
+   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"tests in git... this is a spec file line not a program file, it should be in the guide list and cut list as something different builders should try... as for a program path that is availible to turn on and off ...yes I agree.. in the keel spec that is fine. but it needs an on off switch in settings.\" BOT WORDS: read as: that a build has its tests first is a line of the spec stack of that build; the check of git that they came first is the program path, and it gets a switch in the settings of Keel, on at the start. The guide list and the cut list are things of Arch, and nothing for them is built here. Of a test that is made wrong: \"yes orch would have to come to me via the ide or helm to tell me that a test is made wrong they cannot fix without a user okay\".",
    "review": "",
    "pins": [
     {
-     "id": "R7.9",
-     "stale": true
+     "id": "R7.9"
     },
     {
-     "id": "R7.10",
-     "stale": true
+     "id": "R7.10"
     },
     {
      "id": "R7.15"
@@ -12310,6 +12355,54 @@
     },
     {
      "id": "R7.14"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 9
+  },
+  {
+   "id": "B10.22",
+   "text": "Before a pass: a spec line never passes when it is pinned only to a blank file or a stub.",
+   "note": "OWNER WORDS, L345: \"I am not sure how that would ever happen, but no.\" BOT WORDS: read from Arch build 39, which holds this door: on a stack with a tree it gives no pass to a line with no pin, a stale pin, a pin to a planned file, a pin to a whole file only, a pin to an empty file, or pinned lines that carry a stub mark. In Keel the judge meets that door and does not go around it.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R7.17"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 9
+  },
+  {
+   "id": "B10.23",
+   "text": "At every push, git is to catch orphans (not wired), stubs, faked, wrong code (outside spec), invented (beyond spec) and placeholders. There is more than this on different builds, such as scope drift. The aim is to catch these with the Arch, Keel and git processes: that is one of the purposes of the entire system.",
+   "note": "BOT WORDS, the split of the seat, not his. Git, by the CI it runs at the push: a file nothing is wired to, a blank file, a mark of a stub, a test that is skipped or runs nothing, a file of work that the planned tree does not name, and a commit of work with no test before it. Arch: no pass on a line pinned only to a planned file, a blank file or a stub, and the lines and the files that have no pin. Keel: the tests before the code and locked, the judge live against the expected output, the gap and contra-diff log, and the watch of the observer. Scope drift is given no check of its own.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R7.18"
+    },
+    {
+     "id": "R7.19"
+    },
+    {
+     "id": "R7.20"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 9
+  },
+  {
+   "id": "B10.24",
+   "text": "The order of the build of Keel itself: it is built live, and as the parts of the build are live, the audit, the judge, the observer, the builder and the orch, they are put into the build process of the system and used to build the rest of the system. It is the first live deployed friction test: Keel actually finishing the build of itself. The IDEs stick around to help if needed.",
+   "note": "BOT WORDS: read as: until a part is live, its work in a turn is done by an IDE of the owner under the same lines; from the line that makes a part live, that part does its work in the turns after it.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R8.18"
+    },
+    {
+     "id": "R8.19"
     }
    ],
    "src": "Created by Claude-arch",
@@ -12818,7 +12911,8 @@
      "id": "B10.18"
     },
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     },
     {
      "id": "B10.21"
@@ -13811,7 +13905,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B8.15"
+     "id": "B8.15",
+     "stale": true
     },
     {
      "id": "B9.7"
@@ -14090,10 +14185,12 @@
      "id": "B2.32"
     },
     {
-     "id": "B5.43"
+     "id": "B5.43",
+     "stale": true
     },
     {
-     "id": "B1.22"
+     "id": "B1.22",
+     "stale": true
     },
     {
      "id": "B4.27"
@@ -14102,7 +14199,8 @@
      "id": "B5.47"
     },
     {
-     "id": "B5.48"
+     "id": "B5.48",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -14306,7 +14404,8 @@
      "id": "B4.27"
     },
     {
-     "id": "B5.48"
+     "id": "B5.48",
+     "stale": true
     },
     {
      "id": "B2.14"
@@ -14345,7 +14444,8 @@
      "id": "B5.42"
     },
     {
-     "id": "B1.22"
+     "id": "B1.22",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -14375,7 +14475,8 @@
      "id": "B1.8"
     },
     {
-     "id": "B5.49"
+     "id": "B5.49",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -14558,7 +14659,8 @@
      "id": "B5.44"
     },
     {
-     "id": "B8.24"
+     "id": "B8.24",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -14594,7 +14696,8 @@
      "id": "B4.27"
     },
     {
-     "id": "B5.48"
+     "id": "B5.48",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -14909,7 +15012,8 @@
      "id": "B4.27"
     },
     {
-     "id": "B5.48"
+     "id": "B5.48",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -15347,10 +15451,12 @@
      "id": "B5.37"
     },
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     },
     {
-     "id": "B5.49"
+     "id": "B5.49",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -15767,7 +15873,8 @@
      "id": "B10.18"
     },
     {
-     "id": "B10.19"
+     "id": "B10.19",
+     "stale": true
     },
     {
      "id": "B10.21"

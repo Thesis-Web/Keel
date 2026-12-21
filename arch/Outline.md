@@ -487,14 +487,19 @@ Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: of a download bu
 → B5.49
 
 R3.103 Arch can pin the stack to GitHub.  ← L340
+→ B4.28
 
 R3.104 If a file tree is made in the architecture phase, the files can be pinned to the spec, the outline and the blueprint if wanted.  ← L341
+→ B4.28
 
 R3.105 Think of a touch file tree: just blank files. The tree can be built and pinned to in the architecture phase.  ← L342
+→ B4.28
 
 R3.106 When a new feature or an update is added to a repo, the specs can be pinned to the current build state.  ← L343
+→ B4.28
 
 R3.107 The planned file tree is saved with the stack.  ← L344
+→ B4.28
 
 R4.1 Keel only runs when it is started.  ← L45
 → B6.1 B9.10 B10.1
@@ -879,14 +884,19 @@ R6.20 A flow is a saved set of permissions: the owner's typical stack is the fir
 
 R6.21 The builder runs on Opus 5.5: it burns the most tokens and writes the tests first, so it needs strong coding at half the Fable price.  ← L350 L351 L352 L353 L354
 Context · BOT WORDS: L350 to L381 came into the prose as a table, one prose line for each line of it; the rule lines between the roles (L355, L361, L368, L376) are pinned by nothing.
+→ B2.38
 
 R6.22 The judge runs on Fable 5.2: it is the gate, a wrong pass is the most expensive mistake in the build, and it burns less than the builder.  ← L356 L357 L358 L359 L360
+→ B2.38
 
 R6.23 The observer runs on Opus 5.5: it lives longest, about 100,000 tokens, and has to catch cheating, so it needs judgement, but the burn rules out Fable.  ← L362 L363 L364 L365 L366 L367
+→ B2.38
 
 R6.24 The orch runs on Sonnet 5.5: its paths are simple, though it still decides the block and the hydration. It is moved to Opus if builders start failing on thin hydration.  ← L369 L370 L371 L372 L373 L374 L375
+→ B2.38
 
 R6.25 The audit runs on Sonnet 5.5: Prettier, lint, types, push, and watching the judge finish are mostly mechanical.  ← L377 L378 L379 L380 L381
+→ B2.38
 
 R7.1 Before the push, the audit looks for whether the commit is set up to pass the git: it reads the commit and runs the Prettier, lint and type checks on it, not the tests; it just makes sure the commit will go in in the correct form factor.  ← L64 L181 L269
 → B6.13 B10.2
@@ -939,12 +949,16 @@ R7.16 Sometimes the owner uses a test building agent for this, in harder builds;
 → B10.19
 
 R7.17 A spec line never passes when it is pinned only to a blank file or a stub. The owner is not sure how that would ever happen, but no.  ← L345
+→ B10.22
 
 R7.18 The things to catch every time with git are orphans (not wired), stubs, faked, wrong code (outside spec), invented (beyond spec) and placeholders.  ← L347
+→ B10.23
 
 R7.19 There is more than this on different builds, such as scope drift.  ← L348
+→ B10.23
 
 R7.20 The aim is to catch these with the Arch, Keel and git processes. That is one of the purposes of the entire system.  ← L349
+→ B10.23
 
 R8.1 Keel is built first; then the Bridge or Pulse is built.  ← L151
 → B10.12
@@ -1000,5 +1014,7 @@ R8.17 Later the turn check list will connect to the command center, which does n
 → B3.13 B5.45
 
 R8.18 The build is built live: as the parts of the build are live, the audit, the judge, the observer, the builder and the orch, they are put into the build process of the system and used to build the rest of the system.  ← L382
+→ B10.24
 
 R8.19 This is the first live deployed friction test: Keel actually finishing the build of itself. The IDEs will stick around to help if needed.  ← L382
+→ B10.24
