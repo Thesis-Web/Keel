@@ -46,13 +46,14 @@ export type Start = {
 };
 
 // A headless this part started: the Worker, and how the system holds it,
-// its unit under systemd or its process group, its prompt file, and its
-// settings file, or "" where it has none.
+// its unit under systemd or its process group, its prompt file, its settings
+// file and, under systemd, the file of its environment; "" where it has none.
 type Started = Worker & {
   unit: string | null;
   group: number;
   prompt: string;
   settings: string;
+  environment: string;
 };
 const started: Started[] = [];
 
@@ -62,6 +63,11 @@ let count = 0;
 // The Arch reader of the repo Keel this part runs from: from dist/local/ it
 // is ../../arch-reader/arch-read.mjs.
 const archRead = join(__dirname, "..", "..", "arch-reader", "arch-read.mjs");
+
+// A value written in a file of an environment so that systemd reads it back
+// unchanged: in double quotes, with \, ", ` and $ each after a backslash.
+const quoted = (value: string): string =>
+  `"${value.replace(/[\\"`$]/g, "\\$&")}"`;
 
 // Whether systemd answers for this user on this machine.
 const systemdAnswers = (): boolean =>
@@ -142,9 +148,21 @@ export async function start(
 
   let unit: string | null = null;
   let group = 0;
+  let environment = "";
   try {
     if (underSystemd) {
+      // The environment goes to the unit in the file <worker>.env of the
+      // folder of the worker, and none of it on the command line, which any
+      // user of the machine can read.
       unit = `keel-${worker}`;
+      environment = join(folder, `${worker}.env`);
+      writeFileSync(
+        environment,
+        Object.entries(env)
+          .map(([name, value]) => `${name}=${quoted(value ?? "")}\n`)
+          .join(""),
+        { mode: 0o600 },
+      );
       const run = await ran(
         "systemd-run",
         [
@@ -152,9 +170,8 @@ export async function start(
           `--unit=${unit}`,
           "--collect",
           `--working-directory=${setup.repo}`,
-          ...Object.entries(env).map(
-            ([name, value]) => `--setenv=${name}=${value ?? ""}`,
-          ),
+          "-p",
+          `EnvironmentFile=${environment}`,
           "/bin/sh",
           "-c",
           command,
@@ -196,6 +213,7 @@ export async function start(
     group,
     prompt,
     settings,
+    environment,
   });
   return { ok: true, worker };
 }
@@ -234,11 +252,13 @@ async function isAlive(one: Started): Promise<boolean> {
   }
 }
 
-// Forgets a headless, and removes its prompt file and its settings file.
+// Forgets a headless, and removes its prompt file, its settings file and the
+// file of its environment.
 function forget(one: Started): void {
   started.splice(started.indexOf(one), 1);
-  rmSync(one.prompt, { force: true });
-  if (one.settings !== "") rmSync(one.settings, { force: true });
+  for (const file of [one.prompt, one.settings, one.environment]) {
+    if (file !== "") rmSync(file, { force: true });
+  }
 }
 
 const asWorker = ({
