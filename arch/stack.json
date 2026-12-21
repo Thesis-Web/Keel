@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 86,
- "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 25 mended or saved again · E1.4 to E8.1",
- "stamp": "2026-12-21 03:46:49",
+ "rev": 87,
+ "author": "James",
+ "action": "Hash session v10 · added 11 lines (L339–L349) to Prose · editor lines",
+ "stamp": "2026-12-21 04:37:18",
  "rows": [
   {
    "id": "L1",
@@ -16822,6 +16822,94 @@
    "pins": [],
    "review": "",
    "src": "Hash session v7 · James",
+   "note": ""
+  },
+  {
+   "id": "L339",
+   "text": "## Pins to the file tree in the architecture phase",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v10 · James",
+   "note": ""
+  },
+  {
+   "id": "L340",
+   "text": "Arch can pin the stack to GitHub.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v10 · James",
+   "note": ""
+  },
+  {
+   "id": "L341",
+   "text": "If we make a file tree in the architecture phase, we can pin the files to the spec, the outline and the blueprint if we want.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v10 · James",
+   "note": ""
+  },
+  {
+   "id": "L342",
+   "text": "Think of a touch file tree: just blank files. We can build the tree and pin to it in the architecture phase.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v10 · James",
+   "note": ""
+  },
+  {
+   "id": "L343",
+   "text": "If we are adding a new feature or an update to a repo, we can pin the specs to the current build state.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v10 · James",
+   "note": ""
+  },
+  {
+   "id": "L344",
+   "text": "The planned file tree is saved with the stack.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v10 · James",
+   "note": ""
+  },
+  {
+   "id": "L345",
+   "text": "A spec line never passes when it is pinned only to a blank file or a stub. I am not sure how that would ever happen, but no.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v10 · James",
+   "note": ""
+  },
+  {
+   "id": "L346",
+   "text": "## What we catch with git",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v10 · James",
+   "note": ""
+  },
+  {
+   "id": "L347",
+   "text": "The things we want to catch every time with git are orphans (not wired), stubs, faked, wrong code (outside spec), invented (beyond spec) and placeholders.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v10 · James",
+   "note": ""
+  },
+  {
+   "id": "L348",
+   "text": "There is more than this on different builds, such as scope drift.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v10 · James",
+   "note": ""
+  },
+  {
+   "id": "L349",
+   "text": "We aim to catch these with the Arch, Keel and git processes. That is one of the purposes of the entire system.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v10 · James",
    "note": ""
   }
  ],

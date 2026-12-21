@@ -977,3 +977,25 @@ L337 ## The permission settings of a headless
 
 L338 What the permission settings of a headless hold comes from the permissions in this prose. The default is on, and the user can switch or adjust.
 → R5.29
+
+L339 ## Pins to the file tree in the architecture phase
+
+L340 Arch can pin the stack to GitHub.
+
+L341 If we make a file tree in the architecture phase, we can pin the files to the spec, the outline and the blueprint if we want.
+
+L342 Think of a touch file tree: just blank files. We can build the tree and pin to it in the architecture phase.
+
+L343 If we are adding a new feature or an update to a repo, we can pin the specs to the current build state.
+
+L344 The planned file tree is saved with the stack.
+
+L345 A spec line never passes when it is pinned only to a blank file or a stub. I am not sure how that would ever happen, but no.
+
+L346 ## What we catch with git
+
+L347 The things we want to catch every time with git are orphans (not wired), stubs, faked, wrong code (outside spec), invented (beyond spec) and placeholders.
+
+L348 There is more than this on different builds, such as scope drift.
+
+L349 We aim to catch these with the Arch, Keel and git processes. That is one of the purposes of the entire system.
