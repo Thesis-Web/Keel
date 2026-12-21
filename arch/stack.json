@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 245,
- "author": "Claude-audit",
- "action": "Provenance E1.8#2",
- "stamp": "2026-12-21 07:35:40",
+ "rev": 246,
+ "author": "Claude-builder",
+ "action": "Code pin · deploy/pin-back.sh:1–46 → E1.8",
+ "stamp": "2026-12-21 07:36:40",
  "rows": [
   {
    "id": "L1",
@@ -18763,6 +18763,20 @@
    "commit": "7115be5008dc59c815d4a1ab27577821062f17abc74052e594d420b545d0bd26",
    "branch": "main",
    "blob": "4e621a7d68d0afa540616d0c5728eb458a0c52dab0d8bfc6d147c132452465a4"
+  },
+  {
+   "id": "C20",
+   "path": "deploy/pin-back.sh",
+   "start": 1,
+   "end": 46,
+   "ids": [
+    "E1.8"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 07:36:40",
+   "commit": "79a3e2392bddd5e3d416bebeba317df01c608c4b0e0afc21fc6d4692ac0baa0e",
+   "branch": "main",
+   "blob": "c55fc08c9f539b1ad5fa19eef746a3a04a98a07a0f6948f61770324350933a0e"
   }
  ]
 }
