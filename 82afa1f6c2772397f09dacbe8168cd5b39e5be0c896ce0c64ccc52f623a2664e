@@ -1,0 +1,391 @@
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 99 packages, and audited 100 packages in 2s
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ node ci/lock.mjs
+lock held
+$ npm run ci
+
+> ci
+> c() { npm run gate && node ci/catch.mjs && t=$(node ci/order.mjs turn) && s=$(node ci/order.mjs section) || return 1; g=; x=0; for i in $t; do v turn $i; done; [ $x != 0 ] || for i in $s; do v section $i; done; [ -z "$g" ] || printf 'tests:%b\n' "$g"; return $x; }; v() { k=green; npm run test:$1 -- $2 >"$r" 2>&1 || k=red; cat "$r"; node ci/catch.mjs ran "$r" "tests/$1/$2.test.ts" || k=red; [ $k = green ] || x=1; g="$g\n$1 $2: $k"; }; r=$(mktemp) || exit 1; if c; then rm -f "$r"; echo 'ci passed'; else rm -f "$r"; echo 'ci failed'; exit 1; fi
+
+> gate
+> npm run lint && npm run typecheck && npm run build
+
+> lint
+> eslint . && npm run format:check
+
+> format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> typecheck
+> tsc --noEmit
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+planned tree: not here
+app/router.ts: orphan
+local/headless.ts: orphan
+local/main.ts: orphan
+mcp/adapter.ts: orphan
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E3.2
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E3.2: the type SignIn is the one the line gives
+ok 1 - E3.2: the type SignIn is the one the line gives
+  ---
+  duration_ms: 630.24782
+  ...
+# Subtest: E3.2: app/accounts.ts is there, and package.json has the script account
+ok 2 - E3.2: app/accounts.ts is there, and package.json has the script account
+  ---
+  duration_ms: 0.472001
+  ...
+# Subtest: E3.2: <name> --pass-file makes the account of a person, with a salt and the scrypt hash and no password
+ok 3 - E3.2: <name> --pass-file makes the account of a person, with a salt and the scrypt hash and no password
+  ---
+  duration_ms: 600.597095
+  ...
+# Subtest: E3.2: each sign-in has a salt of its own
+ok 4 - E3.2: each sign-in has a salt of its own
+  ---
+  duration_ms: 432.618592
+  ...
+# Subtest: E3.2: again on the same name, it sets the password again, one name one sign-in
+ok 5 - E3.2: again on the same name, it sets the password again, one name one sign-in
+  ---
+  duration_ms: 1203.689692
+  ...
+# Subtest: E3.2: with --under and --level it makes an agent under that account
+ok 6 - E3.2: with --under and --level it makes an agent under that account
+  ---
+  duration_ms: 627.675774
+  ...
+# Subtest: E3.2: <name> --pass-file on the name of an agent sets its password again, and its account, level and off stay as they were
+ok 7 - E3.2: <name> --pass-file on the name of an agent sets its password again, and its account, level and off stay as they were
+  ---
+  duration_ms: 1194.342219
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4974.586137
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E3.13
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E3.13: the type Level has the fields the line gives
+ok 1 - E3.13: the type Level has the fields the line gives
+  ---
+  duration_ms: 617.184238
+  ...
+# Subtest: E3.13: Keel starts with the seven levels, each by its doors, every other door shut
+ok 2 - E3.13: Keel starts with the seven levels, each by its doors, every other door shut
+  ---
+  duration_ms: 1.219628
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1536.480229
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E1.6
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E1.6: deploy/ship.sh is in git as a script that runs
+ok 1 - E1.6: deploy/ship.sh is in git as a script that runs
+  ---
+  duration_ms: 4.419006
+  ...
+# Subtest: E1.6: it reaches the droplet by DEPLOY_HOST and DEPLOY_USER
+ok 2 - E1.6: it reaches the droplet by DEPLOY_HOST and DEPLOY_USER
+  ---
+  duration_ms: 23.114679
+  ...
+# Subtest: E1.6: it puts no cred and no host in the repo
+ok 3 - E1.6: it puts no cred and no host in the repo
+  ---
+  duration_ms: 6.251869
+  ...
+# Subtest: E1.6: release refuses anything uncommitted
+ok 4 - E1.6: release refuses anything uncommitted
+  ---
+  duration_ms: 50.294289
+  ...
+# Subtest: E1.6: release refuses a commit that is not on main
+ok 5 - E1.6: release refuses a commit that is not on main
+  ---
+  duration_ms: 43.23485
+  ...
+# Subtest: E1.6: release builds the commit, then copies it to its release folder on the droplet
+ok 6 - E1.6: release builds the commit, then copies it to its release folder on the droplet
+  ---
+  duration_ms: 4748.946309
+  ...
+# Subtest: E1.6: pin takes the full commit and goes to the droplet with it
+ok 7 - E1.6: pin takes the full commit and goes to the droplet with it
+  ---
+  duration_ms: 37.291573
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5063.140809
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E3.4
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E3.4: the type Saying is the one the line gives
+ok 1 - E3.4: the type Saying is the one the line gives
+  ---
+  duration_ms: 623.230907
+  ...
+# Subtest: E3.4: app/router.ts holds one Map, from the name of an account to two lists of sayings
+ok 2 - E3.4: app/router.ts holds one Map, from the name of an account to two lists of sayings
+  ---
+  duration_ms: 318.247278
+  ...
+# Subtest: E3.4: the array is memory only: the router takes in no module of the file system
+ok 3 - E3.4: the array is memory only: the router takes in no module of the file system
+  ---
+  duration_ms: 1.091268
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1208.894928
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 2
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 2: the seven folders are at the top of the repo, each in git
+ok 1 - section 2: the seven folders are at the top of the repo, each in git
+  ---
+  duration_ms: 26.977579
+  ...
+# Subtest: section 2: no code of Keel is outside the seven folders
+ok 2 - section 2: no code of Keel is outside the seven folders
+  ---
+  duration_ms: 4.431828
+  ...
+# Subtest: section 2: dist/ and node_modules/ are kept out of the git
+ok 3 - section 2: dist/ and node_modules/ are kept out of the git
+  ---
+  duration_ms: 14.160433
+  ...
+# Subtest: section 2: app/server.ts starts the web app and hands /keel/api/ to app/api.ts
+ok 4 - section 2: app/server.ts starts the web app and hands /keel/api/ to app/api.ts
+  ---
+  duration_ms: 20.456709
+  ...
+# Subtest: section 2: app/api.ts holds the routes, the version route among them
+ok 5 - section 2: app/api.ts holds the routes, the version route among them
+  ---
+  duration_ms: 7.402855
+  ...
+# Subtest: section 2: app/router.ts imports nothing from app/api.ts or app/server.ts
+ok 6 - section 2: app/router.ts imports nothing from app/api.ts or app/server.ts
+  ---
+  duration_ms: 5.31696
+  ...
+# Subtest: section 2: app/page/index.html is the page, one file with its styles and its script inside it
+ok 7 - section 2: app/page/index.html is the page, one file with its styles and its script inside it
+  ---
+  duration_ms: 7.823224
+  ...
+# Subtest: section 2: npm start serves the page at /keel/ and the version route under /keel/api/
+ok 8 - section 2: npm start serves the page at /keel/ and the version route under /keel/api/
+  ---
+  duration_ms: 277.331748
+  ...
+# Subtest: section 2: local/main.ts, local/headless.ts and mcp/adapter.ts are there
+ok 9 - section 2: local/main.ts, local/headless.ts and mcp/adapter.ts are there
+  ---
+  duration_ms: 19.53579
+  ...
+# Subtest: section 2: handlers/ holds one document for each role, headed with its name
+ok 10 - section 2: handlers/ holds one document for each role, headed with its name
+  ---
+  duration_ms: 30.816896
+  ...
+# Subtest: section 2: arch-reader/arch-read.mjs is there with its git tree section, left out of ESLint and Prettier
+ok 11 - section 2: arch-reader/arch-read.mjs is there with its git tree section, left out of ESLint and Prettier
+  ---
+  duration_ms: 327.847973
+  ...
+# Subtest: section 2: log/gap-and-contra-diff.md is the gap and contra-diff log, in git
+ok 12 - section 2: log/gap-and-contra-diff.md is the gap and contra-diff log, in git
+  ---
+  duration_ms: 7.338312
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1098.146983
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 3
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 3: app/records.ts holds the shapes, as types, and no code that runs
+ok 1 - section 3: app/records.ts holds the shapes, as types, and no code that runs
+  ---
+  duration_ms: 15.273744
+  ...
+# Subtest: section 3: each shape is the one its line gives, and LocalSettings has one field for each of the nine settings
+ok 2 - section 3: each shape is the one its line gives, and LocalSettings has one field for each of the nine settings
+  ---
+  duration_ms: 652.335998
+  ...
+# Subtest: section 3: app/, local/ and mcp/ take their shapes from app/records.ts, and declare none for the stack, a verdict, a provenance or a handoff
+ok 3 - section 3: app/, local/ and mcp/ take their shapes from app/records.ts, and declare none for the stack, a verdict, a provenance or a handoff
+  ---
+  duration_ms: 14.642269
+  ...
+# Subtest: section 3: the five verdict words are in no code, and the web app never takes the creds file
+ok 4 - section 3: the five verdict words are in no code, and the web app never takes the creds file
+  ---
+  duration_ms: 1.031265
+  ...
+# Subtest: section 3: app/router.ts holds the array, one Map, in memory only
+ok 5 - section 3: app/router.ts holds the array, one Map, in memory only
+  ---
+  duration_ms: 0.630443
+  ...
+# Subtest: section 3: npm run account makes the account of a person, keeping a salt and the scrypt hash and no password
+ok 6 - section 3: npm run account makes the account of a person, keeping a salt and the scrypt hash and no password
+  ---
+  duration_ms: 2008.714079
+  ...
+# Subtest: section 3: with --under and --level, npm run account makes an agent under that account
+ok 7 - section 3: with --under and --level, npm run account makes an agent under that account
+  ---
+  duration_ms: 591.664684
+  ...
+# Subtest: section 3: settings.json keeps for each account the flow typical, its things and its manifold, readable by the user only
+ok 8 - section 3: settings.json keeps for each account the flow typical, its things and its manifold, readable by the user only
+  ---
+  duration_ms: 2.098706
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3564.957911
+tests:
+turn E3.2: green
+turn E3.13: green
+turn E1.6: green
+turn E3.4: green
+section 2: green
+section 3: green
+ci passed
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 99 packages, and audited 100 packages in 1s
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ deploy/ship.sh release
+release of 82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e, on main, nothing uncommitted
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+built 82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e
+copying package.json dist/app/ dist/commit app/page/index.html app/typical.json to ***@***:/home/deploy/keel/releases/82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e/
+copied into /home/deploy/keel/releases/82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e/
+cd passed
