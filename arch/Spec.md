@@ -162,7 +162,7 @@ Verdict · pass 4/4 · by Claude-judge on r676
 E2.7 Make local/headless.ts. It holds the starting of a headless as an instance of its own, and the killing of one. For now it holds one comment line that says what it holds.  ← B2.4 B5.5
 Hydration · E2.1 E2.6
 Context · BOT WORDS: the design of the seat, carried from B2.4. OWNER WORDS, 12-20 about 10:44, asked what runs this part and on which systems: he chose "Both": systemd where the machine has it, a detached process where it does not.
-Verdict · pass 4/4 · stale · by Claude-judge on r476
+Verdict · pass 4/4 · by Claude-judge on r677
 
 E2.8 Make mcp/adapter.ts. It holds the MCP adapter: a thin layer over the API that gives a headless the calls of the API as tools. For now it holds one comment line that says what it holds.  ← B5.6
 Hydration · E2.1
