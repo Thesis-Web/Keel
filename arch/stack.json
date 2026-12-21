@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 622,
+ "rev": 623,
  "author": "Claude-builder",
- "action": "Code pin · app/records.ts:131 → E3.5",
- "stamp": "2026-12-21 22:50:48",
+ "action": "Code pin · app/records.ts:81–108 → E3.13 · in place of C77 (stale)",
+ "stamp": "2026-12-21 22:50:52",
  "rows": [
   {
    "id": "L1",
@@ -14723,7 +14723,8 @@
     "stamp": "2026-12-21 20:26:34",
     "met": 6,
     "of": 6,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -19935,20 +19936,6 @@
    "blob": "98896740da8d69fb7f5eb0dbb8085b1ec3977109a8aa9e92ad216aeb5e7836c8"
   },
   {
-   "id": "C77",
-   "path": "app/records.ts",
-   "start": 81,
-   "end": 104,
-   "ids": [
-    "E3.13"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 20:00:24",
-   "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
-   "branch": "main",
-   "blob": "98896740da8d69fb7f5eb0dbb8085b1ec3977109a8aa9e92ad216aeb5e7836c8"
-  },
-  {
    "id": "C78",
    "path": "app/typical.json",
    "start": 3,
@@ -21582,6 +21569,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-21 22:50:48",
+   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
+   "branch": "main",
+   "blob": "9de3ac03c958c9a6b6149407d216b5bf3d79e5a083b18e1ad0c92b180d582388"
+  },
+  {
+   "id": "C195",
+   "path": "app/records.ts",
+   "start": 81,
+   "end": 108,
+   "ids": [
+    "E3.13"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 22:50:52",
    "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
    "branch": "main",
    "blob": "9de3ac03c958c9a6b6149407d216b5bf3d79e5a083b18e1ad0c92b180d582388"
