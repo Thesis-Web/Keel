@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 415,
+ "rev": 416,
  "author": "Claude-builder",
- "action": "Code pin · app/page/index.html:1–35 → E1.5",
- "stamp": "2026-12-21 19:58:24",
+ "action": "Code pin · .gitignore:1–2 → E2.1",
+ "stamp": "2026-12-21 19:58:28",
  "rows": [
   {
    "id": "L1",
@@ -19387,6 +19387,20 @@
    "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
    "branch": "main",
    "blob": "df68618424336ba77d29a1dd1c341b582e180afa9c455c04544f780205cf90b5"
+  },
+  {
+   "id": "C48",
+   "path": ".gitignore",
+   "start": 1,
+   "end": 2,
+   "ids": [
+    "E2.1"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 19:58:28",
+   "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
+   "branch": "main",
+   "blob": "b7d0f78944ad5fd217115a696cd215a2a49003af5ac551be453c30135416bb58"
   }
  ]
 }
