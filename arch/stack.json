@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 62,
+ "rev": 63,
  "author": "James",
- "action": "Added L185",
- "stamp": "2026-12-20 22:57:42",
+ "action": "Hash session v5 · added 116 lines (L186–L301) to Prose · editor lines",
+ "stamp": "2026-12-21 00:02:32",
  "rows": [
   {
    "id": "L1",
@@ -10954,6 +10954,934 @@
    "review": "",
    "pins": [],
    "src": "Created by James"
+  },
+  {
+   "id": "L186",
+   "text": "## Arch, Keel and Helm",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L187",
+   "text": "Arch is a stand-alone web application. It has its own handlers.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L188",
+   "text": "Keel is a stand-alone web application. It has its own handlers in it, and it also has a copy of the Arch handlers.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L189",
+   "text": "Helm is not built yet. It is a user interface control panel where a user can watch the process unfold across all the systems that are running.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L190",
+   "text": "Arch, Keel and Helm can each run completely on their own, or plugged into one or more of the other apps in the system. Plugging them in or not is a user setting.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L191",
+   "text": "Arch and Keel are designed to be plugged into each other and run as an agentic build system, and to plug into Helm.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L192",
+   "text": "A user can design their Arch stack and then build it with their own system, or by hand if they want.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L193",
+   "text": "A user can build their own spec stack and use Keel to run the agentic build.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L194",
+   "text": "A user can run Helm to watch their IDEs or headless workers that are not part of Arch or Keel at all.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L195",
+   "text": "Keel and Arch can be plugged together and used without Helm.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L196",
+   "text": "Helm can be plugged into Arch, into Keel or into both, and watch or oversee the whole process from the Helm.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L197",
+   "text": "Arch needs its git setup and Keel needs its git setup. When they are plugged together the setup has to work as one. When they are separated each has to work for the application it was designed for.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L198",
+   "text": "## The manifold",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L199",
+   "text": "Plugging the apps together might take a manifold setup, like the one we did in Nexus.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L200",
+   "text": "I think the manifold lives in the server of each app, (which is not part of the keel build spec) The web agent will build the server out, but keel will need it's part of the manifold to plug in.... this is not in a separate application. If it were a separate application, none of the apps could run alone.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L201",
+   "text": "The manifold is the one list of the seams where the apps plug into each other. For each seam it says whether the app uses its own, or uses the one in the app it is plugged into.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L202",
+   "text": "The manifold authorizes nothing. The app that owns a thing governs it.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L203",
+   "text": "The seams are the sign-in, the stack, the git, the handlers, the build and the watch.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L204",
+   "text": "The sign-in seam: each app alone has its own sign-in. Plugged together, one sign-in works across them, with one tree of the user and the user's children.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L205",
+   "text": "The stack seam: Keel alone builds from a spec stack the user brings, that is loaded into the Arch spec reader, (that is available inside the keel) this way the processes of keel can work against the users documents directly without the processes having to conform to a complete different structure. The Arch spec reader is built already and just needs a copy inside of keel that will be turned on when the keel is stand alone, Arch takes it's place when it's plugged it (again kinda like how we did the rbac system in Nexus, use out rbac or not , but here we are saying use are Arch editor or load your docs into our Arch reader... you will have to add the git tree section that is now part of the arch release 30+++   and the verdicts and provenance go to a log file (or user specified) Plugged into Arch, the stack is the Arch stack, and the verdicts and provenance are written in Arch.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L206",
+   "text": "The git seam: each app alone has its own git connection. Plugged together it is one connection, and the user connects once. (I don't know what makes the most since here for \"plugged in\" is it a plug in, ssh, webhook, api, mcp, html data system like we have in Nexus, manifold ??? I want the best way to do this that works correctly every time on any machines that we might encounter, mac,windows, debian, arch linux, need advisement on this. ",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L207",
+   "text": "The handlers seam: each app keeps its own handlers, plugged in or not.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L208",
+   "text": "The build seam: the workers, the nudges, the flags and the turn check lists belong to Keel.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L209",
+   "text": "The watch seam: Helm reads what is happening now from each app it is plugged into.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L210",
+   "text": "The seams are built the same way in all three apps, so that Helm needs nothing new from Arch or Keel when it is plugged in.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L211",
+   "text": "## Who governs",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L212",
+   "text": "The Arch stack governs the Arch stack parts. There are parts of the Keel that need governance, and the Keel governs those.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L213",
+   "text": "A permission sits in one of five places: the Keel, the Arch, the git, the outside things and the machine.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L214",
+   "text": "The Keel place is spin up, spin down, who is alive, the nudges, the flags, starting and stopping the build, and the turn check list. Keel holds that door: it checks the sign-in and its level on every call.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L215",
+   "text": "The Arch place is the lines, the hydration, the expected outputs, the verdicts and the provenance. Arch holds that door, by user name and password.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L216",
+   "text": "The git place is the commit, the push, the pin and the roll back. The push and the pin are doors of Keel, and the level decides who goes through.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L217",
+   "text": "The outside things are the live host, and later a db, a CRM and so on. Keel hands the creds of an outside thing only to a level that is allowed to use it.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L218",
+   "text": "The machine place is the files and the commands on the computer. The Keel's credential system should cover this: Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L219",
+   "text": "## The Keel login",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L220",
+   "text": "The login in Keel is very similar to the login that is in Arch already.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L221",
+   "text": "An account is a person. Under the account are its children: the agents, each with a user name and a password the user sets, and people who have their own account.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L222",
+   "text": "Each sign-in has a level, as in Arch. The level says what that sign-in is allowed to do.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L223",
+   "text": "Keel starts with these levels: owner, arch, orch, builder, audit, judge and observer.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L224",
+   "text": "Each worker signs in to Keel with its own user name and password. The workers do not share one key.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L225",
+   "text": "Keel checks the sign-in on every call and enforces the level there.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L226",
+   "text": "When Keel and Arch are plugged together, a worker signs in to both with the same user name and password.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L227",
+   "text": "## The creds",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L228",
+   "text": "Best case, when the orch gets the creds for a build, it writes the creds into the handler for each agent, such that when the agent is spun up and given its handler it has its creds.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L229",
+   "text": "That save is specific to that build. It is not in the global file.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L230",
+   "text": "The user can cancel those creds from settings at any time. A cancel works on the worker's next call.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L231",
+   "text": "If someone builds something and then later builds it again, the user can use different creds, and the orch just overwrites them.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L232",
+   "text": "The orch is likely not to forget the creds, but it might give the wrong agent the wrong creds.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L233",
+   "text": "Keel catches the wrong creds: when a worker spun up as one role signs in with creds of another level, Keel refuses it and tells the orch.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L234",
+   "text": "The copy of a handler that holds creds stays on the machine. It never goes into the git. The handlers in the repo hold no creds.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L235",
+   "text": "## The settings for permissions",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L236",
+   "text": "The permissions can be changed and added to in settings, so that a user can set up different agentic flows if they want to.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L237",
+   "text": "This is a settings feature in the login, very similar to the login that is in Arch already.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L238",
+   "text": "A user can give different permissions, maybe to the computer, a db, a CRM and so on, for different types of builds.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L239",
+   "text": "The roles are a list. The orch, the builder, the audit, the judge and the observer are the start. A user adds a role, a custom agent, and names its handler.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L240",
+   "text": "The things a role can be allowed to use are a list. Keel, Arch, the git and the live host are the start. A user adds a thing, such as the computer, a db or a CRM, and its creds.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L241",
+   "text": "A permission is one role and one thing: allowed or not, and for some things read or write.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L242",
+   "text": "A flow is a saved set of permissions. My typical stack is the first one. A user can keep several, one for each type of build.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L243",
+   "text": "A change to a permission works on the worker's next call.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L244",
+   "text": "## What the orch is allowed to do",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L245",
+   "text": "The orch can spin up agents and hand them their handler and their hydration.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L246",
+   "text": "The orch can spin down agents that hung or did not die for whatever reason.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L247",
+   "text": "The orch can see which workers are alive.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L248",
+   "text": "The orch can nudge and flag all workers.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L249",
+   "text": "The orch can stop the build.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L250",
+   "text": "The orch reads the spec blocks, sections, lines, hydration, verdicts, notes, provenance and context, and copies them to hydrate the builder agent.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L251",
+   "text": "The orch never sees an expected output, because the orch hydrates the builder and what the orch sees can reach the builder.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L252",
+   "text": "The orch writes nothing in Arch.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L253",
+   "text": "The orch can write any logs that a build requires it to write, and its hand-off.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L254",
+   "text": "The orch can read the git and move the pin back. It does not commit work and it does not push.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L255",
+   "text": "The orch has permission to the user names and passwords of the agents of that build.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L256",
+   "text": "The orch ticks its own tasks on the turn check list.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L257",
+   "text": "## What the builder is allowed to do",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L258",
+   "text": "The builder writes the files of the build and uses the tools it needs to build.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L259",
+   "text": "The builder commits. It does not push and it does not move the pin.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L260",
+   "text": "The builder sets up and runs the CI and CD, and sets up the atomic pins.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L261",
+   "text": "The builder reads what it is handed and looks things up through its pins only.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L262",
+   "text": "The builder reads provenance. It never sees an expected output.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L263",
+   "text": "The builder pins its work to the lines it built.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L264",
+   "text": "The builder can nudge the audit and the orch, and flag.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L265",
+   "text": "The builder cannot spin up or spin down anyone.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L266",
+   "text": "The builder has no creds to an outside thing, unless the build needs one, such as a db for a db build.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L267",
+   "text": "The builder ticks its own tasks on the turn check list.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L268",
+   "text": "## What the audit is allowed to do",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L269",
+   "text": "The audit reads the commit and runs the Prettier, lint and type checks on it, not the tests.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L270",
+   "text": "The audit pushes the work. It is the only role that pushes work.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L271",
+   "text": "The audit does not commit work, does not move the pin and changes no file of the build.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L272",
+   "text": "The audit reads the lines, the expected outputs, the verdicts and the history.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L273",
+   "text": "The audit adds provenance on any line. It gives no verdict and changes no line.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L274",
+   "text": "The audit can nudge the builder, the judge and the orch, and flag.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L275",
+   "text": "The audit ticks its own tasks on the turn check list.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L276",
+   "text": "## What the judge is allowed to do",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L277",
+   "text": "The judge can see the expected outputs.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L278",
+   "text": "The judge can test live. It has the creds to the live host.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L279",
+   "text": "The judge reads that the git accepted the push, and reads the CI and CD reports. It flags or fails them.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L280",
+   "text": "The judge can push the pins in the git, and roll back.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L281",
+   "text": "The judge writes its judgement in Arch, or in a log file in standalone mode.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L282",
+   "text": "The judge writes provenance in Arch on the line or lines that need it, or in a log file in a standalone build.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L283",
+   "text": "The judge changes no file of the build.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L284",
+   "text": "The judge can nudge the audit and the orch, and flag.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L285",
+   "text": "The judge ticks its own tasks on the turn check list.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L286",
+   "text": "## What the observer is allowed to do",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L287",
+   "text": "The observer can see which agents are alive, where they are working and what they are working on.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L288",
+   "text": "The observer reads every nudge and every flag that passes, so that it can catch the one that was not sent.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L289",
+   "text": "The observer reads every turn check list and every tick.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L290",
+   "text": "The observer can nudge the judge, the builder or the audit if it sees a problem that needs to be corrected in the process of that turn: an agent skipped a tick on the check list, did something that was not asked for, or clicked a tick that was not completely finished.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L291",
+   "text": "The observer can nudge the orch.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L292",
+   "text": "The observer can spin up an orch only, and only when no orch is alive.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L293",
+   "text": "The observer cannot spin down anyone.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L294",
+   "text": "The observer cannot write to Arch. It reads only, and it never sees an expected output.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L295",
+   "text": "The observer can read all of the git. It can commit and push only the check list.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L296",
+   "text": "The observer changes no file of the build.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L297",
+   "text": "## What the Arch agent and the user are allowed to do",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L298",
+   "text": "When a user goes full agentic, the Arch agent holds its Arch level and writes the lines in Arch.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L299",
+   "text": "In Keel the Arch agent can edit the turn check list, nudge and flag. It touches nothing in the git and nothing on the machine.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L300",
+   "text": "The user can do everything in Keel: sign in, make the sign-ins, set every permission, edit the turn check list, and start and stop the build.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
+  },
+  {
+   "id": "L301",
+   "text": "A person under the user gets what the user gives.",
+   "pins": [],
+   "review": "",
+   "src": "Hash session v5 · James",
+   "note": ""
   }
  ],
  "shelf": []
