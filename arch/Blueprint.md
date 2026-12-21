@@ -702,6 +702,7 @@ B6.46 Before the build is stopped and the person or the architect is asked, the 
 → E7.24
 
 B6.47 The block is the most logical next part of the build that should be built, as the orch decides it: it might be that many lines require the same service to restart, or the same basic testing, or that they all belong to the same type of function.  ← R6.26
+→ E7.24
 
 B7.1 A build relies on the Arch stack: if Arch cannot be reached, nothing can be built, unless there is a copy of the files of the Arch stack and an Arch reader to load them into.  ← R8.12
 → E4.13

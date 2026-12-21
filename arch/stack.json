@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 286,
+ "rev": 287,
  "author": "Claude-arch",
- "action": "Outline: R3.106 read again against L343 as the owner edited it (same meaning), and saved unchanged",
- "stamp": "2026-12-21 08:53:19",
+ "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 2 mended or saved again · E7.24 to E7.24",
+ "stamp": "2026-12-21 08:53:49",
  "rows": [
   {
    "id": "L1",
@@ -16551,8 +16551,8 @@
   },
   {
    "id": "E7.24",
-   "text": "In handlers/orch.md, add to the part \"The block\": lines that are judged by the same live act, or that need the same yes from the person, are one block, and putting them into one block is part of your job; and you are expected to make common sense decisions to keep the build moving. Add to the part \"The person\" of handlers/orch.md, and to the part \"The commit\" of handlers/audit.md: it is your job, the job of the orch and of the audit, to see if the pins answer a question before the build is stopped and the person or the architect is asked; you follow the pins up from the line the question is about, with the Arch reader. Change no other wording of those parts.",
-   "note": "OWNER WORDS, L408: \"lines that are judged by the same live act, or need the same yes from you, are one block. this is part of orchs job.\" OWNER WORDS, L409: \"Orch is expected to make common sense decisions to keep the build moving.\" OWNER WORDS, L410: \"orch and audits job is to see if the pins answer the questions before the build is stopped and the owner or arch is asked..\" BOT WORDS: \"you\" in L408 is read as the person and \"arch\" in L410 as the architect (L97). This line adds to parts that earlier lines of this section write and changes none of their wording.",
+   "text": "In handlers/orch.md, add to the part \"The block\": lines that are judged by the same live act, or that need the same yes from the person, are one block, and putting them into one block is part of your job; the block is what you decide is the most logical next part of the build that should be built, which might be because many lines require the same service to restart, or the same basic testing, or because they all belong to the same type of function; and you are expected to make common sense decisions to keep the build moving. Add to the part \"The person\" of handlers/orch.md, and to the part \"The commit\" of handlers/audit.md: it is your job, the job of the orch and of the audit, to see if the pins answer a question before the build is stopped and the person or the architect is asked; you follow the pins up from the line the question is about, with the Arch reader. Change no other wording of those parts.",
+   "note": "OWNER WORDS, L408: \"lines that are judged by the same live act, or need the same yes from you, are one block. this is part of orchs job.\" OWNER WORDS, L409: \"Orch is expected to make common sense decisions to keep the build moving.\" OWNER WORDS, L410: \"orch and audits job is to see if the pins answer the questions before the build is stopped and the owner or arch is asked..\" OWNER WORDS, L82, as he edited it on 12-21: \"It might be because many lines require the same service to restart, or many lines require the same basic  testing, or they all belong to the same type of function.\" BOT WORDS: \"you\" in L408 is read as the person and \"arch\" in L410 as the architect (L97). This line adds to parts that earlier lines of this section write and changes none of their wording.",
    "review": "",
    "pins": [
     {
@@ -16563,9 +16563,12 @@
     },
     {
      "id": "B6.46"
+    },
+    {
+     "id": "B6.47"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E7.5"
