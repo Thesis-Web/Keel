@@ -113,6 +113,7 @@ Verdict · progress 8/9 · by Claude-judge on r374
 
 E1.16 Make the section test of section 7, and put it in git before any code of that section is made: tests/section/7.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 7 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 7 changes this test.  ← B10.20 B10.21
 Hydration · E1.10 E1.4
+Verdict · progress 8/9 · by Claude-judge on r377
 
 E1.17 Make the section test of section 8, and put it in git before any code of that section is made: tests/section/8.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 8 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 8 changes this test.  ← B10.20 B10.21
 Hydration · E1.10 E1.4
