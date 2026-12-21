@@ -1,0 +1,254 @@
+{
+  "name": "typical",
+  "levels": [
+    {
+      "name": "owner",
+      "handler": null,
+      "spinUp": ["*"],
+      "spinUpOnlyWhenNoneAlive": false,
+      "spinDown": true,
+      "alive": true,
+      "nudge": ["*", "person"],
+      "flag": true,
+      "said": true,
+      "start": true,
+      "stop": true,
+      "sheetNew": true,
+      "sheet": "edit",
+      "sheetCommit": true,
+      "push": true,
+      "pin": true,
+      "pinBack": true,
+      "settings": true
+    },
+    {
+      "name": "arch",
+      "handler": "arch",
+      "spinUp": [],
+      "spinUpOnlyWhenNoneAlive": false,
+      "spinDown": false,
+      "alive": false,
+      "nudge": ["*"],
+      "flag": true,
+      "said": false,
+      "start": false,
+      "stop": false,
+      "sheetNew": false,
+      "sheet": "edit",
+      "sheetCommit": false,
+      "push": false,
+      "pin": false,
+      "pinBack": false,
+      "settings": false
+    },
+    {
+      "name": "orch",
+      "handler": "orch",
+      "spinUp": ["*"],
+      "spinUpOnlyWhenNoneAlive": false,
+      "spinDown": true,
+      "alive": true,
+      "nudge": ["*", "person"],
+      "flag": true,
+      "said": false,
+      "start": false,
+      "stop": true,
+      "sheetNew": true,
+      "sheet": "tick",
+      "sheetCommit": false,
+      "push": false,
+      "pin": false,
+      "pinBack": true,
+      "settings": false
+    },
+    {
+      "name": "builder",
+      "handler": "builder",
+      "spinUp": [],
+      "spinUpOnlyWhenNoneAlive": false,
+      "spinDown": false,
+      "alive": false,
+      "nudge": ["audit", "orch"],
+      "flag": true,
+      "said": false,
+      "start": false,
+      "stop": false,
+      "sheetNew": false,
+      "sheet": "tick",
+      "sheetCommit": false,
+      "push": false,
+      "pin": false,
+      "pinBack": false,
+      "settings": false
+    },
+    {
+      "name": "audit",
+      "handler": "audit",
+      "spinUp": [],
+      "spinUpOnlyWhenNoneAlive": false,
+      "spinDown": false,
+      "alive": false,
+      "nudge": ["builder", "judge", "orch"],
+      "flag": true,
+      "said": false,
+      "start": false,
+      "stop": false,
+      "sheetNew": false,
+      "sheet": "tick",
+      "sheetCommit": false,
+      "push": true,
+      "pin": false,
+      "pinBack": false,
+      "settings": false
+    },
+    {
+      "name": "judge",
+      "handler": "judge",
+      "spinUp": [],
+      "spinUpOnlyWhenNoneAlive": false,
+      "spinDown": false,
+      "alive": false,
+      "nudge": ["audit", "orch"],
+      "flag": true,
+      "said": false,
+      "start": false,
+      "stop": false,
+      "sheetNew": false,
+      "sheet": "tick",
+      "sheetCommit": false,
+      "push": false,
+      "pin": true,
+      "pinBack": true,
+      "settings": false
+    },
+    {
+      "name": "observer",
+      "handler": "observer",
+      "spinUp": ["orch"],
+      "spinUpOnlyWhenNoneAlive": true,
+      "spinDown": false,
+      "alive": true,
+      "nudge": ["judge", "builder", "audit", "orch", "person"],
+      "flag": false,
+      "said": true,
+      "start": false,
+      "stop": false,
+      "sheetNew": false,
+      "sheet": "read",
+      "sheetCommit": true,
+      "push": false,
+      "pin": false,
+      "pinBack": false,
+      "settings": false
+    }
+  ],
+  "permissions": {
+    "orch": {
+      "keel": "yes",
+      "arch": "read",
+      "git": "read",
+      "live-host": "no"
+    },
+    "builder": {
+      "keel": "yes",
+      "arch": "read",
+      "git": "write",
+      "live-host": "no"
+    },
+    "audit": {
+      "keel": "yes",
+      "arch": "write",
+      "git": "write",
+      "live-host": "no"
+    },
+    "judge": {
+      "keel": "yes",
+      "arch": "write",
+      "git": "write",
+      "live-host": "yes"
+    },
+    "observer": {
+      "keel": "yes",
+      "arch": "read",
+      "git": "read",
+      "live-host": "no"
+    },
+    "arch": {
+      "keel": "yes",
+      "arch": "write",
+      "git": "no",
+      "live-host": "no"
+    }
+  },
+  "machine": {},
+  "tasks": [
+    {
+      "role": "orch",
+      "task": "builder spun up on the block"
+    },
+    {
+      "role": "orch",
+      "task": "audit and judge hydrated"
+    },
+    {
+      "role": "orch",
+      "task": "next builder spun up"
+    },
+    {
+      "role": "orch",
+      "task": "handed off to the other orch"
+    },
+    {
+      "role": "builder",
+      "task": "tests of the block made first"
+    },
+    {
+      "role": "builder",
+      "task": "block built and checked with its tests"
+    },
+    {
+      "role": "builder",
+      "task": "work committed"
+    },
+    {
+      "role": "builder",
+      "task": "work pinned to its lines"
+    },
+    {
+      "role": "audit",
+      "task": "Prettier, lint and type checks run on the commit"
+    },
+    {
+      "role": "audit",
+      "task": "work pushed"
+    },
+    {
+      "role": "audit",
+      "task": "judge finished its job"
+    },
+    {
+      "role": "judge",
+      "task": "push accepted by the git"
+    },
+    {
+      "role": "judge",
+      "task": "CI and CD reports read"
+    },
+    {
+      "role": "judge",
+      "task": "pin pushed"
+    },
+    {
+      "role": "judge",
+      "task": "tested live"
+    },
+    {
+      "role": "judge",
+      "task": "verdict written"
+    },
+    {
+      "role": "judge",
+      "task": "provenance written where needed"
+    }
+  ]
+}

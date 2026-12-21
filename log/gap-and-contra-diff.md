@@ -56,3 +56,7 @@ Keel enforces a permission where it holds the door, and the sheets are held in m
 ### E3.4 · the comment line of app/router.ts
 
 E3.4 puts the array "in the place of its comment line". The comment line of E2.4, which says what the file holds, stays as the first line of the file, and the array is under it (BOT WORDS: the file still holds what that line says). Put to the architect: whether the line should go.
+
+### E3.13 · ruled: the starting flow in a data file of its own
+
+The architect ruled for the owner (L411), relayed by orch 1: the starting flow typical goes to a data file that app/settings.ts reads, in the release ship.sh makes. It is app/typical.json, the same data as before, field for field. app/settings.ts reads it from dist/app/ as ../../app/typical.json and names no level and holds no list of roles (E3.3, E3.13); the texts arch left in it are the thing arch and the app arch of the manifold. `deploy/ship.sh release` copies app/typical.json with the page; E1.6's pins on deploy/ship.sh go stale again.
