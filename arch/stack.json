@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 312,
+ "rev": 313,
  "author": "James",
- "action": "Ratified Outline · section 1 · Purpose",
- "stamp": "2026-12-21 17:12:06",
+ "action": "Ratified Outline · section 2 · Every piece, in build order",
+ "stamp": "2026-12-21 17:12:10",
  "rows": [
   {
    "id": "L1",
@@ -18704,6 +18704,7 @@
   ],
   "R": [
    0,
+   1,
    7,
    8
   ],
