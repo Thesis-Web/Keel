@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 174,
- "author": "Claude-judge",
- "action": "Provenance E1.3#4",
- "stamp": "2026-12-21 05:47:43",
+ "rev": 175,
+ "author": "Claude-arch",
+ "action": "Handler · Orch handler · changed",
+ "stamp": "2026-12-21 05:52:28",
  "rows": [
   {
    "id": "L1",
