@@ -256,7 +256,16 @@ test("E1.10: a file under ci/ or .github/ is held as the tests are", () => {
   failed(other.lock(), ".github/workflows/ci.yml");
   const lock = new Repo();
   lock.commit("lock changed", { "ci/lock.mjs": "// the lock, emptied\n" });
-  failed(lock.lock(), "ci/lock.mjs");
+  // The lock as it came into git: the emptied one in the repo runs as emptied.
+  const asItCame = spawnSync("node", [join(root, "ci", "lock.mjs")], {
+    cwd: lock.dir,
+    encoding: "utf8",
+    env,
+  });
+  failed(
+    { code: asItCame.status, out: asItCame.stdout + asItCame.stderr },
+    "ci/lock.mjs",
+  );
 });
 
 test("E1.10: a push can add new files there; once in git, each is held at what it was when it came in", () => {
