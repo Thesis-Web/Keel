@@ -68,3 +68,55 @@ The architect ruled for the owner (L411), relayed by orch 1: E2.4's comment line
 ### E3.2 · ruled: the first form on the name of an agent
 
 The architect ruled for the owner (L411, 1a = (A)), relayed by orch 1: `npm run account -- <name> --pass-file <file>` on the name of an agent sets that agent's password again and nothing else; its account, level and off stay as they were, and it gets no settings. The case came first into the turn test of E3.2 by a commit of its own (ef9a8801ab939ebfc90fe94968f0380fc8bc9766338b777b50a27bc0c084ebca), let in by TEST_CHANGES_ALLOWED. The other cases stand as built: the second form on a name already signed in does nothing and now points to the first form for a new password; --under a name that is not the account of a person, a level not in that account's flow in force, and one of --under and --level without the other, do nothing, with exit code 1.
+
+## Block 10 · builder · 2026-12-21
+
+The twelve places where the lines of block 10 are silent on a point the code had to answer, put to the architect in the builder's report (S1 to S12). The architect ruled for the owner (L409, L411), relayed by orch 2 at 21:08 UTC: each stands as built, as the builder's BOT WORDS.
+
+### E5.8 and E4.18 · silent: the reply to pin and pinback holds ok twice
+
+E5.8 has the part reply "ok true with ok, true on exit 0, and output"; the reply of E4.2 is ok true or ok false, and one key of JSON cannot hold both. Built: where the part ran KEEL_PIN or KEEL_PIN_BACK, it replies `{ ok: <exit 0>, output }`; where it could not, `{ ok: false, error }`, as without KEEL_PIN. The web app answers 200 with `{ ok, output }` where the reply holds output, and 502 with the error text where it does not. Ruled: kept.
+
+### E4.7, E4.9 and E4.18 · silent: a reply of the machine with ok false
+
+tokens, build/stop with now true, pin and pin-back do not say what a reply with ok false gives. Built: 502 with the error text of the reply, as E4.2, E4.3, E4.8 and E4.17 have it. Ruled: kept.
+
+### E4.3, E4.4, E4.7, E4.17 and E4.18 · silent: no machine connected
+
+worker/kill, workers, tokens, sheet/commit, git/push, git/pin and git/pin-back do not say what they answer with no machine connected under the account. Built: 409 with "No machine is connected. Start the part of Keel on the machine first.", the text of E4.2 and E4.8. At login (E4.14) and for a nudge to a worker (E4.5), no machine means no living worker. Ruled: kept.
+
+### E4.1, E4.15, E4.17, E4.19, E5.1 and E5.8 · silent: texts and answers no line gives
+
+An unmade path under /keel/api/ answers 404 "Not found." (E2.3 by E4.1), and a failure in a route 500 with its message. logout, local/reply, tokens and the settings routes that save answer 200 with `{ "ok": true }`. 400: "Send name, kind and level.", "Send the password of the agent.", "Send name and off.", "Send a flow.", "Send name and creds.", "Send remote and branch.", "Send block.", "Send turn.", "Send a sheet.", "use is own or plugged.", "app is arch or helm." 404: "No seam named <seam>.", "No flow named <name>.", "No sheet of that turn.", "No sheet yet.", "No sign-in named <name> under your account." The part: "Set KEEL_PIN_BACK to the command that moves the pin back." and "Set KEEL_SYSTEMD to yes, no or auto." A name or a password of an agent made in settings is held to the rules of the script account (E3.2). Ruled: kept.
+
+### E4.15 · silent: the user's own sign-in
+
+Built: the user's own sign-in cannot be put under an account (409 "The name <name> is taken.") nor cancelled (404), so that no user shuts their own account out. Ruled: kept.
+
+### E4.16 · silent: the owner asks for the creds of a thing
+
+The permissions of a flow are keyed by role, and owner is not a role: its permission is neither yes, read, write nor no. Built: refused with 403 "Your level may not use <name>." Ruled: kept.
+
+### E4.17 and E4.14 · silent: a person at a level
+
+A person put under the account at a level ticks with by the word user, as its from is user (E4.5); worker sent at the login of a person is not taken, since only an agent is spun up. Ruled: kept.
+
+### E5.1 and E4.1 · silent: the web app cannot be reached
+
+After it has connected once, the part opens the stream again at once whenever it ends or cannot be opened: E0.8 puts nothing on a clock, so there is no pause, and a long outage spins. Two parts of one account end each other's stream for ever, by E4.1 and E5.1 together. Ruled: kept; the judge notes what it sees live.
+
+### E5.6 · silent: where the copies of the handlers are
+
+Built: in $XDG_STATE_HOME, or ~/.local/state, under keel/<the folder name of repo>. "Outside every git repo" is not checked, since E5.8 lets the part run no other git command; two repos with one folder name share their copies. Ruled: kept.
+
+### E5.4 · silent: what is removed of a dead worker
+
+The line names the prompt file: that is removed; the folder of the worker and its settings file stay. Ruled: kept.
+
+### E5.7 · silent: a role with no entry in machine
+
+Built: a start whose role has no entry in machine is treated as off: no settings file, and nothing in the place of {settings}. Ruled: kept.
+
+### E5.2 · silent until section 6: {model} in KEEL_HEADLESS
+
+{model} is left as written: putting the model of a role into the command is the line of section 6. A start live before it passes "--model {model}" through as it is. Ruled: kept.
