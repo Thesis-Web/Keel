@@ -280,6 +280,7 @@ Verdict · pass 5/5 · by Claude-judge on r642
 
 E4.7 Make `POST /keel/api/tokens` and `GET /keel/api/status`. tokens takes `{ "tokens": number }` from a worker, sends the machine the event tokens with the worker name of the caller, the number and ask, and answers 200 with `{ "ok": true }` on a reply with ok true; a body without it gives 400 with "Send tokens." status, whose door is alive, answers 200 with `{ "connected": boolean, "workers": Worker[], "waiting": number }`: whether a machine is connected under the account, the list the machine gives when one is, an empty list when none is, and how many sayings nobody has taken. status is what is happening now in Keel: it is what Keel gives at the watch seam, the token counts and what is going on in the build stack, so that a person can see that somebody is over budget or that something is wrong in the build.  ← B5.22 B7.13 B4.26 B5.42
 Hydration · E4.4 E4.5
+Verdict · pass 3/3 · by Claude-judge on r643
 
 E4.8 Make `POST /keel/api/build/start`, the call behind the button that spins up the first orch. Its door is start. It takes `{}`, empties both lists of sayings of that account, sends the machine the event begin with ask, and answers 200 with `{ "worker": string }`, the first orch, on a reply with ok true, or 502 with the error text of the reply. With no machine connected it answers 409 with the text for no machine. A build starts when the user says go, and at no other time: nothing but this route sends begin.  ← B5.1 B6.2 B10.1
 Hydration · E4.2 E3.10 E3.13
