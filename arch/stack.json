@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 101,
+ "rev": 102,
  "author": "Claude-arch",
- "action": "Blueprint: 5 lines read again against outline lines whose note changed, and saved unchanged",
- "stamp": "2026-12-21 05:02:09",
+ "action": "Handler · Orch handler · added",
+ "stamp": "2026-12-21 05:03:08",
  "rows": [
   {
    "id": "L1",
