@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 225,
+ "rev": 226,
  "author": "Claude-builder",
- "action": "Code pin · deploy/ship.sh:62–69 → E1.7",
- "stamp": "2026-12-21 07:02:36",
+ "action": "Code pin · deploy/ship.sh:103–109 → E1.7",
+ "stamp": "2026-12-21 07:02:40",
  "rows": [
   {
    "id": "L1",
@@ -18717,6 +18717,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-21 07:02:36",
+   "commit": "7115be5008dc59c815d4a1ab27577821062f17abc74052e594d420b545d0bd26",
+   "branch": "main",
+   "blob": "4e621a7d68d0afa540616d0c5728eb458a0c52dab0d8bfc6d147c132452465a4"
+  },
+  {
+   "id": "C17",
+   "path": "deploy/ship.sh",
+   "start": 103,
+   "end": 109,
+   "ids": [
+    "E1.7"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 07:02:40",
    "commit": "7115be5008dc59c815d4a1ab27577821062f17abc74052e594d420b545d0bd26",
    "branch": "main",
    "blob": "4e621a7d68d0afa540616d0c5728eb458a0c52dab0d8bfc6d147c132452465a4"
