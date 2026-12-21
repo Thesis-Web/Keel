@@ -1,1 +1,305 @@
-// The starting of a headless as an instance of its own, and the killing of one.
+// The starting of a headless as an instance of its own, and the killing of
+// one (E5.2 to E5.5, E5.7). A headless is started on the event start, by the
+// command of the user in KEEL_HEADLESS, through the shell, in the folder repo
+// of the creds file: under systemd as a transient unit of the user where the
+// machine has it (E5.3), or else in a process group of its own; it is not
+// ended when the part ends, and Keel keeps none of its output. The part
+// remembers the headless it started, in memory, and asks the system at each
+// list whether each is alive.
+import { spawn, spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { Worker } from "../app/records.js";
+
+// What the part replies to an order: ok true with what it answers, or ok
+// false with the error text.
+export type Reply =
+  ({ ok: true } & Record<string, unknown>) | { ok: false; error: string };
+
+// What a headless is started with: the settings of the part, the folder of
+// the handler documents in use, and the folder repo of the creds file.
+export type Setup = {
+  url: string;
+  handlers: string;
+  headless: string;
+  systemd: "yes" | "no" | "auto";
+  repo: string;
+};
+
+// The order start, as the web app sends it, but for the text the headless
+// is to read after its handler document, which start() takes on its own:
+// machine is the entry of the role in machine of the flow in force (E5.7).
+export type Start = {
+  role: string;
+  handler: string;
+  what: string;
+  by: string;
+  machine: { on: boolean; settings: string } | null;
+};
+
+// A headless this part started: the Worker, and how the system holds it,
+// its unit under systemd or its process group, and its prompt file.
+type Started = Worker & { unit: string | null; group: number; prompt: string };
+const started: Started[] = [];
+
+// How many headless this part has started.
+let count = 0;
+
+// The Arch reader of the repo Keel this part runs from: from dist/local/ it
+// is ../../arch-reader/arch-read.mjs.
+const archRead = join(__dirname, "..", "..", "arch-reader", "arch-read.mjs");
+
+// Whether systemd answers for this user on this machine.
+const systemdAnswers = (): boolean =>
+  spawnSync("systemctl", ["--user", "show-environment"], { stdio: "ignore" })
+    .status === 0;
+
+const fail = (error: string): Reply => ({ ok: false, error });
+
+export async function start(
+  setup: Setup,
+  order: Start,
+  after: string,
+): Promise<Reply> {
+  const { role, handler } = order;
+  if (!/^[a-z0-9-]+$/.test(role) || !/^[a-z0-9-]+$/.test(handler)) {
+    return fail(
+      "A role and a handler are named in small letters, digits and hyphens.",
+    );
+  }
+  const document = join(setup.handlers, `${handler}.md`);
+  if (!existsSync(document) || !statSync(document).isFile()) {
+    return fail(`No handler document named ${handler}.`);
+  }
+  const on = order.machine?.on === true;
+  if (on && !setup.headless.includes("{settings}")) {
+    return fail(
+      `Put {settings} in KEEL_HEADLESS, or turn the machine settings of ${role} off.`,
+    );
+  }
+  const underSystemd =
+    setup.systemd === "yes" || (setup.systemd === "auto" && systemdAnswers());
+  if (setup.systemd === "yes" && !systemdAnswers()) {
+    return fail(
+      "KEEL_SYSTEMD is yes and systemd does not answer on this machine.",
+    );
+  }
+
+  // The worker <role>-<count>: count is how many headless this part has
+  // started, this one counted. Its folder is open to this user only.
+  const worker = `${role}-${count + 1}`;
+  const folder = mkdtempSync(
+    join(process.env.XDG_RUNTIME_DIR || tmpdir(), `keel-${worker}-`),
+  );
+  const prompt = join(folder, `${worker}.prompt`);
+  const handlerText = readFileSync(document, "utf8");
+  writeFileSync(
+    prompt,
+    `${handlerText}${handlerText.endsWith("\n") ? "" : "\n"}\n${after}\n`,
+    { mode: 0o600 },
+  );
+  let settings = "";
+  if (on && order.machine) {
+    settings = join(folder, `${worker}.settings`);
+    writeFileSync(
+      settings,
+      order.machine.settings.replaceAll("{repo}", setup.repo),
+      { mode: 0o600 },
+    );
+  }
+  const command = setup.headless
+    .replaceAll("{prompt}", prompt)
+    .replaceAll("{settings}", settings);
+
+  // The environment of the part, less its own sign-in and the path of the
+  // creds file, with the six of the headless added. No token and no password.
+  const env: NodeJS.ProcessEnv = { ...process.env };
+  delete env.KEEL_USER;
+  delete env.KEEL_PASS_FILE;
+  delete env.KEEL_CREDS;
+  Object.assign(env, {
+    KEEL_URL: setup.url,
+    KEEL_WORKER: worker,
+    KEEL_ROLE: role,
+    KEEL_HANDLERS: setup.handlers,
+    KEEL_PRIVATE: folder,
+    KEEL_ARCH_READ: archRead,
+  });
+
+  let unit: string | null = null;
+  let group = 0;
+  try {
+    if (underSystemd) {
+      unit = `keel-${worker}`;
+      const run = await ran(
+        "systemd-run",
+        [
+          "--user",
+          `--unit=${unit}`,
+          "--collect",
+          `--working-directory=${setup.repo}`,
+          ...Object.keys(env).map((name) => `--setenv=${name}`),
+          "/bin/sh",
+          "-c",
+          command,
+        ],
+        env,
+      );
+      if (run.code !== 0) throw new Error(run.output.trim());
+    } else {
+      group = await new Promise<number>((done, refused) => {
+        const child = spawn(command, {
+          shell: true,
+          cwd: setup.repo,
+          env,
+          detached: true,
+          stdio: "ignore",
+        });
+        child.once("error", refused);
+        child.once("spawn", () => {
+          child.unref();
+          done(child.pid as number);
+        });
+      });
+    }
+  } catch (error) {
+    rmSync(folder, { recursive: true, force: true });
+    return fail((error as Error).message);
+  }
+  count += 1;
+  started.push({
+    worker,
+    role,
+    handler,
+    by: order.by,
+    started: new Date().toISOString(),
+    tokens: null,
+    where: setup.repo,
+    what: order.what,
+    unit,
+    group,
+    prompt,
+  });
+  return { ok: true, worker };
+}
+
+// Runs a program and answers its exit code and all it printed.
+export function ran(
+  program: string,
+  args: string[],
+  env: NodeJS.ProcessEnv = process.env,
+  cwd?: string,
+): Promise<{ code: number; output: string }> {
+  return new Promise((done) => {
+    let output = "";
+    const child = spawn(program, args, { cwd, env });
+    child.stdout.on("data", (chunk: Buffer) => (output += chunk.toString()));
+    child.stderr.on("data", (chunk: Buffer) => (output += chunk.toString()));
+    child.once("error", (error) => done({ code: -1, output: error.message }));
+    child.once("close", (code) => done({ code: code ?? -1, output }));
+  });
+}
+
+// Whether a headless this part started is alive at this moment: its unit
+// active, or its process group there.
+async function isAlive(one: Started): Promise<boolean> {
+  if (one.unit !== null) {
+    return (
+      (await ran("systemctl", ["--user", "is-active", "--quiet", one.unit]))
+        .code === 0
+    );
+  }
+  try {
+    process.kill(-one.group, 0);
+    return true;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === "EPERM";
+  }
+}
+
+// Forgets a headless, and removes its prompt file.
+function forget(one: Started): void {
+  started.splice(started.indexOf(one), 1);
+  rmSync(one.prompt, { force: true });
+}
+
+const asWorker = ({
+  worker,
+  role,
+  handler,
+  by,
+  started: at,
+  tokens,
+  where,
+  what,
+}: Started): Worker => ({
+  worker,
+  role,
+  handler,
+  by,
+  started: at,
+  tokens,
+  where,
+  what,
+});
+
+// The event list (E5.4): the living headless, as Worker. One found dead is
+// forgotten.
+export async function list(): Promise<Worker[]> {
+  for (const one of [...started]) {
+    if (!(await isAlive(one))) forget(one);
+  }
+  return started.map(asWorker);
+}
+
+const living = async (worker: unknown): Promise<Started | undefined> => {
+  await list();
+  return started.find((one) => one.worker === worker);
+};
+
+// The event tokens (E5.4): the count noted on a living worker.
+export async function tokens(worker: unknown, count: unknown): Promise<Reply> {
+  const one = await living(worker);
+  if (!one) return fail(`No living worker named ${String(worker)}.`);
+  one.tokens = typeof count === "number" ? count : one.tokens;
+  return { ok: true };
+}
+
+// Ends a headless at once, its unit or its whole process group, and forgets
+// it: nothing of it is saved.
+async function end(one: Started): Promise<void> {
+  if (one.unit !== null) {
+    await ran("systemctl", ["--user", "kill", "--signal=SIGKILL", one.unit]);
+  } else {
+    try {
+      process.kill(-one.group, "SIGKILL");
+    } catch {
+      // ended already
+    }
+  }
+  forget(one);
+}
+
+// The event kill (E5.5).
+export async function kill(worker: unknown): Promise<Reply> {
+  const one = await living(worker);
+  if (!one) return fail(`No living worker named ${String(worker)}.`);
+  await end(one);
+  return { ok: true };
+}
+
+// The event killall (E5.5): every living headless this part started.
+export async function killAll(): Promise<Reply> {
+  await list();
+  const killed = started.map(({ worker }) => worker);
+  for (const one of [...started]) await end(one);
+  return { ok: true, killed };
+}

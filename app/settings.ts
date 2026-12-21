@@ -118,12 +118,16 @@ export function levelsInForce(folder: string, account: string): Level[] | null {
 
 // A copy of the flow typical made before a later line added to it gets what
 // it lacks from app/typical.json: each of its levels the fields of the level
-// of the same name there (E4.3: spinDownWhenNoneAlive).
+// of the same name there (E4.3: spinDownWhenNoneAlive), and an empty machine
+// the entries of the roles there (E5.7).
 function filled(flow: Flow): Flow {
   if (flow.name !== typical.name) return flow;
   for (const level of flow.levels) {
     const from = typical.levels.find((one) => one.name === level.name);
     if (from) Object.assign(level, { ...from, ...level });
+  }
+  if (Object.keys(flow.machine ?? {}).length === 0) {
+    flow.machine = structuredClone(typical.machine);
   }
   return flow;
 }

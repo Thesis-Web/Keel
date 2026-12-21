@@ -187,7 +187,32 @@
       "live-host": "no"
     }
   },
-  "machine": {},
+  "machine": {
+    "arch": {
+      "on": true,
+      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\"], \"deny\": [\"Edit\", \"Bash(git:*)\"]}}"
+    },
+    "orch": {
+      "on": true,
+      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Read(~/.local/state/keel/**)\", \"Edit(~/.local/state/keel/**)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\"], \"deny\": [\"Bash(git commit:*)\", \"Bash(git push:*)\"]}}"
+    },
+    "builder": {
+      "on": true,
+      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Edit(/{repo}/**)\", \"Bash(npm:*)\", \"Bash(npx:*)\", \"Bash(git add:*)\", \"Bash(git commit:*)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\"], \"deny\": [\"Bash(git push:*)\"]}}"
+    },
+    "audit": {
+      "on": true,
+      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\", \"Bash(npx prettier --check:*)\", \"Bash(npx eslint:*)\", \"Bash(npx tsc --noEmit:*)\", \"Bash(npm run lint:*)\", \"Bash(npm run typecheck:*)\", \"Bash(npm run format:check:*)\", \"Edit(/{repo}/log/verdicts-and-provenance.md)\"], \"deny\": [\"Bash(git commit:*)\", \"Bash(git push:*)\"]}}"
+    },
+    "judge": {
+      "on": true,
+      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\", \"Bash(npm run build:*)\", \"Bash(npm start:*)\", \"Bash(npm test:*)\", \"Bash(npm run test:*)\", \"Bash(ssh:*)\", \"Edit(/{repo}/log/verdicts-and-provenance.md)\"], \"deny\": [\"Bash(git commit:*)\", \"Bash(git push:*)\"]}}"
+    },
+    "observer": {
+      "on": true,
+      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\"], \"deny\": [\"Edit\", \"Bash(git commit:*)\", \"Bash(git push:*)\"]}}"
+    }
+  },
   "tasks": [
     {
       "role": "orch",

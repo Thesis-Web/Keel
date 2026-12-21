@@ -269,6 +269,7 @@ const routes = new Map<string, Route>([
           hydration,
           what: text(body.what) ? body.what : "",
           by: caller.as,
+          machine: caller.flow.machine[role] ?? null,
         });
         if (!text(reply.worker)) refuse(502, String(reply.error ?? ""));
         return { worker: reply.worker };
@@ -410,7 +411,9 @@ const routes = new Map<string, Route>([
       run: async ({ caller }) => {
         if (!machines.has(caller.account)) refuse(409, noMachine);
         empty(caller.account, true);
-        const reply = await replied(caller.account, "begin", {});
+        const reply = await replied(caller.account, "begin", {
+          machine: caller.flow.machine.orch ?? null,
+        });
         return { worker: String(reply.worker) };
       },
     },
