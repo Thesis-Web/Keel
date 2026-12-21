@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 124,
+ "rev": 125,
  "author": "James",
- "action": "Ratified Blueprint · section 2 · Components",
- "stamp": "2026-12-21 05:12:19",
+ "action": "Ratified Blueprint · section 5 · Interfaces",
+ "stamp": "2026-12-21 05:12:22",
  "rows": [
   {
    "id": "L1",
@@ -18394,7 +18394,8 @@
   "B": [
    0,
    1,
-   2
+   2,
+   4
   ]
  }
 }
