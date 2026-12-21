@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 260,
+ "rev": 261,
  "author": "James",
- "action": "Added L409",
- "stamp": "2026-12-21 08:21:11",
+ "action": "Added L410",
+ "stamp": "2026-12-21 08:22:44",
  "rows": [
   {
    "id": "L1",
@@ -18386,6 +18386,14 @@
   {
    "id": "L409",
    "text": "Orch is expected to make common sense decisions to keep the build moving.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L410",
+   "text": "orch and audits job is to see if the pins answer the questions before the build is stopped and the owner or arch is asked..",
    "note": "",
    "review": "",
    "pins": [],

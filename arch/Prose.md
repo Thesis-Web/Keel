@@ -1176,3 +1176,5 @@ L407 I think it is a moot point: I think claude -p dies on output.
 L408 lines that are judged by the same live act, or need the same yes from you, are one block. this is part of orchs job.
 
 L409 Orch is expected to make common sense decisions to keep the build moving.
+
+L410 orch and audits job is to see if the pins answer the questions before the build is stopped and the owner or arch is asked..
