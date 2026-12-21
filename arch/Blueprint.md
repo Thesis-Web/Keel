@@ -704,6 +704,9 @@ B6.46 Before the build is stopped and the person or the architect is asked, the 
 B6.47 The block is the most logical next part of the build that should be built, as the orch decides it: it might be that many lines require the same service to restart, or the same basic testing, or that they all belong to the same type of function.  ← R6.26
 → E7.24
 
+B6.48 For the rest of this build the architect is owner: able to answer for the owner in his absence. The orch and the audit ask the architect what they would ask the owner while he is away.  ← R3.120
+Context · OWNER WORDS, L411: "for the rest of this build arc is owner.. able to answer for the owner in his absence." BOT WORDS: the second sentence is the reading of it; a rule of this build, it asks no function of the product.
+
 B7.1 A build relies on the Arch stack: if Arch cannot be reached, nothing can be built, unless there is a copy of the files of the Arch stack and an Arch reader to load them into.  ← R8.12
 → E4.13
 

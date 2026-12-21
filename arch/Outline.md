@@ -538,6 +538,7 @@ Context · OWNER WORDS, L410: "orch and audits job is to see if the pins answer 
 
 R3.120 For the rest of this build the architect is owner: able to answer for the owner in his absence.  ← L411
 Context · OWNER WORDS, L411: "for the rest of this build arc is owner.. able to answer for the owner in his absence." BOT WORDS: "arc" is read as the architect (L97, and L410 has "arch"). Read as: a question of the build that would go to the owner goes to the architect while the owner is away; it gives the architect no sign-in of the owner. It is a rule of this build only ("for the rest of this build") and asks no function of the product; it is carried down as a rule of the build.
+→ B6.48
 
 R4.1 Keel only runs when it is started.  ← L45
 → B6.1 B9.10 B10.1
