@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 64,
+ "rev": 65,
  "author": "Claude-arch",
- "action": "Outline: the prose L181 to L301 carried in: 104 lines written, 9 mended in place",
- "stamp": "2026-12-21 00:13:51",
+ "action": "Blueprint: the prose L181 to L301 carried in: 76 lines written, 23 mended in place",
+ "stamp": "2026-12-21 00:20:42",
  "rows": [
   {
    "id": "L1",
@@ -7006,7 +7006,7 @@
   },
   {
    "id": "B1.13",
-   "text": "Generally Keel connects to the Arch stack as it sits. To stand alone, an Arch reader can be part of the build: it takes the architecture documents of a user who is not using the Arch stack.",
+   "text": "Generally Keel connects to the Arch stack as it sits. To stand alone, the copy of the Arch reader inside Keel is turned on: it takes the architecture documents of a user who is not using the Arch stack.",
    "note": "",
    "review": "",
    "pins": [
@@ -7017,11 +7017,13 @@
      "id": "R8.10"
     },
     {
-     "id": "R2.19",
-     "stale": true
+     "id": "R2.19"
+    },
+    {
+     "id": "R3.75"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 0
   },
   {
@@ -7115,6 +7117,107 @@
    "g": 0
   },
   {
+   "id": "B1.20",
+   "text": "Arch, Keel and Helm are three stand-alone web applications: each can run completely on its own, or plugged into one or more of the other apps in the system, and plugging them in or not is a user setting. Helm is not built yet.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R1.17"
+    },
+    {
+     "id": "R1.18"
+    },
+    {
+     "id": "R1.19"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "B1.21",
+   "text": "Arch and Keel are designed to be plugged into each other and run as an agentic build system, with Helm or without it. Each also serves a user alone: a user can build an Arch stack with their own system or by hand, and a user can bring their own spec stack and use Keel to run the agentic build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R1.20"
+    },
+    {
+     "id": "R1.21"
+    },
+    {
+     "id": "R1.22"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "B1.22",
+   "text": "Each app is whole on its own: Keel has its own handlers, its own sign-in and its own git setup, and each of them works for Keel when Keel is alone.",
+   "note": "OWNER WORDS, typed 12-20 17:22, to the seat of Arch that had written otherwise: \"not a true statement!!!!! carry the git module, or that its handlers will live in Arch.----- ARCH = STAND ALONE WEB APPLICATION IT HAS IT'S OWN HANDLERS FOR IT.... KEEL = STAND ALONE WEB APPLICATION IT HAS IT'S OWN HANDLERS IN IT... IT ALSO HAS A COPY OF ARCH HANDLERS\"",
+   "review": "",
+   "pins": [
+    {
+     "id": "R1.17"
+    },
+    {
+     "id": "R3.81"
+    },
+    {
+     "id": "R3.85"
+    },
+    {
+     "id": "R2.27"
+    },
+    {
+     "id": "R3.74"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "B1.23",
+   "text": "Plugging the apps together might take a manifold, like the one done in Nexus. The owner thinks it lives in the server of each app; it is not a separate application, because then none of the apps could run alone. Keel has its part of it.",
+   "note": "BOT WORDS, open: L200 says of the server of each app, or of the manifold in it, \"(which is not part of the keel build spec) The web agent will build the server out, but keel will need it's part of the manifold to plug in\". Read as: the part of the manifold in Keel, the list of the seams and what Keel does at each, is in this build; what the servers of Arch and of Helm do at their end is not.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.25"
+    },
+    {
+     "id": "R3.69"
+    },
+    {
+     "id": "R3.70"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
+   "id": "B1.24",
+   "text": "Keel has a login of its own, very similar to the login that is in Arch already. It protects the user from having someone hijack their build stack, and through it the Keel governs what each worker is allowed to do: the LLM is not relied on to follow the handler rules.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.21"
+    },
+    {
+     "id": "R5.13"
+    },
+    {
+     "id": "R5.20"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 0
+  },
+  {
    "id": "B2.1",
    "text": "The web app: the page, the API the workers reach, and the router.",
    "note": "BOT WORDS: the router as code in the web app is the design of the seat; see the note on the router line in section 1.",
@@ -7177,8 +7280,10 @@
      "id": "R4.2"
     },
     {
-     "id": "R3.55",
-     "stale": true
+     "id": "R3.55"
+    },
+    {
+     "id": "R5.37"
     }
    ],
    "src": "Created by Claude-arch",
@@ -7269,7 +7374,7 @@
   },
   {
    "id": "B2.10",
-   "text": "The audit: the worker that audits the commit before it is pushed and keeps everything in line from the side of the run.",
+   "text": "The audit: the worker that audits the commit before it is pushed, pushes it, and keeps everything in line from the side of the run.",
    "note": "",
    "review": "",
    "pins": [
@@ -7280,11 +7385,13 @@
      "id": "R3.31"
     },
     {
-     "id": "R3.32",
-     "stale": true
+     "id": "R3.32"
+    },
+    {
+     "id": "R5.51"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 1
   },
   {
@@ -7465,16 +7572,18 @@
   },
   {
    "id": "B2.22",
-   "text": "The Arch reader: something a user can use to read their stack, but not edit it, off line, with the stack on their local machine. A user who is not using the Arch stack uploads their own architecture documents to it. It is built already, and a copy of it is part of Keel.",
+   "text": "The Arch reader, also called the Arch spec reader: something a user can use to read their stack, but not edit it, off line, with the stack on their local machine. A user who is not using the Arch stack loads their own architecture documents into it. It is built already, and a copy of it inside Keel is turned on when Keel is stand-alone.",
    "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"the arch reader is build and I think it's in downloads or in the exnulla page or servers somewhere. so you should be able to put a copy in there, and also it should have a git repo so it doesn't get lost... just call it arch-reader app\" OWNER WORDS, chat 12-20 morning, asked which built thing it is: \"i think it's 1 .. it's built and never used, I think 2 was one or the first ones. it's just something a user can use to read their stack but not edit it off line, so they can have their stack on their local machine.\" BOT WORDS: 1 was arch-read.mjs, the command-line reader of a stack; 2 was the reader HTML the editor exports.",
    "review": "",
    "pins": [
     {
-     "id": "R2.19",
-     "stale": true
+     "id": "R2.19"
     },
     {
      "id": "R3.65"
+    },
+    {
+     "id": "R3.75"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -7513,6 +7622,228 @@
     }
    ],
    "src": "Edited by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.25",
+   "text": "The login: accounts and their children. An account is a person. Under it are its children: the agents, each with a user name and a password the user sets, and people who have their own account. A child who is human must have Beta sign-in creds.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.21"
+    },
+    {
+     "id": "R5.15"
+    },
+    {
+     "id": "R5.14"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.26",
+   "text": "The levels: each sign-in has one, as in Arch, and the level says what that sign-in is allowed to do. Keel starts with owner, arch, orch, builder, audit, judge and observer.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.22"
+    },
+    {
+     "id": "R5.16"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.27",
+   "text": "The settings, a feature in the login: there the user changes the permissions and adds to them, so that a user can set up different agentic flows, with different permissions for different types of builds.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.23"
+    },
+    {
+     "id": "R5.21"
+    },
+    {
+     "id": "R5.34"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.28",
+   "text": "The permissions: the list of the roles, the list of the things a role can be allowed to use, one permission for one role and one thing, and the flows, each a saved set of permissions.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R6.18"
+    },
+    {
+     "id": "R6.19"
+    },
+    {
+     "id": "R5.35"
+    },
+    {
+     "id": "R6.20"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.29",
+   "text": "The turn check list, which it might be easier to have: a sheet with ticks on it, a new one for each turn. As the turn goes on each handler ticks its finished task; nothing is written on it by the handlers.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.24"
+    },
+    {
+     "id": "R3.67"
+    },
+    {
+     "id": "R3.68"
+    },
+    {
+     "id": "R4.29"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.30",
+   "text": "The part of the manifold in Keel: the one list of the seams where the apps plug into each other, the sign-in, the stack, the git, the handlers, the build and the watch. For each seam it says whether Keel uses its own, or uses the one in the app it is plugged into.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.25"
+    },
+    {
+     "id": "R3.71"
+    },
+    {
+     "id": "R3.73"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.31",
+   "text": "The copy of the Arch handlers, beside the own handlers of Keel, for a user who desires to go full agentic for the Arch process from Keel.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.26"
+    },
+    {
+     "id": "R4.31"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.32",
+   "text": "The git setup of Keel: its own git connection, which works for Keel when Keel is alone.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.27"
+    },
+    {
+     "id": "R3.79"
+    },
+    {
+     "id": "R3.85"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.33",
+   "text": "The creds of a build: the user names and passwords of its agents, held by the orch and, best case, written into the handler for each agent.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.28"
+    },
+    {
+     "id": "R5.43"
+    },
+    {
+     "id": "R4.33"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.34",
+   "text": "The permission settings of a headless: Keel writes each headless its own at spin up, as a setting the user can adjust, turn on, or off. It is how the credential system of the Keel covers the machine place, the files and the commands on the computer.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.29"
+    },
+    {
+     "id": "R5.29"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.35",
+   "text": "The outside things: the live host, and later a db, a CRM and so on, each with its creds.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.28"
+    },
+    {
+     "id": "R6.19"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 1
+  },
+  {
+   "id": "B2.36",
+   "text": "The copy of the Arch spec reader inside Keel is turned on when Keel is stand-alone, and Arch takes its place when Keel is plugged in: use the Arch editor, or load your docs into the Arch reader. The git tree section that is part of Arch from release 30 on will have to be added to it.",
+   "note": "BOT WORDS, the reading of the seat: the git tree section is read as the Code page of Arch, which came in its builds 31 to 33: the repository of the stack with its branches and its tree of files, and the pins from lines of code to spec lines. Read from the README of the Arch server, build 33. Open: the prose does not say how much of that page the copy inside Keel must have.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.75"
+    },
+    {
+     "id": "R3.76"
+    },
+    {
+     "id": "R3.77"
+    }
+   ],
+   "src": "Created by Claude-arch",
    "g": 1
   },
   {
@@ -7691,18 +8022,23 @@
   },
   {
    "id": "B3.13",
-   "text": "The command center is called the Bridge.",
+   "text": "The command center is called the Bridge in the older lines of the prose. Its naming is not fixed yet: it is likely Helm.",
    "note": "",
    "review": "",
    "pins": [
     {
      "id": "R8.6",
      "quote": "The command center, called the Bridge",
-     "start": 0,
-     "stale": true
+     "start": 0
+    },
+    {
+     "id": "R8.17"
+    },
+    {
+     "id": "R1.18"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 2
   },
   {
@@ -7721,12 +8057,11 @@
   {
    "id": "B3.15",
    "text": "Keel has a git: the repo is named Keel, and the files of Keel are kept in it.",
-   "note": "OWNER WORDS, chat 12-20 02:30, not yet in the prose: \"repo Keel in git\".",
+   "note": "OWNER WORDS, L183: \"The git name for the repo will be Keel\".",
    "review": "",
    "pins": [
     {
-     "id": "R6.14",
-     "stale": true
+     "id": "R6.14"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -7770,13 +8105,12 @@
   },
   {
    "id": "B3.18",
-   "text": "The repo Keel holds: the web app with its page, the part of Keel on the machine of the user, the base handlers, one document for each role, and a copy of the arch-reader app.",
+   "text": "The repo Keel holds: the web app with its page, the part of Keel on the machine of the user, the base handlers, one document for each role, a copy of the Arch handlers, and a copy of the arch-reader app.",
    "note": "BOT WORDS: this is the file tree by its parts. No folder name or file name is given, so none is written here; the spec names them.",
    "review": "",
    "pins": [
     {
-     "id": "R6.14",
-     "stale": true
+     "id": "R6.14"
     },
     {
      "id": "R2.1"
@@ -7785,11 +8119,13 @@
      "id": "R2.8"
     },
     {
-     "id": "R2.19",
-     "stale": true
+     "id": "R2.19"
+    },
+    {
+     "id": "R2.26"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 2
   },
   {
@@ -7804,6 +8140,60 @@
     }
    ],
    "src": "Edited by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "B3.20",
+   "text": "While Keel is being built, the remote of the repo Keel is on the git on the hp or hp2, and its commits and pushes are in git: the owner does not think this build needs the runners or the GitHub apps. When Keel is finished, the remote can be checked out to GitHub, under his user name there, Thesis-web, which the machines reach by an SSH alias.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R6.15"
+    },
+    {
+     "id": "R6.16"
+    },
+    {
+     "id": "R6.17"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "B3.21",
+   "text": "A level carries the name of the role whose permissions it holds: orch, builder, audit, judge and observer. Owner and arch are the two levels that are not roles of the base process.",
+   "note": "BOT WORDS, the reading of the seat: L233 sets the role a worker was spun up as against the level of its creds, so a role and its level are read as carrying one name.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.22"
+    },
+    {
+     "id": "R6.18"
+    },
+    {
+     "id": "R5.33"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "B3.22",
+   "text": "The seams are named the sign-in, the stack, the git, the handlers, the build and the watch. The five places of a permission are named the Keel, the Arch, the git, the outside things and the machine.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.73"
+    },
+    {
+     "id": "R5.24"
+    }
+   ],
+   "src": "Created by Claude-arch",
    "g": 2
   },
   {
@@ -8022,8 +8412,8 @@
   },
   {
    "id": "B4.15",
-   "text": "The sign-ins: held in the handler of the orch, and not put in durable memory.",
-   "note": "BOT WORDS, the reading of the seat: \"durable memory\" is read as the Arch stack, the git and the logs; the sign-ins are written in none of them.",
+   "text": "The sign-ins: held by the orch in its handler and, best case, written by the orch into the handler for each agent. That save is specific to that build: the copies of the handlers that hold creds stay on the machine and never go into the git. Passwords are normally not put in durable memory.",
+   "note": "BOT WORDS, the reading of the seat: \"durable memory\" is read as the Arch stack, the git and the logs; the creds are written in none of them.",
    "review": "",
    "pins": [
     {
@@ -8031,9 +8421,15 @@
     },
     {
      "id": "R5.6"
+    },
+    {
+     "id": "R4.33"
+    },
+    {
+     "id": "R5.30"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 3
   },
   {
@@ -8109,6 +8505,139 @@
    "g": 3
   },
   {
+   "id": "B4.20",
+   "text": "The accounts, kept by Keel: each account a person, with its children under it; each sign-in a user name, a password and a level.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.15"
+    },
+    {
+     "id": "R5.16"
+    },
+    {
+     "id": "R5.17"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "B4.21",
+   "text": "The roles, each with the name of its handler; the things, each with its creds; the permissions, each one role and one thing, allowed or not, and for some things read or write; and the flows, each a saved set of permissions. The typical stack of the owner is the first flow, and a user can keep several, one for each type of build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R6.18"
+    },
+    {
+     "id": "R6.19"
+    },
+    {
+     "id": "R5.35"
+    },
+    {
+     "id": "R6.20"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "B4.22",
+   "text": "The turn check list sheets: a new sheet for each turn, with the tasks and their ticks. At the end of the turn the sheets can be committed and pushed to git by the observer, as basically a log of the turn.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R4.29"
+    },
+    {
+     "id": "R4.30"
+    },
+    {
+     "id": "R3.68"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "B4.23",
+   "text": "The manifold: one list, with one entry for each of the six seams, which says own, or the one in the app plugged into. It authorizes nothing: the app that owns a thing governs it.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.71"
+    },
+    {
+     "id": "R3.72"
+    },
+    {
+     "id": "R3.73"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "B4.24",
+   "text": "Keel alone: the verdicts and the provenance go to a log file, or where the user specifies. Plugged into Arch: the stack is the Arch stack, and the verdicts and the provenance are written in Arch.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.78"
+    },
+    {
+     "id": "R5.57"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "B4.25",
+   "text": "The creds of a build are saved in the copies of the handlers made for that build, not in the global file. Those copies stay on the machine and never go into the git: the handlers in the repo hold no creds. When something is built again later, the user can use different creds, and the orch overwrites them.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.30"
+    },
+    {
+     "id": "R4.33"
+    },
+    {
+     "id": "R4.34"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
+   "id": "B4.26",
+   "text": "What is happening now in a build, which belongs to Keel: which agents are alive, where they are working and what they are working on, and every nudge and every flag that passes.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.59"
+    },
+    {
+     "id": "R5.60"
+    },
+    {
+     "id": "R3.82"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 3
+  },
+  {
    "id": "B5.1",
    "text": "The page, to the user: a button that spins up the first orch.",
    "note": "",
@@ -8142,15 +8671,18 @@
   },
   {
    "id": "B5.3",
-   "text": "The user, to the first orch: the sign-ins, when the user starts the build.",
-   "note": "",
+   "text": "The user, to the first orch: the sign-ins, when the user starts the build. The user names and passwords are handed to the IDE of the user that is going to spin up the first orch, and the first orch saves them to hydrate each agent with.",
+   "note": "BOT WORDS, open: L43 and L44 have the user spin up the first orch with a button on the build stack; L185 has the IDE of the user spin it up. Read as: the IDE is where the user hands the creds over on the machine, and the button is the go of the user.",
    "review": "",
    "pins": [
     {
      "id": "R4.4"
+    },
+    {
+     "id": "R4.32"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
@@ -8307,7 +8839,7 @@
   },
   {
    "id": "B5.13",
-   "text": "The orch, from the Arch stack: the block that is up, and the provenance and the verdicts on a block that has to be run again.",
+   "text": "The orch, from the Arch stack: the block that is up, and the spec blocks, sections, lines, hydration, verdicts, notes, provenance and context, which it reads and copies to hydrate the builder. It never sees an expected output, and it writes nothing in Arch.",
    "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"sees the whole turn through and starts the next builder because the orch knows the next block that needs to be served whether it was indexed or a rehydration with providense and verdict... then it hands off and dies\"",
    "review": "",
    "pins": [
@@ -8319,9 +8851,15 @@
     },
     {
      "id": "R4.12"
+    },
+    {
+     "id": "R5.39"
+    },
+    {
+     "id": "R5.40"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
@@ -8356,25 +8894,23 @@
   {
    "id": "B5.16",
    "text": "The audit, to the git: the push, after it passes the commit.",
-   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git..\" The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back.",
+   "note": "BOT WORDS: L181, L259, L270, L280 and L254, added by the owner on 12-20, have it in the prose now: the builder commits, the audit pushes, the judge pushes the pin and rolls back, and the orch can move the pin back. L135 still has the builders push and roll back; it is his to edit.",
    "review": "",
    "pins": [
     {
-     "id": "R4.10",
-     "stale": true
+     "id": "R4.10"
     },
     {
-     "id": "R3.30",
-     "stale": true
+     "id": "R3.30"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
    "id": "B5.17",
-   "text": "The judge, to the git: bringing the outcome back to run it live, and, with atomic pins, moving the pin back when the build fails live testing. The orch can move the pin back too.",
-   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git..\" The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back.",
+   "text": "The judge, to the git: reading that the git accepted the push, bringing the outcome back to run it live, pushing the pin, and, with atomic pins, moving the pin back when the build fails live testing. The orch can read the git and move the pin back too; it does not commit work and it does not push.",
+   "note": "BOT WORDS: L181, L259, L270, L280 and L254, added by the owner on 12-20, have it in the prose now: the builder commits, the audit pushes, the judge pushes the pin and rolls back, and the orch can move the pin back. L135 still has the builders push and roll back; it is his to edit.",
    "review": "",
    "pins": [
     {
@@ -8387,11 +8923,19 @@
      "id": "R3.19"
     },
     {
-     "id": "R3.30",
-     "stale": true
+     "id": "R3.30"
+    },
+    {
+     "id": "R5.55"
+    },
+    {
+     "id": "R5.56"
+    },
+    {
+     "id": "R5.42"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
@@ -8518,6 +9062,372 @@
     },
     {
      "id": "R3.63"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.26",
+   "text": "Every caller, to Keel: a sign-in. Each worker signs in with its own user name and password, the workers do not share one key, and Keel checks the sign-in and its level on every call.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.17"
+    },
+    {
+     "id": "R5.18"
+    },
+    {
+     "id": "R5.25"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.27",
+   "text": "Keel alone has its own sign-in. Plugged together with Arch, one sign-in works across them, with one tree of the user and the children of the user: a worker signs in to both with the same user name and password.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.74"
+    },
+    {
+     "id": "R5.19"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.28",
+   "text": "The user, to Keel, in settings: signing in, making the sign-ins, setting every permission, cancelling creds, editing the turn check list, and starting and stopping the build. A person under the user gets what the user gives.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.67"
+    },
+    {
+     "id": "R5.68"
+    },
+    {
+     "id": "R5.31"
+    },
+    {
+     "id": "R5.21"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.29",
+   "text": "Each role, to the turn check list: a tick on its own task. The user and the Arch agent can edit the list.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.67"
+    },
+    {
+     "id": "R5.44"
+    },
+    {
+     "id": "R5.66"
+    },
+    {
+     "id": "R5.67"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.30",
+   "text": "The observer, to the git: reading all of it, and committing and pushing only the check list.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.64"
+    },
+    {
+     "id": "R4.30"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.31",
+   "text": "The push and the pin are doors of Keel: a worker asks Keel for them, Keel checks its level, and the part of Keel on the machine of the user carries them out. The commit is made by the builder on the machine.",
+   "note": "BOT WORDS, the design of the seat: L216 makes the push and the pin doors of Keel where the level decides who goes through, and does not say how Keel holds a door on a git that is reached from the machine of the user. So the push, the pin and the pin moved back are calls to Keel, carried out on that machine by the part of Keel there, as Arch writes to the repository of a stack with its own connection, so that no key reaches an agent.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.27"
+    },
+    {
+     "id": "R5.51"
+    },
+    {
+     "id": "R5.56"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.32",
+   "text": "Keel, to a worker: the creds of an outside thing, handed only to a level that is allowed to use it. The judge has the creds to the live host. The builder has none, unless the build needs one, such as a db for a db build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.28"
+    },
+    {
+     "id": "R5.54"
+    },
+    {
+     "id": "R5.50"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.33",
+   "text": "The orch, to Keel: spinning up agents with their handler and their hydration, spinning down agents that hung or did not die, seeing which workers are alive, nudging and flagging all workers, and stopping the build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.37"
+    },
+    {
+     "id": "R5.38"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.34",
+   "text": "The builder, the audit and the judge, to Keel: nudges and flags. The builder can nudge the audit and the orch, the audit can nudge the builder, the judge and the orch, and the judge can nudge the audit and the orch; each can flag. The builder cannot spin up or spin down anyone.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.49"
+    },
+    {
+     "id": "R5.53"
+    },
+    {
+     "id": "R5.58"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.35",
+   "text": "The observer, to Keel: seeing which agents are alive, where they are working and what they are working on; reading every nudge and every flag that passes, every turn check list and every tick; nudging the judge, the builder, the audit or the orch; and spinning up an orch only, and only when no orch is alive. It cannot spin down anyone.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.59"
+    },
+    {
+     "id": "R5.60"
+    },
+    {
+     "id": "R5.61"
+    },
+    {
+     "id": "R5.62"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.36",
+   "text": "The Arch agent, to Keel: editing the turn check list, nudging and flagging. It touches nothing in the git and nothing on the machine; in Arch it holds its Arch level and writes the lines.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.65"
+    },
+    {
+     "id": "R5.66"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.37",
+   "text": "The builder, to the build: writing its files, using the tools it needs, setting up and running the CI and CD and setting up the atomic pins, and pinning its work to the lines it built.",
+   "note": "BOT WORDS, open: L183 has no runners for this build, L266 gives the builder no creds to an outside thing, and L279 has the judge read the CI and CD reports after the push, when the builder is dead. The prose does not say what runs the CI and the CD after the push.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.45"
+    },
+    {
+     "id": "R5.46"
+    },
+    {
+     "id": "R5.48"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.38",
+   "text": "The audit, from the Arch stack: the lines, the expected outputs, the verdicts and the history. The audit, to the Arch stack: provenance on any line; no verdict, and no change to a line.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.52"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.39",
+   "text": "The judge, alone or plugged: its judgement and its provenance go in Arch, on the line or lines that need it, or in a log file in a standalone build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.57"
+    },
+    {
+     "id": "R3.78"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.40",
+   "text": "The observer, from the Arch stack: reading only. It cannot write to Arch, and it never sees an expected output; neither does the builder, which reads what it is handed, provenance, and what its pins lead to.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.63"
+    },
+    {
+     "id": "R5.47"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.41",
+   "text": "The orch, to the build: any logs that a build requires it to write, and its hand-off.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.41"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.42",
+   "text": "Keel, to the app it is plugged into: the seams, built the same way in all three apps, so that Helm needs nothing new from Arch or Keel when it is plugged in. At the watch seam Helm reads what is happening now from each app it is plugged into.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.83"
+    },
+    {
+     "id": "R3.84"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.43",
+   "text": "The git seam: alone, Keel has its own git connection; plugged together it is one connection, and the user connects once. What \"plugged in\" is for the git is not decided, and the owner asks for advisement.",
+   "note": "BOT WORDS, the advisement of the seat, his to rule: make it a call from one server to the other over the API each app has already, the same HTTPS the workers use, with the sign-in of the user. The app that holds the git connection answers with the remote and the branch, and it alone writes with its key; nothing is installed on a machine. A plug in, a webhook and MCP each need something set up on the machine or on the git host of every user, and so differ between Mac, Windows, Debian and Arch Linux; a call between the two servers is the same on all of them, and the machine of the user needs only git and SSH, which all four have. Arch connects to any git host this way today, by a deploy key made for one repository (read from the README of the Arch server, build 33).",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.79"
+    },
+    {
+     "id": "R3.80"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.44",
+   "text": "Keel, to each headless at spin up: its own permission settings, written by the part of Keel on the machine of the user, as a setting the user can adjust, turn on, or off.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R2.29"
+    },
+    {
+     "id": "R5.29"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.45",
+   "text": "Later, the turn check list connects to the command center: maybe the sheet is reactive, so that a change in the sheet in the build stack reacts to a change on the Helm. And later the user can set up the user names and passwords of an agentic team in the Helm, copy them all and hand them over to the IDE to start the first orch, and change the permissions there. None of that is in this build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R8.17"
+    },
+    {
+     "id": "R5.22"
+    },
+    {
+     "id": "R5.21"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "B5.46",
+   "text": "A secure spot in the Keel for the creds, so that the LLM does not handle them and a headless is pointed to where its creds are, with only its own creds visible to it, is not designed in this blueprint: the creds are written by the orch into the handler for each agent.",
+   "note": "BOT WORDS: L185 has the secure spot as \"If we made\"; L228, written after it on 12-20, gives the best case as the orch writing the creds into the handler for each agent. The copy of a handler that holds creds is seen by the orch and by the one headless that is started with it.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.23"
+    },
+    {
+     "id": "R4.33"
     }
    ],
    "src": "Created by Claude-arch",
@@ -8708,7 +9618,7 @@
   },
   {
    "id": "B6.13",
-   "text": "The audit goes first: it audits the commit before it is pushed, and looks for whether the commit is set up to pass the git: Prettier, lint, whatever it needs to pass the git.",
+   "text": "The audit goes first: it audits the commit before it is pushed, and looks for whether the commit is set up to pass the git: it reads the commit and runs the Prettier, lint and type checks on it, not the tests.",
    "note": "",
    "review": "",
    "pins": [
@@ -8716,28 +9626,26 @@
      "id": "R3.31"
     },
     {
-     "id": "R7.1",
-     "stale": true
+     "id": "R7.1"
     },
     {
      "id": "R7.2"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 5
   },
   {
    "id": "B6.14",
    "text": "If the audit passes the commit, the audit pushes it to git.",
-   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git..\" The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back.",
+   "note": "BOT WORDS: L181, L259, L270, L280 and L254, added by the owner on 12-20, have it in the prose now: the builder commits, the audit pushes, the judge pushes the pin and rolls back, and the orch can move the pin back. L135 still has the builders push and roll back; it is his to edit.",
    "review": "",
    "pins": [
     {
-     "id": "R4.10",
-     "stale": true
+     "id": "R4.10"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 5
   },
   {
@@ -8761,8 +9669,8 @@
   },
   {
    "id": "B6.16",
-   "text": "The judge brings the pushed outcome back from git and runs it live.",
-   "note": "",
+   "text": "The judge makes sure the git accepted the push without errors and reads the CI and CD reports, which it flags or fails; then it pushes the pin, brings the pushed outcome back from git and runs it live.",
+   "note": "BOT WORDS, the reading of the seat: \"the judge pushes the pin\" of L181 is read as the act that puts the pushed build live, which his words of 12-20 14:53 called \"judge deploys\"; with atomic pins, pushing live is moving the pin (L77).",
    "review": "",
    "pins": [
     {
@@ -8770,6 +9678,12 @@
     },
     {
      "id": "R4.27"
+    },
+    {
+     "id": "R4.28"
+    },
+    {
+     "id": "R5.55"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -8809,23 +9723,24 @@
   },
   {
    "id": "B6.19",
-   "text": "The audit stays alive until the judge is done with its verdict and its provenance: it makes sure the judge did its thing, and then the audit dies.",
-   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"audit dies after the judege is done with verdict and providense,, this will save tokens on the observer so it doesn't have to the audits job.\" The prose still has the audit die at the push (L63).",
+   "text": "The audit stays alive until the judge is done with its verdict and its provenance and has closed: it makes sure the judge finishes its job, and then the audit closes.",
+   "note": "BOT WORDS: L181, added by the owner on 12-20, has it in the prose now: the audit finishes by making sure the judge finishes its job, and closes after the judge closes. L63 still has the audit die at the push; it is his to edit.",
    "review": "",
    "pins": [
     {
-     "id": "R3.32",
-     "stale": true
+     "id": "R3.32"
     },
     {
-     "id": "R4.10",
-     "stale": true
+     "id": "R4.10"
     },
     {
      "id": "R3.35"
+    },
+    {
+     "id": "R4.28"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 5
   },
   {
@@ -8847,7 +9762,7 @@
   {
    "id": "B6.21",
    "text": "On any other verdict, with atomic pins: the judge moves the pin back, or the orch does, and the same block is up again.",
-   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git..\" The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back.",
+   "note": "BOT WORDS: L181, L259, L270, L280 and L254, added by the owner on 12-20, have it in the prose now: the builder commits, the audit pushes, the judge pushes the pin and rolls back, and the orch can move the pin back. L135 still has the builders push and roll back; it is his to edit.",
    "review": "",
    "pins": [
     {
@@ -8857,7 +9772,7 @@
      "id": "R4.15"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 5
   },
   {
@@ -9086,6 +10001,102 @@
     },
     {
      "id": "R4.26"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "B6.37",
+   "text": "The order of the finished turn: the builder finishes by committing its work; the audit audits it and pushes it; then the audit finishes by making sure the judge finishes its job; the judge makes sure the git accepted the push without errors, flags or fails the CI and CD reports, then pushes the pin, writes its verdict and any provenance, and closes; then the audit closes.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R4.28"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "B6.38",
+   "text": "At the start of a turn a new turn check list sheet is made. As the turn goes on, the orch, the builder, the audit and the judge each tick their own tasks. At the end of the turn the observer can commit the sheet and push it to git.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R4.29"
+    },
+    {
+     "id": "R5.44"
+    },
+    {
+     "id": "R4.30"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "B6.39",
+   "text": "When the first orch gets the creds for the build, best case it writes the creds into the handler for each agent, so that an agent that is spun up and given its handler has its creds. Every worker then signs in to Keel with its own creds.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R4.32"
+    },
+    {
+     "id": "R4.33"
+    },
+    {
+     "id": "R5.17"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "B6.40",
+   "text": "A user who goes full agentic for the Arch process starts it from Keel: the Arch agent of Arch does the architecture and the audit of Arch audits that process. When that is done, the orchs, the builders, the observer, the audit and the judge of Keel, and the custom agents of the user, spin up and start building.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R4.31"
+    },
+    {
+     "id": "R5.65"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "B6.41",
+   "text": "The user can cancel creds from settings at any time, and can change a permission: a cancel and a change each work on the next call of the worker.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.31"
+    },
+    {
+     "id": "R5.36"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 5
+  },
+  {
+   "id": "B6.42",
+   "text": "The observer nudges the judge, the builder or the audit when it sees a problem that needs to be corrected in the process of that turn: an agent skipped a tick on the check list, did something that was not asked for, or clicked a tick that was not completely finished.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.61"
     }
    ],
    "src": "Created by Claude-arch",
@@ -9341,17 +10352,89 @@
    "g": 6
   },
   {
-   "id": "B8.1",
-   "text": "The Arch stack governs: what each role may touch on the machine, what must be kept apart and what may leave the machine are read from the Arch stack, and Keel sets none of it. If it is not in there, it should be.",
+   "id": "B7.17",
+   "text": "What a worker can do in Keel relies on its sign-in and on the level of that sign-in, not on its handler.",
    "note": "",
    "review": "",
    "pins": [
     {
-     "id": "R5.4",
-     "stale": true
+     "id": "R5.18"
+    },
+    {
+     "id": "R5.20"
+    },
+    {
+     "id": "R5.16"
     }
    ],
    "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "B7.18",
+   "text": "A worker relies on the orch for its creds: the orch has permission to the user names and passwords of the agents of that build. The orch is likely not to forget them, but it might give the wrong agent the wrong creds.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.43"
+    },
+    {
+     "id": "R5.32"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "B7.19",
+   "text": "Plugged in, Keel relies on the app it is plugged into for each seam that the manifold says is not its own. Alone, it relies on its own at every seam.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.71"
+    },
+    {
+     "id": "R1.19"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "B7.20",
+   "text": "The judge relies on the push having been accepted by the git and on the CI and CD reports; the pin relies on the judge.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.55"
+    },
+    {
+     "id": "R5.56"
+    },
+    {
+     "id": "R4.28"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "B8.1",
+   "text": "The Arch stack governs the Arch stack parts, and the Keel governs the parts of the Keel that need governance. A permission sits in one of five places: the Keel, the Arch, the git, the outside things and the machine.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.4"
+    },
+    {
+     "id": "R5.24"
+    }
+   ],
+   "src": "Edited by Claude-arch",
    "g": 7
   },
   {
@@ -9369,7 +10452,7 @@
   },
   {
    "id": "B8.3",
-   "text": "A role is held to its job by its handler: a worker cannot do the job of somebody else.",
+   "text": "A role is told its job by its handler and held to it by the Keel: the LLM is not relied on to follow the handler rules, and the Keel governs what each is allowed to do. A worker cannot do the job of somebody else.",
    "note": "",
    "review": "",
    "pins": [
@@ -9381,9 +10464,12 @@
     },
     {
      "id": "R5.10"
+    },
+    {
+     "id": "R5.20"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 7
   },
   {
@@ -9494,19 +10580,27 @@
   },
   {
    "id": "B8.11",
-   "text": "Who commits and who pushes on a build is part of the Arch stack and how the spec is written. The base process is: the builder commits, the audit pushes, and the judge moves the pin back.",
-   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"I think audit pushes, and the judge rolls back, but orch can, but the judge has more of a connection to git already orch doesn't really mess with git..\" The prose still has it otherwise: L108 the orch moves the pin back, L135 the builders push and roll back.",
+   "text": "Who commits and who pushes on a build is part of the Arch stack and how the spec is written. The base process is: the builder commits, the audit pushes and is the only role that pushes work, the judge pushes the pin and rolls back, and the orch can move the pin back.",
+   "note": "BOT WORDS: L181, L259, L270, L280 and L254, added by the owner on 12-20, have it in the prose now: the builder commits, the audit pushes, the judge pushes the pin and rolls back, and the orch can move the pin back. L135 still has the builders push and roll back; it is his to edit.",
    "review": "",
    "pins": [
     {
      "id": "R5.12"
     },
     {
-     "id": "R3.30",
-     "stale": true
+     "id": "R3.30"
+    },
+    {
+     "id": "R5.51"
+    },
+    {
+     "id": "R5.56"
+    },
+    {
+     "id": "R5.42"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 7
   },
   {
@@ -9562,19 +10656,21 @@
   },
   {
    "id": "B8.15",
-   "text": "A worker that stays alive too long, does not die after its turn or does not do what it is supposed to do is off the ranch: the observer tells the orch, and the orch has it killed.",
-   "note": "BOT WORDS, the reading of the seat: L124 says the worker has to be killed and does not say who kills it. The seat reads it as the orch, as in L123, where the observer notifies and the orch acts.",
+   "text": "A worker that stays alive too long, does not die after its turn or does not do what it is supposed to do is off the ranch: the observer tells the orch, and the orch spins it down.",
+   "note": "BOT WORDS: L124 says the worker has to be killed; L246, added by the owner on 12-20, has the orch spin down agents that hung or did not die.",
    "review": "",
    "pins": [
     {
-     "id": "R3.55",
-     "stale": true
+     "id": "R3.55"
     },
     {
      "id": "R5.9"
+    },
+    {
+     "id": "R5.37"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 7
   },
   {
@@ -9630,6 +10726,208 @@
     },
     {
      "id": "R5.5"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "B8.20",
+   "text": "The Keel place: spin up, spin down, who is alive, the nudges, the flags, starting and stopping the build, and the turn check list. Keel holds that door: it checks the sign-in and its level on every call.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.25"
+    },
+    {
+     "id": "R5.18"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "B8.21",
+   "text": "The Arch place: the lines, the hydration, the expected outputs, the verdicts and the provenance. Arch holds that door, by user name and password.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.26"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "B8.22",
+   "text": "The git place: the commit, the push, the pin and the roll back. The push and the pin are doors of Keel, and the level decides who goes through.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.27"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "B8.23",
+   "text": "The outside things: Keel hands the creds of an outside thing only to a level that is allowed to use it.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.28"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "B8.24",
+   "text": "The machine place: the files and the commands on the computer. The credential system of the Keel should cover it, through the permission settings Keel writes each headless at spin up.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.29"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "B8.25",
+   "text": "What each level is allowed to do in Keel is a table the user can change in settings. It starts as the prose gives it for the orch, the builder, the audit, the judge, the observer, the Arch agent and the user.",
+   "note": "BOT WORDS, the design of the seat: the level as a row of a table of doors is how Arch has it (its levels are a table the owner edits, in Menu, Settings); L220 and L237 say the login of Keel is very similar to the login that is in Arch already.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.21"
+    },
+    {
+     "id": "R5.37"
+    },
+    {
+     "id": "R5.38"
+    },
+    {
+     "id": "R5.42"
+    },
+    {
+     "id": "R5.49"
+    },
+    {
+     "id": "R5.51"
+    },
+    {
+     "id": "R5.53"
+    },
+    {
+     "id": "R5.56"
+    },
+    {
+     "id": "R5.58"
+    },
+    {
+     "id": "R5.61"
+    },
+    {
+     "id": "R5.62"
+    },
+    {
+     "id": "R5.64"
+    },
+    {
+     "id": "R5.66"
+    },
+    {
+     "id": "R5.67"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "B8.26",
+   "text": "The builder commits and does not push or move the pin. The audit pushes the work and is the only role that does; it does not commit work, does not move the pin and changes no file of the build. The judge pushes the pins and rolls back and changes no file of the build. The orch can move the pin back and does not commit work or push. The observer commits and pushes only the check list and changes no file of the build.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R3.30"
+    },
+    {
+     "id": "R5.51"
+    },
+    {
+     "id": "R5.56"
+    },
+    {
+     "id": "R5.58"
+    },
+    {
+     "id": "R5.42"
+    },
+    {
+     "id": "R5.64"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "B8.27",
+   "text": "Among the workers only the judge and the audit see an expected output. The orch never sees one, because the orch hydrates the builder and what the orch sees can reach the builder; the builder never sees one, and the observer never sees one.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.40"
+    },
+    {
+     "id": "R5.47"
+    },
+    {
+     "id": "R5.63"
+    },
+    {
+     "id": "R5.54"
+    },
+    {
+     "id": "R5.52"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "B8.28",
+   "text": "Keel catches the wrong creds: when a worker spun up as one role signs in with creds of another level, Keel refuses it and tells the orch.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.33"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "B8.29",
+   "text": "The user can do everything in Keel. A person under the user gets what the user gives.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.67"
+    },
+    {
+     "id": "R5.68"
     }
    ],
    "src": "Created by Claude-arch",
@@ -9859,6 +11157,67 @@
    "g": 8
   },
   {
+   "id": "B9.16",
+   "text": "The orch gave the wrong agent the wrong creds: the worker signs in with creds of a level that is not the role it was spun up as, Keel refuses it, and Keel tells the orch.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.32"
+    },
+    {
+     "id": "R5.33"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 8
+  },
+  {
+   "id": "B9.17",
+   "text": "Creds are cancelled, or a permission is changed, while a worker is alive: its next call is refused or allowed by what is in force then.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.31"
+    },
+    {
+     "id": "R5.36"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 8
+  },
+  {
+   "id": "B9.18",
+   "text": "An agent hung or did not die for whatever reason: the orch spins it down.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.37"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 8
+  },
+  {
+   "id": "B9.19",
+   "text": "The git did not accept the push, or the CI or CD reports show a failure: the judge flags or fails them, and no pin is pushed.",
+   "note": "BOT WORDS, the reading of the seat: L181 has the judge push the pin after it made sure of the push and the reports; that no pin is pushed on a failure is read from that order.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.55"
+    },
+    {
+     "id": "R4.28"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 8
+  },
+  {
    "id": "B10.1",
    "text": "Before a build starts: the user says go.",
    "note": "",
@@ -9876,19 +11235,18 @@
   },
   {
    "id": "B10.2",
-   "text": "Before a push: the audit has passed the commit as set up to pass the git.",
+   "text": "Before a push: the audit has passed the commit as set up to pass the git, by the Prettier, lint and type checks, not the tests.",
    "note": "",
    "review": "",
    "pins": [
     {
-     "id": "R7.1",
-     "stale": true
+     "id": "R7.1"
     },
     {
      "id": "R3.31"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 9
   },
   {
@@ -9929,15 +11287,14 @@
   {
    "id": "B10.5",
    "text": "Before the audit dies: it has made sure the judge did its thing.",
-   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"audit dies after the judege is done with verdict and providense,, this will save tokens on the observer so it doesn't have to the audits job.\" The prose still has the audit die at the push (L63).",
+   "note": "BOT WORDS: L181, added by the owner on 12-20, has it in the prose now: the audit finishes by making sure the judge finishes its job, and closes after the judge closes. L63 still has the audit die at the push; it is his to edit.",
    "review": "",
    "pins": [
     {
-     "id": "R3.32",
-     "stale": true
+     "id": "R3.32"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 9
   },
   {
@@ -10043,6 +11400,67 @@
    "pins": [
     {
      "id": "R8.3"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 9
+  },
+  {
+   "id": "B10.14",
+   "text": "On every call to Keel: the sign-in is checked, and the level is enforced there.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.18"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 9
+  },
+  {
+   "id": "B10.15",
+   "text": "Before the pin is pushed: the judge has made sure the git accepted the push without errors, and has read the CI and CD reports.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R4.28"
+    },
+    {
+     "id": "R5.55"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 9
+  },
+  {
+   "id": "B10.16",
+   "text": "Before the audit closes: the judge has closed.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R4.28"
+    },
+    {
+     "id": "R4.10"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 9
+  },
+  {
+   "id": "B10.17",
+   "text": "On every turn check list: each tick is on the own task of the one that ticked it, and the observer reads every tick.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R5.44"
+    },
+    {
+     "id": "R5.60"
     }
    ],
    "src": "Created by Claude-arch",
@@ -10190,7 +11608,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B4.15"
+     "id": "B4.15",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -10309,7 +11728,8 @@
      "id": "B3.12"
     },
     {
-     "id": "B3.13"
+     "id": "B3.13",
+     "stale": true
     },
     {
      "id": "B3.14"
@@ -10325,7 +11745,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B3.15"
+     "id": "B3.15",
+     "stale": true
     },
     {
      "id": "B5.18"
@@ -10380,10 +11801,12 @@
    "review": "",
    "pins": [
     {
-     "id": "B6.13"
+     "id": "B6.13",
+     "stale": true
     },
     {
-     "id": "B10.2"
+     "id": "B10.2",
+     "stale": true
     },
     {
      "id": "B3.17"
@@ -10503,16 +11926,19 @@
    "review": "",
    "pins": [
     {
-     "id": "B8.11"
+     "id": "B8.11",
+     "stale": true
     },
     {
      "id": "B5.15"
     },
     {
-     "id": "B5.16"
+     "id": "B5.16",
+     "stale": true
     },
     {
-     "id": "B5.17"
+     "id": "B5.17",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -10533,10 +11959,12 @@
    "review": "",
    "pins": [
     {
-     "id": "B3.18"
+     "id": "B3.18",
+     "stale": true
     },
     {
-     "id": "B3.15"
+     "id": "B3.15",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -10719,7 +12147,8 @@
      "id": "B2.6"
     },
     {
-     "id": "B3.18"
+     "id": "B3.18",
+     "stale": true
     },
     {
      "id": "B3.3"
@@ -10743,10 +12172,12 @@
    "review": "",
    "pins": [
     {
-     "id": "B2.22"
+     "id": "B2.22",
+     "stale": true
     },
     {
-     "id": "B3.18"
+     "id": "B3.18",
+     "stale": true
     },
     {
      "id": "B3.19"
@@ -11028,7 +12459,8 @@
      "id": "B2.16"
     },
     {
-     "id": "B5.3"
+     "id": "B5.3",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -11157,7 +12589,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B8.15"
+     "id": "B8.15",
+     "stale": true
     },
     {
      "id": "B9.7"
@@ -11343,7 +12776,8 @@
      "id": "B8.2"
     },
     {
-     "id": "B1.13"
+     "id": "B1.13",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -11583,7 +13017,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B5.3"
+     "id": "B5.3",
+     "stale": true
     },
     {
      "id": "B6.2"
@@ -11697,7 +13132,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B8.1"
+     "id": "B8.1",
+     "stale": true
     },
     {
      "id": "B6.3"
@@ -11832,7 +13268,8 @@
      "id": "B8.14"
     },
     {
-     "id": "B8.3"
+     "id": "B8.3",
+     "stale": true
     },
     {
      "id": "B1.17"
@@ -11901,7 +13338,8 @@
      "id": "B6.9"
     },
     {
-     "id": "B5.13"
+     "id": "B5.13",
+     "stale": true
     },
     {
      "id": "B8.10"
@@ -11982,7 +13420,8 @@
    "review": "",
    "pins": [
     {
-     "id": "B6.21"
+     "id": "B6.21",
+     "stale": true
     },
     {
      "id": "B6.22"
@@ -12210,10 +13649,12 @@
    "review": "",
    "pins": [
     {
-     "id": "B2.10"
+     "id": "B2.10",
+     "stale": true
     },
     {
-     "id": "B6.14"
+     "id": "B6.14",
+     "stale": true
     },
     {
      "id": "B6.15"
@@ -12249,10 +13690,12 @@
    "review": "",
    "pins": [
     {
-     "id": "B6.19"
+     "id": "B6.19",
+     "stale": true
     },
     {
-     "id": "B10.5"
+     "id": "B10.5",
+     "stale": true
     },
     {
      "id": "B8.12"
@@ -12276,7 +13719,8 @@
      "id": "B2.11"
     },
     {
-     "id": "B6.16"
+     "id": "B6.16",
+     "stale": true
     },
     {
      "id": "B6.17"
@@ -12465,7 +13909,8 @@
      "id": "B10.4"
     },
     {
-     "id": "B10.2"
+     "id": "B10.2",
+     "stale": true
     },
     {
      "id": "B10.3"
