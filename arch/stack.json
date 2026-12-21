@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 285,
+ "rev": 286,
  "author": "Claude-arch",
- "action": "Blueprint: 1 lines read again against outline lines whose note changed, and saved unchanged",
- "stamp": "2026-12-21 08:53:14",
+ "action": "Outline: R3.106 read again against L343 as the owner edited it (same meaning), and saved unchanged",
+ "stamp": "2026-12-21 08:53:19",
  "rows": [
   {
    "id": "L1",
@@ -5018,8 +5018,7 @@
    "review": "",
    "pins": [
     {
-     "id": "L343",
-     "stale": true
+     "id": "L343"
     }
    ],
    "src": "Created by Claude-arch",

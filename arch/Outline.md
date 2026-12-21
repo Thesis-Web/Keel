@@ -492,7 +492,7 @@ R3.104 If a file tree is made in the architecture phase, the files can be pinned
 R3.105 Think of a touch file tree: just blank files. The tree can be built and pinned to in the architecture phase.  ← L342
 → B4.28
 
-R3.106 When a new feature or an update is added to a repo, the specs can be pinned to the current build state.  ← L343 (changed)
+R3.106 When a new feature or an update is added to a repo, the specs can be pinned to the current build state.  ← L343
 → B4.28
 
 R3.107 The planned file tree is saved with the stack.  ← L344
