@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 564,
+ "rev": 565,
  "author": "Claude-builder",
- "action": "Code pin · arch-reader/arch-read.mjs:1–114 → E4.13",
- "stamp": "2026-12-21 22:46:25",
+ "action": "Code pin · arch-reader/arch-read.mjs:116–967 → E4.13",
+ "stamp": "2026-12-21 22:46:29",
  "rows": [
   {
    "id": "L1",
@@ -20874,6 +20874,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-21 22:46:25",
+   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
+   "branch": "main",
+   "blob": "00deb56bf8bbf863e048cf53de575cd4eab816cf74e4dc668707957689f06f95"
+  },
+  {
+   "id": "C137",
+   "path": "arch-reader/arch-read.mjs",
+   "start": 116,
+   "end": 967,
+   "ids": [
+    "E4.13"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 22:46:29",
    "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
    "branch": "main",
    "blob": "00deb56bf8bbf863e048cf53de575cd4eab816cf74e4dc668707957689f06f95"
