@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 455,
+ "rev": 456,
  "author": "Claude-judge",
- "action": "Verdict E1.5 · pass 7/7",
- "stamp": "2026-12-21 20:23:33",
+ "action": "Verdict E1.6 · pass 12/12",
+ "stamp": "2026-12-21 20:23:36",
  "rows": [
   {
    "id": "L1",
@@ -13421,17 +13421,16 @@
     "v": "pass",
     "by": "Claude-judge",
     "level": "Judge",
-    "rev": 242,
-    "stamp": "2026-12-21 07:18:57",
+    "rev": 455,
+    "stamp": "2026-12-21 20:23:36",
     "met": 12,
     "of": 12,
     "word": 0,
     "prev": {
-     "v": "progress",
-     "met": 11,
+     "v": "pass",
+     "met": 12,
      "of": 12
-    },
-    "stale": true
+    }
    }
   },
   {
