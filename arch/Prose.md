@@ -1172,3 +1172,5 @@ L406 The orch starts a headless and can kill a headless. The observer can kill a
 
 L407 I think it is a moot point: I think claude -p dies on output.
 → R5.73
+
+L408 lines that are judged by the same live act, or need the same yes from you, are one block. this is part of orchs job.
