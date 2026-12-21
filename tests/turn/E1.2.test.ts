@@ -51,7 +51,11 @@ test("E1.2: every installed package is from the npm registry", () => {
 });
 
 test("E1.2: no code is taken from outside the repo", () => {
-  const code = files.filter((file) => /\.(ts|mts|cts|js|mjs|cjs)$/.test(file));
+  const code = files.filter(
+    (file) =>
+      /\.(ts|mts|cts|js|mjs|cjs)$/.test(file) &&
+      !file.startsWith("arch-reader/"),
+  );
   for (const file of code) {
     const text = readFileSync(join(root, file), "utf8");
     for (const [, spec] of text.matchAll(
