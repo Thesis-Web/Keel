@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 160,
- "author": "Claude-judge",
- "action": "Provenance E0.16#1",
- "stamp": "2026-12-21 05:31:26",
+ "rev": 161,
+ "author": "James",
+ "action": "Levels · Adds the level Observer.",
+ "stamp": "2026-12-21 05:36:26",
  "rows": [
   {
    "id": "L1",
@@ -18352,6 +18352,23 @@
   },
   "orch": {
    "name": "Orch",
+   "rank": 4,
+   "verdict": "read",
+   "writeProv": "",
+   "scope": "",
+   "about": "",
+   "sees": false,
+   "expect": false,
+   "lines": false,
+   "readProv": true,
+   "history": false,
+   "dispute": false,
+   "hash": false,
+   "handlers": false,
+   "code": false
+  },
+  "observer": {
+   "name": "Observer",
    "rank": 4,
    "verdict": "read",
    "writeProv": "",
