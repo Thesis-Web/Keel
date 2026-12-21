@@ -13,7 +13,7 @@
 //
 // The password is the first line of the pass file. The rules of a name and of
 // a password are those of the login of Arch (its build 43).
-import { randomBytes, scryptSync } from "node:crypto";
+import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -39,12 +39,51 @@ export function signIns(
 }
 
 // A salt of its own, and the scrypt hash of the password with that salt.
-function hashed(password: string): { salt: string; hash: string } {
+export function hashed(password: string): { salt: string; hash: string } {
   const salt = randomBytes(16);
   return {
     salt: salt.toString("base64"),
     hash: scryptSync(password, salt, 32).toString("base64"),
   };
+}
+
+// The sign-in of a name and its password (E4.1), or null where the name is
+// not signed in or the password is not its own.
+export function checked(
+  folder: string,
+  name: string,
+  password: string,
+): (SignIn & { salt: string; hash: string }) | null {
+  const found = signIns(folder).find((one) => one.name === name);
+  if (!found) return null;
+  const hash = Buffer.from(found.hash, "base64");
+  const made = scryptSync(
+    password,
+    Buffer.from(found.salt, "base64"),
+    hash.length,
+  );
+  return timingSafeEqual(made, hash) ? found : null;
+}
+
+// Writes the sign-ins whole, as signIns() reads them.
+export function keepSignIns(
+  folder: string,
+  all: (SignIn & { salt: string; hash: string })[],
+): void {
+  writeKept(accountsFile(folder), all);
+}
+
+// What is wrong with a name or a password by the rules of the login of Arch,
+// or null where nothing is.
+export function nameRule(name: string): string | null {
+  return /^[a-zA-Z0-9_.-]{1,48}$/.test(name)
+    ? null
+    : "Use 1–48 letters, digits, periods, hyphens or underscores for the name.";
+}
+export function passwordRule(password: string): string | null {
+  return password.length >= 12 && password.length <= 256
+    ? null
+    : "Use 12–256 characters for the password.";
 }
 
 // The script account: what it did, in one line, or an Error that says why it
@@ -71,17 +110,13 @@ function account(args: string[]): string {
     throw new Error(usage);
   }
   const [name] = positionals;
-  if (!/^[a-zA-Z0-9_.-]{1,48}$/.test(name)) {
-    throw new Error(
-      "Use 1–48 letters, digits, periods, hyphens or underscores for the name.",
-    );
-  }
+  const badName = nameRule(name);
+  if (badName !== null) throw new Error(badName);
   const password = readFileSync(passFile, "utf8")
     .split("\n")[0]
     .replace(/\r$/, "");
-  if (password.length < 12 || password.length > 256) {
-    throw new Error("Use 12–256 characters for the password.");
-  }
+  const badPassword = passwordRule(password);
+  if (badPassword !== null) throw new Error(badPassword);
 
   const folder = dataFolder();
   const all = signIns(folder);

@@ -74,14 +74,18 @@ const manifold: Manifold = {
   },
 };
 
-// The settings an account starts with.
-function first(): {
+// The settings of an account: its flows, the name of the flow in force, its
+// things with their creds, its git setup and its manifold.
+export type AccountSettings = {
   flows: Flow[];
   flow: string;
   things: Thing[];
   git: { remote: string; branch: string };
   manifold: Manifold;
-} {
+};
+
+// The settings an account starts with.
+function first(): AccountSettings {
   return {
     flows: [structuredClone(typical)],
     flow: typical.name,
@@ -92,9 +96,7 @@ function first(): {
 }
 
 const settingsFile = (folder: string): string => join(folder, "settings.json");
-const allSettings = (
-  folder: string,
-): Record<string, ReturnType<typeof first>> =>
+const allSettings = (folder: string): Record<string, AccountSettings> =>
   readKept(settingsFile(folder), {});
 
 // Keeps the settings of an account from the moment it is made: the settings
@@ -112,4 +114,40 @@ export function levelsInForce(folder: string, account: string): Level[] | null {
   if (!Object.hasOwn(all, account)) return null;
   const own = all[account];
   return own.flows.find((flow) => flow.name === own.flow)?.levels ?? null;
+}
+
+// A copy of the flow typical made before a later line added to it gets what
+// it lacks from app/typical.json: each of its levels the fields of the level
+// of the same name there (E4.3: spinDownWhenNoneAlive).
+function filled(flow: Flow): Flow {
+  if (flow.name !== typical.name) return flow;
+  for (const level of flow.levels) {
+    const from = typical.levels.find((one) => one.name === level.name);
+    if (from) Object.assign(level, { ...from, ...level });
+  }
+  return flow;
+}
+
+// The settings of an account, as they are at this moment (E4.15), or null
+// where it has none.
+export function settingsOf(
+  folder: string,
+  account: string,
+): AccountSettings | null {
+  const all = allSettings(folder);
+  if (!Object.hasOwn(all, account)) return null;
+  all[account].flows.forEach(filled);
+  return all[account];
+}
+
+// Writes the settings of an account, and leaves those of every other account
+// as they are.
+export function keepSettingsOf(
+  folder: string,
+  account: string,
+  own: AccountSettings,
+): void {
+  const all = allSettings(folder);
+  all[account] = own;
+  writeKept(settingsFile(folder), all);
 }

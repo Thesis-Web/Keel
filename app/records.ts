@@ -82,12 +82,16 @@ export type LocalSettings = {
 // (E3.13). handler is the name of the handler document of the role whose
 // permissions it holds, null for a level that is not a role. In spinUp and in
 // nudge the word * stands for every role, and nudge may hold the word person.
+// spinDownWhenNoneAlive is the role none of which may be alive for a sign-in
+// of that level to go through the door of worker/kill without spinDown, or
+// null (E4.3).
 export type Level = {
   name: string;
   handler: string | null;
   spinUp: string[];
   spinUpOnlyWhenNoneAlive: boolean;
   spinDown: boolean;
+  spinDownWhenNoneAlive: string | null;
   alive: boolean;
   nudge: string[];
   flag: boolean;
