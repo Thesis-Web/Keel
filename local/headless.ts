@@ -146,7 +146,9 @@ export async function start(
           `--unit=${unit}`,
           "--collect",
           `--working-directory=${setup.repo}`,
-          ...Object.keys(env).map((name) => `--setenv=${name}`),
+          ...Object.entries(env).map(
+            ([name, value]) => `--setenv=${name}=${value ?? ""}`,
+          ),
           "/bin/sh",
           "-c",
           command,
