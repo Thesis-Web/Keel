@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 614,
+ "rev": 615,
  "author": "Claude-builder",
- "action": "Code pin · app/api.ts:196 → E1.5",
- "stamp": "2026-12-21 22:50:15",
+ "action": "Code pin · app/api.ts:1–992 → E2.3 · in place of C50 (stale)",
+ "stamp": "2026-12-21 22:50:20",
  "rows": [
   {
    "id": "L1",
@@ -14009,7 +14009,8 @@
     "stamp": "2026-12-21 20:24:32",
     "met": 4,
     "of": 5,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -19635,20 +19636,6 @@
    "blob": "eb93e456ae32781b1aa5ebb76f4d1c919f0de95033f9469f63a408cb1eabf954"
   },
   {
-   "id": "C50",
-   "path": "app/api.ts",
-   "start": 1,
-   "end": 35,
-   "ids": [
-    "E2.3"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 19:58:35",
-   "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
-   "branch": "main",
-   "blob": "6912670fcb5cf5a034fb95e3c3e8a3c4e98b5c545e41eadcb478ad6fd426bb35"
-  },
-  {
    "id": "C51",
    "path": "app/router.ts",
    "start": 1,
@@ -21548,6 +21535,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-21 22:50:15",
+   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
+   "branch": "main",
+   "blob": "9bd9a7eb9e6e30627665b6e953cf6134a922ebefc230f8dc912f21e59e5a43f8"
+  },
+  {
+   "id": "C187",
+   "path": "app/api.ts",
+   "start": 1,
+   "end": 992,
+   "ids": [
+    "E2.3"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-21 22:50:19",
    "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
    "branch": "main",
    "blob": "9bd9a7eb9e6e30627665b6e953cf6134a922ebefc230f8dc912f21e59e5a43f8"
