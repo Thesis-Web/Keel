@@ -80,7 +80,7 @@ Context · BOT WORDS, open: L200 says of the server of each app, or of the manif
 B1.24 Keel has a login of its own, very similar to the login that is in Arch already. It protects the user from having someone hijack their build stack, and through it the Keel governs what each worker is allowed to do: the LLM is not relied on to follow the handler rules.  ← R2.21 R5.13 R5.20
 → E3.2
 
-B1.25 Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: an app, or functions of it, are just turned off or on, which might be easier as a whole. The owner likes that idea, versus trying to plug in. Keel is stand-alone, and the only way a user gets it is paying for it.  ← R3.86 R3.87 R1.23
+B1.25 Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: an app, or functions of it, are just turned off or on, which might be easier as a whole. The owner likes that idea, versus trying to plug in. Keel is stand-alone, and the only way a user gets it is paying for it.  ← R3.86 (changed) R3.87 R1.23
 → E3.2 E3.16
 
 B1.26 The owner still thinks a manifold, because Helm is coming: it will help when new things are built that plug in to the system, like a persistent memory, state, and so on. He thinks a Cortex-like system (maybe Net), a persistent memory system, can be plugged in.  ← R3.92 R3.93
@@ -194,7 +194,7 @@ B2.32 The git setup of Keel: its own git connection, which works for Keel when K
 B2.33 The creds of a build: the user names and passwords of its agents, held by the orch and, best case, written into the handler for each agent.  ← R2.28 R5.43 R4.33
 → E3.10 E7.4
 
-B2.34 The permission settings of a headless: Keel writes each headless its own at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings of a role hold comes from the permissions of that role. It is how the credential system of the Keel covers the machine place, the files and the commands on the computer.  ← R2.29 R5.29
+B2.34 The permission settings of a headless: Keel writes each headless its own at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings of a role hold comes from the permissions of that role. It is how the credential system of the Keel covers the machine place, the files and the commands on the computer.  ← R2.29 R5.29 (changed)
 → E5.7
 
 B2.35 The outside things: the live host, and later a db, a CRM and so on, each with its creds.  ← R5.28 R6.19
@@ -274,7 +274,7 @@ B3.19 The Arch reader is called the arch-reader app, and it has a git repo of it
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "also it should have a git repo so it doesn't get lost... just call it arch-reader app" BOT WORDS: the repo was made on the hub on 12-20, ~/repos/arch-reader-app, holding arch-read.mjs with its five versions as commits; it has no remote.
 → E2.10
 
-B3.20 While Keel is being built, the remote of the repo Keel is on the git on the hp or hp2, and its commits and pushes are in git: the owner does not think this build needs the runners or the GitHub apps. When Keel is finished, the remote can be checked out to GitHub, under his user name there, Thesis-web, which the machines reach by an SSH alias.  ← R6.15 R6.16 R6.17
+B3.20 While Keel is being built, the remote of the repo Keel is on the git on the hp or hp2, and its commits and pushes are in git: the owner does not think this build needs the runners or the GitHub apps. When Keel is finished, the remote can be checked out to GitHub, under his user name there, Thesis-web, which the machines reach by an SSH alias.  ← R6.15 (changed) R6.16 R6.17
 → E1.1
 
 B3.21 A level carries the name of the role whose permissions it holds: orch, builder, audit, judge and observer. Owner and arch are the two levels that are not roles of the base process.  ← R2.22 R6.18 R5.33
@@ -485,7 +485,7 @@ B5.33 The orch, to Keel: spinning up agents with their handler and their hydrati
 B5.34 The builder, the audit and the judge, to Keel: nudges and flags. The builder can nudge the audit and the orch, the audit can nudge the builder, the judge and the orch, and the judge can nudge the audit and the orch; each can flag. The builder cannot spin up or spin down anyone.  ← R5.49 R5.53 R5.58
 → E4.5
 
-B5.35 The observer, to Keel: seeing which agents are alive, where they are working and what they are working on; reading every nudge and every flag that passes, every turn check list and every tick; nudging the judge, the builder, the audit or the orch; and spinning up an orch only, and only when no orch is alive. It cannot spin down anyone.  ← R5.59 R5.60 R5.61 R5.62
+B5.35 The observer, to Keel: seeing which agents are alive, where they are working and what they are working on; reading every nudge and every flag that passes, every turn check list and every tick; nudging the judge, the builder, the audit or the orch; and spinning up an orch only, and only when no orch is alive. It cannot spin down anyone.  ← R5.59 R5.60 R5.61 R5.62 (changed)
 → E7.20
 
 B5.36 The Arch agent, to Keel: editing the turn check list, nudging and flagging. It touches nothing in the git and nothing on the machine; in Arch it holds its Arch level and writes the lines.  ← R5.65 R5.66
@@ -514,7 +514,7 @@ B5.43 The git seam: alone, Keel has its own git connection; plugged together it 
 Context · BOT WORDS: L319, added by the owner later on 12-20, is his later word over the question of L206. How "one connection, and the user connects once" is made when the git calls two apps is not said. The reading of the seat, written in the spec: plugged at the sign-in seam the same user name and password serve both apps, so the user sets the git up once, and the tree is sent to Arch with that sign-in. BOT WORDS, after the audit of r81: the machines of L206 and his "I see" of L319 are put back in the line. The advisement of the seat: a part on the machine that calls out to the app over HTTPS with the sign-in needs no SSH, no webhook and no open port on that machine, and is the same on each of those machines. OWNER WORDS, chat 12-20 22:37, not yet in the prose: "we can use the app that arch already has.. again a user could choose not to use git. but if they do we don't have to remake the git system we already have working..." BOT WORDS: read as: in the web app the git seam starts at plugged, and Keel uses the git system Arch has, the connection, the GitHub app, the tree, the commit hook and the always connected application, and remakes none of it. Nothing is built for a build that uses no git.
 → E4.12
 
-B5.44 Keel, to each headless at spin up: its own permission settings, written by the part of Keel on the machine of the user, as a setting the user can adjust, turn on, or off; the default is on.  ← R2.29 R5.29
+B5.44 Keel, to each headless at spin up: its own permission settings, written by the part of Keel on the machine of the user, as a setting the user can adjust, turn on, or off; the default is on.  ← R2.29 R5.29 (changed)
 → E5.7
 
 B5.45 Later, the turn check list connects to the command center: maybe the sheet is reactive, so that a change in the sheet in the build stack reacts to a change on the Helm. And later the user can set up the user names and passwords of an agentic team in the Helm, copy them all and hand them over to the IDE to start the first orch, and change the permissions there. None of that is in this build.  ← R8.17 R5.22 R5.21
@@ -531,7 +531,7 @@ B5.48 A file, to the user: click the file and it opens on the local machine, or 
 Context · BOT WORDS, after the audit of r81: the spec had given Keel no file view and no tree, which was the design of the seat and the reverse of L316 and L317; that is taken out. With the git seam at own, Keel holds the tree as pointers and its page opens a file; plugged at the git seam, Arch does. A GitHub app or a sign-in to GitHub for the web app is still not written: open, his to rule. OWNER WORDS, chat 12-20 22:37, not yet in the prose: "the tree in keel should be automatic just like arch... git via the constant connection (phone like application) or hosted git through the ssh automatically update the tree ... i would think it would look just like archs." BOT WORDS: the design of the seat: the page of Keel shows the tree that Arch holds, read with the sign-in of the user, and Keel stores no tree of its own.
 → E4.12 E4.18 E5.8 E7.1
 
-B5.49 The tree, to the app: sent after each commit, which is the owner's choice for now. The always connected application for the local git needs to be built too, with a download button for it on the git card. In Keel, the part on the machine of the user is the one that is always connected: it calls out to the web app and stays on the line.  ← R3.101 R3.102
+B5.49 The tree, to the app: sent after each commit, which is the owner's choice for now. The always connected application for the local git needs to be built too, with a download button for it on the git card. In Keel, the part on the machine of the user is the one that is always connected: it calls out to the web app and stays on the line.  ← R3.101 (changed) R3.102 (changed)
 Context · BOT WORDS: the git card is read as the card of Arch, where the application is being built for Arch (Arch build 37). That the part of Keel on the machine is the always connected one for Keel is the design of the seat, carried from B1.8. Open after the audit of r81, his to rule: no line gives a user of Keel a download of the part of Keel for their machine; whether the git card of L324 is the card in Arch or a card of Keel is not said. OWNER WORDS, chat 12-20 22:37, not yet in the prose: of a download button for the part of Keel: "6. it's in arch right now... probably not your job, it's the web app, page, site, server agent I will hand off to him." BOT WORDS: so no download and no always connected application of the git are built in Keel. The tree is sent by the hook or the application of Arch in the checkout, or read by Arch from the connected repository: no worker sends it.
 → E5.1 E7.14
 
@@ -811,11 +811,11 @@ B8.22 The git place: the commit, the push, the pin and the roll back. The push a
 B8.23 The outside things: Keel hands the creds of an outside thing only to a level that is allowed to use it.  ← R5.28
 → E4.16
 
-B8.24 The machine place: the files and the commands on the computer. The credential system of the Keel should cover it, through the permission settings Keel writes each headless at spin up.  ← R5.29
+B8.24 The machine place: the files and the commands on the computer. The credential system of the Keel should cover it, through the permission settings Keel writes each headless at spin up.  ← R5.29 (changed)
 Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: asked whether the doors must hold when a user turns the machine settings off: "yeah that's personal preferance.. I run you bypass permission on always... personal preferance,,,, I would rather govern than permit... other users might be different." BOT WORDS: read as: turning the machine settings off is the choice of the user; the doors of Keel govern what goes through Keel either way, and nothing more is built to hold a worker on a machine whose user turned them off.
 → E5.7
 
-B8.25 What each level is allowed to do in Keel is a table the user can change in settings. It starts as the prose gives it for the orch, the builder, the audit, the judge, the observer, the Arch agent and the user.  ← R5.21 R5.37 R5.38 R5.42 R5.49 R5.51 R5.53 R5.56 R5.58 R5.61 R5.62 R5.64 R5.66 R5.67
+B8.25 What each level is allowed to do in Keel is a table the user can change in settings. It starts as the prose gives it for the orch, the builder, the audit, the judge, the observer, the Arch agent and the user.  ← R5.21 R5.37 R5.38 R5.42 R5.49 R5.51 R5.53 R5.56 R5.58 R5.61 R5.62 (changed) R5.64 R5.66 R5.67
 Context · BOT WORDS, the design of the seat: the level as a row of a table of doors is how Arch has it (its levels are a table the owner edits, in Menu, Settings); L220 and L237 say the login of Keel is very similar to the login that is in Arch already.
 → E3.13
 
@@ -947,7 +947,7 @@ B10.17 On every turn check list: each tick is on the own task of the one that ti
 B10.18 Git runs the CI and CD of a build: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on. Git is the choice because it takes faking the tests out of the hands of the agents.  ← R7.7 R7.8
 → E1.10 E8.1
 
-B10.19 Before the code of a block: its CI tests are made and put in git. For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it, and it can use its own tests to check its own code before it commits it. It is in that order so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner. In harder builds the owner sometimes uses a test building agent for this.  ← R7.9 R7.10 R7.15 R7.16
+B10.19 Before the code of a block: its CI tests are made and put in git. For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it, and it can use its own tests to check its own code before it commits it. It is in that order so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner. In harder builds the owner sometimes uses a test building agent for this.  ← R7.9 (changed) R7.10 (changed) R7.15 R7.16
 Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "tests in git... this is a spec file line not a program file, it should be in the guide list and cut list as something different builders should try... as for a program path that is availible to turn on and off ...yes I agree.. in the keel spec that is fine. but it needs an on off switch in settings." BOT WORDS: read as: that a build has its tests first is a line of the spec stack of that build; the check of git that they came first is the program path, and it gets a switch in the settings of Keel, on at the start. The guide list and the cut list are things of Arch, and nothing for them is built here. Of a test that is made wrong: "yes orch would have to come to me via the ide or helm to tell me that a test is made wrong they cannot fix without a user okay".
 → E1.10 E6.9 E7.14 E8.1
 

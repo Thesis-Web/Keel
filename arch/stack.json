@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 98,
- "author": "James",
- "action": "Levels · Adds the level Orch.",
- "stamp": "2026-12-21 05:00:22",
+ "rev": 99,
+ "author": "Claude-arch",
+ "action": "Outline: carried to the newest prose: 19 lines written, 8 re-pinned or mended",
+ "stamp": "2026-12-21 05:01:34",
  "rows": [
   {
    "id": "L1",
@@ -4748,7 +4748,7 @@
   {
    "id": "R3.86",
    "text": "Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: they are just turned off, or functions of them are turned off. That might be easier as a whole.",
-   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"well if we are leaving them all plugged in and just turning things off like most of arch, and helm.. such that a user can turn on/off pieces arch and helm .... we can use the app that arch already has.. again a user could choose not to use git. but if they do we don't have to remake the git system we already have working... yes before I said stand alone.. but it just makes sense to me for the web app we plug the \"new\" apps in and then just disable things behind the pay wall, for the beta it's all just selectable. Later it will be behind a pay wall.\"",
+   "note": "",
    "review": "",
    "pins": [
     {
@@ -4949,7 +4949,7 @@
   {
    "id": "R3.101",
    "text": "Sending the tree after each commit is the owner's choice for now.",
-   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"the tree in keel should be automatic just like arch... git via the constant connection (phone like application) or hosted git through the ssh automatically update the tree ... i would think it would look just like archs.\"",
+   "note": "",
    "review": "",
    "pins": [
     {
@@ -4962,7 +4962,7 @@
   {
    "id": "R3.102",
    "text": "The always connected application for the local git needs to be built too, with a download button for it on the git card.",
-   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: of a download button for the part of Keel: \"6. it's in arch right now... probably not your job, it's the web app, page, site, server agent I will hand off to him.\"",
+   "note": "",
    "review": "",
    "pins": [
     {
@@ -5032,6 +5032,123 @@
    "pins": [
     {
      "id": "L344"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.108",
+   "text": "The owner said stand alone before; but for the web app it just makes sense to him that the new apps are plugged in and things are then just disabled.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L384"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.109",
+   "text": "They are all left plugged in and things are just turned off, like most of Arch and Helm, such that a user can turn pieces of Arch and Helm on and off.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L385"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.110",
+   "text": "For the beta it is all just selectable. Later it will be behind a pay wall.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L386"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.111",
+   "text": "The app that Arch already has can be used.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L388"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.112",
+   "text": "A user could choose not to use git. But if they do, the git system that is already working does not have to be remade.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L389"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.113",
+   "text": "The tree in Keel should be automatic, just like Arch.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L390"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.114",
+   "text": "Git via the constant connection (the phone-like application), or hosted git through the SSH, automatically updates the tree.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L391"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.115",
+   "text": "The owner would think the tree in Keel would look just like the one in Arch.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L392"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 2
+  },
+  {
+   "id": "R3.116",
+   "text": "The download button is in Arch right now. That is the job of the web app, page, site and server agent.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L393"
     }
    ],
    "src": "Created by Claude-arch",
@@ -5904,7 +6021,7 @@
   {
    "id": "R5.29",
    "text": "The machine place is the files and the commands on the computer. The Keel's credential system should cover this: Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings hold comes from the permissions of the roles.",
-   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: asked whether the doors must hold when a user turns the machine settings off: \"yeah that's personal preferance.. I run you bypass permission on always... personal preferance,,,, I would rather govern than permit... other users might be different.\"",
+   "note": "",
    "review": "",
    "pins": [
     {
@@ -6394,16 +6511,15 @@
   },
   {
    "id": "R5.62",
-   "text": "The observer can spin up an orch only, and only when no orch is alive. It cannot spin down anyone.",
-   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"I don't think git ever kills a headless? orch starts and can kill headless, observer can kill a headless and the headless themselves can kill themselves... I think it's a mute point claude -p die on output I think...\" BOT WORDS: L293 has \"The observer cannot spin down anyone\", and this line stands under it; L293 is his to edit.",
+   "text": "The observer can spin up an orch only, and only when no orch is alive. It cannot spin down anyone unless all orchs are dead.",
+   "note": "",
    "review": "",
    "pins": [
     {
      "id": "L292"
     },
     {
-     "id": "L293",
-     "stale": true
+     "id": "L293"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -6490,6 +6606,71 @@
    "pins": [
     {
      "id": "L301"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.69",
+   "text": "Whether the doors hold when a user turns the machine settings off is personal preference.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L402"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.70",
+   "text": "The owner always runs with bypass permissions on. He would rather govern than permit. Other users might be different.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L403"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.71",
+   "text": "The owner does not think git ever kills a headless.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L405"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.72",
+   "text": "The orch starts a headless and can kill a headless. The observer can kill a headless. The headless can kill themselves.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L406"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 4
+  },
+  {
+   "id": "R5.73",
+   "text": "The owner thinks it is a moot point: he thinks claude -p dies on output.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L407"
     }
    ],
    "src": "Created by Claude-arch",
@@ -6692,22 +6873,15 @@
   },
   {
    "id": "R6.15",
-   "text": "While Keel is being built, its repo is on the git on the hp or hp2, and its commits and pushes are in git.",
+   "text": "The owner said the repo Keel would be on the git on the hp or hp2; while the build is being built, its commits and pushes are in GitHub, Thesis-Web/Keel, via the SSH alias Thesis-Web.",
    "note": "",
    "review": "",
    "pins": [
     {
-     "id": "L183",
-     "quote": "second for Keel it will be on the git on the hp or hp2",
-     "start": 79
-    },
-    {
-     "id": "L183",
-     "quote": "so the while the build is being build it's commits and pushes are in git",
-     "start": 357
+     "id": "L183"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 5
   },
   {
@@ -7038,7 +7212,7 @@
   {
    "id": "R7.9",
    "text": "The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its own code.",
-   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"tests in git... this is a spec file line not a program file, it should be in the guide list and cut list as something different builders should try... as for a program path that is availible to turn on and off ...yes I agree.. in the keel spec that is fine. but it needs an on off switch in settings.\"",
+   "note": "",
    "review": "",
    "pins": [
     {
@@ -7051,7 +7225,7 @@
   {
    "id": "R7.10",
    "text": "Once the test is made, the builder cannot change it without permission from the owner.",
-   "note": "OWNER WORDS, chat 12-20 22:37, not yet in the prose: \"yes orch would have to come to me via the ide or helm to tell me that a test is made wrong they cannot fix without a user okay\"",
+   "note": "",
    "review": "",
    "pins": [
     {
@@ -7189,6 +7363,58 @@
    "pins": [
     {
      "id": "L349"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.21",
+   "text": "Tests in git is a spec file line, not a program file.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L395"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.22",
+   "text": "It should be in the guide list and the cut list, as something different builders should try.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L396"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.23",
+   "text": "As a program path that is available to turn on and off, the owner agrees: in the Keel spec that is fine. But it needs an on off switch in settings.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L397"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 6
+  },
+  {
+   "id": "R7.24",
+   "text": "The orch has to come to the owner, via the IDE or the Helm, to tell him that a test is made wrong: they cannot fix it without a user okay.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L398"
     }
    ],
    "src": "Created by Claude-arch",
@@ -7449,6 +7675,19 @@
    "pins": [
     {
      "id": "L382"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 7
+  },
+  {
+   "id": "R8.20",
+   "text": "The turn check list was the ask of the owner. It is one of the things the observer and the Helm watch.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "L400"
     }
    ],
    "src": "Created by Claude-arch",
@@ -7874,7 +8113,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R3.86"
+     "id": "R3.86",
+     "stale": true
     },
     {
      "id": "R3.87"
@@ -8490,7 +8730,8 @@
      "id": "R2.29"
     },
     {
-     "id": "R5.29"
+     "id": "R5.29",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -8879,7 +9120,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R6.15"
+     "id": "R6.15",
+     "stale": true
     },
     {
      "id": "R6.16"
@@ -10021,7 +10263,8 @@
      "id": "R5.61"
     },
     {
-     "id": "R5.62"
+     "id": "R5.62",
+     "stale": true
     }
    ],
    "src": "Created by Claude-arch",
@@ -10165,7 +10408,8 @@
      "id": "R2.29"
     },
     {
-     "id": "R5.29"
+     "id": "R5.29",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -10248,10 +10492,12 @@
    "review": "",
    "pins": [
     {
-     "id": "R3.101"
+     "id": "R3.101",
+     "stale": true
     },
     {
-     "id": "R3.102"
+     "id": "R3.102",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -11615,7 +11861,8 @@
    "review": "",
    "pins": [
     {
-     "id": "R5.29"
+     "id": "R5.29",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -11658,7 +11905,8 @@
      "id": "R5.61"
     },
     {
-     "id": "R5.62"
+     "id": "R5.62",
+     "stale": true
     },
     {
      "id": "R5.64"
@@ -12309,10 +12557,12 @@
    "review": "",
    "pins": [
     {
-     "id": "R7.9"
+     "id": "R7.9",
+     "stale": true
     },
     {
-     "id": "R7.10"
+     "id": "R7.10",
+     "stale": true
     },
     {
      "id": "R7.15"

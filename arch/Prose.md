@@ -528,7 +528,7 @@ L182 It might be easier to have a turn check list sheet with ticks on it (that l
 → R2.24 R3.67 R3.68 R4.29 R4.30 R5.66 R8.17 R8.17
 
 L183 Where is the remote of the repo Keel? The git name for the repo will be Keel , second for Keel it will be on the git on the hp or hp2... my username for gh is Thesis-web and the machines have an ssh to it via an alias... I genuinely us git not github unless I need the runners or github apps specifically for a build. In this case I don't think I need them so the while the build is being build it's commits and pushes are in git hub Thesis-Web/Keel via ssh alias Thesis-Web.... When finished we can checkout remote to gh that is fine...
-→ R6.14 R6.15 R6.15 R6.16 R6.17 R6.17
+→ R6.14 R6.15 R6.16 R6.17 R6.17
 
 L184 Where does a build read its handlers from? Keel is a separate application from ARCH it can stand alone, but it's built to plug into ARCH directly, also. So ARCH Handlers can be copied onto Keel. This way if a user desires to go full agentic for the ARCH process they can from Keel.... where as the ARCH - Arch agent does the architecture, the ARCH - audit ... audits that process, When done the Keel Orchs, builders, observer, audit, judge, (users custom agents), spin up and start building
 → R1.17 R2.26 R4.31
@@ -1107,49 +1107,68 @@ L382 since the build is build live... as the parts of the build are live. audit,
 L383 ## Plugged in, and turning things off and on
 
 L384 Before I said stand alone, yes. But for the web app it just makes sense to me that we plug the new apps in and then just disable things.
+→ R3.108
 
 L385 We leave them all plugged in and just turn things off, like most of Arch and Helm, such that a user can turn pieces of Arch and Helm on and off.
+→ R3.109
 
 L386 For the beta it is all just selectable. Later it will be behind a pay wall.
+→ R3.110
 
 L387 ## The git, plugged in
 
 L388 We can use the app that Arch already has.
+→ R3.111
 
 L389 A user could choose not to use git. But if they do, we do not have to remake the git system we already have working.
+→ R3.112
 
 L390 The tree in Keel should be automatic, just like Arch.
+→ R3.113
 
 L391 Git via the constant connection (the phone-like application), or hosted git through the SSH, automatically updates the tree.
+→ R3.114
 
 L392 I would think the tree in Keel would look just like the one in Arch.
+→ R3.115
 
 L393 The download button is in Arch right now. That is the job of the web app, page, site and server agent.
+→ R3.116
 
 L394 ## The tests in git, on and off
 
 L395 Tests in git is a spec file line, not a program file.
+→ R7.21
 
 L396 It should be in the guide list and the cut list, as something different builders should try.
+→ R7.22
 
 L397 As a program path that is available to turn on and off, I agree: in the Keel spec that is fine. But it needs an on off switch in settings.
+→ R7.23
 
 L398 The orch has to come to me, via the IDE or the Helm, to tell me that a test is made wrong: they cannot fix it without a user okay.
+→ R7.24
 
 L399 ## The turn check list
 
 L400 The turn check list was my ask. It is one of the things the observer and the Helm watch.
+→ R8.20
 
 L401 ## Govern or permit
 
 L402 Whether the doors hold when a user turns the machine settings off is personal preference.
+→ R5.69
 
 L403 I always run with bypass permissions on. I would rather govern than permit. Other users might be different.
+→ R5.70
 
 L404 ## Who kills a headless
 
 L405 I do not think git ever kills a headless.
+→ R5.71
 
 L406 The orch starts a headless and can kill a headless. The observer can kill a headless. The headless can kill themselves.
+→ R5.72
 
 L407 I think it is a moot point: I think claude -p dies on output.
+→ R5.73

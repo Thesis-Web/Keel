@@ -432,7 +432,6 @@ R3.85 When Arch and Keel are plugged together, the git setup has to work as one;
 → B1.22 B2.32
 
 R3.86 Arch, Keel and Helm are web apps, so maybe they do not have to be unplugged from each other: they are just turned off, or functions of them are turned off. That might be easier as a whole.  ← L304
-Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "well if we are leaving them all plugged in and just turning things off like most of arch, and helm.. such that a user can turn on/off pieces arch and helm .... we can use the app that arch already has.. again a user could choose not to use git. but if they do we don't have to remake the git system we already have working... yes before I said stand alone.. but it just makes sense to me for the web app we plug the "new" apps in and then just disable things behind the pay wall, for the beta it's all just selectable. Later it will be behind a pay wall."
 → B1.25
 
 R3.87 The owner likes the idea of just turning something off and on, versus trying to plug in.  ← L305
@@ -479,11 +478,9 @@ R3.100 For GitHub the owner thinks the SSH works, but everyone else just has the
 → B5.48
 
 R3.101 Sending the tree after each commit is the owner's choice for now.  ← L323
-Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "the tree in keel should be automatic just like arch... git via the constant connection (phone like application) or hosted git through the ssh automatically update the tree ... i would think it would look just like archs."
 → B5.49
 
 R3.102 The always connected application for the local git needs to be built too, with a download button for it on the git card.  ← L324
-Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: of a download button for the part of Keel: "6. it's in arch right now... probably not your job, it's the web app, page, site, server agent I will hand off to him."
 → B5.49
 
 R3.103 Arch can pin the stack to GitHub.  ← L340
@@ -500,6 +497,24 @@ R3.106 When a new feature or an update is added to a repo, the specs can be pinn
 
 R3.107 The planned file tree is saved with the stack.  ← L344
 → B4.28
+
+R3.108 The owner said stand alone before; but for the web app it just makes sense to him that the new apps are plugged in and things are then just disabled.  ← L384
+
+R3.109 They are all left plugged in and things are just turned off, like most of Arch and Helm, such that a user can turn pieces of Arch and Helm on and off.  ← L385
+
+R3.110 For the beta it is all just selectable. Later it will be behind a pay wall.  ← L386
+
+R3.111 The app that Arch already has can be used.  ← L388
+
+R3.112 A user could choose not to use git. But if they do, the git system that is already working does not have to be remade.  ← L389
+
+R3.113 The tree in Keel should be automatic, just like Arch.  ← L390
+
+R3.114 Git via the constant connection (the phone-like application), or hosted git through the SSH, automatically updates the tree.  ← L391
+
+R3.115 The owner would think the tree in Keel would look just like the one in Arch.  ← L392
+
+R3.116 The download button is in Arch right now. That is the job of the web app, page, site and server agent.  ← L393
 
 R4.1 Keel only runs when it is started.  ← L45
 → B6.1 B9.10 B10.1
@@ -699,7 +714,6 @@ R5.28 The outside things are the live host, and later a db, a CRM and so on. Kee
 → B2.35 B5.32 B8.23
 
 R5.29 The machine place is the files and the commands on the computer. The Keel's credential system should cover this: Keel writes each headless its own permission settings at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings hold comes from the permissions of the roles.  ← L218 L338
-Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: asked whether the doors must hold when a user turns the machine settings off: "yeah that's personal preferance.. I run you bypass permission on always... personal preferance,,,, I would rather govern than permit... other users might be different."
 → B2.34 B5.44 B8.24
 
 R5.30 The save of the creds into a handler is specific to that build: it is not in the global file. The copy of a handler that holds creds stays on the machine and never goes into the git; the handlers in the repo hold no creds.  ← L229 L234
@@ -799,8 +813,7 @@ R5.60 The observer reads every nudge and every flag that passes, so that it can 
 R5.61 The observer can nudge the judge, the builder or the audit if it sees a problem that needs to be corrected in the process of that turn: an agent skipped a tick on the check list, did something that was not asked for, or clicked a tick that was not completely finished. It can nudge the orch.  ← L290 L291
 → B5.35 B6.42 B8.25
 
-R5.62 The observer can spin up an orch only, and only when no orch is alive. It cannot spin down anyone.  ← L292 L293 (changed)
-Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "I don't think git ever kills a headless? orch starts and can kill headless, observer can kill a headless and the headless themselves can kill themselves... I think it's a mute point claude -p die on output I think..." BOT WORDS: L293 has "The observer cannot spin down anyone", and this line stands under it; L293 is his to edit.
+R5.62 The observer can spin up an orch only, and only when no orch is alive. It cannot spin down anyone unless all orchs are dead.  ← L292 L293
 → B5.35 B8.25
 
 R5.63 The observer cannot write to Arch: it reads only, and it never sees an expected output.  ← L294
@@ -820,6 +833,16 @@ R5.67 The user can do everything in Keel: sign in, make the sign-ins, set every 
 
 R5.68 A person under the user gets what the user gives.  ← L301
 → B5.28 B8.29
+
+R5.69 Whether the doors hold when a user turns the machine settings off is personal preference.  ← L402
+
+R5.70 The owner always runs with bypass permissions on. He would rather govern than permit. Other users might be different.  ← L403
+
+R5.71 The owner does not think git ever kills a headless.  ← L405
+
+R5.72 The orch starts a headless and can kill a headless. The observer can kill a headless. The headless can kill themselves.  ← L406
+
+R5.73 The owner thinks it is a moot point: he thinks claude -p dies on output.  ← L407
 
 R6.1 The build stack does not really hold persistent state: the persistent state is held in the architecture documents.  ← L30
 → B1.10 B4.1
@@ -864,7 +887,7 @@ R6.14 Keel has a git; the git name for the repo is Keel.  ← L156 L183
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "ts strict or rust for keel, and then what ever is needed for the web app part to fit in the web site. repo Keel in git"
 → B3.15 B3.17 B3.18 B10.7
 
-R6.15 While Keel is being built, its repo is on the git on the hp or hp2, and its commits and pushes are in git.  ← L183 L183
+R6.15 The owner said the repo Keel would be on the git on the hp or hp2; while the build is being built, its commits and pushes are in GitHub, Thesis-Web/Keel, via the SSH alias Thesis-Web.  ← L183
 → B3.20
 
 R6.16 The owner genuinely uses git, not GitHub, unless he needs the runners or GitHub apps specifically for a build; in this case he does not think he needs them.  ← L183
@@ -923,11 +946,9 @@ R7.8 Git is the choice because it takes faking the tests out of the hands of the
 → B10.18
 
 R7.9 The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its own code.  ← L328
-Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "tests in git... this is a spec file line not a program file, it should be in the guide list and cut list as something different builders should try... as for a program path that is availible to turn on and off ...yes I agree.. in the keel spec that is fine. but it needs an on off switch in settings."
 → B10.19
 
 R7.10 Once the test is made, the builder cannot change it without permission from the owner.  ← L329
-Context · OWNER WORDS, chat 12-20 22:37, not yet in the prose: "yes orch would have to come to me via the ide or helm to tell me that a test is made wrong they cannot fix without a user okay"
 → B10.19
 
 R7.11 The owner does not like tests that take a year to finish: in his builds, often more tests are written for each block, such that the block has its own test, and the global end to end is run only at the end of the sections, so that a turn does not have to wait on the end to end.  ← L332
@@ -959,6 +980,14 @@ R7.19 There is more than this on different builds, such as scope drift.  ← L34
 
 R7.20 The aim is to catch these with the Arch, Keel and git processes. That is one of the purposes of the entire system.  ← L349
 → B10.23
+
+R7.21 Tests in git is a spec file line, not a program file.  ← L395
+
+R7.22 It should be in the guide list and the cut list, as something different builders should try.  ← L396
+
+R7.23 As a program path that is available to turn on and off, the owner agrees: in the Keel spec that is fine. But it needs an on off switch in settings.  ← L397
+
+R7.24 The orch has to come to the owner, via the IDE or the Helm, to tell him that a test is made wrong: they cannot fix it without a user okay.  ← L398
 
 R8.1 Keel is built first; then the Bridge or Pulse is built.  ← L151
 → B10.12
@@ -1018,3 +1047,5 @@ R8.18 The build is built live: as the parts of the build are live, the audit, th
 
 R8.19 This is the first live deployed friction test: Keel actually finishing the build of itself. The IDEs will stick around to help if needed.  ← L382
 → B10.24
+
+R8.20 The turn check list was the ask of the owner. It is one of the things the observer and the Helm watch.  ← L400
