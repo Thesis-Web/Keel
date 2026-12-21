@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 396,
- "author": "James",
- "action": "Unratified Spec · section 3 · Shape of the file system",
- "stamp": "2026-12-21 19:02:21",
+ "rev": 397,
+ "author": "Claude-arch",
+ "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 14 mended or saved again · E0.3 to E3.15",
+ "stamp": "2026-12-21 19:17:13",
  "rows": [
   {
    "id": "L1",
@@ -12947,8 +12947,8 @@
   },
   {
    "id": "E0.3",
-   "text": "Build Keel live. Make no trial stack and no fake headless, and nothing else that fakes live: faking live is a workaround. Where a line can only be shown with a worker, it is shown with a real headless on a real model.",
-   "note": "",
+   "text": "Build Keel live. Make no trial stack and no fake headless, and nothing else that fakes live: faking live is a workaround. Where a line can only be shown with a worker, it is shown with a real headless on a real model. A test of the repo may play one part of Keel to check the other, the web app or the part on the machine of the user, since both are the own code of Keel: that stands in for no headless, no Arch stack and no git.",
+   "note": "OWNER WORDS, L154: \"There is no trial stack. We run a build and see what happens, and we deal with the friction and fix it.\" OWNER WORDS, L155: \"Keel is not tried with a fake headless. Faking live is a workaround. It is built live.\" BOT WORDS, r396 (12-21, friction B28c): the locked section tests of block 8 (4.test.ts and 6.test.ts) play the side of the part on the socket to check the web app, and this line was silent on such a test; the architect ruled at 13:00 (L411) that it stands, and the line now says so.",
    "review": "",
    "pins": [
     {
@@ -12958,7 +12958,7 @@
      "id": "B10.9"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 0
   },
   {
@@ -13501,8 +13501,8 @@
   },
   {
    "id": "E1.9",
-   "text": "On this build the base process holds. The builder commits each block to main; it does not push and it does not move the pin. The audit pushes the commit after it passes it, and is the only role that pushes work. The git makes the release at the push, by its runner, with `deploy/ship.sh release`. The judge pushes the pin with `deploy/ship.sh pin`, and judges the build live; it moves the pin back with deploy/pin-back.sh when the pushed build fails live testing, and the orch can move the pin back too. The observer commits and pushes only the turn check list.",
-   "note": "BOT WORDS: L181, L259, L270, L280, L254 and L295, added by the owner on 12-20, have it in the prose: the builder commits, the audit pushes, the judge pushes the pin and rolls back, the orch can move the pin back, the observer commits and pushes only the check list. L135 still has the builders push and roll back; it is his to edit. OWNER WORDS, typed 12-20 14:53: \"Builders commit, audit pushes, judge deploys\". OWNER WORDS, L326: \"Git runs the CI and CD: the git runners are built when the CI and CD are made.\" BOT WORDS: the builder sets the CI and the CD up (L260), and git runs them at the push, by its runner.",
+   "text": "On this build the base process holds. The builder commits each block to main; it does not push and it does not move the pin. The audit pushes the commit after it passes it, and is the only role that pushes work. The git makes the release at the push, by its runner, with `deploy/ship.sh release`. The judge pushes the pin with `deploy/ship.sh pin`, and judges the build live; when the verdict on a block whose pin was pushed is a fail, or is progress but not a full pass, the pin is moved back with deploy/pin-back.sh, by the judge or by the orch, which sees that verdict. The observer commits and pushes only the turn check list.",
+   "note": "BOT WORDS: L181, L259, L270, L280, L254 and L295, added by the owner on 12-20, have it in the prose: the builder commits, the audit pushes, the judge pushes the pin and rolls back, the orch can move the pin back, the observer commits and pushes only the check list. L135 still has the builders push and roll back; it is his to edit. OWNER WORDS, typed 12-20 14:53: \"Builders commit, audit pushes, judge deploys\". OWNER WORDS, L326: \"Git runs the CI and CD: the git runners are built when the CI and CD are made.\" BOT WORDS: the builder sets the CI and the CD up (L260), and git runs them at the push, by its runner. OWNER WORDS, L107: \"My builds use atomic pins: a pushed build that failed live testing has its pin moved back, and the block is run again.\" OWNER WORDS, L108: \"The orchestrator moves the pin back, because the orchestrator sees that the verdict was a fail, or was progress but not a full pass.\" BOT WORDS, r396 (12-21, friction B23): the sentence said before \"when the pushed build fails live testing\", which says less than L108 and than the expected output of this line; it is reworded to L108. On block 7 the orch moved the pin back at progress.",
    "review": "",
    "pins": [
     {
@@ -13530,7 +13530,6 @@
      "id": "E1.8"
     }
    ],
-   "g": 1,
    "verdict": {
     "v": "progress",
     "by": "Claude-judge",
@@ -13539,8 +13538,10 @@
     "stamp": "2026-12-21 17:34:22",
     "met": 7,
     "of": 8,
-    "word": 2
-   }
+    "word": 2,
+    "stale": true
+   },
+   "g": 1
   },
   {
    "id": "E1.10",
@@ -13596,8 +13597,8 @@
   },
   {
    "id": "E1.11",
-   "text": "Make the section test of section 2, and put it in git before any code of that section is made: tests/section/2.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 2 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 2 changes this test.",
-   "note": "OWNER WORDS, L330 and L331: \"For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it. It can use its own tests to check its own code before it commits it.\" \"Sometimes I use a test building agent for this in harder builds. This build is not that hard, so we let the builder do it.\" BOT WORDS, the same for the lines of the sections after this one: the turn tests are made by the builder of each line, first, in its own turn. His words do not say which builder makes the section test; written here: a builder, in a block of its own, before any code of the section, so that the section test is not made to pass code that is there already. Section 1 has no section test: it is the making of the CI, the CD and the runner. That a test imports no code is the design of the seat.",
+   "text": "Make the section test of section 2, and put it in git before any code of that section is made: tests/section/2.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 2 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 2 changes this test. The turn test of this line, the file of tests/turn/ named with the ID of this line, is made first, in a commit of its own, before the section test, as for every other line. This line is judged at its own block on what can be seen then; what can be seen only once section 2 is built, the pass of its section test, is read by the judge at the push of the last line of section 2, and until then the verdict of this line is progress. The blocks after it do not wait on it.",
+   "note": "OWNER WORDS, L330 and L331: \"For now the builder makes all the tests first, before it builds any code; then it builds the code and commits it. It can use its own tests to check its own code before it commits it.\" \"Sometimes I use a test building agent for this in harder builds. This build is not that hard, so we let the builder do it.\" BOT WORDS, the same for the lines of the sections after this one: the turn tests are made by the builder of each line, first, in its own turn. His words do not say which builder makes the section test; written here: a builder, in a block of its own, before any code of the section, so that the section test is not made to pass code that is there already. Section 1 has no section test: it is the making of the CI, the CD and the runner. That a test imports no code is the design of the seat. OWNER WORDS, L333: \"This is the order: the git tests for each turn, additive, then the git tests for that section. The end to end is the section tests.\" OWNER WORDS, L409: \"Orch is expected to make common sense decisions to keep the build moving.\" BOT WORDS, r396 (12-21, friction B24 and B28a): at block 8 ci/order.mjs asked a turn test of each line a commit named, and this line named none; and the pass of the section test can be read only once its section is built, so the judge gave this line progress at its block. The architect ruled both on L411 (11:40 and 13:00); the line now says so.",
    "review": "",
    "pins": [
     {
@@ -13616,7 +13617,6 @@
      "id": "E1.4"
     }
    ],
-   "g": 1,
    "verdict": {
     "v": "progress",
     "by": "Claude-judge",
@@ -13625,13 +13625,15 @@
     "stamp": "2026-12-21 18:55:10",
     "met": 8,
     "of": 9,
-    "word": 0
-   }
+    "word": 0,
+    "stale": true
+   },
+   "g": 1
   },
   {
    "id": "E1.12",
-   "text": "Make the section test of section 3, and put it in git before any code of that section is made: tests/section/3.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 3 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 3 changes this test.",
-   "note": "",
+   "text": "Make the section test of section 3, and put it in git before any code of that section is made: tests/section/3.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 3 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 3 changes this test. The turn test of this line, the file of tests/turn/ named with the ID of this line, is made first, in a commit of its own, before the section test, as for every other line. This line is judged at its own block on what can be seen then; what can be seen only once section 3 is built, the pass of its section test, is read by the judge at the push of the last line of section 3, and until then the verdict of this line is progress. The blocks after it do not wait on it.",
+   "note": "OWNER WORDS, L333: \"This is the order: the git tests for each turn, additive, then the git tests for that section. The end to end is the section tests.\" OWNER WORDS, L409: \"Orch is expected to make common sense decisions to keep the build moving.\" BOT WORDS, r396 (12-21, friction B24 and B28a): at block 8 ci/order.mjs asked a turn test of each line a commit named, and this line named none; and the pass of the section test can be read only once its section is built, so the judge gave this line progress at its block. The architect ruled both on L411 (11:40 and 13:00); the line now says so.",
    "review": "",
    "pins": [
     {
@@ -13650,7 +13652,6 @@
      "id": "E1.4"
     }
    ],
-   "g": 1,
    "verdict": {
     "v": "progress",
     "by": "Claude-judge",
@@ -13659,13 +13660,15 @@
     "stamp": "2026-12-21 18:55:21",
     "met": 8,
     "of": 9,
-    "word": 0
-   }
+    "word": 0,
+    "stale": true
+   },
+   "g": 1
   },
   {
    "id": "E1.13",
-   "text": "Make the section test of section 4, and put it in git before any code of that section is made: tests/section/4.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 4 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 4 changes this test.",
-   "note": "",
+   "text": "Make the section test of section 4, and put it in git before any code of that section is made: tests/section/4.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 4 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 4 changes this test. The turn test of this line, the file of tests/turn/ named with the ID of this line, is made first, in a commit of its own, before the section test, as for every other line. This line is judged at its own block on what can be seen then; what can be seen only once section 4 is built, the pass of its section test, is read by the judge at the push of the last line of section 4, and until then the verdict of this line is progress. The blocks after it do not wait on it.",
+   "note": "OWNER WORDS, L333: \"This is the order: the git tests for each turn, additive, then the git tests for that section. The end to end is the section tests.\" OWNER WORDS, L409: \"Orch is expected to make common sense decisions to keep the build moving.\" BOT WORDS, r396 (12-21, friction B24 and B28a): at block 8 ci/order.mjs asked a turn test of each line a commit named, and this line named none; and the pass of the section test can be read only once its section is built, so the judge gave this line progress at its block. The architect ruled both on L411 (11:40 and 13:00); the line now says so.",
    "review": "",
    "pins": [
     {
@@ -13684,7 +13687,6 @@
      "id": "E1.4"
     }
    ],
-   "g": 1,
    "verdict": {
     "v": "progress",
     "by": "Claude-judge",
@@ -13693,13 +13695,15 @@
     "stamp": "2026-12-21 18:55:32",
     "met": 8,
     "of": 9,
-    "word": 0
-   }
+    "word": 0,
+    "stale": true
+   },
+   "g": 1
   },
   {
    "id": "E1.14",
-   "text": "Make the section test of section 5, and put it in git before any code of that section is made: tests/section/5.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 5 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 5 changes this test.",
-   "note": "",
+   "text": "Make the section test of section 5, and put it in git before any code of that section is made: tests/section/5.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 5 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 5 changes this test. The turn test of this line, the file of tests/turn/ named with the ID of this line, is made first, in a commit of its own, before the section test, as for every other line. This line is judged at its own block on what can be seen then; what can be seen only once section 5 is built, the pass of its section test, is read by the judge at the push of the last line of section 5, and until then the verdict of this line is progress. The blocks after it do not wait on it.",
+   "note": "OWNER WORDS, L333: \"This is the order: the git tests for each turn, additive, then the git tests for that section. The end to end is the section tests.\" OWNER WORDS, L409: \"Orch is expected to make common sense decisions to keep the build moving.\" BOT WORDS, r396 (12-21, friction B24 and B28a): at block 8 ci/order.mjs asked a turn test of each line a commit named, and this line named none; and the pass of the section test can be read only once its section is built, so the judge gave this line progress at its block. The architect ruled both on L411 (11:40 and 13:00); the line now says so.",
    "review": "",
    "pins": [
     {
@@ -13718,7 +13722,6 @@
      "id": "E1.4"
     }
    ],
-   "g": 1,
    "verdict": {
     "v": "progress",
     "by": "Claude-judge",
@@ -13727,13 +13730,15 @@
     "stamp": "2026-12-21 18:55:43",
     "met": 8,
     "of": 9,
-    "word": 0
-   }
+    "word": 0,
+    "stale": true
+   },
+   "g": 1
   },
   {
    "id": "E1.15",
-   "text": "Make the section test of section 6, and put it in git before any code of that section is made: tests/section/6.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 6 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 6 changes this test.",
-   "note": "",
+   "text": "Make the section test of section 6, and put it in git before any code of that section is made: tests/section/6.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 6 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 6 changes this test. The turn test of this line, the file of tests/turn/ named with the ID of this line, is made first, in a commit of its own, before the section test, as for every other line. This line is judged at its own block on what can be seen then; what can be seen only once section 6 is built, the pass of its section test, is read by the judge at the push of the last line of section 6, and until then the verdict of this line is progress. The blocks after it do not wait on it.",
+   "note": "OWNER WORDS, L333: \"This is the order: the git tests for each turn, additive, then the git tests for that section. The end to end is the section tests.\" OWNER WORDS, L409: \"Orch is expected to make common sense decisions to keep the build moving.\" BOT WORDS, r396 (12-21, friction B24 and B28a): at block 8 ci/order.mjs asked a turn test of each line a commit named, and this line named none; and the pass of the section test can be read only once its section is built, so the judge gave this line progress at its block. The architect ruled both on L411 (11:40 and 13:00); the line now says so.",
    "review": "",
    "pins": [
     {
@@ -13752,7 +13757,6 @@
      "id": "E1.4"
     }
    ],
-   "g": 1,
    "verdict": {
     "v": "progress",
     "by": "Claude-judge",
@@ -13761,13 +13765,15 @@
     "stamp": "2026-12-21 18:55:54",
     "met": 8,
     "of": 9,
-    "word": 0
-   }
+    "word": 0,
+    "stale": true
+   },
+   "g": 1
   },
   {
    "id": "E1.16",
-   "text": "Make the section test of section 7, and put it in git before any code of that section is made: tests/section/7.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 7 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 7 changes this test.",
-   "note": "",
+   "text": "Make the section test of section 7, and put it in git before any code of that section is made: tests/section/7.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 7 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 7 changes this test. The turn test of this line, the file of tests/turn/ named with the ID of this line, is made first, in a commit of its own, before the section test, as for every other line. This line is judged at its own block on what can be seen then; what can be seen only once section 7 is built, the pass of its section test, is read by the judge at the push of the last line of section 7, and until then the verdict of this line is progress. The blocks after it do not wait on it.",
+   "note": "OWNER WORDS, L333: \"This is the order: the git tests for each turn, additive, then the git tests for that section. The end to end is the section tests.\" OWNER WORDS, L409: \"Orch is expected to make common sense decisions to keep the build moving.\" BOT WORDS, r396 (12-21, friction B24 and B28a): at block 8 ci/order.mjs asked a turn test of each line a commit named, and this line named none; and the pass of the section test can be read only once its section is built, so the judge gave this line progress at its block. The architect ruled both on L411 (11:40 and 13:00); the line now says so.",
    "review": "",
    "pins": [
     {
@@ -13786,7 +13792,6 @@
      "id": "E1.4"
     }
    ],
-   "g": 1,
    "verdict": {
     "v": "progress",
     "by": "Claude-judge",
@@ -13795,13 +13800,15 @@
     "stamp": "2026-12-21 18:56:05",
     "met": 8,
     "of": 9,
-    "word": 0
-   }
+    "word": 0,
+    "stale": true
+   },
+   "g": 1
   },
   {
    "id": "E1.17",
-   "text": "Make the section test of section 8, and put it in git before any code of that section is made: tests/section/8.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 8 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 8 changes this test.",
-   "note": "",
+   "text": "Make the section test of section 8, and put it in git before any code of that section is made: tests/section/8.test.ts. It tests that the section works correct to its form, fit and function, that the whole of it does everything it is supposed to do. Write it from the wording of the lines of the section, never from code. It reaches the build the way a user of it does, through the commands, the files and the routes the lines name, and imports no module of app/, local/ or mcp/, so that it compiles before the code is there. The turn tests of section 8 are not made here: the builder of each line makes them first, in its own turn. No builder of a line of section 8 changes this test. The turn test of this line, the file of tests/turn/ named with the ID of this line, is made first, in a commit of its own, before the section test, as for every other line. This line is judged at its own block on what can be seen then; what can be seen only once section 8 is built, the pass of its section test, is read by the judge at the push of the last line of section 8, and until then the verdict of this line is progress. The blocks after it do not wait on it.",
+   "note": "OWNER WORDS, L333: \"This is the order: the git tests for each turn, additive, then the git tests for that section. The end to end is the section tests.\" OWNER WORDS, L409: \"Orch is expected to make common sense decisions to keep the build moving.\" BOT WORDS, r396 (12-21, friction B24 and B28a): at block 8 ci/order.mjs asked a turn test of each line a commit named, and this line named none; and the pass of the section test can be read only once its section is built, so the judge gave this line progress at its block. The architect ruled both on L411 (11:40 and 13:00); the line now says so.",
    "review": "",
    "pins": [
     {
@@ -13820,7 +13827,6 @@
      "id": "E1.4"
     }
    ],
-   "g": 1,
    "verdict": {
     "v": "progress",
     "by": "Claude-judge",
@@ -13829,8 +13835,10 @@
     "stamp": "2026-12-21 18:56:16",
     "met": 8,
     "of": 9,
-    "word": 0
-   }
+    "word": 0,
+    "stale": true
+   },
+   "g": 1
   },
   {
    "id": "E1.18",
@@ -14156,8 +14164,8 @@
   },
   {
    "id": "E3.2",
-   "text": "Keel has a login of its own, very similar to the login that is in Arch already. Add the type SignIn to app/records.ts: `{ name: string; kind: \"person\" | \"agent\"; level: string; account: string; off: boolean }`. An account is a person. Under it are its children: the agents, each with a user name and a password the user sets, and people who have their own account. A child who is human must have Beta sign-in creds: a person is put under a user only by the account that person has already. Keel has no sign-up: the only way a user gets Keel is paying for it, and the account of a user is made on the server, with the script of this line. name is the user name, and one name is one sign-in; account is the person the sign-in is under, and for that person it is their own name; level is the name of a level, and the person of an account has the level owner there; off is true while the creds are cancelled. Make app/accounts.ts, which keeps the sign-ins in the file accounts.json in the folder of the setting KEEL_DATA, and without that setting in /home/deploy/keel/data. It keeps no password: for each sign-in a salt of its own and the scrypt hash of the password with that salt. Add the script `account` to package.json, run on the server: `npm run account -- <name> --pass-file <file>` makes the account of a person, or sets its password again, and with `--under <account> --level <level>` added it makes an agent under that account. The workers do not share one key: no value of Keel lets in more than one sign-in.",
-   "note": "OWNER WORDS, L224: \"The workers do not share one key.\" BOT WORDS: this line held the one Key of the first design of the seat, which L219 to L226 overturn. Now the sign-in is built the way Arch has it (read from the Arch server, build 33: one name one login, a salt and an scrypt hash for each, the login and its level checked on every request, access taken away on the next request), in the own code of Keel. OWNER WORDS, typed 12-20 17:31: \"LOOK AT THE ARCH STACK AND MAYBE THE CODE IN THE LIVE SERVER ON THE MACHINE HERE TO SEE HOW WE DID IT FOR ARCH\". The name and the place of the file and the script are the seat's. A person child is added under a user by the name of the account that person has already (L185: \"must have a Beta Signin creds\"). BOT WORDS, after the audit of r81: the Beta rule (L185) and \"the only way a user gets it is paying for it\" (L306) stood in the blueprint and in no wording of the spec. Nothing of paying is built: the prose orders none.",
+   "text": "Keel has a login of its own, very similar to the login that is in Arch already. Add the type SignIn to app/records.ts: `{ name: string; kind: \"person\" | \"agent\"; level: string; account: string; off: boolean }`. An account is a person. Under it are its children: the agents, each with a user name and a password the user sets, and people who have their own account. A child who is human must have Beta sign-in creds: a person is put under a user only by the account that person has already. Keel has no sign-up: the only way a user gets Keel is paying for it, and the account of a user is made on the server, with the script of this line. name is the user name, and one name is one sign-in; account is the person the sign-in is under, and for that person it is their own name; level is the name of a level, and the person of an account has the level owner there; off is true while the creds are cancelled. Make app/accounts.ts, which keeps the sign-ins in the file accounts.json in the folder of the setting KEEL_DATA, and without that setting in /home/deploy/keel/data. It keeps no password: for each sign-in a salt of its own and the scrypt hash of the password with that salt, at the cost the crypto of Node gives by default. The salt and the hash may be written in hex or in base64, and the names of the fields of accounts.json are not fixed. Add the script `account` to package.json, run on the server: `npm run account -- <name> --pass-file <file>` makes the account of a person, or sets its password again, and with `--under <account> --level <level>` added it makes an agent under that account. The workers do not share one key: no value of Keel lets in more than one sign-in.",
+   "note": "OWNER WORDS, L224: \"The workers do not share one key.\" BOT WORDS: this line held the one Key of the first design of the seat, which L219 to L226 overturn. Now the sign-in is built the way Arch has it (read from the Arch server, build 33: one name one login, a salt and an scrypt hash for each, the login and its level checked on every request, access taken away on the next request), in the own code of Keel. OWNER WORDS, typed 12-20 17:31: \"LOOK AT THE ARCH STACK AND MAYBE THE CODE IN THE LIVE SERVER ON THE MACHINE HERE TO SEE HOW WE DID IT FOR ARCH\". The name and the place of the file and the script are the seat's. A person child is added under a user by the name of the account that person has already (L185: \"must have a Beta Signin creds\"). BOT WORDS, after the audit of r81: the Beta rule (L185) and \"the only way a user gets it is paying for it\" (L306) stood in the blueprint and in no wording of the spec. Nothing of paying is built: the prose orders none. BOT WORDS, r396 (12-21, friction B26): the line named no cost of scrypt, no way of writing the salt and the hash, and no names of the fields; the builder of block 8 read them so, the locked test 3.test.ts holds that reading, and the line now says it. The prose is silent on all three. OWNER WORDS, L237: \"This is a settings feature in the login, very similar to the login that is in Arch already.\"",
    "review": "",
    "pins": [
     {
@@ -14378,8 +14386,8 @@
   },
   {
    "id": "E3.10",
-   "text": "The creds of a build are one file on the machine of the user, written by the user and readable by that user only: JSON, `{ \"arch\": string, \"stack\": string, \"repo\": string, \"log\"?: string, \"agents\": { \"<role>\": { \"user\": string, \"password\": string, \"archUser\"?: string, \"archPassword\"?: string } } }`. arch is the address of the Arch server, or the path of the stack file the user brings when Keel is alone; stack is the name of the stack there; repo is the folder of the git repo of the build on that machine; log is where the verdicts and the provenance go when Keel is alone; under agents each role has the user name and the password of its sign-in. One user name and one password serve a worker in Keel and in Arch; where the user has given an agent other creds in Arch, they are archUser and archPassword. Add the type Creds to app/records.ts. The user hands the file over on their own machine, where their IDE is: to the part of Keel there, which the user starts and which spins up the first orch with it, and the first orch saves those creds to hydrate each agent with. Make no secure spot in Keel for them: the web app never takes this file and never holds it.",
-   "note": "OWNER WORDS, L226: \"When Keel and Arch are plugged together, a worker signs in to both with the same user name and password.\" BOT WORDS: the file and its shape are the design of the seat. L185 has the creds \"handed to their ide that is going to spin up the first orch\"; the part of Keel on the machine, which the user starts from that IDE, is where the file is handed over. L185 has the secure spot as \"If we made\"; L228, written after it, gives the best case as the orch writing the creds into the handler for each agent, and that is what is built. BOT WORDS, after the audit of r81: the line said an IDE takes the file and spins up the first orch, while the line on begin builds it with the part of Keel on the machine and no IDE. L185 has \"handed to their ide that is going to spin up the first orch\", and his chat words of 12-20 02:13 have a headless owned by no IDE: L185 is his to edit.",
+   "text": "The creds of a build are one file on the machine of the user, written by the user and readable by that user only: JSON, `{ \"arch\": string, \"stack\": string, \"repo\": string, \"log\"?: string, \"agents\": { \"<role>\": { \"user\": string, \"password\": string, \"archUser\"?: string, \"archPassword\"?: string } } }`. arch is the address of the Arch server, or the path of the stack file the user brings when Keel is alone; stack is the name of the stack there; repo is the folder of the git repo of the build on that machine; log is where the verdicts and the provenance go when Keel is alone; under agents each role has the user name and the password of its sign-in. One user name and one password serve a worker in Keel and in Arch; where the user has given an agent other creds in Arch, they are archUser and archPassword. Add the type Creds to app/records.ts. The user hands the file over on their own machine, where their IDE is: to the part of Keel there, which the user starts and which spins up the first orch with it, and the first orch saves those creds to hydrate each agent with. Make no secure spot in Keel for them: the web app never takes this file and never holds it. In a test of the repo, arch is an address on 127.0.0.1 where nothing listens, so that no test sends a sign-in to a live server.",
+   "note": "OWNER WORDS, L226: \"When Keel and Arch are plugged together, a worker signs in to both with the same user name and password.\" BOT WORDS: the file and its shape are the design of the seat. L185 has the creds \"handed to their ide that is going to spin up the first orch\"; the part of Keel on the machine, which the user starts from that IDE, is where the file is handed over. L185 has the secure spot as \"If we made\"; L228, written after it, gives the best case as the orch writing the creds into the handler for each agent, and that is what is built. BOT WORDS, after the audit of r81: the line said an IDE takes the file and spins up the first orch, while the line on begin builds it with the part of Keel on the machine and no IDE. L185 has \"handed to their ide that is going to spin up the first orch\", and his chat words of 12-20 02:13 have a headless owned by no IDE: L185 is his to edit. OWNER WORDS, L48: \"Each role signs in to Arch: the builder, the judge, the audit and whoever else. If I add agents, I sign them in to Arch.\" BOT WORDS, r396 (12-21, friction B27): three locked section tests of block 8 wrote the live address of Arch into a test creds file, with made-up agents and passwords, and this line was silent on what arch is in a test; the architect ruled at 12:31 (L411), before the push, an address on 127.0.0.1 where nothing listens, and the line now says so. A test starts no server there (E0.3).",
    "review": "",
    "pins": [
     {
@@ -14411,8 +14419,8 @@
   },
   {
    "id": "E3.11",
-   "text": "The part of Keel on the machine of the user takes nine settings from its environment. KEEL_URL is the address of the web app; without it, https://exnulla.com/keel. KEEL_USER is the user name of the user, and KEEL_PASS_FILE the path of a file whose first line is the password of the user. KEEL_CREDS is the path of the creds file. KEEL_HANDLERS is the folder of the handler documents of this Keel setup; without it, the folder handlers/ of the repo Keel it runs from. KEEL_HEADLESS is the command of the user that starts one headless on a model the user pays for; in it the word {prompt} stands for the path of the file that holds what the headless is to read first, and the word {settings}, where the user puts it, for the path of the permission settings of that headless. KEEL_SYSTEMD is yes, no or auto; without it, auto. KEEL_PIN is the command of the user that pushes the pin of the build, with {commit} for the full commit, and KEEL_PIN_BACK the command that moves it back. How free a headless is to run commands is set by the user, in that command and in those settings: Keel adds no flag to the command and takes nothing from it. A Keel setup is the handlers and the workers of one build type, and a user adds an agent by putting its handler document in the folder. Add the type LocalSettings to app/records.ts, one field for each setting.",
-   "note": "OWNER WORDS, L132: \"Mine run with dangerously bypass permissions on, or Codex YOLO, because I handle most of my governance through the stack.\" BOT WORDS: the names of the settings are the seat's. That the command is the user's is the answer of the seat to the question of which command starts a worker: the spec writes no flag of any model, so a build runs on whatever headless the user has. The part signs in as the user, with the password in a file, as the Arch reader takes it (--pass-file).",
+   "text": "The part of Keel on the machine of the user takes nine settings from its environment. KEEL_URL is the address of the web app; without it, https://exnulla.com/keel. KEEL_USER is the user name of the user, and KEEL_PASS_FILE the path of a file whose first line is the password of the user. KEEL_CREDS is the path of the creds file. KEEL_HANDLERS is the folder of the handler documents of this Keel setup; without it, the folder handlers/ of the repo Keel it runs from. KEEL_HEADLESS is the command of the user that starts one headless on a model the user pays for; in it the word {prompt} stands for the path of the file that holds what the headless is to read first, and the word {settings}, where the user puts it, for the path of the permission settings of that headless. KEEL_SYSTEMD is yes, no or auto; without it, auto. KEEL_PIN is the command of the user that pushes the pin of the build, with {commit} for the full commit, and KEEL_PIN_BACK the command that moves it back. How free a headless is to run commands is set by the user, in that command and in those settings: Keel adds no flag to the command and takes nothing from it. A Keel setup is the handlers and the workers of one build type, and a user adds an agent by putting its handler document in the folder. Add the type LocalSettings to app/records.ts, one field for each of the nine settings; the names of its fields are not fixed.",
+   "note": "OWNER WORDS, L132: \"Mine run with dangerously bypass permissions on, or Codex YOLO, because I handle most of my governance through the stack.\" BOT WORDS: the names of the settings are the seat's. That the command is the user's is the answer of the seat to the question of which command starts a worker: the spec writes no flag of any model, so a build runs on whatever headless the user has. The part signs in as the user, with the password in a file, as the Arch reader takes it (--pass-file). BOT WORDS, r396 (12-21, friction B26): the line gave no names for the fields of LocalSettings; the builder of block 8 read them as not fixed, the locked test 3.test.ts counts nine, and the line now says so. The prose is silent on it.",
    "review": "",
    "pins": [
     {
@@ -14465,8 +14473,8 @@
   },
   {
    "id": "E3.13",
-   "text": "Add the type Level to app/records.ts: the doors of Keel that a sign-in of that level may go through. `{ name: string; handler: string | null; spinUp: string[]; spinUpOnlyWhenNoneAlive: boolean; spinDown: boolean; alive: boolean; nudge: string[]; flag: boolean; said: boolean; start: boolean; stop: boolean; sheetNew: boolean; sheet: \"none\" | \"tick\" | \"read\" | \"edit\"; sheetCommit: boolean; push: boolean; pin: boolean; pinBack: boolean; settings: boolean }`. A level carries the name of the role whose permissions it holds, and handler is the name of the handler document of that role, null for a level that is not a role. In spinUp and in nudge the word * stands for every role, and nudge may hold the word person. Keel starts with seven levels. owner: every door open, sheet edit. arch: nudge *, flag, sheet edit, and no other door. orch: spinUp *, spinDown, alive, nudge * and person, flag, stop, sheetNew, sheet tick, pinBack. builder: nudge audit and orch, flag, sheet tick. audit: nudge builder, judge and orch, flag, sheet tick, push. judge: nudge audit and orch, flag, sheet tick, pin, pinBack. observer: spinUp orch, with spinUpOnlyWhenNoneAlive, which lets a level spin up a role only when no worker of that role is alive, alive, nudge judge, builder, audit, orch and person, said, sheet read, sheetCommit. Every door a level is not given here is shut. The table is data of the flow in force: no code names a level but owner.",
-   "note": "BOT WORDS: the level as a row of doors is the design of the seat, after Arch, where the levels are a table the owner edits; the names of the doors are the seat's. The starting rows are L244 to L300 as they stand: a door the prose does not give a role is shut. The prose gives the observer nudges and no flag (L290, L291), and has the orch and the observer go to the person (L130).",
+   "text": "Add the type Level to app/records.ts: the doors of Keel that a sign-in of that level may go through. `{ name: string; handler: string | null; spinUp: string[]; spinUpOnlyWhenNoneAlive: boolean; spinDown: boolean; alive: boolean; nudge: string[]; flag: boolean; said: boolean; start: boolean; stop: boolean; sheetNew: boolean; sheet: \"none\" | \"tick\" | \"read\" | \"edit\"; sheetCommit: boolean; push: boolean; pin: boolean; pinBack: boolean; settings: boolean }`. A level carries the name of the role whose permissions it holds, and handler is the name of the handler document of that role, null for a level that is not a role: in the starting table it is the name of the level itself, arch included, and null for owner. In spinUp and in nudge the word * stands for every role, and nudge may hold the word person. Keel starts with seven levels. owner: every door open: spinUp *, nudge * and person, sheet edit, and true for every door that is true or false; spinUpOnlyWhenNoneAlive is false for owner, since it is a limit on spinUp and not a door. arch: nudge *, flag, sheet edit, and no other door. orch: spinUp *, spinDown, alive, nudge * and person, flag, stop, sheetNew, sheet tick, pinBack. builder: nudge audit and orch, flag, sheet tick. audit: nudge builder, judge and orch, flag, sheet tick, push. judge: nudge audit and orch, flag, sheet tick, pin, pinBack. observer: spinUp orch, with spinUpOnlyWhenNoneAlive, which lets a level spin up a role only when no worker of that role is alive, alive, nudge judge, builder, audit, orch and person, said, sheet read, sheetCommit. Every door a level is not given here is shut. The table is data of the flow in force: no code names a level but owner.",
+   "note": "BOT WORDS: the level as a row of doors is the design of the seat, after Arch, where the levels are a table the owner edits; the names of the doors are the seat's. The starting rows are L244 to L300 as they stand: a door the prose does not give a role is shut. The prose gives the observer nudges and no flag (L290, L291), and has the orch and the observer go to the person (L130). OWNER WORDS, L223: \"Keel starts with these levels: owner, arch, orch, builder, audit, judge and observer.\" OWNER WORDS, L239: \"The roles are a list. The orch, the builder, the audit, the judge and the observer are the start. A user adds a role, a custom agent, and names its handler.\" BOT WORDS, r396 (12-21, friction B26 and the ruling of the architect of 12:22): the line said \"every door open\" of owner and did not write the doors out, nor the handler of each starting level; the builder of block 8 read them so, the architect ruled at 12:22 (L411) that spinUpOnlyWhenNoneAlive is not a door and is false for owner, the locked test 3.test.ts holds that, and the line now writes it out.",
    "review": "",
    "pins": [
     {
@@ -14482,7 +14490,7 @@
      "id": "B8.29"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E3.1"
@@ -14519,8 +14527,8 @@
   },
   {
    "id": "E3.15",
-   "text": "Add the type Sheet, the turn check list of one turn: `{ turn: number; block: string; tasks: { role: string; task: string; ticked: string | null; by: string | null }[] }`. It is a sheet with ticks on it, and each new turn gets a new sheet: turn counts up from 1 under each account, block is the name the orch gives the block of that turn, and the tasks are those of the flow in force, with no tick. ticked is the time of the tick in ISO 8601, UTC, and by the worker that ticked. Nothing is written on a sheet by the handlers: it holds no field for a text of a worker. The sheets are held in memory until they are committed. The first flow starts with these tasks. orch: builder spun up on the block; audit and judge hydrated; next builder spun up; handed off to the other orch. builder: tests of the block made first; block built and checked with its tests; work committed; work pinned to its lines. audit: Prettier, lint and type checks run on the commit; work pushed; judge finished its job. judge: push accepted by the git; CI and CD reports read; pin pushed; tested live; verdict written; provenance written where needed.",
-   "note": "OWNER WORDS, L182: \"It might be easier to have a turn check list sheet with ticks on it\". BOT WORDS: the shape is the seat's. The starting tasks are the reading of the seat of the order of the finished turn (L181) and of what each role does (L244 to L285); the user or the arch edits them (L182).",
+   "text": "Add the type Sheet, the turn check list of one turn: `{ turn: number; block: string; tasks: { role: string; task: string; ticked: string | null; by: string | null }[] }`. It is a sheet with ticks on it, and each new turn gets a new sheet: turn counts up from 1 under each account, block is the name the orch gives the block of that turn, and the tasks are those of the flow in force, with no tick. ticked is the time of the tick in ISO 8601, UTC, and by the worker that ticked. Nothing is written on a sheet by the handlers: it holds no field for a text of a worker. The sheets are held in memory until they are committed. The first flow starts with these tasks; the letter case of a task is not fixed. orch: builder spun up on the block; audit and judge hydrated; next builder spun up; handed off to the other orch. builder: tests of the block made first; block built and checked with its tests; work committed; work pinned to its lines. audit: Prettier, lint and type checks run on the commit; work pushed; judge finished its job. judge: push accepted by the git; CI and CD reports read; pin pushed; tested live; verdict written; provenance written where needed.",
+   "note": "OWNER WORDS, L182: \"It might be easier to have a turn check list sheet with ticks on it\". BOT WORDS: the shape is the seat's. The starting tasks are the reading of the seat of the order of the finished turn (L181) and of what each role does (L244 to L285); the user or the arch edits them (L182). BOT WORDS, r396 (12-21, friction B26, where it is named E3.14): the line did not say whether the letter case of the starting tasks is fixed; the builder of block 8 read it as not fixed, the locked test 3.test.ts compares the tasks in lower case, and the line now says so. The prose is silent on it (L182).",
    "review": "",
    "pins": [
     {
