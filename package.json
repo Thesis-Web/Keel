@@ -1,0 +1,11 @@
+{
+  "name": "keel",
+  "private": true,
+  "packageManager": "npm@10.8.2",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
