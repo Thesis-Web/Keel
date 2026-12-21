@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 327,
+ "rev": 328,
  "author": "James",
- "action": "Ratified Blueprint · section 4 · Records",
- "stamp": "2026-12-21 17:15:15",
+ "action": "Ratified Blueprint · section 6 · Execution",
+ "stamp": "2026-12-21 17:15:19",
  "rows": [
   {
    "id": "L1",
@@ -18719,6 +18719,7 @@
    2,
    3,
    4,
+   5,
    8,
    9
   ],
