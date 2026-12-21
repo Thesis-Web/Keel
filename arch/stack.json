@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 485,
+ "rev": 486,
  "author": "Claude-judge",
- "action": "Verdict E3.2 · progress 8/10",
- "stamp": "2026-12-21 20:25:31",
+ "action": "Provenance E3.2#1",
+ "stamp": "2026-12-21 20:25:34",
  "rows": [
   {
    "id": "L1",
