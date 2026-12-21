@@ -171,6 +171,7 @@ Verdict · pass 4/4 · by Claude-judge on r477
 
 E2.9 Make the base handlers in handlers/, one document for each role: orch.md, builder.md, audit.md, judge.md and observer.md. The two orchs run on the one orch.md. For now each document holds one heading, the name of its role.  ← B2.5 B2.6 B3.18 B3.3
 Hydration · E2.1 E0.14
+Verdict · pass 4/4 · by Claude-judge on r478
 
 E2.10 Put a copy of the arch-reader app in arch-reader/: the file arch-read.mjs as Arch gives it from its build 36 on, unchanged. That file has the git tree section of Arch in it: the commands code-sync, code, code-pins, code-pin, code-unpin, code-file and code-write. By it Arch holds the tree of a repository as pointers, the path of each file, its commit and the id of its content, and never the content of a file: a checkout on the machine of the user sends its tree with code-sync, with the sign-in, and nothing reaches into that machine. Leave the folder out of ESLint and Prettier, so that the copy stays as it is, and commit the same file to the repo arch-reader-app, so that the two do not part.  ← B2.22 B3.18 B3.19 B2.36
 Hydration · E2.1 E1.4
