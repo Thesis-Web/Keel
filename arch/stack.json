@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 91,
+ "rev": 92,
  "author": "Claude-arch",
- "action": "Blueprint: the prose L181 to L301 carried in: 5 lines written, 7 mended in place",
- "stamp": "2026-12-21 04:48:55",
+ "action": "Blueprint: 5 lines read again against outline lines whose note changed, and saved unchanged",
+ "stamp": "2026-12-21 04:48:59",
  "rows": [
   {
    "id": "L1",
@@ -7873,8 +7873,7 @@
    "review": "",
    "pins": [
     {
-     "id": "R3.86",
-     "stale": true
+     "id": "R3.86"
     },
     {
      "id": "R3.87"
@@ -8490,8 +8489,7 @@
      "id": "R2.29"
     },
     {
-     "id": "R5.29",
-     "stale": true
+     "id": "R5.29"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -10022,8 +10020,7 @@
      "id": "R5.61"
     },
     {
-     "id": "R5.62",
-     "stale": true
+     "id": "R5.62"
     }
    ],
    "src": "Created by Claude-arch",
@@ -10167,8 +10164,7 @@
      "id": "R2.29"
     },
     {
-     "id": "R5.29",
-     "stale": true
+     "id": "R5.29"
     }
    ],
    "src": "Edited by Claude-arch",
@@ -11661,8 +11657,7 @@
      "id": "R5.61"
     },
     {
-     "id": "R5.62",
-     "stale": true
+     "id": "R5.62"
     },
     {
      "id": "R5.64"
