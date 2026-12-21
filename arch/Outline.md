@@ -827,27 +827,35 @@ R7.6 From the Bridge the person can see that somebody is over budget, or that so
 
 R7.7 Git runs the CI and CD: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on.  ← L260 L279
 Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "git would run it. so the git runners that are built when the ci cd if made... how else does git test code, lint, ts strict, prettier, etc????"
+→ B10.18
 
 R7.8 Git is the choice because it takes faking the tests out of the hands of the agents.  ← L260
 Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "the reason git is the choice is it takes faking test out of the hands of the agents"
+→ B10.18
 
 R7.9 The CI tests are made and put in git, and then the builder makes all the code, in that order, such that the builder is not making the test to pass its own code.  ← L260
 Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "the ci tests are made and put in git, and then the builder makes all the code .. in that order, such that the builder isn't making the test to past it's code"
+→ B10.19
 
 R7.10 Once the test is made, the builder cannot change it without permission from the owner.  ← L260
 Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "and once the test is made the builder cannot change it without permission from the owner"
+→ B10.19
 
 R7.11 The owner does not like tests that take a year to finish: in his builds, often more tests are written for each block, such that the block has its own test, and the global end to end is run only at the end of the sections, so that a turn does not have to wait on the end to end.  ← L260
 Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "for my builds I don't like tests that take a year to finish , so often we write more tests for each block such that block has it's own test and only run the global end to end at the end of the sections so that we don't have to wait on the end to end every turn"
+→ B10.20
 
 R7.12 The order is the git tests for each turn, additive, then the git tests for that section; the end to end is the section tests.  ← L260
 Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "this is the order, git tests for each turn, additive, then the git tests for that section,,, the end to end is the section tests"
+→ B10.20
 
 R7.13 The section tests are designed to test that the section works correct to the form, fit and function of that section: when the section is, say, a middleware router, its test is that the router does everything it is supposed to do. The section test is run only once the turn tests turn green.  ← L260
 Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "the section tests are designed to test that section works correct to form, fit and function of that section, say that the sections is a middleware router ,,, when the section is complete the test for that section is that router does everything it is supposed to do.. (we don't rerun ever turn test here just he section test and the section test is only ran once the turn tests turn green)"
+→ B10.21
 
 R7.14 From then on the turn tests in that section are not run, only the section test, unless the section test turns red: then the turn tests are run to see which turn or turns are broken and need to be fixed.  ← L260
 Context · OWNER WORDS, chat 12-20 19:25, not yet in the prose: "from then on we don't run the turn tests in that section only the section test unless the section test turns read then we run the turn tests to see which turn or turns are broken and need to be fixed."
+→ B10.21
 
 R8.1 Keel is built first; then the Bridge or Pulse is built.  ← L151
 → B10.12

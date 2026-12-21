@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 68,
+ "rev": 69,
  "author": "Claude-arch",
- "action": "Outline: the owner's answers of 12-20 19:25 carried in (git runs the CI and CD, the order of the tests, machine settings",
- "stamp": "2026-12-21 01:29:59",
+ "action": "Blueprint: the prose L181 to L301 carried in: 4 lines written, 3 mended in place",
+ "stamp": "2026-12-21 01:30:24",
  "rows": [
   {
    "id": "L1",
@@ -7904,7 +7904,7 @@
   },
   {
    "id": "B2.34",
-   "text": "The permission settings of a headless: Keel writes each headless its own at spin up, as a setting the user can adjust, turn on, or off. It is how the credential system of the Keel covers the machine place, the files and the commands on the computer.",
+   "text": "The permission settings of a headless: Keel writes each headless its own at spin up, as a setting the user can adjust, turn on, or off. The default is on, and what the settings of a role hold comes from the permissions of that role. It is how the credential system of the Keel covers the machine place, the files and the commands on the computer.",
    "note": "",
    "review": "",
    "pins": [
@@ -7912,11 +7912,10 @@
      "id": "R2.29"
     },
     {
-     "id": "R5.29",
-     "stale": true
+     "id": "R5.29"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 1
   },
   {
@@ -9381,21 +9380,20 @@
   {
    "id": "B5.37",
    "text": "The builder, to the build: writing its files, using the tools it needs, setting up and running the CI and CD and setting up the atomic pins, and pinning its work to the lines it built.",
-   "note": "BOT WORDS, open: L183 has no runners for this build, L266 gives the builder no creds to an outside thing, and L279 has the judge read the CI and CD reports after the push, when the builder is dead. The prose does not say what runs the CI and the CD after the push.",
+   "note": "OWNER WORDS, chat 12-20 19:25, not yet in the prose: \"git would run it. so the git runners that are built when the ci cd if made\". BOT WORDS: the builder sets the CI and CD up, and git runs them at the push, by its runners.",
    "review": "",
    "pins": [
     {
      "id": "R5.45"
     },
     {
-     "id": "R5.46",
-     "stale": true
+     "id": "R5.46"
     },
     {
      "id": "R5.48"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
@@ -9490,7 +9488,7 @@
   },
   {
    "id": "B5.44",
-   "text": "Keel, to each headless at spin up: its own permission settings, written by the part of Keel on the machine of the user, as a setting the user can adjust, turn on, or off.",
+   "text": "Keel, to each headless at spin up: its own permission settings, written by the part of Keel on the machine of the user, as a setting the user can adjust, turn on, or off; the default is on.",
    "note": "",
    "review": "",
    "pins": [
@@ -9498,11 +9496,10 @@
      "id": "R2.29"
     },
     {
-     "id": "R5.29",
-     "stale": true
+     "id": "R5.29"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "g": 4
   },
   {
@@ -11571,6 +11568,70 @@
    "g": 9
   },
   {
+   "id": "B10.18",
+   "text": "Git runs the CI and CD of a build: the git runners are built when the CI and CD are made, and git tests the code, the lint, the strict types, Prettier and so on. Git is the choice because it takes faking the tests out of the hands of the agents.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R7.7"
+    },
+    {
+     "id": "R7.8"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 9
+  },
+  {
+   "id": "B10.19",
+   "text": "Before the code of a block: its CI tests are made and put in git. The builder then makes the code, in that order, so that the builder is not making the test to pass its own code; once a test is made, the builder cannot change it without permission from the owner.",
+   "note": "BOT WORDS, open: the words of the owner do not say which worker makes the tests, or whether they are made for a whole build before any code or block by block. Written meanwhile in the spec: a builder makes them, as L260 has the builder set up the CI, and the tests of a section are in git before any code of that section.",
+   "review": "",
+   "pins": [
+    {
+     "id": "R7.9"
+    },
+    {
+     "id": "R7.10"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 9
+  },
+  {
+   "id": "B10.20",
+   "text": "The tests of a build, as the owner often has them: each block has its own test, the turn test, and the tests are additive; the section tests are the end to end, and they are run at the end of the sections, so that no turn has to wait on the end to end.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R7.11"
+    },
+    {
+     "id": "R7.12"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 9
+  },
+  {
+   "id": "B10.21",
+   "text": "Before the next section: the section test, which tests that the section works correct to its form, fit and function, has run, and it is run only once the turn tests of that section turn green. From then on only the section test is run for that section, unless it turns red: then its turn tests are run to see which turn or turns are broken and need to be fixed.",
+   "note": "",
+   "review": "",
+   "pins": [
+    {
+     "id": "R7.13"
+    },
+    {
+     "id": "R7.14"
+    }
+   ],
+   "src": "Created by Claude-arch",
+   "g": 9
+  },
+  {
    "id": "E0.1",
    "text": "Build in ID order. A block is normally one line. The order of the lines is the build order: no line needs what a later line makes.",
    "note": "BOT WORDS: the build order is the order of the seat (the note on R2.1); the prose gives no build order.",
@@ -11917,7 +11978,8 @@
      "id": "B3.17"
     },
     {
-     "id": "B5.37"
+     "id": "B5.37",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
@@ -13558,10 +13620,12 @@
    "review": "",
    "pins": [
     {
-     "id": "B2.34"
+     "id": "B2.34",
+     "stale": true
     },
     {
-     "id": "B5.44"
+     "id": "B5.44",
+     "stale": true
     },
     {
      "id": "B8.24"
@@ -14329,7 +14393,8 @@
      "id": "B8.7"
     },
     {
-     "id": "B5.37"
+     "id": "B5.37",
+     "stale": true
     }
    ],
    "src": "Edited by Claude-arch",
