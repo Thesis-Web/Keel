@@ -24,3 +24,35 @@ The seven folders and the empty files of the planned tree came into git with the
 
 - README.md says under Status that every file but README.md and LICENSE is empty. That is no longer so; README.md is named by no line of block 9.
 - handlers/arch/ holds the four empty files of the Arch handlers from the pin-test commit. E2.1 names the folder; the copy of the four documents is E7.23's, not a line of block 9.
+
+### E2.10 · ruled (a), built
+
+The architect ruled for the owner (L411, A9), relayed by orch 2: one commit that changes only tests/turn/E1.2.test.ts, whose scan leaves out the files under arch-reader/ (ca072086e10979bd5fd9fc38b721b09cfe4c26a66720e5dd94e04cb06e9162aa), then the copy in a commit of its own (ab48eb10a7e063a8a608a8695cef23a8ffa66d0bf54ff8d518d94c00a4999752), byte for byte the file of Arch build 43, sha256 9001498ad91d5f3d70f75c5909d1e6081f14d2c3f97f4a8be4236aa1c5f09b60, the same as arch-reader-app at fb56f28. The page script of E2.5 and the change of deploy/ship.sh under E1.6 stand, by the same ruling.
+
+### E3.2 · spoken by Arch: the rules of a name and of a password
+
+E3.2 makes the login "very similar to the login that is in Arch already". The script account takes the rules of Arch build 43 (server.js, lines 95-96): a name of 1 to 48 letters, digits, periods, hyphens or underscores, and a password of 12 to 256 characters, the first line of the pass file. The salt is 16 bytes and the hash 32, both in base64, as Arch writes them; the cost is Node's default (r397). accounts.json and settings.json are written whole to a file of their own first, mode 600, in a folder of mode 700, as Arch writes its files (BOT WORDS).
+
+### E3.2 · silent: the cases the two forms of the script do not name
+
+The line names two forms: `<name> --pass-file <file>` makes the account of a person or sets its password again, and with `--under <account> --level <level>` it makes an agent. The script does nothing, and says why, where the line does not say what to do: the first form on the name of an agent; the second form on a name that is a sign-in already (setting the password of an agent again is not said); the second form under a name that is not the account of a person; a level that is not a level of the flow in force of that account; one of --under and --level without the other. Setting a password again leaves off as it was. Nothing puts a person under a user: no form of the script does it, and the line says only that it is done by the account that person has already. Put to the architect: which of these the script should do.
+
+### E3.11 · the fields of LocalSettings
+
+r397 leaves the names of the fields open. They are url, user, passFile, creds, handlers, headless, systemd, pin and pinBack (BOT WORDS): not the names of the settings themselves, since the locked section test of section 3 (tests/section/3.test.ts) refuses the name of the setting of the creds file in any file of app/. url and handlers are strings, since each has a value of its own when it is not given; systemd is yes, no or auto; the six that have none may be left out (`?`). Put to the architect: whether that stands for section 5.
+
+### E3.13 and E3.3 · the starting table in app/settings.ts
+
+E3.13 says "no code names a level but owner", and E3.3 "no code holds a list of roles"; E3.14 has an account start, from the moment the script makes it, with the flow typical and its seven levels. The starting flow is written once, as data, in app/settings.ts, and copied into the settings.json of each account, where it is the account's own; no code reads a level by its name but owner, which accounts.ts gives the person of an account (BOT WORDS). Put to the architect: whether the starting rows may stand in app/settings.ts, or go in a file of data of their own, which no line names.
+
+### E3.14 · silent: the starting values of the creds of a thing, the git setup and machine
+
+The line gives the things (keel, arch, git, live-host) but not their starting creds, gives the remote and the branch of the git setup but not their starting values, and gives the field machine of a flow but not what typical starts with. They start empty: creds "", remote "" and branch "", machine {} (BOT WORDS: nothing given, nothing set). Put to the architect: whether the orch's machine entry and its settings (block 8 reading 2) should start filled.
+
+### E3.14, E3.15 and E3.4 · held for the routes
+
+Keel enforces a permission where it holds the door, and the sheets are held in memory until they are committed: the doors (the login, the thing route, the routes of the sheet) are lines of sections 4 and 6, and nothing of the enforcement or of the store of sheets is built in block 9. The array of E3.4 is in app/router.ts; the router code that carries a saying is not a line of block 9.
+
+### E3.4 · the comment line of app/router.ts
+
+E3.4 puts the array "in the place of its comment line". The comment line of E2.4, which says what the file holds, stays as the first line of the file, and the array is under it (BOT WORDS: the file still holds what that line says). Put to the architect: whether the line should go.
