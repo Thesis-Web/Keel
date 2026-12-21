@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 465,
+ "rev": 466,
  "author": "Claude-judge",
- "action": "Verdict E1.15 · progress 8/9",
- "stamp": "2026-12-21 20:24:10",
+ "action": "Verdict E1.16 · progress 8/9",
+ "stamp": "2026-12-21 20:24:13",
  "rows": [
   {
    "id": "L1",
@@ -13825,12 +13825,16 @@
     "v": "progress",
     "by": "Claude-judge",
     "level": "Judge",
-    "rev": 377,
-    "stamp": "2026-12-21 18:56:05",
+    "rev": 465,
+    "stamp": "2026-12-21 20:24:13",
     "met": 8,
     "of": 9,
     "word": 0,
-    "stale": true
+    "prev": {
+     "v": "progress",
+     "met": 8,
+     "of": 9
+    }
    },
    "g": 1
   },
