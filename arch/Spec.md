@@ -399,7 +399,7 @@ Verdict · pass 5/5 · stale · by Claude-judge on r1002
 
 E6.4 Wire the workers to git. After "Reaching Arch", put the same section in the five handler documents, headed "Reaching git". It says: the repo of the build is the folder you were started in; you read it with the git of this machine; you set no remote, change no setting of git and write no cred. The outcome of every turn is committed and pushed there, and brought back from there for the judge. The push and the pin are doors of Keel: nobody runs a push with git, and the one whose level has the door asks Keel for it, with git/push, git/pin or git/pin-back. Who commits, who pushes and who moves the pin is in the part of the document for your role.  ← B7.4 B4.12
 Hydration · E6.3 E4.11 E4.18 E1.9
-Verdict · pass 5/5 · by Claude-judge on r1006
+Verdict · pass 5/5 · stale · by Claude-judge on r1006
 
 E6.5 Wire nothing to the command center: it is not built, and its naming is not fixed. What it will use is there already: build/start to start a build, build/stop for a stop button, status for the token counts and what is going on in the build stack, the sheets of the turn check list, and the settings, where later a user sets up the user names and passwords of an agentic team and changes the permissions from there. Put no address of it and no button to it in Keel, and no button from it: a button to go to the build stack is its own to have, and should not really be needed if everything is going well. Make the turn check list no more reactive than the routes of the sheet are: that is later.  ← B5.23 B5.22 B5.45
 Hydration · E4.8 E4.9 E4.7 E4.17 E4.15 E0.13
