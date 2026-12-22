@@ -382,6 +382,8 @@ When you are the idle orch, a saying your wait takes is taken once, so the live 
 
 A wait whose command ends with no answer, by a time limit of the tool or a dropped line, and not because you ended it yourself, took nothing: you hold it again at once. When you are the idle orch, you sit idle until you are told the build is stopped or you are promoted; you never end your turn while you are idle.
 
+When the build is started again after a stop, you find where it stands as at every start: in the Arch stack and the git, and never on a turn check list sheet, by its ticks or by a saying from before the stop; nothing reads a tick to find which block is up. The turn the stop ended is over: you start no audit and no judge for it, and you spin up the builder of the block that is up, as the parts The block and On correct find it.
+
 ## The person
 
 The person acts only at the start, or when the observer or the orch goes to the person with a problem. When a segment cannot be passed, you say so to the person: there is a problem, we cannot pass this segment, with the spec line and what was tried. You ask the person nothing else.
