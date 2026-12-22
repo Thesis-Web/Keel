@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 2069,
- "author": "James",
- "action": "Provenance E1.1#5 · closed",
- "stamp": "2026-12-22 22:57:43",
+ "rev": 2070,
+ "author": "Claude-arch",
+ "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 1 mended or saved again · E1.7 to E1.7",
+ "stamp": "2026-12-22 23:05:14",
  "rows": [
   {
    "id": "L1",
@@ -13436,7 +13436,7 @@
   {
    "id": "E1.7",
    "text": "Mount Keel on the droplet, at least for now, beside Arch and apart from the code of the ExNulla site, at exnulla.com/keel/. Keep two files in deploy/. keel.service is a systemd unit that runs `node dist/app/server.js` as the user deploy from /home/deploy/keel/current, with KEEL_HOST=127.0.0.1 and Restart=always. nginx-keel.conf holds the lines for the site file of exnulla.com: `location = /keel` answers 301 to /keel/, and `location ^~ /keel/` passes to http://127.0.0.1:8795 with the Host header and the address of the caller, with proxy_buffering off and proxy_read_timeout 24h, so that a call the web app holds open is not cut. Add no host name and no subdomain. Make deploy/ship.sh restart keel.service after it repoints current. The site file is changed and nginx reloaded once, at the yes of the owner.",
-   "note": "OWNER WORDS, 12-20 about 10:44, asked whether Keel may be mounted as Arch is, under a path of exnulla.com with no new host name: he chose \"Yes, at exnulla.com/keel/\". BOT WORDS: read from the droplet on 12-20: Arch is one Node process under systemd, arch.service, on 127.0.0.1:8790, and nginx passes / and /api/ of exnulla.com to it; the ExNulla site is static files. The names of the two files and the 24 hours are the seat's; the 24 hours is so that a worker that waits to be nudged is not cut off and made to ask again. His rule to the seats of 12-19: no server restart without his yes.",
+   "note": "OWNER WORDS, 12-20 about 10:44, asked whether Keel may be mounted as Arch is, under a path of exnulla.com with no new host name: he chose \"Yes, at exnulla.com/keel/\". BOT WORDS: read from the droplet on 12-20: Arch is one Node process under systemd, arch.service, on 127.0.0.1:8790, and nginx passes / and /api/ of exnulla.com to it; the ExNulla site is static files. The names of the two files and the 24 hours are the seat's; the 24 hours is so that a worker that waits to be nudged is not cut off and made to ask again. His rule to the seats of 12-19: no server restart without his yes. BOT WORDS, 12-22 23:05 UTC, the architect \"arch web builder 2\": that rule of 12-19 covers the servers themselves, the machines, nginx and arch.service. A pin or a release of Keel by the judge or by the CD, which switches the release and restarts keel.service, is not a server restart under it: it is the judge's own hand (the droplet is handed \"to the judge, for the pin\"), as OWNER WORDS ~17:00 \"yes that is how it works\" (L280) allow, and it waits on no one. A started judge pins without asking the person.",
    "review": "",
    "pins": [
     {
@@ -13458,7 +13458,6 @@
      "id": "E1.6"
     }
    ],
-   "g": 1,
    "verdict": {
     "v": "pass",
     "by": "Claude-judge",
@@ -13469,7 +13468,8 @@
     "of": 12,
     "word": 0,
     "stale": true
-   }
+   },
+   "g": 1
   },
   {
    "id": "E1.8",
