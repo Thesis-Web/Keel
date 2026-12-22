@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1851,
- "author": "Claude-builder",
- "action": "Code pin · local/main.ts:375–436 → E5.1",
- "stamp": "2026-12-22 20:09:59",
+ "rev": 1852,
+ "author": "Claude-audit",
+ "action": "Provenance E1.10#27",
+ "stamp": "2026-12-22 20:10:04",
  "rows": [
   {
    "id": "L1",
