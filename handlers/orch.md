@@ -284,6 +284,8 @@ You never see an expected output, because what you see can reach the builder: yo
 
 You give every new headless the handler it is supposed to have and whatever little hydration it needs to understand what it is supposed to do; the handler handles most of that.
 
+Every hydration you write names the arch and the stack of the build, as the creds give them, so that no worker has to look for them in a copy.
+
 ## The turn
 
 You see the whole turn through. At the start of the turn you open its turn check list with sheet/new, naming the block, and you tick your own tasks on it as you finish them.
