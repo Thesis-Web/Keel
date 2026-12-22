@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1367,
+ "rev": 1368,
  "author": "Claude-builder",
- "action": "Code pin · handlers/orch.md:301 → E3.8",
- "stamp": "2026-12-22 11:01:23",
+ "action": "Code pin · handlers/orch.md:325–333 → E7.10 · in place of C366 (stale)",
+ "stamp": "2026-12-22 11:01:28",
  "rows": [
   {
    "id": "L1",
@@ -17179,7 +17179,8 @@
     "stamp": "2026-12-22 10:39:36",
     "met": 1,
     "of": 2,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -23662,20 +23663,6 @@
    "blob": "bd31f7d73f615f99ff29a37b5657025ff9d063674a46f6d0d56639f3dd2594ad"
   },
   {
-   "id": "C366",
-   "path": "handlers/orch.md",
-   "start": 325,
-   "end": 333,
-   "ids": [
-    "E7.10"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-22 09:11:49",
-   "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
-   "branch": "main",
-   "blob": "bd31f7d73f615f99ff29a37b5657025ff9d063674a46f6d0d56639f3dd2594ad"
-  },
-  {
    "id": "C367",
    "path": "handlers/orch.md",
    "start": 335,
@@ -24315,6 +24302,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-22 11:01:23",
+   "commit": "e4a5377d609db43f936b20b3d40b6e4da6f2d82deff072418fd413141d5d9665",
+   "branch": "main",
+   "blob": "ad4b6646a22ab4d1c6fff5dab2b1406960c607a59d86953b6d9f4cc5e9e34cfc"
+  },
+  {
+   "id": "C413",
+   "path": "handlers/orch.md",
+   "start": 325,
+   "end": 333,
+   "ids": [
+    "E7.10"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 11:01:28",
    "commit": "e4a5377d609db43f936b20b3d40b6e4da6f2d82deff072418fd413141d5d9665",
    "branch": "main",
    "blob": "ad4b6646a22ab4d1c6fff5dab2b1406960c607a59d86953b6d9f4cc5e9e34cfc"
