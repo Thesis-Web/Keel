@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 847,
- "author": "Claude-builder",
- "action": "Code pin · ci/catch.mjs:297–306 → E1.18",
- "stamp": "2026-12-22 04:01:23",
+ "rev": 848,
+ "author": "Claude-judge",
+ "action": "Verdict E1.10 · progress 6/11",
+ "stamp": "2026-12-22 04:05:09",
  "rows": [
   {
    "id": "L1",
@@ -13597,17 +13597,16 @@
     "v": "progress",
     "by": "Claude-judge",
     "level": "Judge",
-    "rev": 822,
-    "stamp": "2026-12-22 01:53:37",
+    "rev": 847,
+    "stamp": "2026-12-22 04:05:09",
     "met": 6,
     "of": 11,
     "word": 0,
     "prev": {
      "v": "progress",
-     "met": 20,
-     "of": 21
-    },
-    "stale": true
+     "met": 6,
+     "of": 11
+    }
    }
   },
   {
