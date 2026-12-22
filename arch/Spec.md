@@ -477,7 +477,7 @@ Context · OWNER WORDS, chat 12-20 08:35, not yet in the prose: asked what the o
 E7.12 In handlers/orch.md, after the sections that are the same in all five, write the part "Stop". A build can be stopped. A flag from user with the text stop, when you are idle, you say on to the live orch. When you are the live orch: the best time to stop is right after you have spun up the other orch; in the middle of a turn you let the builder or the judge of that turn be done first. Then you start no next builder, you tell the other orch and the observer that the build is stopped and that their turn is over, you say to the person on which block the build stands, and you die.  ← B6.35
 Hydration · E7.11 E4.9
 Context · OWNER WORDS, typed 12-20 14:43, not yet in the prose: asked about L147 against his words on the loop: "That context is about the best time to stop or pause a build"
-Verdict · progress 4/5 · by Claude-judge on r1483
+Verdict · progress 4/5 · stale · by Claude-judge on r1483
 
 E7.13 In handlers/orch.md, after the sections that are the same in all five, write the part "The person". The person acts only at the start, or when the observer or the orch goes to the person with a problem. When a segment cannot be passed, you say so to the person: there is a problem, we cannot pass this segment, with the spec line and what was tried. You ask the person nothing else. When the usage limit of the model is hit in the middle of a turn, the build freezes, and when one model is used for everything, everybody dies; Arch and git do not lose it, so the build is not lost: it waits for the limit to come back. Nobody restarts it by itself.  ← B9.13 B8.16 B9.9
 Hydration · E7.12 E6.1
