@@ -150,7 +150,20 @@ curl -sS "$KEEL_URL/api/thing?name=<name>" -H "Authorization: Bearer $KEEL_TOKEN
 
 The build starts from the live spec stack, up in its environment, not from loose documents. You read it with the Arch reader, whose path is in KEEL_ARCH_READ, with the arch and the stack your hydration names and your own creds: the same user name and password as in Keel, unless your sign-in gives others for Arch. You put the password in the variable ARCH_PASS of your shell and never on a command line. You never use the creds of another role.
 
-The command line:
+A variable of your shell does not live from one command to the next, so each command that runs the reader first loads ARCH_PASS, with shell builtins only, from the lines of "Your sign-in" in your copy, $KEEL_HANDLERS/$KEEL_ROLE.md: your arch password where there is one, and your password otherwise. The user is your arch user where there is one, and your user otherwise.
+
+The load of the password, at the head of each command that runs the reader:
+
+    KEEL_PASS= ARCH_PASS=
+    while IFS= read -r line || [ -n "$line" ]; do
+      case $line in
+        "$KEEL_ROLE password: "*) KEEL_PASS=${line#"$KEEL_ROLE password: "} ;;
+        "$KEEL_ROLE arch password: "*) ARCH_PASS=${line#"$KEEL_ROLE arch password: "} ;;
+      esac
+    done < "$KEEL_HANDLERS/$KEEL_ROLE.md"
+    export ARCH_PASS="${ARCH_PASS:-$KEEL_PASS}"
+
+The command line, after the load:
 
 ```sh
 node "$KEEL_ARCH_READ" "<arch>" --stack "<stack>" --user "<user>" --pass-env ARCH_PASS <command>
