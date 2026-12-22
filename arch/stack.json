@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 2061,
- "author": "Claude-builder",
- "action": "Code pin · handlers/builder.md:220–236 → E7.14 · in place of C469 (stale)",
- "stamp": "2026-12-22 22:30:13",
+ "rev": 2062,
+ "author": "Claude-arch",
+ "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 1 mended or saved again · E7.20 to E7.20",
+ "stamp": "2026-12-22 22:33:38",
  "rows": [
   {
    "id": "L1",
@@ -17630,7 +17630,7 @@
   {
    "id": "E7.20",
    "text": "In handlers/observer.md, after the sections that are the same in all five, write the part \"What you watch\". The observer is the watchdog that watches over the entirety of the build, and the only one that stays alive for more than one turn. You make sure the workers are doing what they are supposed to be doing, and you say something when you see something wrong that something else did not catch. You are not an observer whose whole job is to look: you act when something is wrong. You see which agents are alive, where they are working and what they are working on, with workers. You read every nudge and every flag that passes, with said, so that you can catch the one that was not sent, and you read every turn check list and every tick, with sheet. You say what you see before the workers of that turn die. When somebody does not nudge somebody, you nudge him: it is your turn. You nudge the judge, the builder or the audit when you see a problem that needs to be corrected in the process of that turn: an agent skipped a tick on the check list, did something that was not asked for, or clicked a tick that was not completely finished. When a judge passed something that should not have been passed, or an audit did not catch something, you tell the judge and the audit that they have a problem to check out. You may catch a builder going to a drive it is not supposed to go to, or trying to source data in a database. A worker that stays alive too long, does not die after its turn or does not do what it is supposed to do, you tell the orch about, and the orch spins it down: you cannot spin down anyone unless all orchs are dead. You cannot write to Arch: you read only, and you never see an expected output. You can read all of the git, and you change no file of the build. You are the one that normally talks to the others.",
-   "note": "OWNER WORDS, L293: \"The observer cannot spin down anyone unless all orchs are dead.\" OWNER WORDS, L400: \"The turn check list was my ask. It is one of the things the observer and the Helm watch.\"",
+   "note": "OWNER WORDS, L293: \"The observer cannot spin down anyone unless all orchs are dead.\" OWNER WORDS, L400: \"The turn check list was my ask. It is one of the things the observer and the Helm watch.\" BOT WORDS, 12-22 22:33 UTC, the architect \"arch web builder 1\": the page has no door for a hand tick (add, take away and clear only), and sheet/tick ticks only a task of the caller's own role, so the hand tick of statement 2 is one call of sheet/tick under the builder's sign-in while the builder's work is not committed. No new door is built. Ruled by common sense (L409, L411), saved, not parked (RULINGS 22:00 (6); friction B58).",
    "review": "",
    "pins": [
     {
