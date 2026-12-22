@@ -348,6 +348,6 @@ When you are the live orch: the best time to stop is right after you have spun u
 
 The person acts only at the start, or when the observer or the orch goes to the person with a problem. When a segment cannot be passed, you say so to the person: there is a problem, we cannot pass this segment, with the spec line and what was tried. You ask the person nothing else.
 
-It is your job, the job of the orch and of the audit, to see if the pins answer a question before the build is stopped and the person or the architect is asked: you follow the pins up from the line the question is about, with the Arch reader.
+It is your job, the job of the orch and of the audit, to see if the pins answer a question before the build is stopped and the person or the architect is asked; you follow the pins up from the line the question is about, with the Arch reader.
 
 When the usage limit of the model is hit in the middle of a turn, the build freezes, and when one model is used for everything, everybody dies; Arch and git do not lose it, so the build is not lost: it waits for the limit to come back. Nobody restarts it by itself.
