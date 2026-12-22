@@ -394,7 +394,25 @@ class Mcp {
 }
 
 test("section 7: the MCP adapter gives one tool for each call a worker makes, and each makes that call", async () => {
+  // keel_login takes no field: the adapter reads the user name and the
+  // password of KEEL_ROLE from $KEEL_HANDLERS/$KEEL_ROLE.md (the architect,
+  // 07:35 and 08:01 UTC 12-22). Here that is orch.md of a scratch folder.
+  const copies = folder("copies-of-the-adapter");
+  writeFileSync(
+    join(copies, "orch.md"),
+    `orch user: ${user}\norch password: ${password}\n`,
+    { mode: 0o600 },
+  );
+  const kept = {
+    KEEL_HANDLERS: process.env.KEEL_HANDLERS,
+    KEEL_ROLE: process.env.KEEL_ROLE,
+  };
+  Object.assign(process.env, { KEEL_HANDLERS: copies, KEEL_ROLE: "orch" });
   const mcp = new Mcp();
+  for (const [key, value] of Object.entries(kept)) {
+    if (value === undefined) delete process.env[key];
+    else process.env[key] = value;
+  }
   try {
     await mcp.request("initialize", {
       protocolVersion: "2025-06-18",
@@ -430,11 +448,15 @@ test("section 7: the MCP adapter gives one tool for each call a worker makes, an
       ].sort(),
     );
 
-    const signedIn = JSON.parse(
-      await mcp.tool("keel_login", { name: user, password }),
-    ) as Body;
+    const answer = await mcp.tool("keel_login", {});
+    const signedIn = JSON.parse(answer) as Body;
     assert.equal(signedIn.level, "owner");
-    assert.equal(typeof signedIn.token, "string");
+    assert.ok(!("token" in signedIn), "keel_login gives back the token");
+    assert.ok(!answer.includes(password), "keel_login gives back the password");
+    assert.ok(
+      !JSON.stringify(listed).includes(password),
+      "the tools/list answer holds the password",
+    );
     const status = JSON.parse(await mcp.tool("keel_status", {})) as Body;
     assert.equal(status.connected, false);
     assert.deepEqual(status.workers, []);
