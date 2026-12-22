@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 896,
- "author": "Claude-audit",
- "action": "Provenance E0.17#1",
- "stamp": "2026-12-22 05:00:38",
+ "rev": 897,
+ "author": "James",
+ "action": "Unratified Spec · section 1 · Builder rules first",
+ "stamp": "2026-12-22 05:16:28",
  "rows": [
   {
    "id": "L1",
@@ -19608,7 +19608,6 @@
    9
   ],
   "E": [
-   0,
    1,
    2,
    3,
