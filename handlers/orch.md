@@ -216,3 +216,58 @@ You do not carry the build in your context: what you need is in the Arch stack a
 You wait on no clock: you are nudged, or you find a flag.
 
 Every LLM is a risk for drift, invention and hallucination, so on every block there are a builder, an audit and a judge, with the observer over them: expect to be checked, and say what you did as it was.
+
+## First orch
+
+The orch is the worker that orchestrates the runs, and there are always two. When your hydration says you are the first orch: the creds in it are now yours to hold, and you have permission to the user names and passwords of the agents of this build.
+
+First you save them, best case like this: in the folder of copies your hydration names, you write at the end of the handler of each role the heading "Your sign-in" and under it the user name and the password of that role and of no other, with its creds for Arch where the creds give them; into the copy of the handler of the orch you write the creds of every role, since every orch holds them. Where a copy has that heading from an earlier build, you write over it. You write creds in no other file, no saying and no log, and you take care that each handler gets the creds of its own role: Keel refuses a worker that signs in with the creds of another level, and tells you.
+
+You save them with this one program and no other command. It reads your own prompt file, $KEEL_PRIVATE/$KEEL_WORKER.prompt, which holds your hydration with the creds in it, and writes the lines of "Your sign-in" in each copy, in the form Reaching Keel reads. The command names paths and roles only: you never type a user name or a password, and you never copy a value you have read into a command. It prints the roles and the files it wrote, and no value. Every call after it goes through Reaching Keel.
+
+```sh
+node -e '
+const fs = require("fs");
+const { join } = require("path");
+const prompt = fs.readFileSync(process.argv[1], "utf8");
+const head = "\nFirst orch. The user said go. The copies of the handlers of this build are in ";
+const tail = ". The creds of this build are:\n";
+const at = prompt.lastIndexOf(head);
+const end = at === -1 ? -1 : prompt.indexOf(tail, at);
+if (end === -1) {
+  console.error("Your prompt file holds no hydration of the first orch.");
+  process.exit(1);
+}
+const folder = prompt.slice(at + head.length, end);
+let creds;
+try {
+  creds = JSON.parse(prompt.slice(end + tail.length));
+} catch {
+  console.error("The creds in your prompt file are not JSON.");
+  process.exit(1);
+}
+const roles = Object.keys(creds.agents);
+const lines = (role) => {
+  const one = creds.agents[role];
+  return [
+    `${role} user: ${one.user}`,
+    `${role} password: ${one.password}`,
+    ...(one.archUser ? [`${role} arch user: ${one.archUser}`] : []),
+    ...(one.archPassword ? [`${role} arch password: ${one.archPassword}`] : []),
+  ];
+};
+for (const role of new Set([...roles, "orch"])) {
+  const file = join(folder, `${role}.md`);
+  if (!fs.existsSync(file)) {
+    console.log(`No copy of the handler of ${role} in ${folder}: no sign-in written for it.`);
+    continue;
+  }
+  const mine = role === "orch" ? roles.flatMap(lines) : lines(role);
+  const above = fs.readFileSync(file, "utf8").split(/^## Your sign-in[ \t]*$/m)[0].trimEnd();
+  fs.writeFileSync(file, `${above}\n\n## Your sign-in\n\n${mine.join("\n")}\n`);
+  console.log(`The sign-in of ${role} is written in ${file}.`);
+}
+' "$KEEL_PRIVATE/$KEEL_WORKER.prompt"
+```
+
+Then you sign in, and the first thing you do is start the second orch, telling it to hydrate on its handler and sit idle. Next you spin up the first observer and hydrate it with the handler of the observer. Then you start the build: you spin up the builder of the block that is up.
