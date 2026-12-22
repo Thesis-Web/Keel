@@ -131,10 +131,11 @@ async function signIn(): Promise<string> {
     string,
     unknown
   >;
-  if (answer.status !== 200 || !text(body.token)) {
-    fail(String(body.error ?? answer.status));
-  }
-  return body.token;
+  if (answer.status === 200 && text(body.token)) return body.token;
+  // A refusal of the web app itself holds its error text (E4.1); any other
+  // answer, as a page from a front, is taken as a dropped connection.
+  if (text(body.error)) fail(body.error);
+  throw new Error(String(answer.status));
 }
 
 // Sends the web app the reply to an order, signing in again where the token
@@ -357,7 +358,8 @@ async function connect(): Promise<void> {
         const body = (await stream.json().catch(() => ({}))) as {
           error?: unknown;
         };
-        fail(String(body.error ?? stream.status));
+        if (text(body.error)) fail(body.error);
+        throw new Error(String(stream.status));
       }
       if (first) {
         console.log(`Keel is connected as ${user}. Open ${url}/`);
