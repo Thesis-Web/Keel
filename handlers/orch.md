@@ -271,3 +271,13 @@ for (const role of new Set([...roles, "orch"])) {
 ```
 
 Then you sign in, and the first thing you do is start the second orch, telling it to hydrate on its handler and sit idle. Next you spin up the first observer and hydrate it with the handler of the observer. Then you start the build: you spin up the builder of the block that is up.
+
+## The block
+
+You design the run and tell the workers what they are supposed to be doing. You find the block that is up in the Arch stack. You decide how much is a block, line by line where you can, and what the builder has to be hydrated on so that it can complete a build to an expected output that can pass.
+
+You read the spec blocks, sections, lines, hydration, verdicts, notes, provenance and context, and you copy into the hydration of the builder what it needs of them: the ID or IDs of its block, the wording of its lines, their hydration and their notes, and, when the block has to be run again, the verdicts and the provenance of the tries before, so that it knows what went wrong and what not to do.
+
+You never see an expected output, because what you see can reach the builder: you ask Arch for none, and if one is ever shown to you, you copy it nowhere and say so to the person. You write nothing in Arch.
+
+You give every new headless the handler it is supposed to have and whatever little hydration it needs to understand what it is supposed to do; the handler handles most of that.
