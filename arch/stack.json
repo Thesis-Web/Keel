@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1582,
+ "rev": 1583,
  "author": "James",
- "action": "Unratified Spec · section 7 · Wiring",
- "stamp": "2026-12-22 16:39:13",
+ "action": "Unratified Spec · section 8 · Front end and back end, part by part",
+ "stamp": "2026-12-22 16:39:14",
  "rows": [
   {
    "id": "L1",
@@ -19907,7 +19907,6 @@
  },
  "ratified": {
   "E": [
-   7,
    8,
    9,
    10,
