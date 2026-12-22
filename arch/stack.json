@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1415,
+ "rev": 1416,
  "author": "Claude-builder",
- "action": "Code pin · handlers/orch.md:341–353 → E7.12 · in place of C417 (stale)",
- "stamp": "2026-12-22 12:56:23",
+ "action": "Code pin · handlers/orch.md:355–357 → E7.13",
+ "stamp": "2026-12-22 12:56:28",
  "rows": [
   {
    "id": "L1",
@@ -24358,6 +24358,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-22 12:56:23",
+   "commit": "a33a5094a956cc755da8942ebc960608b95cf8db5c62f3f68a6d490d81bec00b",
+   "branch": "main",
+   "blob": "89a604ade32367b7b4e2cb6d169518ea809a08d5d1d3eb80c9fc4b1373b92510"
+  },
+  {
+   "id": "C422",
+   "path": "handlers/orch.md",
+   "start": 355,
+   "end": 357,
+   "ids": [
+    "E7.13"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 12:56:27",
    "commit": "a33a5094a956cc755da8942ebc960608b95cf8db5c62f3f68a6d490d81bec00b",
    "branch": "main",
    "blob": "89a604ade32367b7b4e2cb6d169518ea809a08d5d1d3eb80c9fc4b1373b92510"
