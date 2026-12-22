@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1365,
- "author": "Claude-audit",
- "action": "Provenance E6.5#9",
- "stamp": "2026-12-22 10:53:55",
+ "rev": 1366,
+ "author": "Claude-builder",
+ "action": "Code pin · handlers/orch.md:295–301 → E7.7 · in place of C363 (stale)",
+ "stamp": "2026-12-22 11:01:18",
  "rows": [
   {
    "id": "L1",
@@ -23633,20 +23633,6 @@
    "blob": "bd31f7d73f615f99ff29a37b5657025ff9d063674a46f6d0d56639f3dd2594ad"
   },
   {
-   "id": "C363",
-   "path": "handlers/orch.md",
-   "start": 295,
-   "end": 301,
-   "ids": [
-    "E7.7"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-22 09:11:36",
-   "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
-   "branch": "main",
-   "blob": "bd31f7d73f615f99ff29a37b5657025ff9d063674a46f6d0d56639f3dd2594ad"
-  },
-  {
    "id": "C364",
    "path": "handlers/orch.md",
    "start": 303,
@@ -24303,6 +24289,20 @@
    "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
    "branch": "main",
    "blob": "df7026a64f04678185223b7e2ce66301777d20452c40246722291fbb56dfd5f3"
+  },
+  {
+   "id": "C411",
+   "path": "handlers/orch.md",
+   "start": 295,
+   "end": 301,
+   "ids": [
+    "E7.7"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 11:01:18",
+   "commit": "e4a5377d609db43f936b20b3d40b6e4da6f2d82deff072418fd413141d5d9665",
+   "branch": "main",
+   "blob": "ad4b6646a22ab4d1c6fff5dab2b1406960c607a59d86953b6d9f4cc5e9e34cfc"
   }
  ]
 }
