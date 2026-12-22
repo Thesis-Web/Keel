@@ -97,3 +97,37 @@ test('E7.5: "The block" says what the line says', () => {
     "the handler handles most of that",
   ]);
 });
+
+// The sixth try (E7.5#10): after the common-sense paragraph, common sense
+// does not decide where the block begins, which On correct sets (E3.8), and
+// a line whose pass is stale is up again.
+test('E7.5: "The block" says, after the common-sense paragraph, that common sense does not decide where the block begins, which the part On correct sets, and that a line whose pass is stale is up again', () => {
+  const words = [
+    "Your common sense decides how much is a block and how to keep the build moving",
+    "It does not decide where the block begins, which the part On correct sets, and a line whose pass is stale is up again",
+  ];
+  says("handlers/orch.md", "The block", words);
+  const text = plain(section("handlers/orch.md", "The block"));
+  const common = text.indexOf(
+    plain(
+      "you are expected to make common sense decisions to keep the build moving",
+    ),
+  );
+  assert.notEqual(common, -1, '"The block" has no common-sense paragraph');
+  for (const one of words) {
+    assert.ok(
+      text.indexOf(plain(one)) > common,
+      `"The block" of handlers/orch.md does not say after the common-sense paragraph: ${one}`,
+    );
+  }
+});
+
+// The sixth try (E7.5#10): the wording, the hydration and the notes of each
+// line of the block are written out in the builder's hydration; a pointer is
+// not a copy.
+test('E7.5: "The block" says that the wording of each line of the block, its hydration and its notes are written out in the hydration of the builder as Arch gives them, and that a pointer to read them in Arch is not a copy', () => {
+  says("handlers/orch.md", "The block", [
+    "You write out in the hydration of the builder the wording of each line of the block, the hydration of that line and its notes, as Arch gives them",
+    "A pointer to read them in Arch is not a copy",
+  ]);
+});
