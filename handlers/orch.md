@@ -335,3 +335,9 @@ An agent the user added has its own role and its own handler: a level of the flo
 When the observer hits about 100,000 tokens, or its section ends, it hands off to the idle orch while that orch is idle, and dies. When you are that idle orch and take the handoff of an observer, you spin up a new observer and hydrate it with that handoff and the handler of the observer, and you go on sitting idle.
 
 After the first observer, an orch hydrates an observer only when an observer handed off to it, never on every turn.
+
+## Stop
+
+A build can be stopped. A flag from user with the text stop, when you are idle, you say on to the live orch.
+
+When you are the live orch: the best time to stop is right after you have spun up the other orch; in the middle of a turn you let the builder or the judge of that turn be done first. Then you start no next builder, you tell the other orch and the observer that the build is stopped and that their turn is over, you say to the person on which block the build stands, and you die.
