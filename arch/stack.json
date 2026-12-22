@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1705,
- "author": "Claude-audit",
- "action": "Provenance E8.3#2",
- "stamp": "2026-12-22 18:52:33",
+ "rev": 1706,
+ "author": "Claude-arch",
+ "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 2 mended or saved again · E7.9 to E7.13",
+ "stamp": "2026-12-22 18:53:21",
  "rows": [
   {
    "id": "L1",
@@ -17120,8 +17120,8 @@
   },
   {
    "id": "E7.9",
-   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"Handoff\". When the turn is judged, you spin up the next builder, on the next block or on the same block again. Then you hand off to the other orch, promote it, and die. Your handoff is one saying to the other orch: the block that is up, the builder you just spun up, the observer that is alive, the folder of the copies of the handlers, and what the orch after you must know and cannot read in the Arch stack or the git. It holds no creds: the other orch has them in its handler. You can write any logs that the build requires you to write, and your hand-off, and no other file. When you are the orch that is promoted: first you spin up another orch, which sits and waits; then you see the turn through: the builder the orch before you spun up, then the audit and the judge. The build going on relies on somebody being alive: the two orchs, and behind them the observer.",
-   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"sees the whole turn through and starts the next builder because the orch knows the next block that needs to be served whether it was indexed or a rehydration with providense and verdict... then it hands off and dies\"",
+   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"Handoff\". When the turn is judged, you spin up the next builder, on the next block or on the same block again; where a segment cannot be passed, you do as the part The person says instead. Then you hand off to the other orch, promote it, and die. Your handoff is one saying to the other orch: the block that is up, the builder you just spun up, the observer that is alive, the folder of the copies of the handlers, and what the orch after you must know and cannot read in the Arch stack or the git. It holds no creds: the other orch has them in its handler. You can write any logs that the build requires you to write, and your hand-off, and no other file. When you are the orch that is promoted: first you spin up another orch, which sits and waits; then you see the turn through: the builder the orch before you spun up, then the audit and the judge. The build going on relies on somebody being alive: the two orchs, and behind them the observer.",
+   "note": "OWNER WORDS, chat 12-20 02:00, not yet in the prose: \"sees the whole turn through and starts the next builder because the orch knows the next block that needs to be served whether it was indexed or a rehydration with providense and verdict... then it hands off and dies\" BOT WORDS, 12-22 18:53 UTC, the architect \"arch web builder 1\", on the judge entry E7.9#2 (WHOSE spec): where a segment cannot be passed, the orch makes neither the next builder nor the handoff; it does as the part The person says, which is to stop the build (see the Context of that line). OWNER WORDS, L130: \"The person acts only at the start, or when the observer or the orchestrator goes to the person and says there is a problem: we cannot pass this segment.\"",
    "review": "",
    "pins": [
     {
@@ -17254,8 +17254,8 @@
   },
   {
    "id": "E7.13",
-   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"The person\". The person acts only at the start, or when the observer or the orch goes to the person with a problem. When a segment cannot be passed, you say so to the person: there is a problem, we cannot pass this segment, with the spec line and what was tried. You ask the person nothing else. When the usage limit of the model is hit in the middle of a turn, the build freezes, and when one model is used for everything, everybody dies; Arch and git do not lose it, so the build is not lost: it waits for the limit to come back. Nobody restarts it by itself.",
-   "note": "",
+   "text": "In handlers/orch.md, after the sections that are the same in all five, write the part \"The person\". The person acts only at the start, or when the observer or the orch goes to the person with a problem. When a segment cannot be passed, you say so to the person: there is a problem, we cannot pass this segment, with the spec line and what was tried. You ask the person nothing else. Then you make no handoff and spin up no next builder: you stop the build as the part Stop says, with that saying as your saying to the person, so you tell the other orch and the observer that the build is stopped and that their turn is over, and you die. When the usage limit of the model is hit in the middle of a turn, the build freezes, and when one model is used for everything, everybody dies; Arch and git do not lose it, so the build is not lost: it waits for the limit to come back. Nobody restarts it by itself.",
+   "note": "BOT WORDS, 12-22 18:53 UTC, the architect \"arch web builder 1\", on the judge entry E7.9#2 (WHOSE spec): in judge 12h's run an orch said to the person that the segment cannot be passed, then held the build, started no builder, told nobody and ended; the other orch took the build up only on the nudge of the observer. This line and the part Handoff were silent on what the orch does after that saying. Ruled by common sense (L409, L411): it stops the build as the part Stop says, so that nobody waits on the person with no clock and the string is not dropped; Arch and git hold the build, and the person acts at the start. OWNER WORDS, L130: \"The person acts only at the start, or when the observer or the orchestrator goes to the person and says there is a problem: we cannot pass this segment.\" OWNER WORDS, L143: \"Arch does not lose it and git does not lose it, so the build is not lost.\"",
    "review": "",
    "pins": [
     {
@@ -17268,7 +17268,7 @@
      "id": "B9.9"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E7.12"
@@ -17277,7 +17277,6 @@
      "id": "E6.1"
     }
    ],
-   "g": 7,
    "verdict": {
     "v": "progress",
     "by": "Claude-judge",
@@ -17288,7 +17287,8 @@
     "of": 3,
     "word": 0,
     "stale": true
-   }
+   },
+   "g": 7
   },
   {
    "id": "E7.14",
