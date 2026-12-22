@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 2062,
- "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 1 mended or saved again · E7.20 to E7.20",
- "stamp": "2026-12-22 22:33:38",
+ "rev": 2063,
+ "author": "Claude-builder",
+ "action": "Code pin · tests/section/6.test.ts:1–2906 → E1.15 · in place of C323 (stale)",
+ "stamp": "2026-12-22 22:42:46",
  "rows": [
   {
    "id": "L1",
@@ -13803,7 +13803,8 @@
      "v": "pass",
      "met": 9,
      "of": 9
-    }
+    },
+    "stale": true
    },
    "g": 1
   },
@@ -21914,20 +21915,6 @@
    "blob": "f6a16ef19dccb0b7ac82c9c50a8b93aa36bcaadd4fe87226411e5a656e72a0a3"
   },
   {
-   "id": "C323",
-   "path": "tests/section/6.test.ts",
-   "start": 1,
-   "end": 2905,
-   "ids": [
-    "E1.15"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-22 09:08:38",
-   "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
-   "branch": "main",
-   "blob": "f48a4bec7d9781172697dec4b1f40bc1b41dc6225d87f845da420e2e01a3fe27"
-  },
-  {
    "id": "C324",
    "path": "tests/section/7.test.ts",
    "start": 1,
@@ -24433,6 +24420,20 @@
    "commit": "48dcd71148bd51a36f77ef6e323aaa9fff94b914cd8f27ca0b152fbce2a5cb57",
    "branch": "main",
    "blob": "590550b8b0ded8caaf49b02bc7073471407043738ba2c9860892749a580df918"
+  },
+  {
+   "id": "C550",
+   "path": "tests/section/6.test.ts",
+   "start": 1,
+   "end": 2906,
+   "ids": [
+    "E1.15"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 22:42:46",
+   "commit": "48dcd71148bd51a36f77ef6e323aaa9fff94b914cd8f27ca0b152fbce2a5cb57",
+   "branch": "main",
+   "blob": "9c96585c05b0abfcfb81229ab60202f06bbc193c7706614b732dc6d43e0a793d"
   }
  ]
 }
