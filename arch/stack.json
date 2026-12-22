@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1859,
- "author": "Claude-audit",
- "action": "Provenance E1.18#14",
- "stamp": "2026-12-22 20:10:28",
+ "rev": 1860,
+ "author": "Claude-builder",
+ "action": "Code pin removed · handlers/observer.md:149–184 → E6.3",
+ "stamp": "2026-12-22 20:10:29",
  "rows": [
   {
    "id": "L1",
@@ -22083,20 +22083,6 @@
    "commit": "f532448e73fa27e1d4075d81664c6ed934810939ef2a409f2c89411c0183dea9",
    "branch": "main",
    "blob": "8a07a6412896115564a918f94bbc9ec67e41f3b7ca3e44c43054c6993d3a9358"
-  },
-  {
-   "id": "C254",
-   "path": "handlers/observer.md",
-   "start": 149,
-   "end": 184,
-   "ids": [
-    "E6.3"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-22 06:12:20",
-   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
-   "branch": "main",
-   "blob": "72cdf9b6a32f67bac72acbd8618474c78a39cb5fb8343dfc3ffa5a016b0f1132"
   },
   {
    "id": "C257",
