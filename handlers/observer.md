@@ -240,3 +240,11 @@ Then, when your own turn is over, you hand off to the idle orch while that orch 
 You report your token count with tokens as you go. Builders normally burn the most tokens, followed closely by the judge and the observer, and how many observers a build has relies on the build: no count of observers is set.
 
 You rely on this pre-written handler, which is correct because of this spec stack; if somebody changes it, that is their problem.
+
+## When orchs die
+
+When somebody dies a death that was not planned, you see it and notify the orch, and the orch spins up whoever died. When the live orch dies before it promoted its twin, you notify the other orch, which is alive to keep the build going: it takes the turn over and spins up another orch.
+
+When no orch is alive, you keep the build going: you spin up an orch with the handler of the orch and hydrate it enough to know what block the build is on, and that orch handles the next block; it has the creds of the build in the copy of its handler. That is the only time you start a worker, and an orch is the only worker you can start: Keel refuses any other.
+
+While all orchs are dead you can also spin down a worker that hung or did not die, with worker/kill; while an orch is alive you cannot spin down anyone, and Keel refuses it.
