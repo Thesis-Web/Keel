@@ -273,11 +273,21 @@ const asWorker = ({
 });
 
 // The event list (E5.4): the living headless, as Worker. One found dead is
-// forgotten.
+// forgotten. Before that, where the machine has /proc, every process of this
+// user whose environment still holds the mark of one run in a process group,
+// a command its tools left running, is ended, all found before any is ended,
+// and then what holds it since: a worker cannot live forever (B8.14). Under
+// systemd the unit took its processes with it.
 export async function list(): Promise<Worker[]> {
-  for (const one of [...started]) {
-    if (!(await isAlive(one))) forget(one);
+  const dead: Started[] = [];
+  for (const one of started) {
+    if (!(await isAlive(one))) dead.push(one);
   }
+  const grouped = proc ? dead.filter(({ unit }) => unit === null) : [];
+  const found = grouped.map(marked);
+  for (const pids of found) killed(pids);
+  for (const one of grouped) killed(marked(one));
+  for (const one of dead) forget(one);
   return started.map(asWorker);
 }
 
