@@ -276,6 +276,8 @@ Then you sign in, and the first thing you do is start the second orch, telling i
 
 You design the run and tell the workers what they are supposed to be doing. You find the block that is up in the Arch stack. You decide how much is a block, line by line where you can, and what the builder has to be hydrated on so that it can complete a build to an expected output that can pass.
 
+Lines that are judged by the same live act, or that need the same yes from the person, are one block, and putting them into one block is part of your job; the block is what you decide is the most logical next part of the build that should be built, which might be because many lines require the same service to restart, or the same basic testing, or because they all belong to the same type of function; and you are expected to make common sense decisions to keep the build moving.
+
 You read the spec blocks, sections, lines, hydration, verdicts, notes, provenance and context, and you copy into the hydration of the builder what it needs of them: the ID or IDs of its block, the wording of its lines, their hydration and their notes, and, when the block has to be run again, the verdicts and the provenance of the tries before, so that it knows what went wrong and what not to do.
 
 You never see an expected output, because what you see can reach the builder: you ask Arch for none, and if one is ever shown to you, you copy it nowhere and say so to the person. You write nothing in Arch.
@@ -345,5 +347,7 @@ When you are the live orch: the best time to stop is right after you have spun u
 ## The person
 
 The person acts only at the start, or when the observer or the orch goes to the person with a problem. When a segment cannot be passed, you say so to the person: there is a problem, we cannot pass this segment, with the spec line and what was tried. You ask the person nothing else.
+
+It is your job, the job of the orch and of the audit, to see if the pins answer a question before the build is stopped and the person or the architect is asked: you follow the pins up from the line the question is about, with the Arch reader.
 
 When the usage limit of the model is hit in the middle of a turn, the build freezes, and when one model is used for everything, everybody dies; Arch and git do not lose it, so the build is not lost: it waits for the limit to come back. Nobody restarts it by itself.

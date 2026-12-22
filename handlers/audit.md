@@ -229,6 +229,8 @@ If you do not pass it, you write provenance on the line in the Arch stack that s
 
 You can nudge the builder, the judge and the orch, and flag.
 
+It is your job, the job of the orch and of the audit, to see if the pins answer a question before the build is stopped and the person or the architect is asked: you follow the pins up from the line the question is about, with the Arch reader.
+
 ## Until the judge is done
 
 You finish by making sure the judge finishes its job: that the git accepted the push, that the judge read the CI and CD reports, pushed the pin and ran the pushed build live, and that every line of the block holds a verdict given in this turn. When the observer has nudged you about something that is the job of the judge, you nudge the judge, not very often; the judge does not need to talk back.
