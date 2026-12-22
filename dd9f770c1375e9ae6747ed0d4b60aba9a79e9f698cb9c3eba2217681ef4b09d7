@@ -1,0 +1,1274 @@
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 187 packages, and audited 188 packages in 3s
+
+68 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ node ci/lock.mjs
+lock held
+$ npm run ci
+
+> ci
+> c() { npm run gate && node ci/catch.mjs && t=$(node ci/order.mjs turn) && s=$(node ci/order.mjs section) || return 1; g=; x=0; for i in $t; do v turn $i; done; [ $x != 0 ] || for i in $s; do v section $i; done; [ -z "$g" ] || printf 'tests:%b\n' "$g"; return $x; }; v() { k=green; npm run test:$1 -- $2 >"$r" 2>&1 || k=red; cat "$r"; node ci/catch.mjs ran "$r" "tests/$1/$2.test.ts" || k=red; [ $k = green ] || x=1; g="$g\n$1 $2: $k"; }; r=$(mktemp) || exit 1; if c; then rm -f "$r"; echo 'ci passed'; else rm -f "$r"; echo 'ci failed'; exit 1; fi
+
+> gate
+> npm run lint && npm run typecheck && npm run build
+
+> lint
+> eslint . && npm run format:check
+
+> format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> typecheck
+> tsc --noEmit
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+planned tree: not here
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.1
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.1: the page shows the name Keel and the description of Keel word for word
+ok 1 - E7.1: the page shows the name Keel and the description of Keel word for word
+  ---
+  duration_ms: 1.375253
+  ...
+# Subtest: E7.1: each of the three buttons shows on it the key the page gives it (A8)
+ok 2 - E7.1: each of the three buttons shows on it the key the page gives it (A8)
+  ---
+  duration_ms: 0.804419
+  ...
+# Subtest: E7.1: the workers show the worker, the role, the token count and the block, and nothing else (E7.1\#2 b)
+ok 3 - E7.1: the workers show the worker, the role, the token count and the block, and nothing else (E7.1\#2 b)
+  ---
+  duration_ms: 0.190024
+  ...
+# Subtest: E7.1: the page has the way to Settings
+ok 4 - E7.1: the page has the way to Settings
+  ---
+  duration_ms: 0.145642
+  ...
+# Subtest: E7.1: with the git seam at plugged the page reads the tree from Arch on the same site
+ok 5 - E7.1: with the git seam at plugged the page reads the tree from Arch on the same site
+  ---
+  duration_ms: 0.288678
+  ...
+# Subtest: E7.1: where Arch does not take the sign-in, the place of the tree says the words of the line
+ok 6 - E7.1: where Arch does not take the sign-in, the place of the tree says the words of the line
+  ---
+  duration_ms: 0.134621
+  ...
+# Subtest: E7.1: where Arch holds no tree, the place of the tree says so (E7.1\#2 e)
+ok 7 - E7.1: where Arch holds no tree, the place of the tree says so (E7.1\#2 e)
+  ---
+  duration_ms: 0.208308
+  ...
+# Subtest: E7.1: a file opens on the local machine by a link of the form vscode://file/<folder>/<path>
+ok 8 - E7.1: a file opens on the local machine by a link of the form vscode://file/<folder>/<path>
+  ---
+  duration_ms: 0.19856
+  ...
+# Subtest: E7.1: the page asks the person for the folder of their checkout
+ok 9 - E7.1: the page asks the person for the folder of their checkout
+  ---
+  duration_ms: 0.47756
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 306.714309
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.2
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.2: mcp/adapter.ts is written in the place of its comment line, with the MCP SDK
+ok 1 - E7.2: mcp/adapter.ts is written in the place of its comment line, with the MCP SDK
+  ---
+  duration_ms: 220.20824
+  ...
+# Subtest: E7.2: at the end of Reaching Keel the five handler documents say the same sentence of the tools
+ok 2 - E7.2: at the end of Reaching Keel the five handler documents say the same sentence of the tools
+  ---
+  duration_ms: 1.87132
+  ...
+# Subtest: E7.2: npm run mcp speaks MCP over stdio
+ok 3 - E7.2: npm run mcp speaks MCP over stdio
+  ---
+  duration_ms: 319.56143
+  ...
+# Subtest: E7.2: the adapter gives the eighteen tools, each makes its one call with KEEL_URL, and no password or token goes in or out
+ok 4 - E7.2: the adapter gives the eighteen tools, each makes its one call with KEEL_URL, and no password or token goes in or out
+  ---
+  duration_ms: 314.600676
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1169.112363
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.3
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.3: Every worker comes after Reaching git, at its level, in each handler document
+ok 1 - E7.3: Every worker comes after Reaching git, at its level, in each handler document
+  ---
+  duration_ms: 2.646745
+  ...
+# Subtest: E7.3: Every worker is the same, word for word, in the five documents
+ok 2 - E7.3: Every worker is the same, word for word, in the five documents
+  ---
+  duration_ms: 1.452618
+  ...
+# Subtest: E7.3: Every worker says what the line says
+ok 3 - E7.3: Every worker says what the line says
+  ---
+  duration_ms: 0.601992
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57.507378
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.4
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.4: handlers/orch.md has the part "First orch" after the sections that are the same in all five
+ok 1 - E7.4: handlers/orch.md has the part "First orch" after the sections that are the same in all five
+  ---
+  duration_ms: 1.797201
+  ...
+# Subtest: E7.4: First orch says what the line says
+ok 2 - E7.4: First orch says what the line says
+  ---
+  duration_ms: 1.368972
+  ...
+# Subtest: E7.4: the first orch saves the creds into the copies with one program that reads its own prompt file, and names no value
+ok 3 - E7.4: the first orch saves the creds into the copies with one program that reads its own prompt file, and names no value
+  ---
+  duration_ms: 70.01422
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 133.588561
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.5
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.5: handlers/orch.md has the part "The block" after the sections that are the same in all five
+ok 1 - E7.5: handlers/orch.md has the part "The block" after the sections that are the same in all five
+  ---
+  duration_ms: 1.862485
+  ...
+# Subtest: E7.5: "The block" says what the line says
+ok 2 - E7.5: "The block" says what the line says
+  ---
+  duration_ms: 0.641326
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54.202226
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.6
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.6: handlers/orch.md has the part "The turn" after the sections that are the same in all five
+ok 1 - E7.6: handlers/orch.md has the part "The turn" after the sections that are the same in all five
+  ---
+  duration_ms: 1.963101
+  ...
+# Subtest: E7.6: "The turn" says what the line says
+ok 2 - E7.6: "The turn" says what the line says
+  ---
+  duration_ms: 0.778832
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.808901
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.7
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.7: handlers/orch.md has the part "On correct" after the sections that are the same in all five
+ok 1 - E7.7: handlers/orch.md has the part "On correct" after the sections that are the same in all five
+  ---
+  duration_ms: 1.873233
+  ...
+# Subtest: E7.7: "On correct" says what the line says
+ok 2 - E7.7: "On correct" says what the line says
+  ---
+  duration_ms: 0.57387
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.550105
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.8
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.8: handlers/orch.md has the part "On any other verdict" after the sections that are the same in all five
+ok 1 - E7.8: handlers/orch.md has the part "On any other verdict" after the sections that are the same in all five
+  ---
+  duration_ms: 1.889213
+  ...
+# Subtest: E7.8: "On any other verdict" says what the line says
+ok 2 - E7.8: "On any other verdict" says what the line says
+  ---
+  duration_ms: 0.64876
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.917091
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.9
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.9: handlers/orch.md has the part "Handoff" after the sections that are the same in all five
+ok 1 - E7.9: handlers/orch.md has the part "Handoff" after the sections that are the same in all five
+  ---
+  duration_ms: 1.919299
+  ...
+# Subtest: E7.9: "Handoff" says what the line says
+ok 2 - E7.9: "Handoff" says what the line says
+  ---
+  duration_ms: 0.659309
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57.009429
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.10
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.10: handlers/orch.md has the part "Who starts whom" after the sections that are the same in all five
+ok 1 - E7.10: handlers/orch.md has the part "Who starts whom" after the sections that are the same in all five
+  ---
+  duration_ms: 1.877982
+  ...
+# Subtest: E7.10: "Who starts whom" says what the line says
+ok 2 - E7.10: "Who starts whom" says what the line says
+  ---
+  duration_ms: 0.645814
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.545435
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.11
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.11: handlers/orch.md has the part "The observer hands off to you" after the sections that are the same in all five
+ok 1 - E7.11: handlers/orch.md has the part "The observer hands off to you" after the sections that are the same in all five
+  ---
+  duration_ms: 1.923788
+  ...
+# Subtest: E7.11: "The observer hands off to you" says what the line says
+ok 2 - E7.11: "The observer hands off to you" says what the line says
+  ---
+  duration_ms: 0.560035
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54.590614
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.12
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.12: handlers/orch.md has the part "Stop" after the sections that are the same in all five
+ok 1 - E7.12: handlers/orch.md has the part "Stop" after the sections that are the same in all five
+  ---
+  duration_ms: 1.870147
+  ...
+# Subtest: E7.12: "Stop" says what the line says
+ok 2 - E7.12: "Stop" says what the line says
+  ---
+  duration_ms: 0.553963
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.416128
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.13
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.13: handlers/orch.md has the part "The person" after the sections that are the same in all five
+ok 1 - E7.13: handlers/orch.md has the part "The person" after the sections that are the same in all five
+  ---
+  duration_ms: 1.918877
+  ...
+# Subtest: E7.13: "The person" says what the line says
+ok 2 - E7.13: "The person" says what the line says
+  ---
+  duration_ms: 0.577046
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.750458
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.14
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.14: handlers/builder.md has the part "Your block" after the sections that are the same in all five
+ok 1 - E7.14: handlers/builder.md has the part "Your block" after the sections that are the same in all five
+  ---
+  duration_ms: 1.859137
+  ...
+# Subtest: E7.14: "Your block" says what the line says
+ok 2 - E7.14: "Your block" says what the line says
+  ---
+  duration_ms: 0.773222
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.669094
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.15
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.15: handlers/builder.md has the part "When the line is not enough" after the sections that are the same in all five
+ok 1 - E7.15: handlers/builder.md has the part "When the line is not enough" after the sections that are the same in all five
+  ---
+  duration_ms: 1.842343
+  ...
+# Subtest: E7.15: "When the line is not enough" says what the line says
+ok 2 - E7.15: "When the line is not enough" says what the line says
+  ---
+  duration_ms: 0.536247
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53.267493
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.16
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.16: handlers/audit.md has the part "The commit" after the sections that are the same in all five
+ok 1 - E7.16: handlers/audit.md has the part "The commit" after the sections that are the same in all five
+  ---
+  duration_ms: 1.830569
+  ...
+# Subtest: E7.16: "The commit" says what the line says
+ok 2 - E7.16: "The commit" says what the line says
+  ---
+  duration_ms: 0.610187
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54.292555
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.17
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.17: handlers/audit.md has the part "Until the judge is done" after the sections that are the same in all five
+ok 1 - E7.17: handlers/audit.md has the part "Until the judge is done" after the sections that are the same in all five
+  ---
+  duration_ms: 1.852192
+  ...
+# Subtest: E7.17: "Until the judge is done" says what the line says
+ok 2 - E7.17: "Until the judge is done" says what the line says
+  ---
+  duration_ms: 0.538183
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.256036
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.18
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.18: handlers/judge.md has the part "The verdict" after the sections that are the same in all five
+ok 1 - E7.18: handlers/judge.md has the part "The verdict" after the sections that are the same in all five
+  ---
+  duration_ms: 1.846984
+  ...
+# Subtest: E7.18: "The verdict" says what the line says
+ok 2 - E7.18: "The verdict" says what the line says
+  ---
+  duration_ms: 0.73453
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57.220449
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.19
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.19: handlers/judge.md has the part "Which one wins" after the sections that are the same in all five
+ok 1 - E7.19: handlers/judge.md has the part "Which one wins" after the sections that are the same in all five
+  ---
+  duration_ms: 1.823361
+  ...
+# Subtest: E7.19: "Which one wins" says what the line says
+ok 2 - E7.19: "Which one wins" says what the line says
+  ---
+  duration_ms: 0.522386
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.439211
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.20
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.20: handlers/observer.md has the part "What you watch" after the sections that are the same in all five
+ok 1 - E7.20: handlers/observer.md has the part "What you watch" after the sections that are the same in all five
+  ---
+  duration_ms: 1.846583
+  ...
+# Subtest: E7.20: "What you watch" says what the line says
+ok 2 - E7.20: "What you watch" says what the line says
+  ---
+  duration_ms: 0.655443
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57.264285
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.21
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.21: handlers/observer.md has the part "Your turn" after the sections that are the same in all five
+ok 1 - E7.21: handlers/observer.md has the part "Your turn" after the sections that are the same in all five
+  ---
+  duration_ms: 1.828581
+  ...
+# Subtest: E7.21: "Your turn" says what the line says
+ok 2 - E7.21: "Your turn" says what the line says
+  ---
+  duration_ms: 0.598005
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57.713384
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.22
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.22: handlers/observer.md has the part "When orchs die" after the sections that are the same in all five
+ok 1 - E7.22: handlers/observer.md has the part "When orchs die" after the sections that are the same in all five
+  ---
+  duration_ms: 1.912658
+  ...
+# Subtest: E7.22: "When orchs die" says what the line says
+ok 2 - E7.22: "When orchs die" says what the line says
+  ---
+  duration_ms: 0.56314
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.459423
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.23
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.23: handlers/arch/ holds the four documents as Arch gives them, unchanged
+ok 1 - E7.23: handlers/arch/ holds the four documents as Arch gives them, unchanged
+  ---
+  duration_ms: 282.633688
+  ...
+# Subtest: E7.23: handlers/arch/ is left out of Prettier
+ok 2 - E7.23: handlers/arch/ is left out of Prettier
+  ---
+  duration_ms: 1687.59698
+  ...
+# Subtest: E7.23: at begin the part copies ARCH-HANDLER.md of KEEL_HANDLERS/arch/ into the folder of copies as arch.md
+ok 3 - E7.23: at begin the part copies ARCH-HANDLER.md of KEEL_HANDLERS/arch/ into the folder of copies as arch.md
+  ---
+  duration_ms: 322.972601
+  ...
+# Subtest: E7.23: where KEEL_HANDLERS has no arch/ARCH-HANDLER.md, begin writes no arch.md and goes on
+ok 4 - E7.23: where KEEL_HANDLERS has no arch/ARCH-HANDLER.md, begin writes no arch.md and goes on
+  ---
+  duration_ms: 320.363781
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2951.525295
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E7.24
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E7.24: The block of the orch says how lines are put into one block
+ok 1 - E7.24: The block of the orch says how lines are put into one block
+  ---
+  duration_ms: 3.171473
+  ...
+# Subtest: E7.24: The person of the orch and The commit of the audit say that the pins are followed up before anyone is asked
+ok 2 - E7.24: The person of the orch and The commit of the audit say that the pins are followed up before anyone is asked
+  ---
+  duration_ms: 1.355928
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.156798
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 2
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 2: the seven folders are at the top of the repo, each in git
+ok 1 - section 2: the seven folders are at the top of the repo, each in git
+  ---
+  duration_ms: 26.000106
+  ...
+# Subtest: section 2: no code of Keel is outside the seven folders
+ok 2 - section 2: no code of Keel is outside the seven folders
+  ---
+  duration_ms: 4.760717
+  ...
+# Subtest: section 2: dist/ and node_modules/ are kept out of the git
+ok 3 - section 2: dist/ and node_modules/ are kept out of the git
+  ---
+  duration_ms: 14.124196
+  ...
+# Subtest: section 2: app/server.ts starts the web app and hands /keel/api/ to app/api.ts
+ok 4 - section 2: app/server.ts starts the web app and hands /keel/api/ to app/api.ts
+  ---
+  duration_ms: 20.193511
+  ...
+# Subtest: section 2: app/api.ts holds the routes, the version route among them
+ok 5 - section 2: app/api.ts holds the routes, the version route among them
+  ---
+  duration_ms: 52.314749
+  ...
+# Subtest: section 2: app/router.ts imports nothing from app/api.ts or app/server.ts
+ok 6 - section 2: app/router.ts imports nothing from app/api.ts or app/server.ts
+  ---
+  duration_ms: 7.371291
+  ...
+# Subtest: section 2: app/page/index.html is the page, one file with its styles and its script inside it
+ok 7 - section 2: app/page/index.html is the page, one file with its styles and its script inside it
+  ---
+  duration_ms: 8.400697
+  ...
+# Subtest: section 2: npm start serves the page at /keel/ and the version route under /keel/api/
+ok 8 - section 2: npm start serves the page at /keel/ and the version route under /keel/api/
+  ---
+  duration_ms: 277.554615
+  ...
+# Subtest: section 2: local/main.ts, local/headless.ts and mcp/adapter.ts are there
+ok 9 - section 2: local/main.ts, local/headless.ts and mcp/adapter.ts are there
+  ---
+  duration_ms: 14.552046
+  ...
+# Subtest: section 2: handlers/ holds one document for each role, headed with its name
+ok 10 - section 2: handlers/ holds one document for each role, headed with its name
+  ---
+  duration_ms: 23.561973
+  ...
+# Subtest: section 2: arch-reader/arch-read.mjs is there with its git tree section, left out of ESLint and Prettier
+ok 11 - section 2: arch-reader/arch-read.mjs is there with its git tree section, left out of ESLint and Prettier
+  ---
+  duration_ms: 308.717523
+  ...
+# Subtest: section 2: log/gap-and-contra-diff.md is the gap and contra-diff log, in git
+ok 12 - section 2: log/gap-and-contra-diff.md is the gap and contra-diff log, in git
+  ---
+  duration_ms: 6.733949
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1100.508268
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 3
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 3: app/records.ts holds the shapes, as types, and no code that runs
+ok 1 - section 3: app/records.ts holds the shapes, as types, and no code that runs
+  ---
+  duration_ms: 15.185733
+  ...
+# Subtest: section 3: each shape is the one its line gives, and LocalSettings has one field for each of the nine settings
+ok 2 - section 3: each shape is the one its line gives, and LocalSettings has one field for each of the nine settings
+  ---
+  duration_ms: 613.35794
+  ...
+# Subtest: section 3: app/, local/ and mcp/ take their shapes from app/records.ts, and declare none for the stack, a verdict, a provenance or a handoff
+ok 3 - section 3: app/, local/ and mcp/ take their shapes from app/records.ts, and declare none for the stack, a verdict, a provenance or a handoff
+  ---
+  duration_ms: 63.570705
+  ...
+# Subtest: section 3: the five verdict words are in no code, and the web app never takes the creds file
+ok 4 - section 3: the five verdict words are in no code, and the web app never takes the creds file
+  ---
+  duration_ms: 1.69407
+  ...
+# Subtest: section 3: app/router.ts holds the array, one Map, in memory only
+ok 5 - section 3: app/router.ts holds the array, one Map, in memory only
+  ---
+  duration_ms: 2.511248
+  ...
+# Subtest: section 3: npm run account makes the account of a person, keeping a salt and the scrypt hash and no password
+ok 6 - section 3: npm run account makes the account of a person, keeping a salt and the scrypt hash and no password
+  ---
+  duration_ms: 1909.585659
+  ...
+# Subtest: section 3: with --under and --level, npm run account makes an agent under that account
+ok 7 - section 3: with --under and --level, npm run account makes an agent under that account
+  ---
+  duration_ms: 565.870729
+  ...
+# Subtest: section 3: settings.json keeps for each account the flow typical, its things and its manifold, readable by the user only
+ok 8 - section 3: settings.json keeps for each account the flow typical, its things and its manifold, readable by the user only
+  ---
+  duration_ms: 2.161665
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3433.169418
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 4
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 4: login answers a token and the level, and refuses wrong creds with 401
+ok 1 - section 4: login answers a token and the level, and refuses wrong creds with 401
+  ---
+  duration_ms: 372.995023
+  ...
+# Subtest: section 4: every route but version and login takes the token, and checks it on every call
+ok 2 - section 4: every route but version and login takes the token, and checks it on every call
+  ---
+  duration_ms: 122.6864
+  ...
+# Subtest: section 4: with no machine connected, status says so, and start and build/start answer 409
+ok 3 - section 4: with no machine connected, status says so, and start and build/start answer 409
+  ---
+  duration_ms: 4.207986
+  ...
+# Subtest: section 4: git/push refuses a commit that is not full, and a push with no remote saved
+ok 4 - section 4: git/push refuses a commit that is not full, and a push with no remote saved
+  ---
+  duration_ms: 15.201493
+  ...
+# Subtest: section 4: the stream of the owner is text/event-stream, held open; a second one ends the first
+ok 5 - section 4: the stream of the owner is text/event-stream, held open; a second one ends the first
+  ---
+  duration_ms: 9.340475
+  ...
+# Subtest: section 4: worker/start hands the machine what the caller named, and answers its refusal with 502
+ok 6 - section 4: worker/start hands the machine what the caller named, and answers its refusal with 502
+  ---
+  duration_ms: 4.937005
+  ...
+# Subtest: section 4: worker/kill sends kill, and workers and status read the list of the machine
+ok 7 - section 4: worker/kill sends kill, and workers and status read the list of the machine
+  ---
+  duration_ms: 11.446182
+  ...
+# Subtest: section 4: say puts a saying in the lists of the account, and said reads them
+ok 8 - section 4: say puts a saying in the lists of the account, and said reads them
+  ---
+  duration_ms: 50.665113
+  ...
+# Subtest: section 4: wait answers the sayings to person, oldest first, takes each once, and is held until one is said
+ok 9 - section 4: wait answers the sayings to person, oldest first, takes each once, and is held until one is said
+  ---
+  duration_ms: 919.108963
+  ...
+# Subtest: section 4: build/start empties the lists and sends begin; build/stop stops by a flag to the orch, or kills all
+ok 10 - section 4: build/start empties the lists and sends begin; build/stop stops by a flag to the orch, or kills all
+  ---
+  duration_ms: 16.127348
+  ...
+# Subtest: section 4: an agent must give the name of a living worker at login
+ok 11 - section 4: an agent must give the name of a living worker at login
+  ---
+  duration_ms: 115.780574
+  ...
+# Subtest: section 4: the settings of the account, read and saved through their routes
+ok 12 - section 4: the settings of the account, read and saved through their routes
+  ---
+  duration_ms: 194.972253
+  ...
+# Subtest: section 4: the turn check list: a new sheet each turn from the tasks of the flow in force, read, edited and committed
+ok 13 - section 4: the turn check list: a new sheet each turn from the tasks of the flow in force, read, edited and committed
+  ---
+  duration_ms: 13.697528
+  ...
+# Subtest: section 4: the doors of the git send push, pin and pinback to the machine, and git/pushed holds the last answer of a push
+ok 14 - section 4: the doors of the git send push, pin and pinback to the machine, and git/pushed holds the last answer of a push
+  ---
+  duration_ms: 9.703141
+  ...
+# Subtest: section 4: manifold answers the Manifold of the account
+ok 15 - section 4: manifold answers the Manifold of the account
+  ---
+  duration_ms: 1.227829
+  ...
+# Subtest: section 4: each order holds a number, ask, which counts up
+ok 16 - section 4: each order holds a number, ask, which counts up
+  ---
+  duration_ms: 0.201616
+  ...
+# Subtest: section 4: a token is held in memory only, and the web app logs no password, token or body
+ok 17 - section 4: a token is held in memory only, and the web app logs no password, token or body
+  ---
+  duration_ms: 269.922959
+  ...
+# Subtest: section 4: the web app calls no git, git host or machine of its own
+ok 18 - section 4: the web app calls no git, git host or machine of its own
+  ---
+  duration_ms: 0.988503
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2849.262649
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 5
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 5: npm run local refuses to start without its sign-in, its creds file or its headless command
+ok 1 - section 5: npm run local refuses to start without its sign-in, its creds file or its headless command
+  ---
+  duration_ms: 1681.593696
+  ...
+# Subtest: section 5: npm run local signs in, opens the stream and says so, and starts no headless
+ok 2 - section 5: npm run local signs in, opens the stream and says so, and starts no headless
+  ---
+  duration_ms: 312.364285
+  ...
+# Subtest: section 5: when the stream ends the part opens it again, signing in again where its token is refused
+ok 3 - section 5: when the stream ends the part opens it again, signing in again where its token is refused
+  ---
+  duration_ms: 282.85842
+  ...
+# Subtest: section 5: the part refuses a role or a handler not named in small letters, digits and hyphens, and a handler it does not have
+ok 4 - section 5: the part refuses a role or a handler not named in small letters, digits and hyphens, and a handler it does not have
+  ---
+  duration_ms: 26.94514
+  ...
+# Subtest: section 5: with the machine settings of a role on, the part asks for {settings} in KEEL_HEADLESS
+ok 5 - section 5: with the machine settings of a role on, the part asks for {settings} in KEEL_HEADLESS
+  ---
+  duration_ms: 7.260825
+  ...
+# Subtest: section 5: kill of a worker that is not alive is refused, and killall kills none
+ok 6 - section 5: kill of a worker that is not alive is refused, and killall kills none
+  ---
+  duration_ms: 6.914367
+  ...
+# Subtest: section 5: begin makes the copies of the handlers of this build, open to this user only, and writes over earlier ones
+ok 7 - section 5: begin makes the copies of the handlers of this build, open to this user only, and writes over earlier ones
+  ---
+  duration_ms: 15.480828
+  ...
+# Subtest: section 5: push runs git push in the repo of the creds file, and answers whether git accepted it
+ok 8 - section 5: push runs git push in the repo of the creds file, and answers whether git accepted it
+  ---
+  duration_ms: 78.460892
+  ...
+# Subtest: section 5: pin without KEEL_PIN is refused with its text
+ok 9 - section 5: pin without KEEL_PIN is refused with its text
+  ---
+  duration_ms: 6.026625
+  ...
+# Subtest: section 5: sheet writes the turn check list into log/turns/, commits that one file, and pushes it only where the remote has the commit it is on
+ok 10 - section 5: sheet writes the turn check list into log/turns/, commits that one file, and pushes it only where the remote has the commit it is on
+  ---
+  duration_ms: 120.273257
+  ...
+# Subtest: section 5: pin and pinback run KEEL_PIN and KEEL_PIN_BACK in the repo, with the creds of live-host in their environment
+ok 11 - section 5: pin and pinback run KEEL_PIN and KEEL_PIN_BACK in the repo, with the creds of live-host in their environment
+  ---
+  duration_ms: 335.127599
+  ...
+# Subtest: section 5: with KEEL_SYSTEMD=yes where systemd does not answer, the part refuses to start a headless
+ok 12 - section 5: with KEEL_SYSTEMD=yes where systemd does not answer, the part refuses to start a headless
+  ---
+  duration_ms: 6.34643
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3227.87868
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 6
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 6: each handler document opens with Reaching Keel, Reaching Arch and Reaching git, under the heading of its role
+ok 1 - section 6: each handler document opens with Reaching Keel, Reaching Arch and Reaching git, under the heading of its role
+  ---
+  duration_ms: 282.246546
+  ...
+# Subtest: section 6: the three sections are the same, word for word, in the five documents
+ok 2 - section 6: the three sections are the same, word for word, in the five documents
+  ---
+  duration_ms: 2.718843
+  ...
+# Subtest: section 6: Reaching Keel gives the sign-in and each call a worker makes as one curl command on its variables
+ok 3 - section 6: Reaching Keel gives the sign-in and each call a worker makes as one curl command on its variables
+  ---
+  duration_ms: 2.929266
+  ...
+# Subtest: section 6: Reaching Arch gives the reader of KEEL_ARCH_READ, its password in ARCH_PASS, and its commands
+ok 4 - section 6: Reaching Arch gives the reader of KEEL_ARCH_READ, its password in ARCH_PASS, and its commands
+  ---
+  duration_ms: 0.613034
+  ...
+# Subtest: section 6: Reaching git asks Keel for the push and the pin
+ok 5 - section 6: Reaching git asks Keel for the push and the pin
+  ---
+  duration_ms: 0.43397
+  ...
+# Subtest: section 6: no handler document of the repo holds a sign-in
+ok 6 - section 6: no handler document of the repo holds a sign-in
+  ---
+  duration_ms: 0.951135
+  ...
+# Subtest: section 6: the page signs in, keeps the token in memory, and calls the routes of its buttons, its sayings, its Settings and its sheet
+ok 7 - section 6: the page signs in, keeps the token in memory, and calls the routes of its buttons, its sayings, its Settings and its sheet
+  ---
+  duration_ms: 244.060617
+  ...
+# Subtest: section 6: the type Flow has models, keyed by role
+ok 8 - section 6: the type Flow has models, keyed by role
+  ---
+  duration_ms: 585.240605
+  ...
+# Subtest: section 6: the first flow gives each role its model, and start carries the model of the flow in force
+ok 9 - section 6: the first flow gives each role its model, and start carries the model of the flow in force
+  ---
+  duration_ms: 45.231334
+  ...
+# Subtest: section 6: the switch tests-first is on from the start, saved by its route, and carried by push
+ok 10 - section 6: the switch tests-first is on from the start, saved by its route, and carried by push
+  ---
+  duration_ms: 21.490999
+  ...
+# Subtest: section 6: with tests-first off, the part pushes the commit to refs/keel/tests-first-off/<the full commit> as well as the branch
+ok 11 - section 6: with tests-first off, the part pushes the commit to refs/keel/tests-first-off/<the full commit> as well as the branch
+  ---
+  duration_ms: 438.696377
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2127.08073
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 7
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 7: Every worker follows Reaching git, the same in the five handler documents
+ok 1 - section 7: Every worker follows Reaching git, the same in the five handler documents
+  ---
+  duration_ms: 223.046595
+  ...
+# Subtest: section 7: Reaching Keel ends with the tools of the MCP adapter, the same in the five
+ok 2 - section 7: Reaching Keel ends with the tools of the MCP adapter, the same in the five
+  ---
+  duration_ms: 1.394672
+  ...
+# Subtest: section 7: each handler document holds the parts of its role, after the sections the five share
+ok 3 - section 7: each handler document holds the parts of its role, after the sections the five share
+  ---
+  duration_ms: 5.642094
+  ...
+# Subtest: section 7: the page shows the keys of its three buttons, the way to Settings, and its tree or the text in its place
+ok 4 - section 7: the page shows the keys of its three buttons, the way to Settings, and its tree or the text in its place
+  ---
+  duration_ms: 0.542802
+  ...
+# Subtest: section 7: handlers/arch/ holds the four Arch handlers, in git, left out of Prettier
+ok 5 - section 7: handlers/arch/ holds the four Arch handlers, in git, left out of Prettier
+  ---
+  duration_ms: 492.660668
+  ...
+# Subtest: section 7: npm run mcp runs dist/mcp/adapter.js, with the MCP SDK
+ok 6 - section 7: npm run mcp runs dist/mcp/adapter.js, with the MCP SDK
+  ---
+  duration_ms: 0.316901
+  ...
+# Subtest: section 7: the MCP adapter gives one tool for each call a worker makes, and each makes that call
+ok 7 - section 7: the MCP adapter gives one tool for each call a worker makes, and each makes that call
+  ---
+  duration_ms: 389.792285
+  ...
+# Subtest: section 7: at begin the part copies ARCH-HANDLER.md into the folder of copies as arch.md
+ok 8 - section 7: at begin the part copies ARCH-HANDLER.md into the folder of copies as arch.md
+  ---
+  duration_ms: 393.898364
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1805.787903
+tests:
+turn E7.1: green
+turn E7.2: green
+turn E7.3: green
+turn E7.4: green
+turn E7.5: green
+turn E7.6: green
+turn E7.7: green
+turn E7.8: green
+turn E7.9: green
+turn E7.10: green
+turn E7.11: green
+turn E7.12: green
+turn E7.13: green
+turn E7.14: green
+turn E7.15: green
+turn E7.16: green
+turn E7.17: green
+turn E7.18: green
+turn E7.19: green
+turn E7.20: green
+turn E7.21: green
+turn E7.22: green
+turn E7.23: green
+turn E7.24: green
+section 2: green
+section 3: green
+section 4: green
+section 5: green
+section 6: green
+section 7: green
+ci passed
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 187 packages, and audited 188 packages in 3s
+
+68 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ deploy/ship.sh release
+release of dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7, on main, nothing uncommitted
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+built dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7
+copying package.json dist/app/ dist/commit app/page/index.html app/typical.json to ***@***:/home/deploy/keel/releases/dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7/
+copied into /home/deploy/keel/releases/dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7/
+cd passed
