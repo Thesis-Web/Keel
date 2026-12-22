@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1926,
- "author": "Claude-audit",
- "action": "Provenance E6.8#15",
- "stamp": "2026-12-22 21:24:59",
+ "rev": 1927,
+ "author": "Claude-builder",
+ "action": "Code pin · package.json:27 → E1.3",
+ "stamp": "2026-12-22 21:32:13",
  "rows": [
   {
    "id": "L1",
@@ -13307,7 +13307,8 @@
      "v": "progress",
      "met": 4,
      "of": 5
-    }
+    },
+    "stale": true
    }
   },
   {
@@ -24405,6 +24406,20 @@
    "commit": "23eca9d98cc9d46a9b939157c7f500d2008195872e3b6742f08b5aac00cb8dcb",
    "branch": "main",
    "blob": "144a7e6000089d415928c411a91da569b6d9258e38d08a8e12f11eb5b387c222"
+  },
+  {
+   "id": "C490",
+   "path": "package.json",
+   "start": 27,
+   "end": 27,
+   "ids": [
+    "E1.3"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 21:32:13",
+   "commit": "7cefafe4c630fe590cf6e13328883d26266c44717998ef580035f5d3c0d039aa",
+   "branch": "main",
+   "blob": "f6a16ef19dccb0b7ac82c9c50a8b93aa36bcaadd4fe87226411e5a656e72a0a3"
   }
  ]
 }
