@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1564,
+ "rev": 1565,
  "author": "James",
- "action": "Unratified Outline · section 7 · Gates, CI and oversight",
- "stamp": "2026-12-22 16:38:17",
+ "action": "Unratified Outline · section 8 · Operating rules",
+ "stamp": "2026-12-22 16:38:18",
  "rows": [
   {
    "id": "L1",
@@ -19907,7 +19907,6 @@
  },
  "ratified": {
   "R": [
-   7,
    8
   ],
   "B": [
