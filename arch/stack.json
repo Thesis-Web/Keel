@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 835,
+ "rev": 836,
  "author": "Claude-builder",
- "action": "Code pin removed · ci/order.mjs:1–259 → E1.10",
- "stamp": "2026-12-22 03:57:03",
+ "action": "Code pin · ci/order.mjs:1–270 → E1.10",
+ "stamp": "2026-12-22 03:57:08",
  "rows": [
   {
    "id": "L1",
@@ -22113,6 +22113,20 @@
    "commit": "e37531d8328deb8ebfaa4f405ba78e8a6cd73bfbd9d34885c66b3b579159b3a6",
    "branch": "main",
    "blob": "6b2481150707a430ecaa4752368c9bbfe1fe5bcc74ba2322e342aeb3973fbe99"
+  },
+  {
+   "id": "C237",
+   "path": "ci/order.mjs",
+   "start": 1,
+   "end": 270,
+   "ids": [
+    "E1.10"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 03:57:08",
+   "commit": "f532448e73fa27e1d4075d81664c6ed934810939ef2a409f2c89411c0183dea9",
+   "branch": "main",
+   "blob": "b999bf7989a46cb4a7b8405ebeac34858f27ddfc37c5aaf05850f4899967400d"
   }
  ]
 }
