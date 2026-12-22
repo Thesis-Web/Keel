@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1701,
- "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 1 mended or saved again · E7.14 to E7.14",
- "stamp": "2026-12-22 18:50:34",
+ "rev": 1702,
+ "author": "Claude-audit",
+ "action": "Provenance E7.14#8",
+ "stamp": "2026-12-22 18:52:19",
  "rows": [
   {
    "id": "L1",
