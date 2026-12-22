@@ -352,6 +352,33 @@ When you are the live orch: the best time to stop is right after you have spun u
 
 After a stop you start no new worker of any role: no builder, no audit and no judge, not even those of a turn whose builder is done, and no orch, no observer and no architect. Where a worker is at work, the one at work finishes; then you tell the other orch and the observer, you say to the person on which block the build stands, and you die, as above.
 
+The two tells and the say to the person are one act. You make them in one command of their own, this one, with the worker names of the other orch and the observer and the block on which the build stands put in it. At its head are the load and the login of Reaching Keel, as they are there; what it adds to them is three says, made as the say of Reaching Keel is made, with shell builtins only around them: to the other orch and to the observer, each by its worker name, that the build is stopped and that their turn is over, and to the person, by the word person, on which block the build stands. There is never a tell of the stop in a command that does not say to the person. It prints the answer of each say. You die only after the say to the person was answered with its n; where a say of it was refused or failed, you make that say again, in a command of its own with the load and the login, before you die.
+
+```sh
+while IFS= read -r line || [ -n "$line" ]; do
+  case $line in
+    "$KEEL_ROLE user: "*) KEEL_USER=${line#"$KEEL_ROLE user: "} ;;
+    "$KEEL_ROLE password: "*) KEEL_PASS=${line#"$KEEL_ROLE password: "} ;;
+  esac
+done < "$KEEL_HANDLERS/$KEEL_ROLE.md"
+KEEL_TOKEN=$(printf '%s\n%s\n%s' "$KEEL_USER" "$KEEL_PASS" "$KEEL_WORKER" \
+  | node -e 'const [name, password, worker] = require("fs").readFileSync(0, "utf8").split("\n"); process.stdout.write(JSON.stringify({ name, password, worker }))' \
+  | curl -sS -X POST "$KEEL_URL/api/login" -H 'content-type: application/json' --data-binary @- \
+  | node -e 'const answer = JSON.parse(require("fs").readFileSync(0, "utf8")); if (!answer.token) { console.error(answer.error); process.exit(1); } process.stdout.write(answer.token)')
+curl -sS -X POST "$KEEL_URL/api/say" -K - \
+  -H 'content-type: application/json' -d '{"kind": "flag", "to": "<other orch>", "text": "The build is stopped. Your turn is over."}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
+printf '\n'
+curl -sS -X POST "$KEEL_URL/api/say" -K - \
+  -H 'content-type: application/json' -d '{"kind": "flag", "to": "<observer>", "text": "The build is stopped. Your turn is over."}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
+printf '\n'
+curl -sS -X POST "$KEEL_URL/api/say" -K - \
+  -H 'content-type: application/json' -d '{"kind": "flag", "to": "person", "text": "The build is stopped. It stands on block <block>."}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
+printf '\n'
+```
+
 Before each start of a worker you read what was said to you. You read it with a wait that you end yourself after a few seconds, never with said: your level has no said door, and you make no said call. That wait is a read of what is there already, not a wait on a clock. A wait that ends before it is answered takes nothing. You do not hold that wait again: what it answered is what was waiting. Where a stop is among what the wait answers, you do not start that worker: you stop as this part says.
 
 The read and the start are one act. Each worker is started in a command of its own, which first makes the read by wait and starts the worker only where that read took no stop. There are never two starts in one command, and never a start in a command that makes no read. This holds for every start of a worker, the starts of First orch too.
