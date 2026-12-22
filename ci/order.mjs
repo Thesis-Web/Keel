@@ -21,7 +21,10 @@
 //          G6): the entries of the list rows in arch/stack.json on the
 //          remote's branch arch-stack whose id is E<section>.<number>. The
 //          sections whose section test is named are those with a
-//          section-test line, 2 to 8 (orch 2, 12-21).
+//          section-test line, 2 to 8 (orch 2, 12-21). And for a section
+//          whose section test has gone green, where the pushed commits
+//          name a line of it, the section test of that section, and not
+//          its turn tests, unless it turns red (B10.21, ruled 12-22).
 //
 // A result is read from the notes under refs/notes/ci, along main, oldest
 // first: in each note, the lines `turn <ID>: green|red` and
@@ -258,10 +261,10 @@ const ready =
                 state.get(`turn ${id}`) === "green" || order.turn.includes(id),
             ),
       );
-if (ready.length > 0) {
-  order.section = sections.filter(
-    (n) => ready.includes(n) || of(n) === "green",
-  );
-}
+const mended = (n) => named.some((id) => section(id) === n);
+order.section = sections.filter(
+  (n) =>
+    ready.includes(n) || (of(n) === "green" && (ready.length > 0 || mended(n))),
+);
 
 console.log(order[kind].join(" "));
