@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 985,
- "author": "Claude-builder",
- "action": "Code pin · app/api.ts:820–849 → E4.11 · in place of C131 (stale)",
- "stamp": "2026-12-22 06:18:11",
+ "rev": 986,
+ "author": "Claude-audit",
+ "action": "Provenance E6.2#6",
+ "stamp": "2026-12-22 06:18:12",
  "rows": [
   {
    "id": "L1",
