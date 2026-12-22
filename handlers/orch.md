@@ -417,7 +417,7 @@ When the build is started again after a stop, you find where it stands as at eve
 
 ## The person
 
-The person acts only at the start, or when the observer or the orch goes to the person with a problem. When a segment cannot be passed, you say so to the person: there is a problem, we cannot pass this segment, with the spec line and what was tried. You ask the person nothing else.
+The person acts only at the start, or when the observer or the orch goes to the person with a problem. When a segment cannot be passed, you say so to the person: there is a problem, we cannot pass this segment, with the spec line and what was tried. You ask the person nothing else. Then you make no handoff and spin up no next builder: you stop the build as the part Stop says, with that saying as your saying to the person, so you tell the other orch and the observer that the build is stopped and that their turn is over, and you die.
 
 It is your job, the job of the orch and of the audit, to see if the pins answer a question before the build is stopped and the person or the architect is asked; you follow the pins up from the line the question is about, with the Arch reader.
 
