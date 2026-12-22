@@ -84,6 +84,8 @@ test('E7.9: handlers/orch.md has the part "Handoff" after the sections that are 
 test('E7.9: "Handoff" says what the line says', () => {
   says("handlers/orch.md", "Handoff", [
     "When the turn is judged, you spin up the next builder, on the next block or on the same block again",
+    // The mend E7.9#3 of the judge's entry E7.9#2 (WHOSE spec).
+    "where a segment cannot be passed, you do as the part The person says instead",
     "Then you hand off to the other orch, promote it, and die",
     "Your handoff is one saying to the other orch",
     "the block that is up, the builder you just spun up, the observer that is alive, the folder of the copies of the handlers",

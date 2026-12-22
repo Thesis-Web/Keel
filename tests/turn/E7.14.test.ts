@@ -103,6 +103,8 @@ test('E7.14: "Your block" says what the line says', () => {
     "Once a test is made you do not change it",
     "a test that is in git is changed only with the permission of the owner, and that holds for the tests that were there before you too",
     "When your block was tried before and its tests are in git already, you make none of them again: you build the code against the tests that are there",
+    // The mend E7.14#8 of the judge's entry E7.14#6 (WHOSE spec).
+    'and you tick the task "tests of the block made first" all the same, since the tests of your block are in git before your code; the git shows who made each of them',
     "Where a test that is there is wrong, you still do not change it: you write it in the gap and contra-diff log and say it to the orch, who goes to the person for the permission of the owner",
     "You write in the gap and contra-diff log where you met a gap or built other than your line",
     "You commit the block to git, and end the message of the commit with a line Spec: <ID> for each spec line the commit built",

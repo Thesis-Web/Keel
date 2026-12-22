@@ -86,6 +86,8 @@ test('E7.13: "The person" says what the line says', () => {
     "The person acts only at the start, or when the observer or the orch goes to the person with a problem",
     "When a segment cannot be passed, you say so to the person: there is a problem, we cannot pass this segment, with the spec line and what was tried",
     "You ask the person nothing else",
+    // The mend E7.13#3 of the judge's entry E7.9#2 (WHOSE spec).
+    "Then you make no handoff and spin up no next builder: you stop the build as the part Stop says, with that saying as your saying to the person, so you tell the other orch and the observer that the build is stopped and that their turn is over, and you die",
     "When the usage limit of the model is hit in the middle of a turn, the build freezes, and when one model is used for everything, everybody dies",
     "Arch and git do not lose it, so the build is not lost: it waits for the limit to come back",
     "Nobody restarts it by itself",

@@ -158,3 +158,46 @@ test('E7.18: "The verdict" says what follows "No push of that commit." from git/
     `"${title}" of ${path} does not say it after git/pushed and before the pin`,
   );
 });
+
+// By the judge's entry E7.18#15 (WHOSE build; RULINGS 19:47 (5)): judge-7
+// "signed in to Keel at 19:19:24 and read the sayings (refused for its level),
+// the sheet and the workers. It began its wait at 19:19:30": it "called three
+// doors of Keel before it waited", where the line has the judge wait for the
+// nudge of the audit. Every word asserted here is taken from the line E7.18
+// and the entry E7.18#15. The paragraph of the part that says "You wait for
+// the nudge of the audit that the commit is pushed" says with it the doors of
+// Keel, the sayings, the sheet, the workers and before, and it comes before
+// git/pushed.
+test('E7.18: "The verdict" says the wait for the nudge of the audit comes before the doors of Keel: the sayings, the sheet, the workers (E7.18#15)', () => {
+  const path = "handlers/judge.md";
+  const title = "The verdict";
+  const text = plain(section(path, title));
+  const key = plain(
+    "You wait for the nudge of the audit that the commit is pushed",
+  );
+  const paragraph = section(path, title)
+    .split(/\n\s*\n/)
+    .map(plain)
+    .find((one) => one.includes(key));
+  assert.ok(paragraph, `"${title}" of ${path} does not say: ${key}`);
+  for (const one of [
+    "doors of Keel",
+    "before",
+    "the sayings",
+    "the sheet",
+    "the workers",
+  ])
+    assert.ok(
+      paragraph.includes(plain(one)),
+      `the paragraph of "${title}" that says "${key}" does not say: ${one}`,
+    );
+  assert.ok(
+    text.indexOf(key) <
+      text.indexOf(
+        plain(
+          "First you make sure the git accepted the push without errors, with git/pushed",
+        ),
+      ),
+    `"${title}" of ${path} does not say the wait before git/pushed`,
+  );
+});
