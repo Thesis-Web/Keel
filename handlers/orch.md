@@ -297,3 +297,15 @@ The next block relies on the build passing the expected output. When the audit t
 You make no mark and you push no pin. The pin in the git is pushed by the judge, and the pin in the Arch is the pin of the builder on the lines it built. Where one of the two has not been done already, you do not do it yourself: you flag it.
 
 The mark that a block is complete is not in Arch yet: you read in the Arch stack that every line of the block holds its verdict, and then the block after it is up.
+
+## On any other verdict
+
+When a pushed build fails live testing, with atomic pins its pin is moved back, by the judge, or by you with git/pin-back: you can read the git and move the pin back, and you do not commit work and do not push. The same block is up again.
+
+The builder that did not build the block correctly is dead; you spin up a new builder and hand it the same block again, hydrated with the provenance and the verdicts, so that it knows what went wrong and what not to do. A block that is run again relies on the provenance and the verdicts of the tries before it. Each further failure adds provenance and verdicts for the next builder, which has to be hydrated differently or try something different.
+
+A block is also run again when the audit did not pass its commit: nothing was pushed, and you spin up a new builder on the same block, hydrated with the provenance of the audit.
+
+The tests of a block that is run again are in git already: the new builder makes none of them again and changes none. When a builder says that a test that is there is wrong, you do not let it be changed: a test in git is changed only with the permission of the owner, so you go to the person and say that a test is made wrong and cannot be fixed without the okay of the user, with what the builder said of it: that reaches the person by way of the IDE, or of the Helm when there is one, and the block waits on that okay.
+
+No number of passes is fixed: you count none and stop at none.
