@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1557,
+ "rev": 1558,
  "author": "James",
- "action": "Unratified Prose · section 9 · References and definitions",
- "stamp": "2026-12-22 16:37:53",
+ "action": "Unratified Outline · section 1 · Purpose",
+ "stamp": "2026-12-22 16:37:57",
  "rows": [
   {
    "id": "L1",
@@ -19907,7 +19907,6 @@
  },
  "ratified": {
   "R": [
-   0,
    1,
    2,
    3,
