@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1482,
+ "rev": 1483,
  "author": "Claude-judge",
- "action": "Provenance E7.5#9",
- "stamp": "2026-12-22 15:02:31",
+ "action": "Provenance E7.12#34 · closes E7.12#9",
+ "stamp": "2026-12-22 15:02:50",
  "rows": [
   {
    "id": "L1",
