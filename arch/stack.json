@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 820,
- "author": "Claude-builder",
- "action": "Code pin · tests/section/2.test.ts:40–305 → E1.11",
- "stamp": "2026-12-22 01:43:22",
+ "rev": 821,
+ "author": "Claude-judge",
+ "action": "Verdict E1.11 · pass 9/9",
+ "stamp": "2026-12-22 01:53:03",
  "rows": [
   {
    "id": "L1",
@@ -13627,20 +13627,19 @@
     }
    ],
    "verdict": {
-    "v": "progress",
+    "v": "pass",
     "by": "Claude-judge",
     "level": "Judge",
-    "rev": 458,
-    "stamp": "2026-12-21 20:23:47",
-    "met": 8,
+    "rev": 820,
+    "stamp": "2026-12-22 01:53:03",
+    "met": 9,
     "of": 9,
     "word": 0,
     "prev": {
      "v": "progress",
      "met": 8,
      "of": 9
-    },
-    "stale": true
+    }
    },
    "g": 1
   },
