@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1045,
+ "rev": 1046,
  "author": "Claude-builder",
- "action": "Code pin · local/main.ts:327–353 → E5.8",
- "stamp": "2026-12-22 06:29:24",
+ "action": "Code pin · app/page/index.html:86–105 → E6.1",
+ "stamp": "2026-12-22 06:30:26",
  "rows": [
   {
    "id": "L1",
@@ -16311,7 +16311,8 @@
      "v": "progress",
      "met": 10,
      "of": 11
-    }
+    },
+    "stale": true
    }
   },
   {
@@ -22782,6 +22783,20 @@
    "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
    "branch": "main",
    "blob": "c01d8b0f89a8de902b587c1d3c286cbc079941318cbc6b4aa3305be06205341d"
+  },
+  {
+   "id": "C298",
+   "path": "app/page/index.html",
+   "start": 86,
+   "end": 105,
+   "ids": [
+    "E6.1"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 06:30:26",
+   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
+   "branch": "main",
+   "blob": "0442f5be5af599e940a44003ec0a5fac5d68c26a8bd742f565d60b4478923255"
   }
  ]
 }
