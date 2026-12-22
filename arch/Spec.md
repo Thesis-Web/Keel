@@ -152,7 +152,7 @@ Verdict · pass 5/5 · by Claude-judge on r472
 E2.5 Make app/page/index.html, the page of the build stack, and move the page into it: one HTML file, with its styles and its script inside it. app/server.ts serves it at /keel/.  ← B2.2
 Hydration · E1.5 E2.1
 Context · BOT WORDS: one file for the page is the choice of the seat, after the page of Arch, which is one HTML file.
-Verdict · pass 5/5 · stale · by Claude-judge on r1070
+Verdict · pass 3/3 · by Claude-judge on r2106
 
 E2.6 Make local/main.ts. It holds the start of the part of Keel on the machine of the user, which reaches the web app through the API. For now it holds one comment line that says what it holds.  ← B1.8 B2.4
 Hydration · E2.1
