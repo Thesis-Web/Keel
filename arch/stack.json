@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 2030,
+ "rev": 2031,
  "author": "Claude-builder",
- "action": "Code pin removed · app/page/index.html:1018–1020 → E2.5",
- "stamp": "2026-12-22 21:40:09",
+ "action": "Code pin · app/page/index.html:94–113 → E6.1",
+ "stamp": "2026-12-22 21:40:15",
  "rows": [
   {
    "id": "L1",
@@ -16342,7 +16342,8 @@
      "v": "progress",
      "met": 10,
      "of": 11
-    }
+    },
+    "stale": true
    }
   },
   {
@@ -24426,6 +24427,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-22 21:40:05",
+   "commit": "7cefafe4c630fe590cf6e13328883d26266c44717998ef580035f5d3c0d039aa",
+   "branch": "main",
+   "blob": "2cab6949a372b4232da30382576bda7825016b53b889ef4b07e2e625da69b06d"
+  },
+  {
+   "id": "C542",
+   "path": "app/page/index.html",
+   "start": 94,
+   "end": 113,
+   "ids": [
+    "E6.1"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 21:40:14",
    "commit": "7cefafe4c630fe590cf6e13328883d26266c44717998ef580035f5d3c0d039aa",
    "branch": "main",
    "blob": "2cab6949a372b4232da30382576bda7825016b53b889ef4b07e2e625da69b06d"
