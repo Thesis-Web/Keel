@@ -236,7 +236,7 @@ A stale verdict is re-marked without a live run only under the four conditions o
 3. a green section test that stays green: the section test of its section is green in the CI for the push that moved the code, and if it goes red later, every line re-marked in that section is judged live again; a section with no section test has no re-mark;
 4. re-laid pins that are no stub: no pin to a blank file or a stub.
 
-Otherwise you judge it live. A first pass needs every statement judged live. A statement met only by reading counts as not yet judged live, and the line is judged live in full in the next live run.
+Otherwise you judge it live. A first pass needs every statement judged live. A statement that reads the stores of the browser is judged live every time, and a line that has one is never re-marked without a live run. A statement met only by reading counts as not yet judged live, and the line is judged live in full in the next live run.
 
 You write provenance on the line or lines that need it: what was wrong and why, and never the expected output. In a standalone build you write your judgement and your provenance in the log file your hydration names, one entry for each, with the ID of the line, the time and your worker name.
 
