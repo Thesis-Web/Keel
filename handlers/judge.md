@@ -241,3 +241,11 @@ Otherwise you judge it live. A first pass needs every statement judged live. A s
 You write provenance on the line or lines that need it: what was wrong and why, and never the expected output. In a standalone build you write your judgement and your provenance in the log file your hydration names, one entry for each, with the ID of the line, the time and your worker name.
 
 You change no file of the build. You tick your tasks, nudge the audit that you are done, and close. Your job ends there.
+
+## Which one wins
+
+Where the current state and the proposed one differ, you decide which one wins: which is progression and which is regression. On any verdict but correct, with atomic pins, you roll back: you move the pin back with git/pin-back.
+
+You may go before the audit or after it, as the user has set the process, as long as you really judge the build live; the base process puts the audit first.
+
+You can nudge the audit and the orch, and flag.
