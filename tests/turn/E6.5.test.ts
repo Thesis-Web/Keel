@@ -32,17 +32,27 @@ test("E6.5: no file of Keel names the command center, the Bridge or an address o
   }
 });
 
-test("E6.5: the page has no link and no button to another app, and reaches only the API of Keel", () => {
-  assert.doesNotMatch(page, /<a\b|\bhref\s*=/, "the page has a link");
+test("E6.5: the page goes nowhere on its own, writes no http or https address and no scheme but vscode://file/, and reaches only the API of Keel and the API of Arch on the same site", () => {
   assert.doesNotMatch(
     page,
     /window\.open|location\.(href|assign|replace)\b/,
     "the page goes somewhere",
   );
+  assert.doesNotMatch(page, /https?:\/\//i, "the page writes an address");
+  for (const { index } of page.matchAll(/[a-z][a-z0-9+.-]*:\/\//gi)) {
+    assert.ok(
+      page.startsWith("vscode://file/", index),
+      `the page writes ${page.slice(index, index + 40)}`,
+    );
+  }
   const reached = [...page.matchAll(/fetch\(\s*([^,)]+)/g)].map(([, to]) => to);
   assert.ok(reached.length > 0, "the page reaches nothing");
   for (const to of reached) {
-    assert.match(to, /^[`"']api[/$]|^`api\$\{/, `the page reaches ${to}`);
+    assert.match(
+      to,
+      /^[`"']api[/$]|^`api\$\{|^[`"']\/api\//,
+      `the page reaches ${to}`,
+    );
   }
 });
 
