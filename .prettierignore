@@ -1,2 +1,4 @@
 # arch-reader/ is the copy of the arch-reader app, kept as Arch gives it (E2.10).
 arch-reader/
+# handlers/arch/ holds the four Arch handlers as Arch gives them, unchanged (E7.23).
+handlers/arch/

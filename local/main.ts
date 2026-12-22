@@ -8,6 +8,7 @@
 import {
   chmodSync,
   copyFileSync,
+  existsSync,
   mkdirSync,
   readFileSync,
   readdirSync,
@@ -179,6 +180,15 @@ async function begin(
     if (!entry.isFile()) continue;
     const copy = join(copies, entry.name);
     copyFileSync(join(settings.handlers, entry.name), copy);
+    chmodSync(copy, 0o600);
+  }
+  // The Arch handler (E7.23): ARCH-HANDLER.md of the subfolder arch/ is copied
+  // as arch.md, so that the orch can name it; where it is missing, begin
+  // writes no arch.md and goes on.
+  const archHandler = join(settings.handlers, "arch", "ARCH-HANDLER.md");
+  if (existsSync(archHandler)) {
+    const copy = join(copies, "arch.md");
+    copyFileSync(archHandler, copy);
     chmodSync(copy, 0o600);
   }
   setup.handlers = copies;
