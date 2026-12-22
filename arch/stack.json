@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 757,
+ "rev": 758,
  "author": "Claude-builder",
- "action": "Code pin removed · the repository Thesis-Web/Keel · branch main → E3.7",
- "stamp": "2026-12-22 00:26:36",
+ "action": "Code pin removed · the repository Thesis-Web/Keel · branch main → E3.8",
+ "stamp": "2026-12-22 00:26:39",
  "rows": [
   {
    "id": "L1",
@@ -21276,20 +21276,6 @@
    "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
    "branch": "main",
    "blob": "fe05de5d479cd8c591bbf91dc6b7d84434bd7776ed4d96deacf8c97f8de76f19"
-  },
-  {
-   "id": "C178",
-   "repo": "Thesis-Web/Keel",
-   "path": "",
-   "start": 0,
-   "end": 0,
-   "ids": [
-    "E3.8"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 22:49:39",
-   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
-   "branch": "main"
   },
   {
    "id": "C180",
