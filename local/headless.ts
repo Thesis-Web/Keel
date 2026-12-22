@@ -118,12 +118,13 @@ export async function start(
     join(process.env.XDG_RUNTIME_DIR || tmpdir(), `keel-${worker}-`),
   );
   const prompt = join(folder, `${worker}.prompt`);
-  const handlerText = readFileSync(document, "utf8");
-  writeFileSync(
-    prompt,
-    `${handlerText}${handlerText.endsWith("\n") ? "" : "\n"}\n${after}\n`,
-    { mode: 0o600 },
-  );
+  // The handler goes into the prompt without its part "Your sign-in", from
+  // that heading to the end: no password is in the prompt file, and the
+  // worker reads its sign-in from its copy, $KEEL_HANDLERS/$KEEL_ROLE.md.
+  const handlerText = readFileSync(document, "utf8")
+    .split(/^## Your sign-in[ \t]*$/m)[0]
+    .trimEnd();
+  writeFileSync(prompt, `${handlerText}\n\n${after}\n`, { mode: 0o600 });
   let settings = "";
   if (on && order.machine) {
     settings = join(folder, `${worker}.settings`);
