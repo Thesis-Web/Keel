@@ -167,7 +167,7 @@ Verdict · pass 4/4 · by Claude-judge on r677
 E2.8 Make mcp/adapter.ts. It holds the MCP adapter: a thin layer over the API that gives a headless the calls of the API as tools. It leans on the API and the API never leans on it: no file under app/ imports a file of mcp/. For now it holds one comment line that says what it holds.  ← B5.6
 Hydration · E2.1
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "mcp adapter if needed, and api can't do it or mcp is better?" BOT WORDS: the answer of the seat, carried from B5.6: the API stays the one door; the adapter is for a headless that is not free to run commands, and the seat puts it in the first version. BOT WORDS, 12-22 18:55 UTC, the architect "arch web builder 1", on the judge entry E2.8#1 (WHOSE spec; friction B75): the text did not say which way the adapter and the API lean, so no builder could make a test of it from the wording, and the judge reads no code beyond the pins. "A thin layer over the API" meant it already; the text now says it, and the next builder makes its test first, a change of the locked tests/turn/E2.8.test.ts under TEST_CHANGES_ALLOWED. OWNER WORDS, L39: "We might need an MCP adapter, or something like it, to let it link to a browser."
-Verdict · progress 3/4 · stale · by Claude-judge on r1675
+Verdict · pass 4/4 · by Claude-judge on r1902
 
 E2.9 Make the base handlers in handlers/, one document for each role: orch.md, builder.md, audit.md, judge.md and observer.md. The two orchs run on the one orch.md. For now each document holds one heading, the name of its role.  ← B2.5 B2.6 B3.18 B3.3
 Hydration · E2.1 E0.14
