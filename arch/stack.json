@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1188,
+ "rev": 1189,
  "author": "Claude-builder",
- "action": "Code pin · tests/section/7.test.ts:1–582 → E1.16",
- "stamp": "2026-12-22 09:08:42",
+ "action": "Code pin · mcp/adapter.ts:1–2 → E2.8",
+ "stamp": "2026-12-22 09:08:46",
  "rows": [
   {
    "id": "L1",
@@ -22956,6 +22956,20 @@
    "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
    "branch": "main",
    "blob": "ebbfcee32e0d7c730c66ea4f1f188f83e44f952ea6d231bedd2bb8224c33d343"
+  },
+  {
+   "id": "C325",
+   "path": "mcp/adapter.ts",
+   "start": 1,
+   "end": 2,
+   "ids": [
+    "E2.8"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 09:08:46",
+   "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
+   "branch": "main",
+   "blob": "358dbfd5e712b75295fe45c57b91e33c7af69cd6aca06158e3835cde4abc0d7c"
   }
  ]
 }
