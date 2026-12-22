@@ -12,7 +12,7 @@ The orch writes your creds into the copy of this document you were handed, the f
 
 The copy of the orch holds the lines of every role; you read only the lines that start with your role.
 
-A variable of your shell does not live from one command to the next. So each command that calls Keel starts with the load and the login, and makes its calls in that same command. The load reads your user name into the variable KEEL_USER of your shell and your password into KEEL_PASS, from the lines of your role in $KEEL_HANDLERS/$KEEL_ROLE.md, with shell builtins only; login sends the body of the sign-in on standard input. So the password is in no command line and in no list of processes. The token goes in no file. Each call below is one curl command that uses those variables and nothing typed by hand; what stands between < and > is what you send.
+A variable of your shell does not live from one command to the next. So each command that calls Keel starts with the load and the login, and makes its calls in that same command. The load reads your user name into the variable KEEL_USER of your shell and your password into KEEL_PASS, from the lines of your role in $KEEL_HANDLERS/$KEEL_ROLE.md, with shell builtins only; login sends the body of the sign-in on standard input, and every other call gives curl the header that holds the token on standard input too, as its config: `-K -`, fed by a here-string of the shell. So neither the password nor the token is ever on a command line or typed into a command, and neither is in a list of processes, not even while a wait is held. The token goes in no file. Each call below is one curl command that uses those variables and nothing typed by hand; what stands between < and > is what you send.
 
 Keel checks your sign-in and your level on every call. A call your level may not make is refused with 403: it is not to be tried another way. A wait is held until somebody says something to you or your role.
 
@@ -37,113 +37,123 @@ KEEL_TOKEN=$(printf '%s\n%s\n%s' "$KEEL_USER" "$KEEL_PASS" "$KEEL_WORKER" \
 say: a flag or a nudge, to a role, a worker or the person.
 
 ```sh
-curl -sS -X POST "$KEEL_URL/api/say" -H "Authorization: Bearer $KEEL_TOKEN" \
-  -H 'content-type: application/json' -d '{"kind": "<flag or nudge>", "to": "<to>", "text": "<text>"}'
+curl -sS -X POST "$KEEL_URL/api/say" -K - \
+  -H 'content-type: application/json' -d '{"kind": "<flag or nudge>", "to": "<to>", "text": "<text>"}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 wait: held until somebody says something to you or your role; it answers with the sayings, oldest first.
 
 ```sh
-curl -sS "$KEEL_URL/api/wait" -H "Authorization: Bearer $KEEL_TOKEN"
+curl -sS "$KEEL_URL/api/wait" -K - <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 workers: the workers that are alive, where they are working and what on.
 
 ```sh
-curl -sS "$KEEL_URL/api/workers" -H "Authorization: Bearer $KEEL_TOKEN"
+curl -sS "$KEEL_URL/api/workers" -K - <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 tokens: the count of your tokens.
 
 ```sh
-curl -sS -X POST "$KEEL_URL/api/tokens" -H "Authorization: Bearer $KEEL_TOKEN" \
-  -H 'content-type: application/json' -d '{"tokens": <count>}'
+curl -sS -X POST "$KEEL_URL/api/tokens" -K - \
+  -H 'content-type: application/json' -d '{"tokens": <count>}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 said: every saying with an n above the one given; after=0 gives them all.
 
 ```sh
-curl -sS "$KEEL_URL/api/said?after=0" -H "Authorization: Bearer $KEEL_TOKEN"
+curl -sS "$KEEL_URL/api/said?after=0" -K - <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 worker/start: spin up a worker of a role, with its handler and its hydration, and what it is working on.
 
 ```sh
-curl -sS -X POST "$KEEL_URL/api/worker/start" -H "Authorization: Bearer $KEEL_TOKEN" \
-  -H 'content-type: application/json' -d '{"role": "<role>", "handler": "<handler>", "hydration": "<hydration>", "what": "<what>"}'
+curl -sS -X POST "$KEEL_URL/api/worker/start" -K - \
+  -H 'content-type: application/json' -d '{"role": "<role>", "handler": "<handler>", "hydration": "<hydration>", "what": "<what>"}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 worker/kill: spin a worker down.
 
 ```sh
-curl -sS -X POST "$KEEL_URL/api/worker/kill" -H "Authorization: Bearer $KEEL_TOKEN" \
-  -H 'content-type: application/json' -d '{"worker": "<worker>"}'
+curl -sS -X POST "$KEEL_URL/api/worker/kill" -K - \
+  -H 'content-type: application/json' -d '{"worker": "<worker>"}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 sheet/new: the sheet of the next turn, for a block.
 
 ```sh
-curl -sS -X POST "$KEEL_URL/api/sheet/new" -H "Authorization: Bearer $KEEL_TOKEN" \
-  -H 'content-type: application/json' -d '{"block": "<block>"}'
+curl -sS -X POST "$KEEL_URL/api/sheet/new" -K - \
+  -H 'content-type: application/json' -d '{"block": "<block>"}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 sheet/tick: tick a task of your role on the newest sheet.
 
 ```sh
-curl -sS -X POST "$KEEL_URL/api/sheet/tick" -H "Authorization: Bearer $KEEL_TOKEN" \
-  -H 'content-type: application/json' -d '{"task": "<task>"}'
+curl -sS -X POST "$KEEL_URL/api/sheet/tick" -K - \
+  -H 'content-type: application/json' -d '{"task": "<task>"}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 sheet: the newest sheet; add ?turn=<n> for the sheet of another turn.
 
 ```sh
-curl -sS "$KEEL_URL/api/sheet" -H "Authorization: Bearer $KEEL_TOKEN"
+curl -sS "$KEEL_URL/api/sheet" -K - <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 sheet/commit: commit the sheet of a turn.
 
 ```sh
-curl -sS -X POST "$KEEL_URL/api/sheet/commit" -H "Authorization: Bearer $KEEL_TOKEN" \
-  -H 'content-type: application/json' -d '{"turn": <turn>}'
+curl -sS -X POST "$KEEL_URL/api/sheet/commit" -K - \
+  -H 'content-type: application/json' -d '{"turn": <turn>}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 git/push: push a commit, by its full ID.
 
 ```sh
-curl -sS -X POST "$KEEL_URL/api/git/push" -H "Authorization: Bearer $KEEL_TOKEN" \
-  -H 'content-type: application/json' -d '{"commit": "<commit>"}'
+curl -sS -X POST "$KEEL_URL/api/git/push" -K - \
+  -H 'content-type: application/json' -d '{"commit": "<commit>"}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 git/pushed: the last answer of the push of a commit.
 
 ```sh
-curl -sS "$KEEL_URL/api/git/pushed?commit=<commit>" -H "Authorization: Bearer $KEEL_TOKEN"
+curl -sS "$KEEL_URL/api/git/pushed?commit=<commit>" -K - <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 git/pin: push the pin to a commit.
 
 ```sh
-curl -sS -X POST "$KEEL_URL/api/git/pin" -H "Authorization: Bearer $KEEL_TOKEN" \
-  -H 'content-type: application/json' -d '{"commit": "<commit>"}'
+curl -sS -X POST "$KEEL_URL/api/git/pin" -K - \
+  -H 'content-type: application/json' -d '{"commit": "<commit>"}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 git/pin-back: move the pin back.
 
 ```sh
-curl -sS -X POST "$KEEL_URL/api/git/pin-back" -H "Authorization: Bearer $KEEL_TOKEN" \
-  -H 'content-type: application/json' -d '{}'
+curl -sS -X POST "$KEEL_URL/api/git/pin-back" -K - \
+  -H 'content-type: application/json' -d '{}' \
+  <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 manifold: the seams of Keel, each own or plugged.
 
 ```sh
-curl -sS "$KEEL_URL/api/manifold" -H "Authorization: Bearer $KEEL_TOKEN"
+curl -sS "$KEEL_URL/api/manifold" -K - <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 thing: the creds of an outside thing your role may use.
 
 ```sh
-curl -sS "$KEEL_URL/api/thing?name=<name>" -H "Authorization: Bearer $KEEL_TOKEN"
+curl -sS "$KEEL_URL/api/thing?name=<name>" -K - <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
 ## Reaching Arch
