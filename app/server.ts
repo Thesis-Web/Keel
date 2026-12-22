@@ -33,3 +33,4 @@ server.listen(port, host, () => {
   const at = server.address() as AddressInfo;
   console.log(`Keel listens on ${at.address} port ${at.port}`);
 });
+// PROOF, planted for E6.9 sentence 5: a commit of work with its own turn test, the switch off.
