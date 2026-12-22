@@ -111,7 +111,7 @@ Built: in $XDG_STATE_HOME, or ~/.local/state, under keel/<the folder name of rep
 
 ### E5.4 · silent: what is removed of a dead worker
 
-The line names the prompt file: that is removed; the folder of the worker and its settings file stay. Ruled: kept.
+The line names the prompt file. Ruled in block 10 (ruling 4 and the architect's ruling b, E3.9, L141): the worker's own folder goes, with its files, the prompt file, the settings file and, under systemd, the file of its environment, when the worker is killed (kill, killall, build/stop) and when it is found dead.
 
 ### E5.7 · silent: a role with no entry in machine
 
@@ -144,3 +144,7 @@ tests/section/5.test.ts and tests/section/6.test.ts hold a headless program name
 ### E3.4 · spoke: the array waits of app/router.ts
 
 app/router.ts:33 holds waits, the requests held open by E4.6. It is not exported, holds no saying and is kept in memory only: the router's runtime state that E2.4 puts in that file, not a second store of sayings. Ruled: E3.4 passes. Kept.
+
+### E5.7 and E3.14 · silent: the stored machine entries of an account
+
+The starting texts of app/typical.json changed in block 10 (the deny lists of E5.7). No line says what becomes of the entries an account already stores in its settings.json. Built: they are left as they are, as the user's data (E5.7: the user can switch or adjust them, role by role; E3.14). An account whose flow typical holds no machine entries gets the new texts through filled(), at read, without writing. Ruled: kept (the architect's ruling c).
