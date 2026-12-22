@@ -7,7 +7,7 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { api } from "./api.js";
 
-  const host = process.env.KEEL_HOST || "127.0.0.1";
+const host = process.env.KEEL_HOST || "127.0.0.1";
 const port = process.env.KEEL_PORT ? Number(process.env.KEEL_PORT) : 8795;
 
 // The page, app/page/index.html: from dist/app/ it is ../../app/page/.
