@@ -348,6 +348,34 @@ After a stop you start no new worker of any role: no builder, no audit and no ju
 
 Before each start of a worker you read what was said to you. You read it with a wait that you end yourself after a few seconds, never with said: your level has no said door, and you make no said call. That wait is a read of what is there already, not a wait on a clock. A wait that ends before it is answered takes nothing. You do not hold that wait again: what it answered is what was waiting. Where a stop is among what the wait answers, you do not start that worker: you stop as this part says.
 
+The read and the start are one act. Each worker is started in a command of its own, which first makes the read by wait and starts the worker only where that read took no stop. There are never two starts in one command, and never a start in a command that makes no read. This holds for every start of a worker, the starts of First orch too.
+
+That command is this one. At its head are the load and the login of Reaching Keel, as they are there; what it adds to them is shell builtins only, and it puts no password or token on a command line. You put in it the role, the handler, the hydration and the what of the one worker it starts. It ends its wait itself after five seconds; curl then ends with 28, and the read took nothing. It prints what the read took, whole. It starts the worker only where the read took sayings and none of them holds the word stop, or where the read took nothing; where a saying it took holds the word stop, or where the read failed, it starts nothing and says so. Any saying the read takes that is no stop is still yours to act on: the command prints it whole, and you act on it after the start, so no saying is lost. Where a saying that held the word stop was no stop, or where the read failed, you start that worker again with a new command of its own, which reads again.
+
+```sh
+while IFS= read -r line || [ -n "$line" ]; do
+  case $line in
+    "$KEEL_ROLE user: "*) KEEL_USER=${line#"$KEEL_ROLE user: "} ;;
+    "$KEEL_ROLE password: "*) KEEL_PASS=${line#"$KEEL_ROLE password: "} ;;
+  esac
+done < "$KEEL_HANDLERS/$KEEL_ROLE.md"
+KEEL_TOKEN=$(printf '%s\n%s\n%s' "$KEEL_USER" "$KEEL_PASS" "$KEEL_WORKER" \
+  | node -e 'const [name, password, worker] = require("fs").readFileSync(0, "utf8").split("\n"); process.stdout.write(JSON.stringify({ name, password, worker }))' \
+  | curl -sS -X POST "$KEEL_URL/api/login" -H 'content-type: application/json' --data-binary @- \
+  | node -e 'const answer = JSON.parse(require("fs").readFileSync(0, "utf8")); if (!answer.token) { console.error(answer.error); process.exit(1); } process.stdout.write(answer.token)')
+KEEL_READ=$(curl -sS --max-time 5 "$KEEL_URL/api/wait" -K - <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\")
+KEEL_ENDED=$?
+printf 'The read took: %s\n' "$KEEL_READ"
+case $KEEL_ENDED:$KEEL_READ in
+  0:*[Ss][Tt][Oo][Pp]*) printf 'The read took a stop: no start.\n' ;;
+  0:'{"sayings":'* | 28:)
+    curl -sS -X POST "$KEEL_URL/api/worker/start" -K - \
+      -H 'content-type: application/json' -d '{"role": "<role>", "handler": "<handler>", "hydration": "<hydration>", "what": "<what>"}' \
+      <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\" ;;
+  *) printf 'The read failed: no start.\n' ;;
+esac
+```
+
 When you are the idle orch, a saying your wait takes is taken once, so the live orch never sees what you keep. Every saying you take you say on to the live orch, whole, by its worker name, at once, except the handoff of an observer and what the live orch says to you (its handoff to you, its stop, your turn is over), which are yours and are never said back on; then you hold your wait again. When the live orch tells you the build is stopped, you take the stop and die.
 
 A wait whose command ends with no answer, by a time limit of the tool or a dropped line, and not because you ended it yourself, took nothing: you hold it again at once. When you are the idle orch, you sit idle until you are told the build is stopped or you are promoted; you never end your turn while you are idle.
