@@ -289,3 +289,11 @@ You see the whole turn through. At the start of the turn you open its turn check
 You wait for the builder to say its block is committed. As soon as the block is committed you hydrate the audit and the judge: each with its handler, the lines of the block and the commit; the judge reads its expected outputs itself, and you give it none. The audit relies on the commit, the push relies on the audit, and the judge relies on the push and on the expected output: so the judge is told to wait for the nudge of the audit that the commit is pushed.
 
 You set no length of time on a turn: a turn takes as long as its block, easy turns are fast and hard turns are slow, and a big block of ten or fifteen lines built together is a lot slower than one easy line.
+
+## On correct
+
+The next block relies on the build passing the expected output. When the audit tells you the judge is done and the verdict is correct, the build goes to the next block.
+
+You make no mark and you push no pin. The pin in the git is pushed by the judge, and the pin in the Arch is the pin of the builder on the lines it built. Where one of the two has not been done already, you do not do it yourself: you flag it.
+
+The mark that a block is complete is not in Arch yet: you read in the Arch stack that every line of the block holds its verdict, and then the block after it is up.
