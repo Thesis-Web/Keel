@@ -76,6 +76,14 @@
       .flag {
         color: var(--bad);
       }
+      #tree ul {
+        margin: 0;
+        padding-left: 18px;
+        list-style: none;
+      }
+      #tree a {
+        color: var(--a);
+      }
       .scroll {
         overflow-x: auto;
       }
@@ -103,6 +111,7 @@
       <p id="refused" class="error" hidden></p>
     </form>
     <main id="signed" hidden>
+      <p>The build stack that steadies the ship for the build.</p>
       <nav>
         <button id="settingsButton" type="button" aria-pressed="false" hidden>
           Settings
@@ -139,6 +148,10 @@
         </form>
         <h2>Sayings</h2>
         <ol id="sayings"></ol>
+        <div id="treePart" hidden>
+          <h2>Tree</h2>
+          <div id="tree"></div>
+        </div>
       </section>
       <section id="settings" hidden>
         <div id="offer" hidden>
@@ -240,10 +253,9 @@
       $("signin").addEventListener("submit", async (event) => {
         event.preventDefault();
         showError("");
-        const answer = await call("POST", "/login", {
-          name: $("name").value,
-          password: $("password").value,
-        });
+        const name = $("name").value;
+        const password = $("password").value;
+        const answer = await call("POST", "/login", { name, password });
         $("password").value = "";
         if (answer === null) return;
         token = answer.token;
@@ -253,6 +265,7 @@
         const owner = level === "owner";
         $("settingsButton").hidden = !owner;
         showView(false);
+        await signInToArch(name, password);
         await readStatus();
       });
 
@@ -271,6 +284,11 @@
         $("sayings").replaceChildren();
         $("parts").replaceChildren();
         $("creds").value = "";
+        archSignIn = null;
+        treeSheet = null;
+        treeRead = null;
+        $("tree").replaceChildren();
+        $("treePart").hidden = true;
         showError(text ?? "");
       }
 
@@ -283,22 +301,26 @@
           ? "The machine is connected."
           : "No machine is connected.";
         $("workers").replaceChildren(
-          head("Worker", "Role", "What", "Tokens", "Started", "Where"),
+          head("Worker", "Role", "Tokens", "Block"),
           ...status.workers.map((one) =>
             el(
               "tr",
               {},
               td(one.worker),
               td(one.role),
-              td(one.what),
               td(one.tokens ?? ""),
-              td(one.started),
-              td(one.where),
+              td(one.what),
             ),
           ),
         );
         sheet = status.turn > 0 ? await call("GET", "/sheet") : null;
         showSheet();
+        // The tree is read again each time the turn check list changes.
+        const shown = JSON.stringify(sheet);
+        if (shown !== treeSheet) {
+          treeSheet = shown;
+          void readTree();
+        }
         if (waiting === null) void waitForSayings();
       }
 
@@ -368,6 +390,197 @@
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden && token !== null) void readStatus();
       });
+
+      // The tree of the git of the build (E7.1, E4.12, E4.19): with the git
+      // seam at plugged, the tree Arch holds for the stack of the build, read
+      // from Arch on the same site with the user name and the password typed
+      // at the sign-in, by the calls of the sign-in and of code of the Arch
+      // reader. Keel stores none of it. The token of Arch is kept in memory
+      // only, and the password in nothing after the sign-in.
+      let archSignIn = null;
+      // The turn check list the tree was last read for, as JSON.
+      let treeSheet = null;
+      // The tree as Arch last gave it.
+      let treeRead = null;
+      const noArch =
+        "Sign in to Arch with the same user name and password to see the tree.";
+
+      // One call of Arch, as the Arch reader makes it: the body of an answer
+      // of 200, or null.
+      async function archPost(verb, body, archToken) {
+        try {
+          const answer = await fetch(`/api/${verb}`, {
+            method: "POST",
+            headers: {
+              "content-type": "application/json",
+              "x-arch": "1",
+              ...(archToken ? { authorization: `Bearer ${archToken}` } : {}),
+            },
+            body: JSON.stringify(body),
+          });
+          return answer.status === 200 ? await answer.json() : null;
+        } catch {
+          return null;
+        }
+      }
+
+      // At the sign-in of Keel, where the git seam is at plugged: the sign-in
+      // to Arch with the same user name and password.
+      async function signInToArch(name, password) {
+        archSignIn = null;
+        const manifold = await call("GET", "/manifold");
+        const plugged = manifold?.seams.git.use === "plugged";
+        $("treePart").hidden = !plugged;
+        if (!plugged) return;
+        const signed = await archPost("login", { name, password, cli: true });
+        if (signed?.token) archSignIn = signed;
+      }
+
+      // The stack of the build: the one stack the sign-in opens, or the one
+      // the person picked once, kept by the browser.
+      function stackOf() {
+        const stacks = archSignIn.stacks ?? [];
+        if (stacks.length === 1) return stacks[0];
+        const kept = localStorage.getItem("keel-arch-stack");
+        return stacks.find((one) => one.id === kept) ?? null;
+      }
+
+      async function readTree() {
+        if ($("treePart").hidden) return;
+        if (archSignIn === null) {
+          $("tree").replaceChildren(el("p", {}, noArch));
+          return;
+        }
+        const stack = stackOf();
+        if (stack === null) {
+          const stacks = archSignIn.stacks ?? [];
+          $("tree").replaceChildren(
+            el(
+              "select",
+              {
+                "aria-label": "The stack of the build",
+                onchange: (event) => {
+                  localStorage.setItem("keel-arch-stack", event.target.value);
+                  void readTree();
+                },
+              },
+              ...choice(["", ...stacks.map((one) => one.id)], "", [
+                "Pick the stack of the build",
+                ...stacks.map((one) => one.title),
+              ]),
+            ),
+          );
+          return;
+        }
+        const got = await archPost(
+          "code",
+          { stack: stack.id, fresh: true },
+          archSignIn.token,
+        );
+        if (got === null) {
+          archSignIn = null;
+          $("tree").replaceChildren(el("p", {}, noArch));
+          return;
+        }
+        treeRead = got;
+        showTree();
+      }
+
+      // A file opens where it lives, as in Arch: on the local machine, in the
+      // editor, where the person gave the folder of the checkout, or else on
+      // its git host, in a new window, at that commit.
+      function fileOf(path, got) {
+        const name = path.split("/").at(-1);
+        const enc = (text) => text.split("/").map(encodeURIComponent).join("/");
+        const folder = (localStorage.getItem("keel-checkout") ?? "")
+          .replace(/\\/g, "/")
+          .replace(/\/+$/, "");
+        if (folder !== "") {
+          const at = enc(folder)
+            .replace(/^([A-Za-z])%3A/, "$1:")
+            .replace(/^\//, "");
+          return el(
+            "a",
+            { href: "vscode://file/" + at + "/" + enc(path) },
+            name,
+          );
+        }
+        const web = got.web;
+        if (!web) return el("span", {}, name);
+        const at = `${got.commit}/${enc(path)}`;
+        const href =
+          web.kind === "gitlab"
+            ? `${web.url}/-/blob/${at}`
+            : web.kind === "bitbucket"
+              ? `${web.url}/src/${at}`
+              : web.kind === "gitea"
+                ? `${web.url}/src/commit/${at}`
+                : `${web.url}/blob/${at}`;
+        return el("a", { href, target: "_blank", rel: "noopener" }, name);
+      }
+
+      // The tree as the Code page of Arch shows it: the branch with its
+      // newest commit, and the files as a tree whose folders fold.
+      function showTree() {
+        const got = treeRead;
+        if (!got.connected) {
+          $("tree").replaceChildren(el("p", {}, "This stack has no tree yet."));
+          return;
+        }
+        const newest = got.branches.find((one) => one.name === got.branch);
+        const top = {};
+        for (const { path } of got.files) {
+          const parts = path.split("/");
+          let at = top;
+          for (const part of parts.slice(0, -1)) at = at[`${part}/`] ??= {};
+          at[parts.at(-1)] = path;
+        }
+        const list = (folder) =>
+          el(
+            "ul",
+            {},
+            ...Object.keys(folder)
+              .sort(
+                (a, b) =>
+                  Number(b.endsWith("/")) - Number(a.endsWith("/")) ||
+                  a.localeCompare(b),
+              )
+              .map((name) =>
+                typeof folder[name] === "string"
+                  ? el("li", {}, fileOf(folder[name], got))
+                  : el(
+                      "li",
+                      {},
+                      el(
+                        "details",
+                        {},
+                        el("summary", {}, name),
+                        list(folder[name]),
+                      ),
+                    ),
+              ),
+          );
+        $("tree").replaceChildren(
+          el(
+            "p",
+            {},
+            `${got.branch} · ${String(got.commit).slice(0, 10)}`,
+            newest?.subject ? ` · ${newest.subject}` : "",
+          ),
+          input({
+            value: localStorage.getItem("keel-checkout") ?? "",
+            placeholder: "The folder of your checkout",
+            "aria-label": "The folder of your checkout",
+            onchange: (event) => {
+              const folder = event.target.value.trim();
+              if (folder === "") localStorage.removeItem("keel-checkout");
+              else localStorage.setItem("keel-checkout", folder);
+              showTree();
+            },
+          }),
+          list(top),
+        );
+      }
 
       // The turn check list (E6.7): the newest sheet, its turn, its block,
       // and one row for each task with its role, its tick, the time and the
