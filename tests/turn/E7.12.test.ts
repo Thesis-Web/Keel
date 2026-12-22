@@ -142,7 +142,7 @@ test('E7.12: "Stop" starts each worker in a command of its own, which first make
     "Each worker is started in a command of its own, which first makes the read by wait and starts the worker only where that read took no stop",
     "There are never two starts in one command, and never a start in a command that makes no read",
     "This holds for every start of a worker, the starts of First orch too",
-    "At its head are the load and the login of Reaching Keel, as they are there; what it adds to them is shell builtins only, and it puts no password or token on a command line",
+    "At its head are the load and the login of Reaching Keel, as they are there; what it adds to them is the read and the start, two calls made as the calls of Reaching Keel are made, with shell builtins only around them, and it puts no password or token on a command line",
     "It ends its wait itself after five seconds",
     "It starts the worker only where the read took sayings and none of them holds the word stop, or where the read took nothing",
     "where a saying it took holds the word stop, or where the read failed, it starts nothing and says so",
