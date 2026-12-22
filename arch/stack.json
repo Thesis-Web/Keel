@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 788,
- "author": "Claude-builder",
- "action": "Code pin · local/headless.ts:90–102 → E5.7",
- "stamp": "2026-12-22 01:12:57",
+ "rev": 789,
+ "author": "James",
+ "action": "Added 6 lines · L412 to L417",
+ "stamp": "2026-12-22 01:19:00",
  "rows": [
   {
    "id": "L1",
@@ -19396,6 +19396,54 @@
   {
    "id": "L411",
    "text": "for the rest of this build arc is owner.. able to answer for the owner in his absence.",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L412",
+   "text": "Only a few things stop the build:",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L413",
+   "text": "money or token budgets",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L414",
+   "text": "passwords or keys",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L415",
+   "text": "finished",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L416",
+   "text": "which project to run",
+   "note": "",
+   "review": "",
+   "pins": [],
+   "src": "Created by James"
+  },
+  {
+   "id": "L417",
+   "text": "everything else should be answered by arch, orch, or judge.... the owner should not have to see the build stopped because the bot doesn't want to make a choice. My the choice in the scope of the spec, log the providence and keep the build going.... Use common sense, understand what it is we are trying to build, build it..... follow the spec... if it's wrong it's because the arch handler made it wrong, make him fix it and move on!!!! If you need two use them both, but orch would have to clear them and spend them back up.... this build should have taking a few hours ,, we are almost done with the 2nd day.... get you shit together.",
    "note": "",
    "review": "",
    "pins": [],
