@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1041,
+ "rev": 1042,
  "author": "Claude-builder",
- "action": "Code pin · local/main.ts:322–326 → E5.6",
- "stamp": "2026-12-22 06:29:07",
+ "action": "Code pin · app/settings.ts:123–142 → E5.7 · in place of C173 (stale)",
+ "stamp": "2026-12-22 06:29:11",
  "rows": [
   {
    "id": "L1",
@@ -16198,7 +16198,8 @@
      "v": "progress",
      "met": 5,
      "of": 6
-    }
+    },
+    "stale": true
    }
   },
   {
@@ -21337,20 +21338,6 @@
    "blob": "9bd9a7eb9e6e30627665b6e953cf6134a922ebefc230f8dc912f21e59e5a43f8"
   },
   {
-   "id": "C173",
-   "path": "app/settings.ts",
-   "start": 119,
-   "end": 133,
-   "ids": [
-    "E5.7"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 22:49:18",
-   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
-   "branch": "main",
-   "blob": "fe05de5d479cd8c591bbf91dc6b7d84434bd7776ed4d96deacf8c97f8de76f19"
-  },
-  {
    "id": "C180",
    "path": "app/router.ts",
    "start": 60,
@@ -22766,6 +22753,20 @@
    "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
    "branch": "main",
    "blob": "c01d8b0f89a8de902b587c1d3c286cbc079941318cbc6b4aa3305be06205341d"
+  },
+  {
+   "id": "C294",
+   "path": "app/settings.ts",
+   "start": 123,
+   "end": 142,
+   "ids": [
+    "E5.7"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 06:29:11",
+   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
+   "branch": "main",
+   "blob": "5519071aae3f2a9c2b038803b455ddfa64a740a873cc1df97f5601db8ec250b6"
   }
  ]
 }
