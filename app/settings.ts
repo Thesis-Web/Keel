@@ -75,13 +75,16 @@ const manifold: Manifold = {
 };
 
 // The settings of an account: its flows, the name of the flow in force, its
-// things with their creds, its git setup and its manifold.
+// things with their creds, its git setup and its manifold; and testsFirst,
+// the switch of the check of git that the tests came first, true from the
+// start (E6.9).
 export type AccountSettings = {
   flows: Flow[];
   flow: string;
   things: Thing[];
   git: { remote: string; branch: string };
   manifold: Manifold;
+  testsFirst: boolean;
 };
 
 // The settings an account starts with.
@@ -92,6 +95,7 @@ function first(): AccountSettings {
     things: structuredClone(things),
     git: { remote: "", branch: "" },
     manifold: structuredClone(manifold),
+    testsFirst: true,
   };
 }
 
@@ -146,6 +150,8 @@ export function settingsOf(
   const all = allSettings(folder);
   if (!Object.hasOwn(all, account)) return null;
   all[account].flows.forEach(filled);
+  // An account kept before E6.9 has the check on, as from the start.
+  all[account].testsFirst ??= true;
   return all[account];
 }
 

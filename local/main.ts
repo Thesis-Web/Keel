@@ -278,6 +278,31 @@ async function sheet(
   return { ok: true, commit, pushed };
 }
 
+// push (E5.8, E6.9): the commit to the branch of the remote. Where the check
+// of git that the tests came first is off, the same commit goes first to the
+// ref refs/keel/tests-first-off/<the full commit> of the remote, so that the
+// runner of git leaves the check of the order out for that push; where that
+// push is refused, the branch is not pushed.
+async function pushBranch(
+  commit: string,
+  remote: string,
+  branch: string,
+  testsFirst: boolean,
+): Promise<Reply> {
+  let output = "";
+  if (!testsFirst) {
+    const off = await git(
+      "push",
+      remote,
+      `${commit}:refs/keel/tests-first-off/${commit}`,
+    );
+    output = off.output;
+    if (off.code !== 0) return { ok: true, accepted: false, output };
+  }
+  const run = await git("push", remote, `${commit}:refs/heads/${branch}`);
+  return { ok: true, accepted: run.code === 0, output: output + run.output };
+}
+
 // One order from the web app, and the reply of the part to it.
 async function carry(
   name: string,
@@ -300,12 +325,12 @@ async function carry(
       typeof data.model === "string" ? data.model : null,
     );
   } else if (name === "push") {
-    const run = await git(
-      "push",
+    answer = await pushBranch(
+      String(data.commit),
       String(data.remote),
-      `${String(data.commit)}:refs/heads/${String(data.branch)}`,
+      String(data.branch),
+      data.testsFirst !== false,
     );
-    answer = { ok: true, accepted: run.code === 0, output: run.output };
   } else if (name === "pin") {
     answer = await pin(
       settings.pin,

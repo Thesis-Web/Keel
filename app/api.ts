@@ -465,6 +465,7 @@ const routes = new Map<string, Route>([
         things: caller.settings.things.map(({ name }) => name),
         git: caller.settings.git,
         manifold: caller.settings.manifold,
+        testsFirst: caller.settings.testsFirst,
       }),
     },
   ],
@@ -629,6 +630,19 @@ const routes = new Map<string, Route>([
           refuse(400, "Send remote and branch.");
         }
         caller.settings.git = { remote, branch };
+        keep(caller);
+        return { ok: true };
+      },
+    },
+  ],
+  [
+    "/keel/api/settings/tests-first",
+    {
+      method: "POST",
+      door: (level) => level.settings,
+      run: ({ body, caller }) => {
+        if (typeof body.on !== "boolean") refuse(400, "Send on.");
+        caller.settings.testsFirst = body.on;
         keep(caller);
         return { ok: true };
       },
@@ -820,6 +834,7 @@ const routes = new Map<string, Route>([
           commit: body.commit,
           remote,
           branch,
+          testsFirst: caller.settings.testsFirst,
         });
         const answered = {
           accepted: reply.accepted === true,
