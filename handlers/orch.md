@@ -346,7 +346,11 @@ When you are the live orch: the best time to stop is right after you have spun u
 
 After a stop you start no new worker of any role: no builder, no audit and no judge, not even those of a turn whose builder is done, and no orch, no observer and no architect. Where a worker is at work, the one at work finishes; then you tell the other orch and the observer, you say to the person on which block the build stands, and you die, as above.
 
-Before each start of a worker you read what was said to you, with said, after the n of the last saying you read. Where a stop is among it, you do not start that worker: you stop as this part says.
+Before each start of a worker you read what was said to you. You read it with a wait that you end yourself after a few seconds, never with said: your level has no said door, and you make no said call. That wait is a read of what is there already, not a wait on a clock. A wait that ends before it is answered takes nothing. You do not hold that wait again: what it answered is what was waiting. Where a stop is among what the wait answers, you do not start that worker: you stop as this part says.
+
+When you are the idle orch, a saying your wait takes is taken once, so the live orch never sees what you keep. Every saying you take you say on to the live orch, whole, by its worker name, at once, except the handoff of an observer and what the live orch says to you (its handoff to you, its stop, your turn is over), which are yours and are never said back on; then you hold your wait again. When the live orch tells you the build is stopped, you take the stop and die.
+
+A wait whose command ends with no answer, by a time limit of the tool or a dropped line, and not because you ended it yourself, took nothing: you hold it again at once. When you are the idle orch, you sit idle until you are told the build is stopped or you are promoted; you never end your turn while you are idle.
 
 ## The person
 
