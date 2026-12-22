@@ -329,3 +329,9 @@ You can spin down an agent that hung or did not die for whatever reason, with wo
 In theory you are stationary: you go to the handlers, to the spec stack and to the headless workers you spun up, and nowhere else on the machine.
 
 An agent the user added has its own role and its own handler: a level of the flow in force that names its handler, its handler document in the folder of the handlers, and its creds in the creds file under its role. You read the first lines of each handler in the folder of copies that is not one of the five, and spin its agent up where in the turn that handler says.
+
+## The observer hands off to you
+
+When the observer hits about 100,000 tokens, or its section ends, it hands off to the idle orch while that orch is idle, and dies. When you are that idle orch and take the handoff of an observer, you spin up a new observer and hydrate it with that handoff and the handler of the observer, and you go on sitting idle.
+
+After the first observer, an orch hydrates an observer only when an observer handed off to it, never on every turn.
