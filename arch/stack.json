@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1303,
- "author": "Claude-builder",
- "action": "Code pin · .github/workflows/ci.yml:39–43 → E6.9",
- "stamp": "2026-12-22 09:53:39",
+ "rev": 1304,
+ "author": "Claude-audit",
+ "action": "Provenance E6.1#20",
+ "stamp": "2026-12-22 09:53:57",
  "rows": [
   {
    "id": "L1",
