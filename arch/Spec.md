@@ -142,7 +142,7 @@ Verdict · pass 5/5 · by Claude-judge on r469
 
 E2.3 Make app/api.ts. It holds the API the workers reach: every route under /keel/api/, and nothing that is not a route. Move the version route into it.  ← B2.1 B5.4
 Hydration · E1.5 E2.1
-Verdict · pass 5/5 · stale · by Claude-judge on r673
+Verdict · pass 5/5 · by Claude-judge on r1068
 
 E2.4 Make app/router.ts. It holds the router and the array: the runtime code that carries a flag or a nudge from one worker to another. It imports nothing from app/api.ts or app/server.ts. For now it holds one comment line that says what it holds.  ← B2.1 B5.7 B1.5
 Hydration · E2.1 E0.4
