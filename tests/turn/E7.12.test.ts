@@ -360,3 +360,180 @@ test('E7.12: the last paragraph of "Stop" says that a build started again after 
     );
   }
 });
+
+// The seventh try (E7.12#41): the two tells and the say to the person are
+// one act. The command of "Stop" that makes them: the one sh block of the
+// part that calls say.
+function tellCommand(): string {
+  const part = section("handlers/orch.md", "Stop");
+  const found = [...part.matchAll(/^```sh\n([\s\S]*?)^```/gm)]
+    .map((one) => one[1])
+    .filter((block) => block.includes("/api/say"));
+  assert.equal(
+    found.length,
+    1,
+    '"Stop" of handlers/orch.md has not one command that makes the two tells and the say to the person',
+  );
+  return found[0];
+}
+
+test('E7.12: "Stop" makes the two tells and the say to the person in one command of their own, and the live orch dies only after the say to the person was answered', () => {
+  says("handlers/orch.md", "Stop", [
+    "The two tells and the say to the person are one act",
+    "There is never a tell of the stop in a command that does not say to the person",
+    "You die only after the say to the person was answered with its n",
+  ]);
+
+  const command = tellCommand();
+  const reaching = section("handlers/orch.md", "Reaching Keel");
+  const load =
+    /^ {4}while IFS= read -r line[\s\S]*?^ {4}done < "\$KEEL_HANDLERS\/\$KEEL_ROLE\.md"$/m
+      .exec(reaching)?.[0]
+      .replace(/^ {4}/gm, "");
+  const login = [...reaching.matchAll(/^```sh\n([\s\S]*?)^```/gm)]
+    .map((one) => one[1])
+    .find((block) => block.includes("/api/login"));
+  assert.ok(load && login, "Reaching Keel has no load or no login");
+  assert.ok(
+    command.startsWith(`${load}\n${login}`),
+    "the command does not start with the load and the login of Reaching Keel",
+  );
+  assert.equal(
+    command.split("/api/say").length - 1,
+    3,
+    "not three says in the command",
+  );
+  assert.ok(
+    !command.includes("/api/worker/start"),
+    "the command starts a worker",
+  );
+  assert.equal(
+    command.split("$KEEL_PASS").length - 1,
+    1,
+    "the password is used outside the login",
+  );
+  for (const line of command.slice(load.length + login.length).split("\n")) {
+    if (line.includes("$KEEL_TOKEN")) {
+      assert.ok(
+        line.includes(`<<< "header = \\"Authorization: Bearer $KEEL_TOKEN"\\"`),
+        `the token is not given to curl on its standard input: ${line}`,
+      );
+    }
+  }
+});
+
+test('E7.12: the command of "Stop" that tells, run as written, tells the other orch and the observer that the build is stopped and that their turn is over, and says to the person on which block the build stands', async () => {
+  const fill = (text: string, from: string, to: string): string =>
+    text.split(from).join(to);
+  const script = fill(
+    fill(
+      fill(tellCommand(), "<other orch>", "orch-2"),
+      "<observer>",
+      "observer-3",
+    ),
+    "<block>",
+    "E1.9",
+  );
+  const password = randomBytes(12).toString("hex");
+  const token = randomBytes(12).toString("hex");
+  const calls: string[] = [];
+  const said: { kind: string; to: string; text: string }[] = [];
+  let n = 6;
+  const server = createServer((req, res) => {
+    let body = "";
+    req.on("data", (chunk) => (body += chunk));
+    req.on("end", () => {
+      const path = (req.url ?? "").replace(/\?.*$/, "");
+      calls.push(path);
+      const answer = (status: number, json: unknown) => {
+        res.writeHead(status, { "content-type": "application/json" });
+        res.end(JSON.stringify(json));
+      };
+      if (path === "/keel/api/login") {
+        answer(200, { token });
+      } else if (req.headers.authorization !== `Bearer ${token}`) {
+        answer(401, { error: "Sign in." });
+      } else if (path === "/keel/api/say") {
+        said.push(JSON.parse(body));
+        n += 1;
+        answer(200, { n });
+      } else {
+        answer(404, { error: "Not found." });
+      }
+    });
+  });
+  await new Promise<void>((done) =>
+    server.listen(0, "127.0.0.1", () => done()),
+  );
+  const { port } = server.address() as AddressInfo;
+  const scratch = mkdtempSync(join(tmpdir(), "keel-E7.12-"));
+  try {
+    writeFileSync(
+      join(scratch, "orch.md"),
+      `# orch\n\n## Your sign-in\n\norch user: orch-user\norch password: ${password}\n`,
+    );
+    const printed = await new Promise<string>((done) => {
+      const child = spawn("bash", ["-c", script], {
+        cwd: scratch,
+        env: {
+          PATH: process.env.PATH,
+          HOME: scratch,
+          KEEL_URL: `http://127.0.0.1:${port}/keel`,
+          KEEL_WORKER: "orch-1",
+          KEEL_ROLE: "orch",
+          KEEL_HANDLERS: scratch,
+        },
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      let out = "";
+      child.stdout.on("data", (chunk) => (out += chunk));
+      child.stderr.on("data", (chunk) => (out += chunk));
+      const limit = setTimeout(() => child.kill("SIGKILL"), 30_000);
+      child.on("close", () => {
+        clearTimeout(limit);
+        done(out);
+      });
+    });
+    assert.deepEqual(
+      calls,
+      ["/keel/api/login", "/keel/api/say", "/keel/api/say", "/keel/api/say"],
+      `not the login and then three says\n${printed}`,
+    );
+    assert.deepEqual(
+      said.map((one) => one.to),
+      ["orch-2", "observer-3", "person"],
+      `not the other orch, the observer and the person\n${printed}`,
+    );
+    for (const one of said) {
+      assert.ok(
+        one.kind === "flag" || one.kind === "nudge",
+        `not a flag or a nudge: ${one.kind}`,
+      );
+      assert.ok(!one.text.includes("<"), `a blank is left: ${one.text}`);
+    }
+    for (const one of said.slice(0, 2)) {
+      assert.ok(
+        plain(one.text).includes("the build is stopped") &&
+          plain(one.text).includes("your turn is over"),
+        `the tell to ${one.to} does not say that the build is stopped and that its turn is over: ${one.text}`,
+      );
+    }
+    assert.ok(
+      said[2].text.includes("E1.9"),
+      `the say to the person does not name the block: ${said[2].text}`,
+    );
+    for (const answered of ['"n":7', '"n":8', '"n":9']) {
+      assert.ok(
+        printed.includes(answered),
+        `the command does not print the answer ${answered}\n${printed}`,
+      );
+    }
+    for (const secret of [password, token]) {
+      assert.ok(!printed.includes(secret), "a secret is printed");
+    }
+  } finally {
+    server.closeAllConnections();
+    server.close();
+    rmSync(scratch, { recursive: true, force: true });
+  }
+});
