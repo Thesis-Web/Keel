@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1371,
- "author": "Claude-builder",
- "action": "Code pin · local/headless.ts:124–127 → E7.4",
- "stamp": "2026-12-22 11:01:41",
+ "rev": 1372,
+ "author": "Claude-audit",
+ "action": "Provenance E6.9#12",
+ "stamp": "2026-12-22 11:09:35",
  "rows": [
   {
    "id": "L1",
