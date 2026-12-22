@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 897,
+ "rev": 898,
  "author": "James",
- "action": "Unratified Spec · section 1 · Builder rules first",
- "stamp": "2026-12-22 05:16:28",
+ "action": "Edited E0.17",
+ "stamp": "2026-12-22 05:18:22",
  "rows": [
   {
    "id": "L1",
