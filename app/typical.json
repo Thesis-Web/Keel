@@ -282,5 +282,12 @@
       "role": "judge",
       "task": "provenance written where needed"
     }
-  ]
+  ],
+  "models": {
+    "builder": "claude-opus-5-5",
+    "judge": "claude-fable-5-2",
+    "observer": "claude-opus-5-5",
+    "orch": "claude-sonnet-5-5",
+    "audit": "claude-sonnet-5-5"
+  }
 }

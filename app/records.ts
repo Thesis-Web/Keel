@@ -114,13 +114,15 @@ export type Thing = { name: string; creds: string };
 export type Permission = "no" | "yes" | "read" | "write";
 
 // A flow, a saved set of permissions (E3.14): permissions keyed by role and
-// then by thing, and machine keyed by role.
+// then by thing, and machine keyed by role. models, keyed by role, is the text
+// that names the model the headless of that role is started on (E6.8).
 export type Flow = {
   name: string;
   levels: Level[];
   permissions: Record<string, Record<string, Permission>>;
   machine: Record<string, { on: boolean; settings: string }>;
   tasks: { role: string; task: string }[];
+  models: Record<string, string>;
 };
 
 // The turn check list of one turn (E3.15): turn counts up from 1 under each

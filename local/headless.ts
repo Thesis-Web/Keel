@@ -37,13 +37,16 @@ export type Setup = {
 
 // The order start, as the web app sends it, but for the text the headless
 // is to read after its handler document, which start() takes on its own:
-// machine is the entry of the role in machine of the flow in force (E5.7).
+// machine is the entry of the role in machine of the flow in force (E5.7),
+// and model the text of the role in its models, or null where it has none
+// (E6.8).
 export type Start = {
   role: string;
   handler: string;
   what: string;
   by: string;
   machine: { on: boolean; settings: string } | null;
+  model: string | null;
 };
 
 // A headless this part started: the Worker, and how the system holds it,
@@ -130,9 +133,13 @@ export async function start(
       { mode: 0o600 },
     );
   }
+  // The model of the role in the place of {model}; where the order has none,
+  // nothing is put there, and the command of the user decides (E6.8).
+  const model = typeof order.model === "string" ? order.model : "";
   const command = setup.headless
     .replaceAll("{prompt}", prompt)
-    .replaceAll("{settings}", settings);
+    .replaceAll("{settings}", settings)
+    .replaceAll("{model}", model);
 
   // The environment of the part, less its own sign-in and the path of the
   // creds file, with the six of the headless added. No token and no password.

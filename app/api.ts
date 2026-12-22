@@ -153,6 +153,13 @@ const holds = (list: string[], role: string, flow: Flow): boolean =>
 
 const text = (value: unknown): value is string => typeof value === "string";
 
+// The model of a role in a flow (E6.8): its text in the models of the flow,
+// or null where the flow has none for it, and the command of the user decides.
+const modelOf = (flow: Flow, role: string): string | null =>
+  Object.hasOwn(flow.models, role) && flow.models[role] !== ""
+    ? flow.models[role]
+    : null;
+
 const full = /^([0-9a-f]{40}|[0-9a-f]{64})$/;
 
 // The turn check lists of each account (E3.15, E4.17), in memory until they
@@ -270,6 +277,7 @@ const routes = new Map<string, Route>([
           what: text(body.what) ? body.what : "",
           by: caller.as,
           machine: caller.flow.machine[role] ?? null,
+          model: modelOf(caller.flow, role),
         });
         if (!text(reply.worker)) refuse(502, String(reply.error ?? ""));
         return { worker: reply.worker };
@@ -413,6 +421,7 @@ const routes = new Map<string, Route>([
         empty(caller.account, true);
         const reply = await replied(caller.account, "begin", {
           machine: caller.flow.machine.orch ?? null,
+          model: modelOf(caller.flow, "orch"),
         });
         return { worker: String(reply.worker) };
       },
@@ -559,13 +568,16 @@ const routes = new Map<string, Route>([
           flow.permissions === null ||
           typeof flow.machine !== "object" ||
           flow.machine === null ||
-          !Array.isArray(flow.tasks)
+          !Array.isArray(flow.tasks) ||
+          typeof flow.models !== "object" ||
+          flow.models === null ||
+          !Object.values(flow.models).every(text)
         ) {
           refuse(400, "Send a flow.");
         }
-        const { name, levels, permissions, machine, tasks } = flow;
+        const { name, levels, permissions, machine, tasks, models } = flow;
         const flows = caller.settings.flows.filter((one) => one.name !== name);
-        flows.push({ name, levels, permissions, machine, tasks });
+        flows.push({ name, levels, permissions, machine, tasks, models });
         caller.settings.flows = flows;
         keep(caller);
         return { ok: true };

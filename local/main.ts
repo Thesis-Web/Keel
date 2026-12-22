@@ -157,8 +157,12 @@ async function reply(ask: unknown, answer: Reply): Promise<void> {
   }
 }
 
-// The event begin (E5.6): the user says go.
-async function begin(machine: Start["machine"]): Promise<Reply> {
+// The event begin (E5.6): the user says go. The first orch is started as any
+// headless is started, on the model of the orch in the flow in force (E6.8).
+async function begin(
+  machine: Start["machine"],
+  model: Start["model"],
+): Promise<Reply> {
   if ((await list()).length > 0) {
     return {
       ok: false,
@@ -181,7 +185,7 @@ async function begin(machine: Start["machine"]): Promise<Reply> {
   setup.repo = again.creds.repo;
   return start(
     setup,
-    { role: "orch", handler: "orch", what: "", by: "user", machine },
+    { role: "orch", handler: "orch", what: "", by: "user", machine, model },
     `First orch. The user said go. The copies of the handlers of this build are in ${copies}. The creds of this build are:\n${again.as}`,
   );
 }
@@ -291,7 +295,10 @@ async function carry(
   else if (name === "kill") answer = await kill(data.worker);
   else if (name === "killall") answer = await killAll();
   else if (name === "begin") {
-    answer = await begin((data.machine ?? null) as Start["machine"]);
+    answer = await begin(
+      (data.machine ?? null) as Start["machine"],
+      typeof data.model === "string" ? data.model : null,
+    );
   } else if (name === "push") {
     const run = await git(
       "push",
