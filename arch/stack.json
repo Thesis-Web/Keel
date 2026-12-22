@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1584,
+ "rev": 1585,
  "author": "James",
- "action": "Unratified Spec · section 9 · CI, CD and gates",
- "stamp": "2026-12-22 16:39:16",
+ "action": "Unratified Spec · section 10 · Hydration on each block",
+ "stamp": "2026-12-22 16:39:20",
  "rows": [
   {
    "id": "L1",
@@ -19907,7 +19907,6 @@
  },
  "ratified": {
   "E": [
-   9,
    10,
    11
   ]
