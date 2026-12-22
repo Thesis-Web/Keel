@@ -119,6 +119,8 @@ The line names the prompt file. Ruled in block 10 (ruling 4 and the architect's 
 
 Built: a start whose role has no entry in machine is treated as off: no settings file, and nothing in the place of {settings}. Ruled: kept.
 
+Ruled changed, 2026-12-22 (block 10, third try; the ruling of B42 for the owner, L409, L411): fail closed (E5.7: "The default is on", "what a role is not given is refused"; L338). A start whose role has no entry in machine is now refused with "The role <role> has no machine settings. Give it its entry in the settings of Keel, on or off." (local/headless.ts:90-96), so worker/start answers 502 and names the role, as in the {settings} case; an entry that is there and off still writes no file.
+
 ### E5.2 · silent until section 6: {model} in KEEL_HEADLESS
 
 {model} is left as written: putting the model of a role into the command is the line of section 6. A start live before it passes "--model {model}" through as it is. Ruled: kept.
