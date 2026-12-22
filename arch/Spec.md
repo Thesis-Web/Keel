@@ -64,7 +64,7 @@ Verdict · pass 14/14 · stale · by Claude-judge on r671
 E1.5 Make the web app start. `npm start` runs one Node process, the compiled app/server.ts, which listens on the address and the port of the settings KEEL_HOST and KEEL_PORT, and without them on 127.0.0.1 and 8795. It answers under the path /keel/ and nowhere else: /keel/ gives a page that shows the name Keel, and /keel/api/version gives `{ "commit": "<the full git commit it was built from>" }`.  ← B2.1 B1.18
 Hydration · E1.4
 Context · BOT WORDS: the names of the settings, the number 8795, the file name and the version route are the seat's. 8795 was free on the droplet on 12-20; Arch has 8790 there.
-Verdict · pass 7/7 · by Claude-judge on r1097
+Verdict · pass 7/7 · by Claude-judge on r1259
 
 E1.6 Keel goes live from its own git with atomic pins, as the ExNulla site does. Write deploy/ship.sh, the CD of this build, with two steps. `deploy/ship.sh release`, run in the repo at a commit that is on main, with nothing uncommitted, builds that commit and copies what the web app needs to run into a release folder of its own on the droplet, /home/deploy/keel/releases/<the full commit>/; it prints what it did, with a last line `cd passed` or `cd failed`, and it repoints nothing. `deploy/ship.sh pin <the full commit>` pushes the pin: it notes the release that was live in the link /home/deploy/keel/previous and repoints the one link /home/deploy/keel/current to the release folder of that commit in one act; it refuses a commit that has no release folder. The script reaches the droplet by the settings DEPLOY_HOST and DEPLOY_USER and puts no cred in the repo. It never changes or removes a release that is there.  ← B10.7 B2.14
 Hydration · E1.5 E1.4
