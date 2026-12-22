@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 754,
+ "rev": 755,
  "author": "Claude-builder",
- "action": "Code pin removed · local/main.ts:282–308 → E5.8",
- "stamp": "2026-12-22 00:25:17",
+ "action": "Code pin · the repository Thesis-Web/Keel · branch main → E3.6 E3.7 E3.8",
+ "stamp": "2026-12-22 00:26:23",
  "rows": [
   {
    "id": "L1",
@@ -14550,7 +14550,8 @@
     "stamp": "2026-12-21 23:38:37",
     "met": 3,
     "of": 3,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -14584,7 +14585,8 @@
     "stamp": "2026-12-21 23:38:44",
     "met": 2,
     "of": 2,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -14615,7 +14617,8 @@
     "stamp": "2026-12-21 23:38:51",
     "met": 3,
     "of": 3,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -22002,6 +22005,22 @@
    "commit": "fe3b6349cb3b161e1c28ffb986a6ad52bb4845f926569305246801eacff708f0",
    "branch": "main",
    "blob": "30a0a74b0097a848b46bb74454fbe3a2430b94f926ca189b215cac4033a3d65d"
+  },
+  {
+   "id": "C229",
+   "repo": "Thesis-Web/Keel",
+   "path": "",
+   "start": 0,
+   "end": 0,
+   "ids": [
+    "E3.6",
+    "E3.7",
+    "E3.8"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 00:26:23",
+   "commit": "fe3b6349cb3b161e1c28ffb986a6ad52bb4845f926569305246801eacff708f0",
+   "branch": "main"
   }
  ]
 }
