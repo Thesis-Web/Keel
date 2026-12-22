@@ -1,9 +1,9 @@
 // Turn test of E6.8: each role its model. The type Flow has the field
 // models, keyed by role: the text that names the model the headless of that
-// role is started on. The first flow starts with five: the builder on
+// role is started on. The first flow starts with six: the builder on
 // claude-opus-5-5, the judge on claude-fable-5-2, the observer on
-// claude-opus-5-5, the orch on claude-sonnet-5-5 and the audit on
-// claude-sonnet-5-5. The web app adds to the event start, as model, the text
+// claude-opus-5-5, the orch on claude-sonnet-5-5, the audit on
+// claude-sonnet-5-5 and the arch on claude-opus-5-5. The web app adds to the event start, as model, the text
 // of that role in the models of the flow in force, and nothing where the flow
 // has none; a change, saved with the flow, works at the next spin up of that
 // role. The first orch is started as any headless is started (E5.6), so the
@@ -40,6 +40,7 @@ const models = {
   observer: "claude-opus-5-5",
   orch: "claude-sonnet-5-5",
   audit: "claude-sonnet-5-5",
+  arch: "claude-opus-5-5",
 };
 
 test("E6.8: the type Flow has models, a Record<string, string>", () => {
@@ -72,7 +73,7 @@ test("E6.8: the type Flow has models, a Record<string, string>", () => {
   );
 });
 
-test("E6.8: the first flow, app/typical.json, starts with the five models", () => {
+test("E6.8: the first flow, app/typical.json, starts with the six models", () => {
   const typical = JSON.parse(
     readFileSync(join(root, "app/typical.json"), "utf8"),
   ) as { models: Record<string, string> };

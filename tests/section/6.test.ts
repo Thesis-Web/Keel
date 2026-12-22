@@ -2770,6 +2770,7 @@ test("section 6: the first flow gives each role its model, and start carries the
     observer: "claude-opus-5-5",
     orch: "claude-sonnet-5-5",
     audit: "claude-sonnet-5-5",
+    arch: "claude-opus-5-5",
   });
 
   const machine = new Machine();

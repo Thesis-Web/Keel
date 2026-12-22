@@ -108,6 +108,8 @@ test('E7.14: "Your block" says what the line says', () => {
     "Where a test that is there is wrong, you still do not change it: you write it in the gap and contra-diff log and say it to the orch, who goes to the person for the permission of the owner",
     "You write in the gap and contra-diff log where you met a gap or built other than your line",
     "You commit the block to git, and end the message of the commit with a line Spec: <ID> for each spec line the commit built",
+    // The mend of r2057 (RULINGS 22:03 (1)): a turn with nothing left to build.
+    "When your block has nothing left to build, you make no commit, empty or not, and no pin: you say to the orch that your turn is done with nothing to commit, and that saying stands in the place of the commit; you tick neither the commit nor the pin",
     "You do not push and you do not move the pin",
     "You pin your work to the lines you built, with the code-pin command of the Arch reader: the lines of code to the spec lines they satisfy",
     "Arch holds the pointer and never the file",
