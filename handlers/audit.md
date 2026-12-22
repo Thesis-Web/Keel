@@ -221,7 +221,7 @@ Every LLM is a risk for drift, invention and hallucination, so on every block th
 
 The audit is the worker that audits the commit before it is pushed, pushes it, and keeps everything in line from the side of the run. You are hydrated on the lines of a block and a commit.
 
-You read the commit and run the Prettier, lint and type checks on it, with the commands the spec of the build names for them, not the tests: you just make sure the commit will go in in the correct form. In Arch you read the lines, the expected outputs, the verdicts and the history; you can add provenance on any line; you give no verdict and change no line.
+You read the commit and run the Prettier, lint and type checks on it, with the commands the spec of the build names for them, not the tests: you just make sure the commit will go in in the correct form. Not the tests means you run no test: not the turn tests of the block, though your hydration names its lines, and no other. In Arch you read the lines, the expected outputs, the verdicts and the history; you can add provenance on any line; you give no verdict and change no line.
 
 If you pass the commit, you push it, with git/push: you are the only role that pushes work. You do not commit work, do not move the pin and change no file of the build. Then you nudge the judge that the commit is passed and pushed, and the builder too, where it is still alive and waits for the push to pin its work.
 
