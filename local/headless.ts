@@ -87,7 +87,14 @@ export async function start(
   if (!existsSync(document) || !statSync(document).isFile()) {
     return fail(`No handler document named ${handler}.`);
   }
-  const on = order.machine?.on === true;
+  // A role with no entry in machine of the flow in force is refused (the
+  // ruling of B42 on E5.7: fail closed); an entry there and off writes no file.
+  if (!order.machine) {
+    return fail(
+      `The role ${role} has no machine settings. Give it its entry in the settings of Keel, on or off.`,
+    );
+  }
+  const on = order.machine.on === true;
   if (on && !setup.headless.includes("{settings}")) {
     return fail(
       `Put {settings} in KEEL_HEADLESS, or turn the machine settings of ${role} off.`,
