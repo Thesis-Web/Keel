@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1255,
+ "rev": 1256,
  "author": "Claude-builder",
- "action": "Code pin · handlers/orch.md:351 → E7.24",
- "stamp": "2026-12-22 09:13:29",
+ "action": "Code pin · handlers/audit.md:232 → E7.24",
+ "stamp": "2026-12-22 09:13:35",
  "rows": [
   {
    "id": "L1",
@@ -23852,6 +23852,20 @@
    "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
    "branch": "main",
    "blob": "bd31f7d73f615f99ff29a37b5657025ff9d063674a46f6d0d56639f3dd2594ad"
+  },
+  {
+   "id": "C389",
+   "path": "handlers/audit.md",
+   "start": 232,
+   "end": 232,
+   "ids": [
+    "E7.24"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 09:13:35",
+   "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
+   "branch": "main",
+   "blob": "6376df83ef13c890ccdf24d88c11b41d6bb2f7d8d4d42908675f51b883f506dd"
   }
  ]
 }
