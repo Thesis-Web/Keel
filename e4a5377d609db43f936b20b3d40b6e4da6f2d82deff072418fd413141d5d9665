@@ -1,0 +1,278 @@
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 187 packages, and audited 188 packages in 2s
+
+68 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ node ci/lock.mjs
+lock held
+$ npm run ci
+
+> ci
+> c() { npm run gate && node ci/catch.mjs && t=$(node ci/order.mjs turn) && s=$(node ci/order.mjs section) || return 1; g=; x=0; for i in $t; do v turn $i; done; [ $x != 0 ] || for i in $s; do v section $i; done; [ -z "$g" ] || printf 'tests:%b\n' "$g"; return $x; }; v() { k=green; npm run test:$1 -- $2 >"$r" 2>&1 || k=red; cat "$r"; node ci/catch.mjs ran "$r" "tests/$1/$2.test.ts" || k=red; [ $k = green ] || x=1; g="$g\n$1 $2: $k"; }; r=$(mktemp) || exit 1; if c; then rm -f "$r"; echo 'ci passed'; else rm -f "$r"; echo 'ci failed'; exit 1; fi
+
+> gate
+> npm run lint && npm run typecheck && npm run build
+
+> lint
+> eslint . && npm run format:check
+
+> format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> typecheck
+> tsc --noEmit
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+planned tree: not here
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 3
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 3: app/records.ts holds the shapes, as types, and no code that runs
+ok 1 - section 3: app/records.ts holds the shapes, as types, and no code that runs
+  ---
+  duration_ms: 10.544713
+  ...
+# Subtest: section 3: each shape is the one its line gives, and LocalSettings has one field for each of the nine settings
+ok 2 - section 3: each shape is the one its line gives, and LocalSettings has one field for each of the nine settings
+  ---
+  duration_ms: 439.317706
+  ...
+# Subtest: section 3: app/, local/ and mcp/ take their shapes from app/records.ts, and declare none for the stack, a verdict, a provenance or a handoff
+ok 3 - section 3: app/, local/ and mcp/ take their shapes from app/records.ts, and declare none for the stack, a verdict, a provenance or a handoff
+  ---
+  duration_ms: 53.443147
+  ...
+# Subtest: section 3: the five verdict words are in no code, and the web app never takes the creds file
+ok 4 - section 3: the five verdict words are in no code, and the web app never takes the creds file
+  ---
+  duration_ms: 0.956277
+  ...
+# Subtest: section 3: app/router.ts holds the array, one Map, in memory only
+ok 5 - section 3: app/router.ts holds the array, one Map, in memory only
+  ---
+  duration_ms: 1.108766
+  ...
+# Subtest: section 3: npm run account makes the account of a person, keeping a salt and the scrypt hash and no password
+ok 6 - section 3: npm run account makes the account of a person, keeping a salt and the scrypt hash and no password
+  ---
+  duration_ms: 2233.327397
+  ...
+# Subtest: section 3: with --under and --level, npm run account makes an agent under that account
+ok 7 - section 3: with --under and --level, npm run account makes an agent under that account
+  ---
+  duration_ms: 838.168729
+  ...
+# Subtest: section 3: settings.json keeps for each account the flow typical, its things and its manifold, readable by the user only
+ok 8 - section 3: settings.json keeps for each account the flow typical, its things and its manifold, readable by the user only
+  ---
+  duration_ms: 1.784914
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3785.449594
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 5
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 5: npm run local refuses to start without its sign-in, its creds file or its headless command
+ok 1 - section 5: npm run local refuses to start without its sign-in, its creds file or its headless command
+  ---
+  duration_ms: 1278.119967
+  ...
+# Subtest: section 5: npm run local signs in, opens the stream and says so, and starts no headless
+ok 2 - section 5: npm run local signs in, opens the stream and says so, and starts no headless
+  ---
+  duration_ms: 211.971369
+  ...
+# Subtest: section 5: when the stream ends the part opens it again, signing in again where its token is refused
+ok 3 - section 5: when the stream ends the part opens it again, signing in again where its token is refused
+  ---
+  duration_ms: 265.349235
+  ...
+# Subtest: section 5: the part refuses a role or a handler not named in small letters, digits and hyphens, and a handler it does not have
+ok 4 - section 5: the part refuses a role or a handler not named in small letters, digits and hyphens, and a handler it does not have
+  ---
+  duration_ms: 18.374229
+  ...
+# Subtest: section 5: with the machine settings of a role on, the part asks for {settings} in KEEL_HEADLESS
+ok 5 - section 5: with the machine settings of a role on, the part asks for {settings} in KEEL_HEADLESS
+  ---
+  duration_ms: 5.315834
+  ...
+# Subtest: section 5: kill of a worker that is not alive is refused, and killall kills none
+ok 6 - section 5: kill of a worker that is not alive is refused, and killall kills none
+  ---
+  duration_ms: 5.088523
+  ...
+# Subtest: section 5: begin makes the copies of the handlers of this build, open to this user only, and writes over earlier ones
+ok 7 - section 5: begin makes the copies of the handlers of this build, open to this user only, and writes over earlier ones
+  ---
+  duration_ms: 12.859907
+  ...
+# Subtest: section 5: push runs git push in the repo of the creds file, and answers whether git accepted it
+ok 8 - section 5: push runs git push in the repo of the creds file, and answers whether git accepted it
+  ---
+  duration_ms: 68.985041
+  ...
+# Subtest: section 5: pin without KEEL_PIN is refused with its text
+ok 9 - section 5: pin without KEEL_PIN is refused with its text
+  ---
+  duration_ms: 5.142544
+  ...
+# Subtest: section 5: sheet writes the turn check list into log/turns/, commits that one file, and pushes it only where the remote has the commit it is on
+ok 10 - section 5: sheet writes the turn check list into log/turns/, commits that one file, and pushes it only where the remote has the commit it is on
+  ---
+  duration_ms: 114.921362
+  ...
+# Subtest: section 5: pin and pinback run KEEL_PIN and KEEL_PIN_BACK in the repo, with the creds of live-host in their environment
+ok 11 - section 5: pin and pinback run KEEL_PIN and KEEL_PIN_BACK in the repo, with the creds of live-host in their environment
+  ---
+  duration_ms: 233.405453
+  ...
+# Subtest: section 5: with KEEL_SYSTEMD=yes where systemd does not answer, the part refuses to start a headless
+ok 12 - section 5: with KEEL_SYSTEMD=yes where systemd does not answer, the part refuses to start a headless
+  ---
+  duration_ms: 6.344059
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2519.662162
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 7
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 7: Every worker follows Reaching git, the same in the five handler documents
+ok 1 - section 7: Every worker follows Reaching git, the same in the five handler documents
+  ---
+  duration_ms: 116.800329
+  ...
+# Subtest: section 7: Reaching Keel ends with the tools of the MCP adapter, the same in the five
+ok 2 - section 7: Reaching Keel ends with the tools of the MCP adapter, the same in the five
+  ---
+  duration_ms: 1.441686
+  ...
+# Subtest: section 7: each handler document holds the parts of its role, after the sections the five share
+ok 3 - section 7: each handler document holds the parts of its role, after the sections the five share
+  ---
+  duration_ms: 4.409735
+  ...
+# Subtest: section 7: the page shows the keys of its three buttons, the way to Settings, and its tree or the text in its place
+ok 4 - section 7: the page shows the keys of its three buttons, the way to Settings, and its tree or the text in its place
+  ---
+  duration_ms: 0.500892
+  ...
+# Subtest: section 7: handlers/arch/ holds the four Arch handlers, in git, left out of Prettier
+ok 5 - section 7: handlers/arch/ holds the four Arch handlers, in git, left out of Prettier
+  ---
+  duration_ms: 396.359931
+  ...
+# Subtest: section 7: npm run mcp runs dist/mcp/adapter.js, with the MCP SDK
+ok 6 - section 7: npm run mcp runs dist/mcp/adapter.js, with the MCP SDK
+  ---
+  duration_ms: 0.265589
+  ...
+# Subtest: section 7: the MCP adapter gives one tool for each call a worker makes, and each makes that call
+ok 7 - section 7: the MCP adapter gives one tool for each call a worker makes, and each makes that call
+  ---
+  duration_ms: 332.25076
+  ...
+# Subtest: section 7: at begin the part copies ARCH-HANDLER.md into the folder of copies as arch.md
+ok 8 - section 7: at begin the part copies ARCH-HANDLER.md into the folder of copies as arch.md
+  ---
+  duration_ms: 278.624748
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1400.960883
+tests:
+section 3: green
+section 5: green
+section 7: green
+ci passed
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 187 packages, and audited 188 packages in 2s
+
+68 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ deploy/ship.sh release
+release of e4a5377d609db43f936b20b3d40b6e4da6f2d82deff072418fd413141d5d9665, on main, nothing uncommitted
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+built e4a5377d609db43f936b20b3d40b6e4da6f2d82deff072418fd413141d5d9665
+copying package.json dist/app/ dist/commit app/page/index.html app/typical.json to ***@***:/home/deploy/keel/releases/e4a5377d609db43f936b20b3d40b6e4da6f2d82deff072418fd413141d5d9665/
+copied into /home/deploy/keel/releases/e4a5377d609db43f936b20b3d40b6e4da6f2d82deff072418fd413141d5d9665/
+cd passed
