@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1590,
- "author": "Claude-audit",
- "action": "Provenance E7.12#44",
- "stamp": "2026-12-22 16:46:23",
+ "rev": 1591,
+ "author": "James",
+ "action": "Edited E8.3",
+ "stamp": "2026-12-22 16:50:04",
  "rows": [
   {
    "id": "L1",
@@ -17881,7 +17881,7 @@
   },
   {
    "id": "E8.3",
-   "text": "Keel is done when it is a build stack that can build a spec file and get an output that is correct and finished. The last gate of this build is that: a real spec stack of the owner, one that was not made to try Keel, is started from the page and built by Keel.",
+   "text": "Keel is done when it is a build stack that can build a spec file and get an output that is correct and finished. The last gate of this build is that: a real spec stack of the owner, one that was not made to try Keel, is started from the page and built by Keel. standing proposal is the default arch stack hello world.",
    "note": "",
    "review": "",
    "pins": [
@@ -17889,7 +17889,7 @@
      "id": "B10.10"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by James",
    "hyd": [
     {
      "id": "E8.1"

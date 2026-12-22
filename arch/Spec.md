@@ -537,5 +537,5 @@ Context · OWNER WORDS, L181, the order of the finished turn. OWNER WORDS, L326:
 E8.2 Over every gate stands the observer, for a workaround, a skipped spec line, a passed turn that was wrong, anything that is cheated, not wired or not observed live. In handlers/observer.md, at the end of "What you watch", write those six, each as a thing the observer looks for at each gate, and that what it finds it says to the audit and the judge, and to the orch.  ← B10.6
 Hydration · E8.1 E7.20
 
-E8.3 Keel is done when it is a build stack that can build a spec file and get an output that is correct and finished. The last gate of this build is that: a real spec stack of the owner, one that was not made to try Keel, is started from the page and built by Keel.  ← B10.10
+E8.3 Keel is done when it is a build stack that can build a spec file and get an output that is correct and finished. The last gate of this build is that: a real spec stack of the owner, one that was not made to try Keel, is started from the page and built by Keel. standing proposal is the default arch stack hello world.  ← B10.10
 Hydration · E8.1 E0.3 E0.2
