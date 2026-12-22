@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1551,
+ "rev": 1552,
  "author": "James",
- "action": "Unratified Prose · section 4 · How it is delivered",
- "stamp": "2026-12-22 16:37:30",
+ "action": "Unratified Prose · section 5 · Security and access",
+ "stamp": "2026-12-22 16:37:34",
  "rows": [
   {
    "id": "L1",
@@ -19907,7 +19907,6 @@
  },
  "ratified": {
   "L": [
-   4,
    5,
    6,
    7,
