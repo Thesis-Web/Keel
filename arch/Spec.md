@@ -290,7 +290,7 @@ Verdict · pass 3/3 · by Claude-judge on r643
 
 E4.8 Make `POST /keel/api/build/start`, the call behind the button that spins up the first orch. Its door is start. It takes `{}`, empties both lists of sayings of that account, sends the machine the event begin with ask, and answers 200 with `{ "worker": string }`, the first orch, on a reply with ok true, or 502 with the error text of the reply. With no machine connected it answers 409 with the text for no machine. A build starts when the user says go, and at no other time: nothing but this route sends begin.  ← B5.1 B6.2 B10.1
 Hydration · E4.2 E3.10 E3.13
-Verdict · pass 4/4 · by Claude-judge on r644
+Verdict · pass 4/4 · stale · by Claude-judge on r644
 
 E4.9 Make `POST /keel/api/build/stop`, the call behind the button that stops the build. Its door is stop. It takes `{ "now": boolean }`. With now false it puts in the lists a Saying of kind flag, from the caller, to the role orch, with the text stop, and answers 200 with `{ "n": number }`: the build then stops where the orch stops it, after the builder or the judge of the turn is done. With now true it sends the machine the event killall with ask, empties the first list of that account, and answers 200 with `{ "killed": string[] }`, the workers named in the reply: that is the stop for an emergency, in the middle of a turn, and it loses whatever was in the middle. Without now it gives 400 with "Send now."  ← B5.2 B1.14 B6.36 B9.12
 Hydration · E4.8 E4.5 E4.3 E3.13

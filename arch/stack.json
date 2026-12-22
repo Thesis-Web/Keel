@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 993,
- "author": "Claude-audit",
- "action": "Provenance E7.4#3",
- "stamp": "2026-12-22 06:18:33",
+ "rev": 994,
+ "author": "Claude-builder",
+ "action": "Code pin · app/api.ts:414–429 → E4.8 · in place of C122 (stale)",
+ "stamp": "2026-12-22 06:18:35",
  "rows": [
   {
    "id": "L1",
@@ -15335,7 +15335,8 @@
     "stamp": "2026-12-21 23:35:42",
     "met": 4,
     "of": 4,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -20978,20 +20979,6 @@
    "blob": "176379d23c8be2e20f6b445a5574d295240e129784a5ece56a29895e6241a2c9"
   },
   {
-   "id": "C122",
-   "path": "app/api.ts",
-   "start": 406,
-   "end": 420,
-   "ids": [
-    "E4.8"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 22:45:31",
-   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
-   "branch": "main",
-   "blob": "9bd9a7eb9e6e30627665b6e953cf6134a922ebefc230f8dc912f21e59e5a43f8"
-  },
-  {
    "id": "C123",
    "path": "app/router.ts",
    "start": 89,
@@ -22586,6 +22573,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-22 06:18:22",
+   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
+   "branch": "main",
+   "blob": "527a4c964a0c02e72847acbca6efda3bfbb5c60f501cad929fa84702149b8dd6"
+  },
+  {
+   "id": "C269",
+   "path": "app/api.ts",
+   "start": 414,
+   "end": 429,
+   "ids": [
+    "E4.8"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 06:18:34",
    "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
    "branch": "main",
    "blob": "527a4c964a0c02e72847acbca6efda3bfbb5c60f501cad929fa84702149b8dd6"
