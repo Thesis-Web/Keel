@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 2053,
- "author": "Claude-audit",
- "action": "Provenance E7.1#16",
- "stamp": "2026-12-22 21:48:49",
+ "rev": 2054,
+ "author": "Claude-arch",
+ "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 1 mended or saved again · E6.8 to E6.8",
+ "stamp": "2026-12-22 22:00:15",
  "rows": [
   {
    "id": "L1",
@@ -16679,15 +16679,15 @@
   },
   {
    "id": "E6.8",
-   "text": "Give each role its model. Add to the type Flow the field `models: Record<string, string>`, keyed by role: the text that names the model the headless of that role is started on. The first flow starts with five: the builder on Opus 5.5, the judge on Fable 5.2, the observer on Opus 5.5, the orch on Sonnet 5.5 and the audit on Sonnet 5.5, written as the texts claude-opus-5-5, claude-fable-5-2 and claude-sonnet-5-5. From this line on the web app adds to the event start, as model, the text of that role in the models of the flow in force, and the part puts it in the place of {model} in KEEL_HEADLESS; where the flow has no text for the role, or KEEL_HEADLESS has no {model}, it puts nothing there, and the command of the user decides. Keel still supplies no model and holds no model key: these are models of the user. Show in Settings, beside the entry of each role for the machine, the model of that role as a text the user changes; it is saved with the flow, and a change works at the next spin up of that role. That is how the orch is moved to Opus if builders start failing on thin hydration.",
-   "note": "OWNER WORDS, L350 to L381: \"Role: Builder\", \"Model: Opus 5.5\"; \"Role: Judge\", \"Model: Fable 5.2\"; \"Role: Observer\", \"Model: Opus 5.5\"; \"Role: Orch\", \"Model: Sonnet 5.5\", \"Move it to Opus if builders start failing on thin hydration.\"; \"Role: Audit\", \"Model: Sonnet 5.5\". BOT WORDS: the field, the place {model} and the three texts are the design of the seat; the texts are its reading of those names as the model IDs the headless of the owner takes, not looked up on 12-20: the builder checks them against the docs of that program and writes a gap if they differ. Who moves the orch to Opus is read as the user, in Settings.",
+   "text": "Give each role its model. Add to the type Flow the field `models: Record<string, string>`, keyed by role: the text that names the model the headless of that role is started on. The first flow starts with six: the builder on Opus 5.5, the judge on Fable 5.2, the observer on Opus 5.5, the orch on Sonnet 5.5, the audit on Sonnet 5.5 and the arch on Opus 5.5, written as the texts claude-opus-5-5, claude-fable-5-2 and claude-sonnet-5-5. From this line on the web app adds to the event start, as model, the text of that role in the models of the flow in force, and the part puts it in the place of {model} in KEEL_HEADLESS; where the flow has no text for the role, or KEEL_HEADLESS has no {model}, it puts nothing there, and the command of the user decides. Keel still supplies no model and holds no model key: these are models of the user. Show in Settings, beside the entry of each role for the machine, the model of that role as a text the user changes; it is saved with the flow, and a change works at the next spin up of that role. That is how the orch is moved to Opus if builders start failing on thin hydration.",
+   "note": "OWNER WORDS, L350 to L381: \"Role: Builder\", \"Model: Opus 5.5\"; \"Role: Judge\", \"Model: Fable 5.2\"; \"Role: Observer\", \"Model: Opus 5.5\"; \"Role: Orch\", \"Model: Sonnet 5.5\", \"Move it to Opus if builders start failing on thin hydration.\"; \"Role: Audit\", \"Model: Sonnet 5.5\". BOT WORDS: the field, the place {model} and the three texts are the design of the seat; the texts are its reading of those names as the model IDs the headless of the owner takes, not looked up on 12-20: the builder checks them against the docs of that program and writes a gap if they differ. Who moves the orch to Opus is read as the user, in Settings. BOT WORDS, 12-22 21:59 UTC, the architect \"arch web builder 2\", on friction B77: in judge 13m's run every started arch was given an empty place for its model, so its command read --model --settings and died (RULINGS 21:11). E3.14 puts arch among the levels of the typical flow, and the orch spins up an arch where its handler says, but the first flow gave a model to five roles only. The prose names no model for arch (B3.21: arch is not a role of the base process). Ruled by common sense (L409, L411), not parked: the arch on Opus 5.5, the model the arch seats of this build run on. OWNER WORDS, 12-22 ~21:58 UTC, on the question whether he names the arch's model: \"name the arch's model in the spec???? fix that's on hold? the job was to keep the build going? you failed...\"",
    "review": "",
    "pins": [
     {
      "id": "B2.38"
     }
    ],
-   "src": "Created by Claude-arch",
+   "src": "Edited by Claude-arch",
    "hyd": [
     {
      "id": "E3.14"
@@ -16705,7 +16705,6 @@
      "id": "E6.6"
     }
    ],
-   "g": 6,
    "verdict": {
     "v": "pass",
     "by": "Claude-judge",
@@ -16721,7 +16720,8 @@
      "of": 8
     },
     "stale": true
-   }
+   },
+   "g": 6
   },
   {
    "id": "E6.9",
