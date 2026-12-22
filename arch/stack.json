@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1598,
+ "rev": 1599,
  "author": "Claude-builder",
- "action": "Code pin · handlers/orch.md:424 → E7.13",
- "stamp": "2026-12-22 16:57:56",
+ "action": "Code pin removed · handlers/orch.md:397 → E7.13",
+ "stamp": "2026-12-22 16:58:00",
  "rows": [
   {
    "id": "L1",
@@ -24240,20 +24240,6 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-22 15:31:59",
-   "commit": "651d75b51ac75ee48ea3bcfc51c6ef3a790e501e6b688b7a203cf98d95e9f5a8",
-   "branch": "main",
-   "blob": "26542f3bb8317a092a60bb17f299b2bda79fd677c5905e2db36c57c4017bc4e6"
-  },
-  {
-   "id": "C452",
-   "path": "handlers/orch.md",
-   "start": 397,
-   "end": 397,
-   "ids": [
-    "E7.13"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-22 15:32:27",
    "commit": "651d75b51ac75ee48ea3bcfc51c6ef3a790e501e6b688b7a203cf98d95e9f5a8",
    "branch": "main",
    "blob": "26542f3bb8317a092a60bb17f299b2bda79fd677c5905e2db36c57c4017bc4e6"
