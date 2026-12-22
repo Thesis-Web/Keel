@@ -362,7 +362,7 @@ Verdict · progress 1/2 · by Claude-judge on r793
 
 E5.4 Make the part answer the events list and tokens. On list it asks the system, at that moment, whether each headless it started is alive, its unit active or its process group there, and replies ok true with `"workers"`: the living ones as Worker. One it finds dead it forgets, and it removes its prompt file. On tokens it notes the count on that worker and replies ok true; for a worker that is not alive it replies ok false with "No living worker named <worker>." The part gives a headless its handler and its hydration once, at its start, and nothing after: a worker gets one turn, and can never take another hydration.  ← B8.14 B6.28
 Hydration · E5.2 E5.3 E4.4 E4.7
-Verdict · pass 4/4 · stale · by Claude-judge on r663
+Verdict · pass 4/4 · by Claude-judge on r796
 
 E5.5 Make the part answer the events kill and killall. On kill it ends that headless at once, its unit or its whole process group, removes its prompt file and replies ok true; for a worker that is not alive it replies ok false with "No living worker named <worker>." On killall it does so to every living headless it started and replies ok true with `"killed"`: their names. A worker that goes rogue has to be killed, and whatever is in that turn may be lost, because nothing in that turn can be trusted: the part saves nothing of a headless it kills.  ← B9.7 B6.36
 Hydration · E5.4 E4.3 E4.9
