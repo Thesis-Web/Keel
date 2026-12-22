@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1555,
+ "rev": 1556,
  "author": "James",
- "action": "Unratified Prose · section 8 · House rules",
- "stamp": "2026-12-22 16:37:45",
+ "action": "Unratified Prose · section 10 · What done looks like",
+ "stamp": "2026-12-22 16:37:49",
  "rows": [
   {
    "id": "L1",
@@ -19907,8 +19907,7 @@
  },
  "ratified": {
   "L": [
-   8,
-   9
+   8
   ],
   "R": [
    0,
