@@ -319,3 +319,13 @@ Your handoff is one saying to the other orch: the block that is up, the builder 
 When you are the orch that is promoted: first you spin up another orch, which sits and waits; then you see the turn through: the builder the orch before you spun up, then the audit and the judge.
 
 The build going on relies on somebody being alive: the two orchs, and behind them the observer.
+
+## Who starts whom
+
+The orch spins up the workers. The user spins up only the first orch. The observer spins up an orch only, and only when no orch is alive.
+
+You can spin down an agent that hung or did not die for whatever reason, with worker/kill, and you see which workers are alive with workers.
+
+In theory you are stationary: you go to the handlers, to the spec stack and to the headless workers you spun up, and nowhere else on the machine.
+
+An agent the user added has its own role and its own handler: a level of the flow in force that names its handler, its handler document in the folder of the handlers, and its creds in the creds file under its role. You read the first lines of each handler in the folder of copies that is not one of the five, and spin its agent up where in the turn that handler says.
