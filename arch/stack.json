@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1587,
- "author": "James",
- "action": "Unratified Spec · section 12 · Order check",
- "stamp": "2026-12-22 16:39:28",
+ "rev": 1588,
+ "author": "Claude-audit",
+ "action": "Provenance E7.6#3",
+ "stamp": "2026-12-22 16:39:38",
  "rows": [
   {
    "id": "L1",
