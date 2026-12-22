@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 2059,
- "author": "Claude-audit",
- "action": "Provenance E6.8#18",
- "stamp": "2026-12-22 22:30:03",
+ "rev": 2060,
+ "author": "Claude-builder",
+ "action": "Code pin · app/typical.json:286–293 → E6.8 · in place of C312 (stale)",
+ "stamp": "2026-12-22 22:30:08",
  "rows": [
   {
    "id": "L1",
@@ -21858,20 +21858,6 @@
    "blob": "5519071aae3f2a9c2b038803b455ddfa64a740a873cc1df97f5601db8ec250b6"
   },
   {
-   "id": "C312",
-   "path": "app/typical.json",
-   "start": 286,
-   "end": 292,
-   "ids": [
-    "E6.8"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-22 06:31:26",
-   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
-   "branch": "main",
-   "blob": "18998963931aa57248e631f6efd2552a5e279e5f4938cb997d70363b8e62379d"
-  },
-  {
    "id": "C313",
    "path": "local/headless.ts",
    "start": 49,
@@ -24433,6 +24419,20 @@
    "commit": "7cefafe4c630fe590cf6e13328883d26266c44717998ef580035f5d3c0d039aa",
    "branch": "main",
    "blob": "2cab6949a372b4232da30382576bda7825016b53b889ef4b07e2e625da69b06d"
+  },
+  {
+   "id": "C548",
+   "path": "app/typical.json",
+   "start": 286,
+   "end": 293,
+   "ids": [
+    "E6.8"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 22:30:08",
+   "commit": "48dcd71148bd51a36f77ef6e323aaa9fff94b914cd8f27ca0b152fbce2a5cb57",
+   "branch": "main",
+   "blob": "7b2a9b1fbaca49dd185543f17ba3d267bbfc4b77416b970c822b7b7f92170248"
   }
  ]
 }
