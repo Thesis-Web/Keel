@@ -336,3 +336,27 @@ test('E7.12: the command of "Stop", run as written, starts the worker only where
     }
   }
 });
+
+// The sixth try (E7.12#35): the last paragraph of "Stop". A build started
+// again after a stop finds where it stands as at every start, in the Arch
+// stack and the git, never on a turn check list sheet, its ticks or a saying
+// from before the stop (E3.8); the stopped turn is over.
+test('E7.12: the last paragraph of "Stop" says that a build started again after a stop finds where it stands in the Arch stack and the git, starts no audit and no judge for the turn the stop ended, and spins up the builder of the block that is up', () => {
+  const paragraphs = section("handlers/orch.md", "Stop")
+    .split(/\n[ \t]*\n/)
+    .map((one) => one.trim())
+    .filter((one) => one !== "");
+  const last = plain(paragraphs[paragraphs.length - 1] ?? "");
+  for (const one of [
+    "When the build is started again after a stop, you find where it stands as at every start: in the Arch stack and the git",
+    "never on a turn check list sheet, by its ticks or by a saying from before the stop",
+    "nothing reads a tick to find which block is up",
+    "The turn the stop ended is over: you start no audit and no judge for it",
+    "you spin up the builder of the block that is up, as the parts The block and On correct find it",
+  ]) {
+    assert.ok(
+      last.includes(plain(one)),
+      `the last paragraph of "Stop" of handlers/orch.md does not say: ${one}`,
+    );
+  }
+});
