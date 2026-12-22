@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1021,
- "author": "Claude-judge",
- "action": "Verdict E4.18 · pass 3/3",
- "stamp": "2026-12-22 06:23:36",
+ "rev": 1022,
+ "author": "Claude-builder",
+ "action": "Code pin · app/page/index.html:1–28 → E1.5 · in place of C47 (stale)",
+ "stamp": "2026-12-22 06:27:51",
  "rows": [
   {
    "id": "L1",
@@ -13391,7 +13391,8 @@
      "v": "pass",
      "met": 7,
      "of": 7
-    }
+    },
+    "stale": true
    }
   },
   {
@@ -20222,20 +20223,6 @@
    "blob": "bd4b00a93b667ac40be3721aadb96a5c9e69ffc421e0729b23742f57e25b62cc"
   },
   {
-   "id": "C47",
-   "path": "app/page/index.html",
-   "start": 1,
-   "end": 35,
-   "ids": [
-    "E1.5"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 19:58:24",
-   "commit": "82afa1f6c2772397f09dacbe8168cd5b39e5be0c896ce0c64ccc52f623a2664e",
-   "branch": "main",
-   "blob": "df68618424336ba77d29a1dd1c341b582e180afa9c455c04544f780205cf90b5"
-  },
-  {
    "id": "C48",
    "path": ".gitignore",
    "start": 1,
@@ -22645,6 +22632,20 @@
    "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
    "branch": "main",
    "blob": "5519071aae3f2a9c2b038803b455ddfa64a740a873cc1df97f5601db8ec250b6"
+  },
+  {
+   "id": "C274",
+   "path": "app/page/index.html",
+   "start": 1,
+   "end": 28,
+   "ids": [
+    "E1.5"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 06:27:50",
+   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
+   "branch": "main",
+   "blob": "0442f5be5af599e940a44003ec0a5fac5d68c26a8bd742f565d60b4478923255"
   }
  ]
 }
