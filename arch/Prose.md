@@ -1196,3 +1196,5 @@ L415 finished
 L416 which project to run
 
 L417 everything else should be answered by arch, orch, or judge.... the owner should not have to see the build stopped because the bot doesn't want to make a choice. My the choice in the scope of the spec, log the providence and keep the build going.... Use common sense, understand what it is we are trying to build, build it..... follow the spec... if it's wrong it's because the arch handler made it wrong, make him fix it and move on!!!! If you need two use them both, but orch would have to clear them and spend them back up.... this build should have taking a few hours ,, we are almost done with the 2nd day.... get you shit together.
+
+L418 The last gate of Keel: the standing proposal is the default Arch stack, Hello World.
