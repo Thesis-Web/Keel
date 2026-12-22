@@ -237,6 +237,8 @@ async function sheet(
   mkdirSync(join(setup.repo, "log", "turns"), { recursive: true });
   writeFileSync(join(setup.repo, file), `${lines.join("\n")}\n`);
   const base = await git("rev-parse", "HEAD");
+  // The entry of that file in the index as the part found it.
+  const found = (await git("ls-files", "--stage", "--", file)).output.trim();
   for (const step of [
     ["add", "--", file],
     [
@@ -250,7 +252,17 @@ async function sheet(
     ],
   ]) {
     const run = await git(...step);
-    if (run.code !== 0) return { ok: false, error: run.output.trim() };
+    if (run.code !== 0) {
+      // Where the commit fails, the part takes back its own add of that one
+      // file, so that the index is as it found it.
+      if (step[0] === "commit") {
+        const [mode, id] = found.split(/\s+/);
+        await (found === ""
+          ? git("rm", "--cached", "-q", "--", file)
+          : git("update-index", "--cacheinfo", `${mode},${id},${file}`));
+      }
+      return { ok: false, error: run.output.trim() };
+    }
   }
   const commit = (await git("rev-parse", "HEAD")).output.trim();
   const there = await git("ls-remote", remote, `refs/heads/${branch}`);
