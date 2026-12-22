@@ -10,6 +10,8 @@
         color-scheme: dark;
         --bg: #101518;
         --a: #a2e9cf;
+        --line: #2a3438;
+        --bad: #ff9b8f;
         font:
           15px/1.5 system-ui,
           sans-serif;
@@ -21,15 +23,998 @@
         color: #eef2f3;
       }
       h1 {
-        margin: 0;
+        margin: 0 0 16px;
         color: var(--a);
+      }
+      h2 {
+        margin: 24px 0 8px;
+        font-size: 1.1em;
+        color: var(--a);
+      }
+      h3 {
+        margin: 16px 0 6px;
+        font-size: 1em;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        font: inherit;
+        color: inherit;
+        background: #182024;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 4px 8px;
+        margin: 2px 4px 2px 0;
+      }
+      button {
+        cursor: pointer;
+        border-color: var(--a);
+      }
+      button[aria-pressed="true"] {
+        background: #24433a;
+      }
+      kbd {
+        font-size: 0.8em;
+        opacity: 0.7;
+        margin-left: 4px;
+      }
+      table {
+        border-collapse: collapse;
+        margin: 4px 0;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 4px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .error {
+        color: var(--bad);
+      }
+      .flag {
+        color: var(--bad);
+      }
+      .scroll {
+        overflow-x: auto;
       }
     </style>
   </head>
   <body>
     <h1>Keel</h1>
+    <form id="signin">
+      <input
+        id="name"
+        autocomplete="username"
+        placeholder="User name"
+        aria-label="User name"
+        required
+      />
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Password"
+        aria-label="Password"
+        required
+      />
+      <button>Sign in</button>
+      <p id="refused" class="error" hidden></p>
+    </form>
+    <main id="signed" hidden>
+      <nav>
+        <button id="settingsButton" type="button" aria-pressed="false" hidden>
+          Settings
+        </button>
+      </nav>
+      <p id="error" class="error" hidden></p>
+      <section id="build">
+        <p id="connected"></p>
+        <p>
+          <button id="start" type="button">Start <kbd>S</kbd></button>
+          <button id="stop" type="button">Stop <kbd>X</kbd></button>
+          <button id="stopNow" type="button">
+            Stop now <kbd>Shift+X</kbd>
+          </button>
+        </p>
+        <h2>Workers</h2>
+        <table id="workers"></table>
+        <h2>Turn check list</h2>
+        <div id="sheet"></div>
+        <form id="addTask" hidden>
+          <input
+            id="taskRole"
+            placeholder="Role"
+            aria-label="The role of the task"
+            required
+          />
+          <input
+            id="taskText"
+            placeholder="Task"
+            aria-label="The task"
+            required
+          />
+          <button>Add a task</button>
+        </form>
+        <h2>Sayings</h2>
+        <ol id="sayings"></ol>
+      </section>
+      <section id="settings" hidden>
+        <div id="offer" hidden>
+          <h2>The creds of the agents you made</h2>
+          <p>
+            In the shape of agents in the creds file, to copy now: Keel does not
+            show a password again.
+          </p>
+          <textarea
+            id="creds"
+            readonly
+            rows="8"
+            cols="60"
+            aria-label="The creds of the agents you made"
+          ></textarea>
+        </div>
+        <div id="parts"></div>
+      </section>
+    </main>
     <script>
-      // The script of the page of the build stack.
+      "use strict";
+      // The script of the page of the build stack, wired to the API of Keel
+      // (E6.1). The token of the sign-in is held here, in memory only, and
+      // goes in the header of each call. Nothing here is wired to another
+      // app (E6.5): it holds no address of one and no button to one, and the
+      // turn check list is read when status is read and at no other time:
+      // nothing here is on a clock.
+      let token = null;
+      let level = "";
+      // The newest sheet of the turn check list, as read (E6.7).
+      let sheet = null;
+      // The wait for the sayings to the person, while one is open.
+      let waiting = null;
+      // What settings gives, as read (E6.6).
+      let settings = null;
+      // The creds of the agents made in Settings, keyed by role: offered once,
+      // and gone when the view is left (E6.6).
+      let made = {};
+
+      const $ = (id) => document.getElementById(id);
+
+      // One element, with its attributes and its children. A boolean is set
+      // as a property, a function named on... is a listener.
+      function el(tag, attributes = {}, ...children) {
+        const node = document.createElement(tag);
+        for (const [name, value] of Object.entries(attributes)) {
+          if (typeof value === "function") {
+            node.addEventListener(name.slice(2), value);
+          } else if (typeof value === "boolean") node[name] = value;
+          else node.setAttribute(name, value);
+        }
+        node.append(...children.filter((one) => one !== null));
+        return node;
+      }
+      const td = (text) => el("td", {}, String(text));
+      const head = (...names) =>
+        el("tr", {}, ...names.map((name) => el("th", {}, name)));
+
+      // The error text of an answer that is not 200: in the sign-in while
+      // nobody is signed in, and over the page after.
+      function showError(text) {
+        const box = token === null ? $("refused") : $("error");
+        box.textContent = text;
+        box.hidden = text === "";
+      }
+
+      // One call of the API, with the token in the header. It gives the body
+      // of an answer of 200, or null: an answer that is not 200 shows its
+      // error text, and 401 shows the sign-in again.
+      async function call(method, path, body, signal) {
+        const headers = {};
+        if (token !== null) headers.authorization = `Bearer ${token}`;
+        if (body !== undefined) headers["content-type"] = "application/json";
+        let answer;
+        try {
+          answer = await fetch(`api${path}`, {
+            method,
+            headers,
+            body: body === undefined ? undefined : JSON.stringify(body),
+            signal,
+          });
+        } catch (error) {
+          if (error.name !== "AbortError") showError(error.message);
+          return null;
+        }
+        let read;
+        try {
+          read = await answer.json();
+        } catch {
+          read = { error: `${answer.status} ${answer.statusText}` };
+        }
+        if (answer.status === 200) return read;
+        if (answer.status === 401) signOut(read.error);
+        else showError(read.error);
+        return null;
+      }
+
+      // The sign-in: a user name and a password, sent to login.
+      $("signin").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        showError("");
+        const answer = await call("POST", "/login", {
+          name: $("name").value,
+          password: $("password").value,
+        });
+        $("password").value = "";
+        if (answer === null) return;
+        token = answer.token;
+        level = answer.level;
+        $("signin").hidden = true;
+        $("signed").hidden = false;
+        const owner = level === "owner";
+        $("settingsButton").hidden = !owner;
+        showView(false);
+        await readStatus();
+      });
+
+      // The sign-in again, after a 401: the token is forgotten, the wait is
+      // let go, and the error text is shown in the sign-in.
+      function signOut(text) {
+        token = null;
+        level = "";
+        sheet = null;
+        settings = null;
+        made = {};
+        waiting?.abort();
+        waiting = null;
+        $("signed").hidden = true;
+        $("signin").hidden = false;
+        $("sayings").replaceChildren();
+        $("parts").replaceChildren();
+        $("creds").value = "";
+        showError(text ?? "");
+      }
+
+      // Status, and with it the newest sheet: whether the machine is
+      // connected, the workers that are alive, and the turn check list.
+      async function readStatus() {
+        const status = await call("GET", "/status");
+        if (status === null) return;
+        $("connected").textContent = status.connected
+          ? "The machine is connected."
+          : "No machine is connected.";
+        $("workers").replaceChildren(
+          head("Worker", "Role", "What", "Tokens", "Started", "Where"),
+          ...status.workers.map((one) =>
+            el(
+              "tr",
+              {},
+              td(one.worker),
+              td(one.role),
+              td(one.what),
+              td(one.tokens ?? ""),
+              td(one.started),
+              td(one.where),
+            ),
+          ),
+        );
+        sheet = status.turn > 0 ? await call("GET", "/sheet") : null;
+        showSheet();
+        if (waiting === null) void waitForSayings();
+      }
+
+      // The sayings to the person, each as it comes from a wait; status is
+      // read after each.
+      async function waitForSayings() {
+        const mine = new AbortController();
+        waiting = mine;
+        while (waiting === mine) {
+          const answer = await call("GET", "/wait", undefined, mine.signal);
+          if (answer === null || waiting !== mine) break;
+          for (const saying of answer.sayings) showSaying(saying);
+          await readStatus();
+        }
+        if (waiting === mine) waiting = null;
+      }
+
+      function showSaying(saying) {
+        $("sayings").append(
+          el(
+            "li",
+            { class: saying.kind },
+            `${saying.at} · ${saying.from}${saying.kind === "flag" ? " flags" : ""}: `,
+            saying.text,
+          ),
+        );
+      }
+
+      // The buttons: each reads status after it.
+      async function press(path, body) {
+        showError("");
+        await call("POST", path, body);
+        await readStatus();
+      }
+      const startBuild = () => press("/build/start", {});
+      const stopBuild = () => press("/build/stop", { now: false });
+      function stopNow() {
+        if (!confirm("This kills every worker and loses the turn. Stop now?"))
+          return;
+        void press("/build/stop", { now: true });
+      }
+      $("start").addEventListener("click", () => void startBuild());
+      $("stop").addEventListener("click", () => void stopBuild());
+      $("stopNow").addEventListener("click", stopNow);
+
+      // The keys of the buttons (A8): S Start, X Stop, Shift+X Stop now, not
+      // taken while the cursor is in a field.
+      document.addEventListener("keydown", (event) => {
+        if (token === null || $("build").hidden) return;
+        if (event.ctrlKey || event.metaKey || event.altKey || event.repeat)
+          return;
+        const at = event.target;
+        if (
+          ["INPUT", "TEXTAREA", "SELECT"].includes(at.tagName) ||
+          at.isContentEditable
+        )
+          return;
+        const key = event.key.toLowerCase();
+        if (key === "s" && !event.shiftKey) void startBuild();
+        else if (key === "x" && !event.shiftKey) void stopBuild();
+        else if (key === "x" && event.shiftKey) stopNow();
+        else return;
+        event.preventDefault();
+      });
+
+      // Status is read again when the page comes to the front.
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && token !== null) void readStatus();
+      });
+
+      // The turn check list (E6.7): the newest sheet, its turn, its block,
+      // and one row for each task with its role, its tick, the time and the
+      // worker where it is ticked. The user adds a task, takes one away or
+      // clears a tick, saved with sheet/edit; a worker writes nothing on it
+      // but its tick.
+      function showSheet() {
+        $("addTask").hidden = sheet === null;
+        if (sheet === null) {
+          $("sheet").replaceChildren();
+          return;
+        }
+        $("sheet").replaceChildren(
+          el("p", {}, `Turn ${sheet.turn} · ${sheet.block}`),
+          el(
+            "table",
+            {},
+            head("Role", "Task", "Tick", "Time", "Worker", ""),
+            ...sheet.tasks.map((task, at) =>
+              el(
+                "tr",
+                {},
+                td(task.role),
+                td(task.task),
+                td(task.ticked === null ? "" : "✓"),
+                td(task.ticked ?? ""),
+                td(task.by ?? ""),
+                el(
+                  "td",
+                  {},
+                  task.ticked === null
+                    ? null
+                    : el(
+                        "button",
+                        {
+                          type: "button",
+                          onclick: () =>
+                            editSheet((tasks) => {
+                              tasks[at] = {
+                                ...tasks[at],
+                                ticked: null,
+                                by: null,
+                              };
+                            }),
+                        },
+                        "Clear the tick",
+                      ),
+                  el(
+                    "button",
+                    {
+                      type: "button",
+                      onclick: () =>
+                        editSheet((tasks) => {
+                          tasks.splice(at, 1);
+                        }),
+                    },
+                    "Take away",
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      async function editSheet(change) {
+        if (sheet === null) return;
+        const edited = structuredClone(sheet);
+        change(edited.tasks);
+        showError("");
+        await call("POST", "/sheet/edit", edited);
+        await readStatus();
+      }
+
+      $("addTask").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const role = $("taskRole").value.trim();
+        const task = $("taskText").value.trim();
+        await editSheet((tasks) => {
+          tasks.push({ role, task, ticked: null, by: null });
+        });
+        $("taskText").value = "";
+      });
+
+      // The view Settings, shown to the level owner only (E6.6).
+      function showView(open) {
+        $("build").hidden = open;
+        $("settings").hidden = !open;
+        $("settingsButton").setAttribute("aria-pressed", String(open));
+        if (open) {
+          void readSettings();
+          return;
+        }
+        made = {};
+        settings = null;
+        $("parts").replaceChildren();
+        $("creds").value = "";
+        $("offer").hidden = true;
+      }
+      $("settingsButton").addEventListener("click", () =>
+        showView($("settings").hidden),
+      );
+
+      async function readSettings() {
+        const read = await call("GET", "/settings");
+        if (read === null) return;
+        settings = read;
+        showSettings();
+      }
+
+      // A save through a route of the settings, and settings read again.
+      async function save(path, body) {
+        showError("");
+        const answer = await call("POST", path, body);
+        await readSettings();
+        return answer !== null;
+      }
+
+      const inForce = () =>
+        settings.flows.find((flow) => flow.name === settings.use);
+      const rolesOf = (flow) =>
+        flow.levels
+          .filter((one) => one.handler !== null)
+          .map((one) => one.name);
+      const choice = (values, chosen, labels = values) =>
+        values.map((value, at) =>
+          el("option", { value, selected: value === chosen }, labels[at]),
+        );
+      const input = (attributes) => el("input", attributes);
+      const form = (title, onsave, ...fields) =>
+        el(
+          "form",
+          {
+            onsubmit: (event) => {
+              event.preventDefault();
+              void onsave();
+            },
+          },
+          el("h3", {}, title),
+          ...fields,
+          el("button", {}, "Save"),
+        );
+
+      // The doors of a level (E3.13, E4.3), in the order of the type Level.
+      const doors = [
+        "spinUp",
+        "spinUpOnlyWhenNoneAlive",
+        "spinDown",
+        "spinDownWhenNoneAlive",
+        "alive",
+        "nudge",
+        "flag",
+        "said",
+        "start",
+        "stop",
+        "sheetNew",
+        "sheet",
+        "sheetCommit",
+        "push",
+        "pin",
+        "pinBack",
+        "settings",
+      ];
+      const sheetDoor = ["none", "tick", "read", "edit"];
+      const permissions = ["no", "yes", "read", "write"];
+      // The six seams of the manifold (E3.16, E4.19).
+      const seams = ["sign-in", "stack", "git", "handlers", "build", "watch"];
+
+      // The control of one door of a level: a box for a door that is open
+      // or shut, the four words of the sheet, and the roles of a list.
+      function doorOf(flow, one, door) {
+        const value = one[door];
+        const saved = (next) => {
+          one[door] = next;
+          void save("/settings/flow", flow);
+        };
+        const label = `${one.name}: ${door}`;
+        if (typeof value === "boolean") {
+          return input({
+            type: "checkbox",
+            checked: value,
+            "aria-label": label,
+            onchange: (event) => saved(event.target.checked),
+          });
+        }
+        if (door === "sheet") {
+          return el(
+            "select",
+            {
+              "aria-label": label,
+              onchange: (event) => saved(event.target.value),
+            },
+            ...choice(sheetDoor, value),
+          );
+        }
+        if (Array.isArray(value)) {
+          return input({
+            value: value.join(", "),
+            size: "10",
+            "aria-label": label,
+            onchange: (event) =>
+              saved(
+                event.target.value
+                  .split(",")
+                  .map((word) => word.trim())
+                  .filter((word) => word !== ""),
+              ),
+          });
+        }
+        return input({
+          value: value ?? "",
+          size: "8",
+          "aria-label": label,
+          onchange: (event) => saved(event.target.value.trim() || null),
+        });
+      }
+
+      function showSettings() {
+        const flow = inForce();
+        const roles = rolesOf(flow);
+        const levels = flow.levels.map((one) => one.name);
+        const parts = [];
+
+        // The sign-ins under the account.
+        const agentName = input({ placeholder: "User name", required: true });
+        const agentPassword = input({
+          type: "password",
+          placeholder: "Password",
+          autocomplete: "new-password",
+          required: true,
+        });
+        const agentLevel = el("select", {}, ...choice(roles, roles[0]));
+        const personName = input({ placeholder: "User name", required: true });
+        const personLevel = el("select", {}, ...choice(levels, levels[0]));
+        parts.push(
+          el("h2", {}, "Sign-ins"),
+          el(
+            "table",
+            {},
+            head("Name", "Kind", "Level", ""),
+            ...settings.signIns.map((one) =>
+              el(
+                "tr",
+                {},
+                td(one.name),
+                td(one.kind),
+                td(one.level),
+                el(
+                  "td",
+                  {},
+                  el(
+                    "button",
+                    {
+                      type: "button",
+                      onclick: () =>
+                        save("/settings/cancel", {
+                          name: one.name,
+                          off: !one.off,
+                        }),
+                    },
+                    one.off ? "Give the creds back" : "Cancel the creds",
+                  ),
+                ),
+              ),
+            ),
+          ),
+          form(
+            "Make an agent",
+            async () => {
+              const user = agentName.value.trim();
+              const secret = agentPassword.value;
+              const role = agentLevel.value;
+              const answer = await call("POST", "/settings/signin", {
+                name: user,
+                kind: "agent",
+                level: role,
+                password: secret,
+              });
+              if (answer !== null) {
+                made[role] = { user: user, password: secret };
+                $("creds").value = JSON.stringify(made, null, 2);
+                $("offer").hidden = false;
+              }
+              await readSettings();
+            },
+            agentName,
+            agentPassword,
+            agentLevel,
+          ),
+          form(
+            "Put a person under you",
+            () =>
+              save("/settings/signin", {
+                name: personName.value.trim(),
+                kind: "person",
+                level: personLevel.value,
+              }),
+            personName,
+            personLevel,
+          ),
+        );
+
+        // The levels of the flow in force, one row for each with its doors.
+        const levelName = input({ placeholder: "Level", required: true });
+        const levelHandler = input({ placeholder: "Handler", required: true });
+        parts.push(
+          el("h2", {}, `Levels of the flow ${flow.name}`),
+          el(
+            "div",
+            { class: "scroll" },
+            el(
+              "table",
+              {},
+              head("Level", "Handler", ...doors),
+              ...flow.levels.map((one) =>
+                el(
+                  "tr",
+                  {},
+                  td(one.name),
+                  td(one.handler ?? ""),
+                  ...doors.map((door) => el("td", {}, doorOf(flow, one, door))),
+                ),
+              ),
+            ),
+          ),
+          form(
+            "Add a level",
+            () => {
+              flow.levels.push({
+                name: levelName.value.trim(),
+                handler: levelHandler.value.trim(),
+                spinUp: [],
+                spinUpOnlyWhenNoneAlive: false,
+                spinDown: false,
+                spinDownWhenNoneAlive: null,
+                alive: false,
+                nudge: [],
+                flag: false,
+                said: false,
+                start: false,
+                stop: false,
+                sheetNew: false,
+                sheet: "none",
+                sheetCommit: false,
+                push: false,
+                pin: false,
+                pinBack: false,
+                settings: false,
+              });
+              return save("/settings/flow", flow);
+            },
+            levelName,
+            levelHandler,
+          ),
+        );
+
+        // The roles and the things as a grid of permissions.
+        const thingName = input({ placeholder: "Thing", required: true });
+        const thingCreds = el("textarea", {
+          placeholder: "Its creds, one NAME=value on each line",
+          rows: "3",
+          cols: "40",
+        });
+        parts.push(
+          el("h2", {}, "Permissions"),
+          el(
+            "table",
+            {},
+            head("Role", ...settings.things),
+            ...roles.map((role) =>
+              el(
+                "tr",
+                {},
+                td(role),
+                ...settings.things.map((thing) =>
+                  el(
+                    "td",
+                    {},
+                    el(
+                      "select",
+                      {
+                        "aria-label": `${role}: ${thing}`,
+                        onchange: (event) => {
+                          flow.permissions[role] ??= {};
+                          flow.permissions[role][thing] = event.target.value;
+                          void save("/settings/flow", flow);
+                        },
+                      },
+                      ...choice(
+                        permissions,
+                        flow.permissions[role]?.[thing] ?? "no",
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          form(
+            "Add a thing",
+            () =>
+              save("/settings/thing", {
+                name: thingName.value.trim(),
+                creds: thingCreds.value,
+              }),
+            thingName,
+            thingCreds,
+          ),
+        );
+
+        // The entry of each role for the machine, on or off, with its text,
+        // and beside it the model of the role (E6.8).
+        parts.push(
+          el("h2", {}, "The machine and the models"),
+          el(
+            "table",
+            {},
+            head("Role", "On", "Its settings", "Model"),
+            ...roles.map((role) => {
+              const entry = flow.machine[role] ?? { on: false, settings: "" };
+              const keep = (next) => {
+                flow.machine[role] = { ...entry, ...next };
+                void save("/settings/flow", flow);
+              };
+              return el(
+                "tr",
+                {},
+                td(role),
+                el(
+                  "td",
+                  {},
+                  input({
+                    type: "checkbox",
+                    checked: entry.on,
+                    "aria-label": `${role}: on`,
+                    onchange: (event) => keep({ on: event.target.checked }),
+                  }),
+                ),
+                el(
+                  "td",
+                  {},
+                  el(
+                    "textarea",
+                    {
+                      rows: "4",
+                      cols: "50",
+                      "aria-label": `${role}: its settings`,
+                      onchange: (event) =>
+                        keep({ settings: event.target.value }),
+                    },
+                    entry.settings,
+                  ),
+                ),
+                el(
+                  "td",
+                  {},
+                  input({
+                    value: flow.models[role] ?? "",
+                    "aria-label": `${role}: model`,
+                    onchange: (event) => {
+                      const model = event.target.value.trim();
+                      if (model === "") delete flow.models[role];
+                      else flow.models[role] = model;
+                      void save("/settings/flow", flow);
+                    },
+                  }),
+                ),
+              );
+            }),
+          ),
+        );
+
+        // The tasks of the turn check list.
+        const taskRole = el("select", {}, ...choice(roles, roles[0]));
+        const taskText = input({ placeholder: "Task", required: true });
+        parts.push(
+          el("h2", {}, "Tasks of the turn check list"),
+          el(
+            "table",
+            {},
+            head("Role", "Task", ""),
+            ...flow.tasks.map((task, at) =>
+              el(
+                "tr",
+                {},
+                td(task.role),
+                td(task.task),
+                el(
+                  "td",
+                  {},
+                  el(
+                    "button",
+                    {
+                      type: "button",
+                      onclick: () => {
+                        flow.tasks.splice(at, 1);
+                        void save("/settings/flow", flow);
+                      },
+                    },
+                    "Take away",
+                  ),
+                ),
+              ),
+            ),
+          ),
+          form(
+            "Add a task",
+            () => {
+              flow.tasks.push({
+                role: taskRole.value,
+                task: taskText.value.trim(),
+              });
+              return save("/settings/flow", flow);
+            },
+            taskRole,
+            taskText,
+          ),
+        );
+
+        // The flows, with Save as and Use.
+        const saveAs = input({ placeholder: "Name", required: true });
+        parts.push(
+          el("h2", {}, "Flows"),
+          el(
+            "table",
+            {},
+            ...settings.flows.map((one) =>
+              el(
+                "tr",
+                {},
+                td(one.name),
+                el(
+                  "td",
+                  {},
+                  one.name === settings.use
+                    ? "in force"
+                    : el(
+                        "button",
+                        {
+                          type: "button",
+                          onclick: () =>
+                            save("/settings/use", { name: one.name }),
+                        },
+                        "Use",
+                      ),
+                ),
+              ),
+            ),
+          ),
+          el(
+            "form",
+            {
+              onsubmit: (event) => {
+                event.preventDefault();
+                void save("/settings/flow", {
+                  ...structuredClone(flow),
+                  name: saveAs.value.trim(),
+                });
+              },
+            },
+            el("h3", {}, `Save the flow ${flow.name} as`),
+            saveAs,
+            el("button", {}, "Save as"),
+          ),
+        );
+
+        // The remote and the branch of the git setup.
+        const remote = input({
+          value: settings.git.remote,
+          placeholder: "Remote",
+        });
+        const branch = input({
+          value: settings.git.branch,
+          placeholder: "Branch",
+        });
+        parts.push(
+          el("h2", {}, "Git"),
+          form(
+            "The remote and the branch",
+            () =>
+              save("/settings/git", {
+                remote: remote.value.trim(),
+                branch: branch.value.trim(),
+              }),
+            remote,
+            branch,
+          ),
+          el(
+            "p",
+            {},
+            el(
+              "label",
+              {},
+              input({
+                type: "checkbox",
+                checked: settings.testsFirst,
+                onchange: (event) =>
+                  save("/settings/tests-first", { on: event.target.checked }),
+              }),
+              " Tests first: the check of git that the tests came first",
+            ),
+          ),
+        );
+
+        // The six seams of the manifold, each own or plugged.
+        parts.push(
+          el("h2", {}, "Manifold"),
+          el(
+            "table",
+            {},
+            ...seams.map((seam) => {
+              const now = settings.manifold.seams[seam];
+              const chosen = now?.use === "plugged" ? now.app : "own";
+              return el(
+                "tr",
+                {},
+                td(seam),
+                el(
+                  "td",
+                  {},
+                  el(
+                    "select",
+                    {
+                      "aria-label": `the seam ${seam}`,
+                      onchange: (event) => {
+                        const app = event.target.value;
+                        void save("/settings/manifold", {
+                          seam,
+                          use: app === "own" ? "own" : "plugged",
+                          app: app === "own" ? null : app,
+                        });
+                      },
+                    },
+                    ...choice(["own", "arch", "helm"], chosen, [
+                      "own",
+                      "plugged into arch",
+                      "plugged into helm",
+                    ]),
+                  ),
+                ),
+              );
+            }),
+          ),
+        );
+
+        $("parts").replaceChildren(...parts);
+      }
     </script>
   </body>
 </html>
