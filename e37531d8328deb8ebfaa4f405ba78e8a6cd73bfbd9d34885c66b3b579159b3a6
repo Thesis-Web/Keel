@@ -1,0 +1,336 @@
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 99 packages, and audited 100 packages in 2s
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ node ci/lock.mjs
+lock held
+$ npm run ci
+
+> ci
+> c() { npm run gate && node ci/catch.mjs && t=$(node ci/order.mjs turn) && s=$(node ci/order.mjs section) || return 1; g=; x=0; for i in $t; do v turn $i; done; [ $x != 0 ] || for i in $s; do v section $i; done; [ -z "$g" ] || printf 'tests:%b\n' "$g"; return $x; }; v() { k=green; npm run test:$1 -- $2 >"$r" 2>&1 || k=red; cat "$r"; node ci/catch.mjs ran "$r" "tests/$1/$2.test.ts" || k=red; [ $k = green ] || x=1; g="$g\n$1 $2: $k"; }; r=$(mktemp) || exit 1; if c; then rm -f "$r"; echo 'ci passed'; else rm -f "$r"; echo 'ci failed'; exit 1; fi
+
+> gate
+> npm run lint && npm run typecheck && npm run build
+
+> lint
+> eslint . && npm run format:check
+
+> format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> typecheck
+> tsc --noEmit
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+planned tree: not here
+mcp/adapter.ts: orphan
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E1.18
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E1.18: ci runs ci/catch.mjs after gate and before the tests
+ok 1 - E1.18: ci runs ci/catch.mjs after gate and before the tests
+  ---
+  duration_ms: 1.34647
+  ...
+# Subtest: E1.18: where catch.mjs catches one that fails, ci ends with ci failed
+ok 2 - E1.18: where catch.mjs catches one that fails, ci ends with ci failed
+  ---
+  duration_ms: 16677.31279
+  ...
+# Subtest: E1.18: where the test runner reports a skipped or to-do test among the tests it ran, ci fails
+ok 3 - E1.18: where the test runner reports a skipped or to-do test among the tests it ran, ci fails
+  ---
+  duration_ms: 28140.997109
+  ...
+# Subtest: E1.18: a placeholder is a blank file that a pushed commit of work adds or changes
+ok 4 - E1.18: a placeholder is a blank file that a pushed commit of work adds or changes
+  ---
+  duration_ms: 648.68193
+  ...
+# Subtest: E1.18: a blank file that no pushed commit touches is not caught
+ok 5 - E1.18: a blank file that no pushed commit touches is not caught
+  ---
+  duration_ms: 1177.66687
+  ...
+# Subtest: E1.18: a stub is a file of work under app/, local/ or mcp/ with a mark of work not done
+ok 6 - E1.18: a stub is a file of work under app/, local/ or mcp/ with a mark of work not done
+  ---
+  duration_ms: 635.494474
+  ...
+# Subtest: E1.18: faked is a file under tests/ that runs no test, or a test skipped or marked to do
+ok 7 - E1.18: faked is a file under tests/ that runs no test, or a test skipped or marked to do
+  ---
+  duration_ms: 1164.818345
+  ...
+# Subtest: E1.18: invented is a file a commit of work adds that the planned tree does not name
+ok 8 - E1.18: invented is a file a commit of work adds that the planned tree does not name
+  ---
+  duration_ms: 627.309234
+  ...
+# Subtest: E1.18: with no planned tree, catch.mjs prints planned tree: not here and makes the other checks
+ok 9 - E1.18: with no planned tree, catch.mjs prints planned tree: not here and makes the other checks
+  ---
+  duration_ms: 1217.755365
+  ...
+# Subtest: E1.18: an orphan is a TypeScript file of app/, local/ or mcp/ that no started file reaches, printed in every report
+ok 10 - E1.18: an orphan is a TypeScript file of app/, local/ or mcp/ that no started file reaches, printed in every report
+  ---
+  duration_ms: 1730.966346
+  ...
+# Subtest: E1.18: orphans fail from the push at which the notes show the section test of each of sections 2 to 8 green
+ok 11 - E1.18: orphans fail from the push at which the notes show the section test of each of sections 2 to 8 green
+  ---
+  duration_ms: 1763.137883
+  ...
+# Subtest: E1.18: inside a push, an orphan that holds code fails, and one of comments alone is printed and does not fail
+ok 12 - E1.18: inside a push, an orphan that holds code fails, and one of comments alone is printed and does not fail
+  ---
+  duration_ms: 1757.138402
+  ...
+# Subtest: E1.18: a push with nothing to catch passes
+ok 13 - E1.18: a push with nothing to catch passes
+  ---
+  duration_ms: 635.374106
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56357.76133
+
+> test:turn
+> t() { [ $# -gt 0 ] || { echo 'test:turn: give the IDs of spec lines'; return 1; }; f=; m=; for i; do if [ -f "tests/turn/$i.test.ts" ]; then f="$f dist/tests/turn/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:turn: no turn test for$m"; return 1; }; npm run build && node --test $f; }; t E1.10
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: E1.10: .github/workflows/ci.yml runs at every push to main, on a runner of GitHub
+ok 1 - E1.10: .github/workflows/ci.yml runs at every push to main, on a runner of GitHub
+  ---
+  duration_ms: 1.548765
+  ...
+# Subtest: E1.10: it fetches the whole history of main, the notes under refs/notes/ci, the branch arch-stack and the switch of the pushed commit
+ok 2 - E1.10: it fetches the whole history of main, the notes under refs/notes/ci, the branch arch-stack and the switch of the pushed commit
+  ---
+  duration_ms: 0.649197
+  ...
+# Subtest: E1.10: it runs npm ci, then ci/lock.mjs, then npm run ci, then deploy/ship.sh release
+ok 3 - E1.10: it runs npm ci, then ci/lock.mjs, then npm run ci, then deploy/ship.sh release
+  ---
+  duration_ms: 0.588213
+  ...
+# Subtest: E1.10: the release runs only when the lock held and the CI passed
+ok 4 - E1.10: the release runs only when the lock held and the CI passed
+  ---
+  duration_ms: 0.562275
+  ...
+# Subtest: E1.10: DEPLOY_HOST, DEPLOY_USER and the key of the droplet are taken from the secrets, by the release alone
+ok 5 - E1.10: DEPLOY_HOST, DEPLOY_USER and the key of the droplet are taken from the secrets, by the release alone
+  ---
+  duration_ms: 0.450394
+  ...
+# Subtest: E1.10: the workflow hands TEST_CHANGES_ALLOWED of the repository to ci/lock.mjs
+ok 6 - E1.10: the workflow hands TEST_CHANGES_ALLOWED of the repository to ci/lock.mjs
+  ---
+  duration_ms: 0.269715
+  ...
+# Subtest: E1.10: the report is saved as a note on the pushed commit under refs/notes/ci, and pushed, at every run
+ok 7 - E1.10: the report is saved as a note on the pushed commit under refs/notes/ci, and pushed, at every run
+  ---
+  duration_ms: 0.411352
+  ...
+# Subtest: E1.10: it keeps no other record
+ok 8 - E1.10: it keeps no other record
+  ---
+  duration_ms: 0.819778
+  ...
+# Subtest: E1.10: ci/lock.mjs holds where nothing under tests/, ci/ or .github/ changed
+ok 9 - E1.10: ci/lock.mjs holds where nothing under tests/, ci/ or .github/ changed
+  ---
+  duration_ms: 131.847139
+  ...
+# Subtest: E1.10: a file that was there before ci/lock.mjs is held at what it was at the commit that brought ci/lock.mjs in
+ok 10 - E1.10: a file that was there before ci/lock.mjs is held at what it was at the commit that brought ci/lock.mjs in
+  ---
+  duration_ms: 196.674527
+  ...
+# Subtest: E1.10: a file under ci/ or .github/ is held as the tests are
+ok 11 - E1.10: a file under ci/ or .github/ is held as the tests are
+  ---
+  duration_ms: 255.319846
+  ...
+# Subtest: E1.10: a push can add new files there; once in git, each is held at what it was when it came in
+ok 12 - E1.10: a push can add new files there; once in git, each is held at what it was when it came in
+  ---
+  duration_ms: 144.925517
+  ...
+# Subtest: E1.10: a held file taken out of git fails the lock
+ok 13 - E1.10: a held file taken out of git fails the lock
+  ---
+  duration_ms: 84.990019
+  ...
+# Subtest: E1.10: the owner allows a change by the path and the full ID of the commit that changes it, one line in TEST_CHANGES_ALLOWED
+ok 14 - E1.10: the owner allows a change by the path and the full ID of the commit that changes it, one line in TEST_CHANGES_ALLOWED
+  ---
+  duration_ms: 277.527393
+  ...
+# Subtest: E1.10: a file changed in the commit that brings ci/lock.mjs in is held as that commit has it
+ok 15 - E1.10: a file changed in the commit that brings ci/lock.mjs in is held as that commit has it
+  ---
+  duration_ms: 88.479356
+  ...
+# Subtest: E1.10: ci/order.mjs names first the turn tests of the spec lines the pushed commits name in lines Spec: <ID>
+ok 16 - E1.10: ci/order.mjs names first the turn tests of the spec lines the pushed commits name in lines Spec: <ID>
+  ---
+  duration_ms: 188.832127
+  ...
+# Subtest: E1.10: outside a push, ci/order.mjs names no test
+ok 17 - E1.10: outside a push, ci/order.mjs names no test
+  ---
+  duration_ms: 97.548053
+  ...
+# Subtest: E1.10: a commit of work that names no spec line is refused
+ok 18 - E1.10: a commit of work that names no spec line is refused
+  ---
+  duration_ms: 184.115176
+  ...
+# Subtest: E1.10: a commit of work that names a line with no turn test is refused
+ok 19 - E1.10: a commit of work that names a line with no turn test is refused
+  ---
+  duration_ms: 85.655878
+  ...
+# Subtest: E1.10: a commit of work whose line's turn test came into git in that commit or after it is refused
+ok 20 - E1.10: a commit of work whose line's turn test came into git in that commit or after it is refused
+  ---
+  duration_ms: 187.460467
+  ...
+# Subtest: E1.10: the switch refs/keel/tests-first-off/<the full commit> leaves the three refusals out and prints tests first: off
+ok 21 - E1.10: the switch refs/keel/tests-first-off/<the full commit> leaves the three refusals out and prints tests first: off
+  ---
+  duration_ms: 292.942129
+  ...
+# Subtest: E1.10: where a section test turned red, the turn tests of that section are named
+ok 22 - E1.10: where a section test turned red, the turn tests of that section are named
+  ---
+  duration_ms: 105.523084
+  ...
+# Subtest: E1.10: the turn tests of a section whose section test has gone green are run at no other time
+ok 23 - E1.10: the turn tests of a section whose section test has gone green are run at no other time
+  ---
+  duration_ms: 115.266983
+  ...
+# Subtest: E1.10: a result is read only from the lines the report of ci ends with, not from what a test printed
+ok 24 - E1.10: a result is read only from the lines the report of ci ends with, not from what a test printed
+  ---
+  duration_ms: 106.172914
+  ...
+# Subtest: E1.10: a section whose turn tests have all gone green, and whose section test has not, has its section test named, and with it those that went green before
+ok 25 - E1.10: a section whose turn tests have all gone green, and whose section test has not, has its section test named, and with it those that went green before
+  ---
+  duration_ms: 196.131431
+  ...
+# Subtest: E1.10: a section whose last turn tests are named in this push has its section test named in the same run
+ok 26 - E1.10: a section whose last turn tests are named in this push has its section test named in the same run
+  ---
+  duration_ms: 187.478731
+  ...
+# Subtest: E1.10: a section is not ready while a spec line of it has no turn test gone green
+ok 27 - E1.10: a section is not ready while a spec line of it has no turn test gone green
+  ---
+  duration_ms: 239.970673
+  ...
+# Subtest: E1.10: with no section newly ready, no section test is named
+ok 28 - E1.10: with no section newly ready, no section test is named
+  ---
+  duration_ms: 118.77446
+  ...
+# Subtest: E1.10: a section test that turned red is named again once the turn tests of its section have all gone green
+ok 29 - E1.10: a section test that turned red is named again once the turn tests of its section have all gone green
+  ---
+  duration_ms: 207.907765
+  ...
+# Subtest: E1.10: no section test is named for a section that has no section-test line, nor where the lines are not here
+ok 30 - E1.10: no section test is named for a section that has no section-test line, nor where the lines are not here
+  ---
+  duration_ms: 228.031184
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3938.64254
+tests:
+turn E1.18: green
+turn E1.10: green
+ci passed
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 99 packages, and audited 100 packages in 983ms
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ deploy/ship.sh release
+release of e37531d8328deb8ebfaa4f405ba78e8a6cd73bfbd9d34885c66b3b579159b3a6, on main, nothing uncommitted
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+built e37531d8328deb8ebfaa4f405ba78e8a6cd73bfbd9d34885c66b3b579159b3a6
+copying package.json dist/app/ dist/commit app/page/index.html app/typical.json to ***@***:/home/deploy/keel/releases/e37531d8328deb8ebfaa4f405ba78e8a6cd73bfbd9d34885c66b3b579159b3a6/
+copied into /home/deploy/keel/releases/e37531d8328deb8ebfaa4f405ba78e8a6cd73bfbd9d34885c66b3b579159b3a6/
+cd passed
