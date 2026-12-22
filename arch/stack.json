@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1096,
- "author": "Claude-audit",
- "action": "Provenance E1.5#2",
- "stamp": "2026-12-22 06:42:03",
+ "rev": 1097,
+ "author": "Claude-judge",
+ "action": "Provenance E1.5#3",
+ "stamp": "2026-12-22 06:42:43",
  "rows": [
   {
    "id": "L1",
