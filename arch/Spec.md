@@ -282,7 +282,7 @@ Verdict · pass 7/7 · stale · by Claude-judge on r641
 
 E4.6 Make `GET /keel/api/wait`, the call by which a worker that is idle waits to be nudged. It is held open until the first list of that account holds a Saying whose to is the worker name or the role of the caller; then it answers 200 with `{ "sayings": Saying[] }`, all that match, oldest first, and takes them out of that list. When one is there already it answers at once. A saying is taken once. A call that ends before it is answered takes nothing. The page waits the same way, with the sign-in of the user, for the sayings to person. Nothing here is on a clock: a wait ends because somebody said something. A worker that is nudged does not need to talk back.  ← B5.7 B5.20
 Hydration · E4.5 E0.8
-Verdict · pass 5/5 · by Claude-judge on r642
+Verdict · pass 5/5 · stale · by Claude-judge on r642
 
 E4.7 Make `POST /keel/api/tokens` and `GET /keel/api/status`. tokens takes `{ "tokens": number }` from a worker, sends the machine the event tokens with the worker name of the caller, the number and ask, and answers 200 with `{ "ok": true }` on a reply with ok true; a body without it gives 400 with "Send tokens." status, whose door is alive, answers 200 with `{ "connected": boolean, "workers": Worker[], "waiting": number }`: whether a machine is connected under the account, the list the machine gives when one is, an empty list when none is, and how many sayings nobody has taken. status is what is happening now in Keel: it is what Keel gives at the watch seam, the token counts and what is going on in the build stack, so that a person can see that somebody is over budget or that something is wrong in the build.  ← B5.22 B7.13 B4.26 B5.42
 Hydration · E4.4 E4.5
