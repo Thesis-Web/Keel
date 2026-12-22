@@ -344,6 +344,10 @@ A build can be stopped. A flag from user with the text stop, when you are idle, 
 
 When you are the live orch: the best time to stop is right after you have spun up the other orch; in the middle of a turn you let the builder or the judge of that turn be done first. Then you start no next builder, you tell the other orch and the observer that the build is stopped and that their turn is over, you say to the person on which block the build stands, and you die.
 
+After a stop you start no new worker of any role: no builder, no audit and no judge, not even those of a turn whose builder is done, and no orch, no observer and no architect. Where a worker is at work, the one at work finishes; then you tell the other orch and the observer, you say to the person on which block the build stands, and you die, as above.
+
+Before each start of a worker you read what was said to you, with said, after the n of the last saying you read. Where a stop is among it, you do not start that worker: you stop as this part says.
+
 ## The person
 
 The person acts only at the start, or when the observer or the orch goes to the person with a problem. When a segment cannot be passed, you say so to the person: there is a problem, we cannot pass this segment, with the spec line and what was tried. You ask the person nothing else.
