@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 780,
- "author": "Claude-judge",
- "action": "Provenance E1.11#7",
- "stamp": "2026-12-22 00:40:41",
+ "rev": 781,
+ "author": "Claude-builder",
+ "action": "Code pin removed · tests/section/2.test.ts:1–305 → E1.11",
+ "stamp": "2026-12-22 00:57:50",
  "rows": [
   {
    "id": "L1",
@@ -13639,7 +13639,8 @@
      "v": "progress",
      "met": 8,
      "of": 9
-    }
+    },
+    "stale": true
    },
    "g": 1
   },
@@ -19878,20 +19879,6 @@
    "commit": "95051bf15d57fdbd2f15878775742b1d9d93843380a7c172fbc6920d5e6ef33c",
    "branch": "main",
    "blob": "facf752a05f6fe5cb239e5f8140a400418b038b36f251e7299f51db9fcf83830"
-  },
-  {
-   "id": "C33",
-   "path": "tests/section/2.test.ts",
-   "start": 1,
-   "end": 305,
-   "ids": [
-    "E1.11"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 18:44:38",
-   "commit": "5c3b08a5d50f79ec658694cab565aaa30670b0285e5f773e49bd320233bc1101",
-   "branch": "main",
-   "blob": "6b2481150707a430ecaa4752368c9bbfe1fe5bcc74ba2322e342aeb3973fbe99"
   },
   {
    "id": "C34",
