@@ -95,3 +95,9 @@ test('E7.10: "Who starts whom" says what the line says', () => {
     "You read the first lines of each handler in the folder of copies that is not one of the five, and spin its agent up where in the turn that handler says",
   ]);
 });
+
+test('E7.10: "Who starts whom" says when the first orch spins up the architect', () => {
+  says("handlers/orch.md", "Who starts whom", [
+    "Where the creds you hold have the role arch, the first orch spins up the architect with the handler arch right after the builder of the first block, once per build, and it lives as the build goes",
+  ]);
+});
