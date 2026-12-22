@@ -320,7 +320,7 @@ No number of passes is fixed: you count none and stop at none.
 
 ## Handoff
 
-When the turn is judged, you spin up the next builder, on the next block or on the same block again. Then you hand off to the other orch, promote it, and die.
+When the turn is judged, you spin up the next builder, on the next block or on the same block again; where a segment cannot be passed, you do as the part The person says instead. Then you hand off to the other orch, promote it, and die.
 
 Your handoff is one saying to the other orch: the block that is up, the builder you just spun up, the observer that is alive, the folder of the copies of the handlers, and what the orch after you must know and cannot read in the Arch stack or the git. It holds no creds: the other orch has them in its handler. You can write any logs that the build requires you to write, and your hand-off, and no other file.
 
