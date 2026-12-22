@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 950,
- "author": "Claude-audit",
- "action": "Provenance E8.1#2",
- "stamp": "2026-12-22 06:10:18",
+ "rev": 951,
+ "author": "Claude-builder",
+ "action": "Code pin · handlers/audit.md:3–147 → E6.2",
+ "stamp": "2026-12-22 06:11:47",
  "rows": [
   {
    "id": "L1",
@@ -16341,7 +16341,8 @@
     "stamp": "2026-12-22 06:07:48",
     "met": 6,
     "of": 6,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -22318,6 +22319,20 @@
    "commit": "f532448e73fa27e1d4075d81664c6ed934810939ef2a409f2c89411c0183dea9",
    "branch": "main",
    "blob": "8a07a6412896115564a918f94bbc9ec67e41f3b7ca3e44c43054c6993d3a9358"
+  },
+  {
+   "id": "C246",
+   "path": "handlers/audit.md",
+   "start": 3,
+   "end": 147,
+   "ids": [
+    "E6.2"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 06:11:47",
+   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
+   "branch": "main",
+   "blob": "828c6452e00b6fcaa371cd041221cb4c9669447879a1d2afe9458b22e47818da"
   }
  ]
 }
