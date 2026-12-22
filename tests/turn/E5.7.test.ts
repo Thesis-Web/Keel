@@ -4,8 +4,10 @@
 // permissions.deny, from the permissions of the role: no push by git for
 // any role, no commit but the builder's, and no file changed by the
 // observer. With the entry on and no {settings} in KEEL_HEADLESS, the part
-// refuses with its text, after the refusals of E5.2. A settings file written
-// and handed to a living headless is left to live judging.
+// refuses with its text, after the refusals of E5.2. A role with no entry in
+// machine of the flow in force is refused, and the refusal names the role
+// (the ruling of B42: fail closed). A settings file written and handed to a
+// living headless is left to live judging.
 import { strict as assert } from "node:assert";
 import {
   type ChildProcess,
@@ -301,4 +303,40 @@ test("E5.7: with the entry on and no {settings} in KEEL_HEADLESS, the part refus
       body: { error: "No handler document named no-such-handler." },
     },
   );
+});
+
+test("E5.7: a role with no entry in machine of the flow in force is refused, naming the role", async () => {
+  type Flow = { name: string; machine: Record<string, Entry> };
+  const typical = (ok(await call("GET", "/settings")).flows as Flow[]).find(
+    ({ name }) => name === "typical",
+  );
+  assert.ok(typical);
+  const machine = { ...typical.machine };
+  delete machine.judge;
+  ok(
+    await call("POST", "/settings/flow", {
+      ...typical,
+      name: "no-judge-entry",
+      machine,
+    }),
+  );
+  ok(await call("POST", "/settings/use", { name: "no-judge-entry" }));
+  try {
+    assert.deepEqual(
+      await call("POST", "/worker/start", {
+        role: "judge",
+        handler: "judge",
+        hydration: "h",
+      }),
+      {
+        status: 502,
+        body: {
+          error:
+            "The role judge has no machine settings. Give it its entry in the settings of Keel, on or off.",
+        },
+      },
+    );
+  } finally {
+    ok(await call("POST", "/settings/use", { name: "typical" }));
+  }
 });
