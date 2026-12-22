@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1583,
+ "rev": 1584,
  "author": "James",
- "action": "Unratified Spec · section 8 · Front end and back end, part by part",
- "stamp": "2026-12-22 16:39:14",
+ "action": "Unratified Spec · section 9 · CI, CD and gates",
+ "stamp": "2026-12-22 16:39:16",
  "rows": [
   {
    "id": "L1",
@@ -19907,7 +19907,6 @@
  },
  "ratified": {
   "E": [
-   8,
    9,
    10,
    11
