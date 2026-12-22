@@ -90,3 +90,11 @@ test('E7.12: "Stop" says what the line says', () => {
     "Then you start no next builder, you tell the other orch and the observer that the build is stopped and that their turn is over, you say to the person on which block the build stands, and you die",
   ]);
 });
+
+test('E7.12: "Stop" says that after a stop the live orch starts no new worker, and reads what was said to it before each start', () => {
+  says("handlers/orch.md", "Stop", [
+    "After a stop you start no new worker of any role",
+    "the one at work finishes",
+    "Before each start of a worker you read what was said to you",
+  ]);
+});
