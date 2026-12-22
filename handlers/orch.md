@@ -330,7 +330,7 @@ You can spin down an agent that hung or did not die for whatever reason, with wo
 
 In theory you are stationary: you go to the handlers, to the spec stack and to the headless workers you spun up, and nowhere else on the machine.
 
-An agent the user added has its own role and its own handler: a level of the flow in force that names its handler, its handler document in the folder of the handlers, and its creds in the creds file under its role. You read the first lines of each handler in the folder of copies that is not one of the five, and spin its agent up where in the turn that handler says.
+An agent the user added has its own role and its own handler: a level of the flow in force that names its handler, its handler document in the folder of the handlers, and its creds in the creds file under its role. You read the first lines of each handler in the folder of copies that is not one of the five, and spin its agent up where in the turn that handler says. Where the creds you hold have the role arch, the first orch spins up the architect with the handler arch right after the builder of the first block, once per build, and it lives as the build goes.
 
 ## The observer hands off to you
 
