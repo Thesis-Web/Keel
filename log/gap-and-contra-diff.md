@@ -105,6 +105,8 @@ A person put under the account at a level ticks with by the word user, as its fr
 
 After it has connected once, the part opens the stream again at once whenever it ends or cannot be opened: E0.8 puts nothing on a clock, so there is no pause, and a long outage spins. Two parts of one account end each other's stream for ever, by E4.1 and E5.1 together. Ruled: kept; the judge notes what it sees live.
 
+E5.1, in block 10: before the first connection, any answer other than the web app's 200 or its own refusal exits 1 with what came back (a 502 page of a front, or no answer at all): the user is at the terminal. Ruling 6 speaks of a stream that ended, which needs an open stream; after the first connection such an answer is a stream that ended, and the part opens it again. Ruled: kept (the architect's ruling N2).
+
 ### E5.6 · silent: where the copies of the handlers are
 
 Built: in $XDG_STATE_HOME, or ~/.local/state, under keel/<the folder name of repo>. "Outside every git repo" is not checked, since E5.8 lets the part run no other git command; two repos with one folder name share their copies. Ruled: kept.
