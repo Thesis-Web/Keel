@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1928,
+ "rev": 1929,
  "author": "Claude-builder",
- "action": "Code pin removed · package.json:24 → E1.3",
- "stamp": "2026-12-22 21:32:17",
+ "action": "Code pin · deploy/ship.sh:63–70 → E1.7",
+ "stamp": "2026-12-22 21:32:22",
  "rows": [
   {
    "id": "L1",
@@ -13468,7 +13468,8 @@
     "stamp": "2026-12-21 07:15:59",
     "met": 12,
     "of": 12,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -24406,6 +24407,20 @@
    "commit": "7cefafe4c630fe590cf6e13328883d26266c44717998ef580035f5d3c0d039aa",
    "branch": "main",
    "blob": "f6a16ef19dccb0b7ac82c9c50a8b93aa36bcaadd4fe87226411e5a656e72a0a3"
+  },
+  {
+   "id": "C491",
+   "path": "deploy/ship.sh",
+   "start": 63,
+   "end": 70,
+   "ids": [
+    "E1.7"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 21:32:22",
+   "commit": "7cefafe4c630fe590cf6e13328883d26266c44717998ef580035f5d3c0d039aa",
+   "branch": "main",
+   "blob": "428721ddc823220c786411b332db550e3ba13bf08dde88b44d8bf4cd7ae9b440"
   }
  ]
 }
