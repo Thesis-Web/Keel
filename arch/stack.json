@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1586,
+ "rev": 1587,
  "author": "James",
- "action": "Unratified Spec · section 11 · Expected output on each block",
- "stamp": "2026-12-22 16:39:24",
+ "action": "Unratified Spec · section 12 · Order check",
+ "stamp": "2026-12-22 16:39:28",
  "rows": [
   {
    "id": "L1",
@@ -19904,11 +19904,6 @@
    "handlers": false,
    "code": false
   }
- },
- "ratified": {
-  "E": [
-   11
-  ]
  },
  "code": [
   {
