@@ -13,6 +13,7 @@ import {
   readFileSync,
   readdirSync,
   statSync,
+  unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { homedir } from "node:os";
@@ -176,6 +177,12 @@ async function begin(
   const copies = join(state, "keel", basename(again.creds.repo));
   mkdirSync(copies, { recursive: true, mode: 0o700 });
   chmodSync(copies, 0o700);
+  // Every file of an earlier build's copies is removed first, so the folder
+  // holds only the copies of this build: no old "Your sign-in" and no arch.md
+  // where ARCH-HANDLER.md is missing (the architect, 08:18 UTC 12-22).
+  for (const entry of readdirSync(copies, { withFileTypes: true })) {
+    if (!entry.isDirectory()) unlinkSync(join(copies, entry.name));
+  }
   for (const entry of readdirSync(settings.handlers, { withFileTypes: true })) {
     if (!entry.isFile()) continue;
     const copy = join(copies, entry.name);
