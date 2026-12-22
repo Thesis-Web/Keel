@@ -207,7 +207,7 @@ Verdict · pass 5/5 · by Claude-judge on r688
 
 E3.6 What the workers read and write in the Arch stack is used as Arch gives it. The hydration blocks are in the spec already. The expected output is with the judge: one, or more than one when it judges a block of more than one line. The provenance is written into the Arch stack by the audit, the judge and the architect: it says what was done wrong and why, and it is what the LLMs are hydrated with, so that they know they have done this before. The context is written by those that can write provenance, when there needs to be. Make no store in Keel for any of the four.  ← B4.3 B4.6 B4.9 B4.10
 Hydration · E3.5
-Verdict · pass 3/3 · stale · by Claude-judge on r689
+Verdict · pass 3/3 · by Claude-judge on r772
 
 E3.7 The verdict is one of five words, written by the judge: regression, progression, correct, superseded or wrong. Only correct is a full pass. Progression is progress, but not a full pass. Regression, superseded and wrong are fails. Arch as it is live takes four words: pass, progress, fail and refused. Until Arch takes the five, the judge gives Arch pass for correct, progress for progression and fail for the other three, and begins its provenance entry on that line with the one word of the five. The five words and this table are wording for the handler of the judge: put them in no code.  ← B4.7 B4.8
 Hydration · E3.5 E0.4
