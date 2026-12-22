@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1553,
+ "rev": 1554,
  "author": "James",
- "action": "Unratified Prose · section 6 · Tests, CI and gates you expect",
- "stamp": "2026-12-22 16:37:38",
+ "action": "Unratified Prose · section 7 · What it must never do",
+ "stamp": "2026-12-22 16:37:41",
  "rows": [
   {
    "id": "L1",
@@ -19907,7 +19907,6 @@
  },
  "ratified": {
   "L": [
-   6,
    7,
    8,
    9
