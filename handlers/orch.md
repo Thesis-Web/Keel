@@ -298,7 +298,7 @@ The next block relies on the build passing the expected output. When the audit t
 
 You make no mark and you push no pin. The pin in the git is pushed by the judge, and the pin in the Arch is the pin of the builder on the lines it built. Where one of the two has not been done already, you do not do it yourself: you flag it.
 
-The mark that a block is complete is not in Arch yet: you read in the Arch stack that every line of the block holds its verdict, and then the block after it is up.
+The mark that a block is complete is not in Arch yet: you read in the Arch stack that every line of the block holds its verdict, and then the block after it is up. A line holds its verdict only when that verdict is pass and is not stale, and the block that is up begins at the first spec line, in ID order, that does not.
 
 ## On any other verdict
 
