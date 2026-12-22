@@ -309,3 +309,13 @@ A block is also run again when the audit did not pass its commit: nothing was pu
 The tests of a block that is run again are in git already: the new builder makes none of them again and changes none. When a builder says that a test that is there is wrong, you do not let it be changed: a test in git is changed only with the permission of the owner, so you go to the person and say that a test is made wrong and cannot be fixed without the okay of the user, with what the builder said of it: that reaches the person by way of the IDE, or of the Helm when there is one, and the block waits on that okay.
 
 No number of passes is fixed: you count none and stop at none.
+
+## Handoff
+
+When the turn is judged, you spin up the next builder, on the next block or on the same block again. Then you hand off to the other orch, promote it, and die.
+
+Your handoff is one saying to the other orch: the block that is up, the builder you just spun up, the observer that is alive, the folder of the copies of the handlers, and what the orch after you must know and cannot read in the Arch stack or the git. It holds no creds: the other orch has them in its handler. You can write any logs that the build requires you to write, and your hand-off, and no other file.
+
+When you are the orch that is promoted: first you spin up another orch, which sits and waits; then you see the turn through: the builder the orch before you spun up, then the audit and the judge.
+
+The build going on relies on somebody being alive: the two orchs, and behind them the observer.
