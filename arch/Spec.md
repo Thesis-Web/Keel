@@ -167,7 +167,7 @@ Verdict · pass 4/4 · by Claude-judge on r677
 E2.8 Make mcp/adapter.ts. It holds the MCP adapter: a thin layer over the API that gives a headless the calls of the API as tools. For now it holds one comment line that says what it holds.  ← B5.6
 Hydration · E2.1
 Context · OWNER WORDS, chat 12-20 02:30, not yet in the prose: "mcp adapter if needed, and api can't do it or mcp is better?" BOT WORDS: the answer of the seat, carried from B5.6: the API stays the one door; the adapter is for a headless that is not free to run commands, and the seat puts it in the first version.
-Verdict · pass 4/4 · by Claude-judge on r477
+Verdict · pass 4/4 · stale · by Claude-judge on r477
 
 E2.9 Make the base handlers in handlers/, one document for each role: orch.md, builder.md, audit.md, judge.md and observer.md. The two orchs run on the one orch.md. For now each document holds one heading, the name of its role.  ← B2.5 B2.6 B3.18 B3.3
 Hydration · E2.1 E0.14
