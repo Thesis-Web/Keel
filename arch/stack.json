@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 998,
+ "rev": 999,
  "author": "Claude-builder",
- "action": "Code pin · app/settings.ts:77–88 → E4.15 · in place of C142 C143 (stale)",
- "stamp": "2026-12-22 06:18:48",
+ "action": "Code pin · app/settings.ts:144–168 → E4.15",
+ "stamp": "2026-12-22 06:18:53",
  "rows": [
   {
    "id": "L1",
@@ -22593,6 +22593,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-22 06:18:48",
+   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
+   "branch": "main",
+   "blob": "5519071aae3f2a9c2b038803b455ddfa64a740a873cc1df97f5601db8ec250b6"
+  },
+  {
+   "id": "C273",
+   "path": "app/settings.ts",
+   "start": 144,
+   "end": 168,
+   "ids": [
+    "E4.15"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 06:18:53",
    "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
    "branch": "main",
    "blob": "5519071aae3f2a9c2b038803b455ddfa64a740a873cc1df97f5601db8ec250b6"
