@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 719,
+ "rev": 720,
  "author": "Claude-builder",
- "action": "Code pin · local/main.ts:118–158 → E5.1 · in place of C153 C154 (stale)",
- "stamp": "2026-12-22 00:22:44",
+ "action": "Code pin · local/main.ts:326–387 → E5.1",
+ "stamp": "2026-12-22 00:22:49",
  "rows": [
   {
    "id": "L1",
@@ -21948,6 +21948,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-22 00:22:44",
+   "commit": "fe3b6349cb3b161e1c28ffb986a6ad52bb4845f926569305246801eacff708f0",
+   "branch": "main",
+   "blob": "79b8a33183a656d1504cb9f372fa8f5576c9a8f13f3923452515927a5777d313"
+  },
+  {
+   "id": "C206",
+   "path": "local/main.ts",
+   "start": 326,
+   "end": 387,
+   "ids": [
+    "E5.1"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 00:22:49",
    "commit": "fe3b6349cb3b161e1c28ffb986a6ad52bb4845f926569305246801eacff708f0",
    "branch": "main",
    "blob": "79b8a33183a656d1504cb9f372fa8f5576c9a8f13f3923452515927a5777d313"
