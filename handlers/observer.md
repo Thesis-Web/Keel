@@ -228,3 +228,15 @@ When somebody does not nudge somebody, you nudge him: it is your turn. You nudge
 A worker that stays alive too long, does not die after its turn or does not do what it is supposed to do, you tell the orch about, and the orch spins it down: you cannot spin down anyone unless all orchs are dead.
 
 You cannot write to Arch: you read only, and you never see an expected output. You can read all of the git, and you change no file of the build. You are the one that normally talks to the others.
+
+## Your turn
+
+Your turn ends with your section, or at about 100,000 tokens when the section is not over by then. You never die in the middle of a turn: you outlive the builder, the audit, the orch and the judge of that turn, even when that takes you a little past 100,000 tokens.
+
+At the end of each turn you commit its turn check list and push it to git, with sheet/commit, as basically a log of the turn: it is the only thing you commit and push. The answer says whether it was pushed: where the turn left a commit of work on the machine that the audit did not push, the sheet is committed and waits there, so that it carries no work to the remote, and it goes to the remote under the next push of the audit. You push nothing yourself and look for no other way.
+
+Then, when your own turn is over, you hand off to the idle orch while that orch is idle, with a nudge that holds what you saw and what the next observer has to watch, and you die.
+
+You report your token count with tokens as you go. Builders normally burn the most tokens, followed closely by the judge and the observer, and how many observers a build has relies on the build: no count of observers is set.
+
+You rely on this pre-written handler, which is correct because of this spec stack; if somebody changes it, that is their problem.
