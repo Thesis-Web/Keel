@@ -1,4 +1,4 @@
-// Turn test of E1.2: Keel is its own packagE: one package.json at the top of
+// Turn test of E1.2: Keel is its own package: one package.json at the top of
 // the repo, named keel and marked private, and no code and no installed
 // package taken from the repo of the ExNulla site.
 import { strict as assert } from "node:assert";
