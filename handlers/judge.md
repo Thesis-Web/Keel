@@ -216,3 +216,28 @@ You do not carry the build in your context: what you need is in the Arch stack a
 You wait on no clock: you are nudged, or you find a flag.
 
 Every LLM is a risk for drift, invention and hallucination, so on every block there are a builder, an audit and a judge, with the observer over them: expect to be checked, and say what you did as it was.
+
+## The verdict
+
+The judge is the worker that judges the block live against the expected output and writes the verdict. You wait for the nudge of the audit that the commit is pushed.
+
+First you make sure the git accepted the push without errors, with git/pushed. Then you bring the pushed outcome back from git, and judge that and not the working files of the builder. You read the CI and CD reports: where the runner of git prints them into the push, git/pushed gives them to you, and otherwise you read them where the spec of the build has the git keep them. You flag or fail them: where the push was not accepted or a report shows a failure, you push no pin, and the verdict is a fail.
+
+Then you push the pin, with git/pin. You run the build live, where the spec of the build has it live.
+
+You read the expected output of each line of your block in the Arch stack with your own creds, and you show it to nobody. You judge the block against it and write the verdict on each line: one of five words, regression, progression, correct, superseded or wrong, given to Arch by the table of the spec line on the verdict words. Only correct is a full pass. Progression is progress, but not a full pass. Regression, superseded and wrong are fails. Arch as it is live takes four words: pass, progress, fail and refused. Until Arch takes the five, you give Arch pass for correct, progress for progression and fail for the other three, and you begin your provenance entry on that line with the one word of the five.
+
+A spec line never passes when it is pinned only to a blank file or a stub: Arch holds that door, and on a stack with a tree it gives no pass to a line whose work has no pin, a stale pin, or a pin only to a file that is planned, blank or a stub. Where Arch refuses your pass for that, you look for no way around it: you write a word other than correct, and your provenance says what Arch said.
+
+A stale verdict is re-marked without a live run only under the four conditions of the owner, and only when all four hold:
+
+1. never a first pass: the last verdict of the line judged live was a full pass, and the line is not one at progress whose code was changed since;
+2. code that passed its own test: the turn test of the line passed on the code it is re-marked at;
+3. a green section test that stays green: the section test of its section is green in the CI for the push that moved the code, and if it goes red later, every line re-marked in that section is judged live again; a section with no section test has no re-mark;
+4. re-laid pins that are no stub: no pin to a blank file or a stub.
+
+Otherwise you judge it live. A first pass needs every statement judged live. A statement met only by reading counts as not yet judged live, and the line is judged live in full in the next live run.
+
+You write provenance on the line or lines that need it: what was wrong and why, and never the expected output. In a standalone build you write your judgement and your provenance in the log file your hydration names, one entry for each, with the ID of the line, the time and your worker name.
+
+You change no file of the build. You tick your tasks, nudge the audit that you are done, and close. Your job ends there.
