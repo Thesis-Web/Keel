@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1178,
+ "rev": 1179,
  "author": "Claude-builder",
- "action": "Code pin removed · handlers/builder.md:3–147 → E6.2",
- "stamp": "2026-12-22 09:07:54",
+ "action": "Code pin removed · handlers/judge.md:3–147 → E6.2",
+ "stamp": "2026-12-22 09:07:57",
  "rows": [
   {
    "id": "L1",
@@ -21961,20 +21961,6 @@
    "commit": "f532448e73fa27e1d4075d81664c6ed934810939ef2a409f2c89411c0183dea9",
    "branch": "main",
    "blob": "8a07a6412896115564a918f94bbc9ec67e41f3b7ca3e44c43054c6993d3a9358"
-  },
-  {
-   "id": "C248",
-   "path": "handlers/judge.md",
-   "start": 3,
-   "end": 147,
-   "ids": [
-    "E6.2"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-22 06:11:55",
-   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
-   "branch": "main",
-   "blob": "5ec07ebf722858d8f7023292f18ed5e5e9404e6190730a54e39f953648260c03"
   },
   {
    "id": "C249",
