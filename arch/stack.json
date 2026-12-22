@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1042,
+ "rev": 1043,
  "author": "Claude-builder",
- "action": "Code pin · app/settings.ts:123–142 → E5.7 · in place of C173 (stale)",
- "stamp": "2026-12-22 06:29:11",
+ "action": "Code pin · local/headless.ts:127–142 → E5.7 · in place of C223 (stale)",
+ "stamp": "2026-12-22 06:29:15",
  "rows": [
   {
    "id": "L1",
@@ -21786,20 +21786,6 @@
    "blob": "79b8a33183a656d1504cb9f372fa8f5576c9a8f13f3923452515927a5777d313"
   },
   {
-   "id": "C223",
-   "path": "local/headless.ts",
-   "start": 117,
-   "end": 128,
-   "ids": [
-    "E5.7"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-22 00:23:57",
-   "commit": "fe3b6349cb3b161e1c28ffb986a6ad52bb4845f926569305246801eacff708f0",
-   "branch": "main",
-   "blob": "30a0a74b0097a848b46bb74454fbe3a2430b94f926ca189b215cac4033a3d65d"
-  },
-  {
    "id": "C224",
    "path": "app/typical.json",
    "start": 190,
@@ -22767,6 +22753,20 @@
    "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
    "branch": "main",
    "blob": "5519071aae3f2a9c2b038803b455ddfa64a740a873cc1df97f5601db8ec250b6"
+  },
+  {
+   "id": "C295",
+   "path": "local/headless.ts",
+   "start": 127,
+   "end": 142,
+   "ids": [
+    "E5.7"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 06:29:15",
+   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
+   "branch": "main",
+   "blob": "afef162b279269acd7b60bf9ccca706cacb52120cf7d1f6ec5b50331ee89ba1b"
   }
  ]
 }
