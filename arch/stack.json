@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1552,
+ "rev": 1553,
  "author": "James",
- "action": "Unratified Prose · section 5 · Security and access",
- "stamp": "2026-12-22 16:37:34",
+ "action": "Unratified Prose · section 6 · Tests, CI and gates you expect",
+ "stamp": "2026-12-22 16:37:38",
  "rows": [
   {
    "id": "L1",
@@ -19907,7 +19907,6 @@
  },
  "ratified": {
   "L": [
-   5,
    6,
    7,
    8,
