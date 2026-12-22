@@ -413,7 +413,7 @@ Verdict · pass 10/10 · by Claude-judge on r1327
 
 E6.7 Wire the turn check list into the page. Under the workers the page shows the newest sheet: its turn, its block, and one row for each task with its role and its tick, the time and the worker where it is ticked. It reads the sheet when it reads status. The user can edit it there: add a task, take one away, or clear a tick, saved with sheet/edit. A worker writes nothing on it but its tick.  ← B2.29 B5.29
 Hydration · E6.1 E4.17
-Verdict · pass 4/4 · by Claude-judge on r1008
+Verdict · pass 4/4 · stale · by Claude-judge on r1008
 
 E6.8 Give each role its model. Add to the type Flow the field `models: Record<string, string>`, keyed by role: the text that names the model the headless of that role is started on. The first flow starts with five: the builder on Opus 5.5, the judge on Fable 5.2, the observer on Opus 5.5, the orch on Sonnet 5.5 and the audit on Sonnet 5.5, written as the texts claude-opus-5-5, claude-fable-5-2 and claude-sonnet-5-5. From this line on the web app adds to the event start, as model, the text of that role in the models of the flow in force, and the part puts it in the place of {model} in KEEL_HEADLESS; where the flow has no text for the role, or KEEL_HEADLESS has no {model}, it puts nothing there, and the command of the user decides. Keel still supplies no model and holds no model key: these are models of the user. Show in Settings, beside the entry of each role for the machine, the model of that role as a text the user changes; it is saved with the flow, and a change works at the next spin up of that role. That is how the orch is moved to Opus if builders start failing on thin hydration.  ← B2.38
 Hydration · E3.14 E4.2 E5.2 E4.15 E6.6

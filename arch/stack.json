@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 2012,
+ "rev": 2013,
  "author": "Claude-builder",
- "action": "Code pin removed · local/headless.ts:136–142 → E6.8",
- "stamp": "2026-12-22 21:38:45",
+ "action": "Code pin · app/page/index.html:132–148 → E6.7",
+ "stamp": "2026-12-22 21:38:50",
  "rows": [
   {
    "id": "L1",
@@ -16670,7 +16670,8 @@
      "v": "pass",
      "met": 4,
      "of": 4
-    }
+    },
+    "stale": true
    }
   },
   {
@@ -24427,6 +24428,20 @@
    "commit": "7cefafe4c630fe590cf6e13328883d26266c44717998ef580035f5d3c0d039aa",
    "branch": "main",
    "blob": "a8edfd26056b6e4c16736edebcef4d8000295d96686fc4db1fbd29d4ed15070c"
+  },
+  {
+   "id": "C533",
+   "path": "app/page/index.html",
+   "start": 132,
+   "end": 148,
+   "ids": [
+    "E6.7"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 21:38:50",
+   "commit": "7cefafe4c630fe590cf6e13328883d26266c44717998ef580035f5d3c0d039aa",
+   "branch": "main",
+   "blob": "2cab6949a372b4232da30382576bda7825016b53b889ef4b07e2e625da69b06d"
   }
  ]
 }
