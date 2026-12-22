@@ -98,3 +98,18 @@ test('E7.12: "Stop" says that after a stop the live orch starts no new worker, a
     "Before each start of a worker you read what was said to you",
   ]);
 });
+
+test('E7.12: "Stop" says that the orch reads what was said to it with a wait it ends itself, never with said, that the idle orch says on every saying it takes but its own, and that a wait ended unanswered is held again', () => {
+  says("handlers/orch.md", "Stop", [
+    "You read it with a wait that you end yourself after a few seconds, never with said",
+    "you make no said call",
+    "That wait is a read of what is there already, not a wait on a clock",
+    "A wait that ends before it is answered takes nothing",
+    "You do not hold that wait again: what it answered is what was waiting",
+    "When you are the idle orch, a saying your wait takes is taken once, so the live orch never sees what you keep",
+    "Every saying you take you say on to the live orch, whole, by its worker name, at once, except the handoff of an observer and what the live orch says to you (its handoff to you, its stop, your turn is over), which are yours and are never said back on; then you hold your wait again",
+    "When the live orch tells you the build is stopped, you take the stop and die",
+    "A wait whose command ends with no answer, by a time limit of the tool or a dropped line, and not because you ended it yourself, took nothing: you hold it again at once",
+    "When you are the idle orch, you sit idle until you are told the build is stopped or you are promoted; you never end your turn while you are idle",
+  ]);
+});
