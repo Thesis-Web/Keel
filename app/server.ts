@@ -1,7 +1,6 @@
 // The start of the web app of Keel: one Node process. It listens on KEEL_HOST
 // and KEEL_PORT, or else on 127.0.0.1 and 8795, serves the page at /keel/, and
 // hands every path under /keel/api/ to app/api.ts. It answers nowhere else.
-// PROOF, planted for E1.18: a commit of work whose turn test only skips.
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
