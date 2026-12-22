@@ -143,7 +143,20 @@ test("E6.2: Reaching Keel gives each call a worker makes as one curl command on 
     );
     assert.match(command, /"\$\{?KEEL_URL\}?\/api\//);
     if (routeOf(command) !== "login") {
-      assert.match(command, /Authorization: Bearer \$\{?KEEL_TOKEN\}?"/);
+      // The token goes to curl on its standard input, as its config (-K -
+      // fed by a here-string), and never on its command line.
+      const [line, fed = ""] = command.split("<<<");
+      assert.match(line, /\s-K -(?=\s|$)/, `no config on stdin: ${command}`);
+      assert.doesNotMatch(
+        line,
+        /Authorization|KEEL_TOKEN/,
+        `the token on the command line: ${command}`,
+      );
+      assert.match(
+        fed,
+        /^\s*"header = \\"Authorization: Bearer \$\{?KEEL_TOKEN\}?/,
+        `no header on stdin: ${command}`,
+      );
     }
   }
 });
