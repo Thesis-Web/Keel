@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1585,
+ "rev": 1586,
  "author": "James",
- "action": "Unratified Spec · section 10 · Hydration on each block",
- "stamp": "2026-12-22 16:39:20",
+ "action": "Unratified Spec · section 11 · Expected output on each block",
+ "stamp": "2026-12-22 16:39:24",
  "rows": [
   {
    "id": "L1",
@@ -19907,7 +19907,6 @@
  },
  "ratified": {
   "E": [
-   10,
    11
   ]
  },
