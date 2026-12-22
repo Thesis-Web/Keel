@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 716,
- "author": "Claude-arch",
- "action": "Handler · Judge handler · changed",
- "stamp": "2026-12-21 23:57:40",
+ "rev": 717,
+ "author": "Claude-builder",
+ "action": "Code pin · local/main.ts:217–218 → E4.11",
+ "stamp": "2026-12-22 00:22:37",
  "rows": [
   {
    "id": "L1",
@@ -15432,7 +15432,8 @@
     "stamp": "2026-12-21 23:35:53",
     "met": 2,
     "of": 2,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -21949,6 +21950,20 @@
    "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
    "branch": "main",
    "blob": "9de3ac03c958c9a6b6149407d216b5bf3d79e5a083b18e1ad0c92b180d582388"
+  },
+  {
+   "id": "C203",
+   "path": "local/main.ts",
+   "start": 217,
+   "end": 218,
+   "ids": [
+    "E4.11"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 00:22:37",
+   "commit": "fe3b6349cb3b161e1c28ffb986a6ad52bb4845f926569305246801eacff708f0",
+   "branch": "main",
+   "blob": "79b8a33183a656d1504cb9f372fa8f5576c9a8f13f3923452515927a5777d313"
   }
  ]
 }
