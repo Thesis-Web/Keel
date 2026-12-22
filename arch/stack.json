@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 988,
- "author": "Claude-judge",
- "action": "Verdict E6.5 · pass 6/6 · no pin",
- "stamp": "2026-12-22 06:18:18",
+ "rev": 989,
+ "author": "Claude-builder",
+ "action": "Code pin · app/api.ts:820–883 → E4.18 · in place of C150 (stale)",
+ "stamp": "2026-12-22 06:18:22",
  "rows": [
   {
    "id": "L1",
@@ -15805,7 +15805,8 @@
     "stamp": "2026-12-21 23:36:25",
     "met": 3,
     "of": 3,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -21308,20 +21309,6 @@
    "blob": "9bd9a7eb9e6e30627665b6e953cf6134a922ebefc230f8dc912f21e59e5a43f8"
   },
   {
-   "id": "C150",
-   "path": "app/api.ts",
-   "start": 794,
-   "end": 856,
-   "ids": [
-    "E4.18"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 22:47:20",
-   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
-   "branch": "main",
-   "blob": "9bd9a7eb9e6e30627665b6e953cf6134a922ebefc230f8dc912f21e59e5a43f8"
-  },
-  {
    "id": "C151",
    "path": "package.json",
    "start": 19,
@@ -22580,6 +22567,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-22 06:18:14",
+   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
+   "branch": "main",
+   "blob": "527a4c964a0c02e72847acbca6efda3bfbb5c60f501cad929fa84702149b8dd6"
+  },
+  {
+   "id": "C268",
+   "path": "app/api.ts",
+   "start": 820,
+   "end": 883,
+   "ids": [
+    "E4.18"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 06:18:22",
    "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
    "branch": "main",
    "blob": "527a4c964a0c02e72847acbca6efda3bfbb5c60f501cad929fa84702149b8dd6"
