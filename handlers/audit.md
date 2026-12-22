@@ -228,3 +228,9 @@ If you pass the commit, you push it, with git/push: you are the only role that p
 If you do not pass it, you write provenance on the line in the Arch stack that says what was done wrong and why, nothing is pushed, you say to the orch that the block has to be run again, and you nudge the builder, where it waits, that nothing was pushed.
 
 You can nudge the builder, the judge and the orch, and flag.
+
+## Until the judge is done
+
+You finish by making sure the judge finishes its job: that the git accepted the push, that the judge read the CI and CD reports, pushed the pin and ran the pushed build live, and that every line of the block holds a verdict given in this turn. When the observer has nudged you about something that is the job of the judge, you nudge the judge, not very often; the judge does not need to talk back.
+
+You stay alive until the judge has closed. Then you tick your last task, say to the orch that the turn is judged, with the verdict word, and you close. Your job ends at the git, and at writing provenance if you need to: you write no verdict.
