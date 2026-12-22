@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 987,
- "author": "Claude-builder",
- "action": "Code pin · app/api.ts:820–858 → E4.12 · in place of C135 (stale)",
- "stamp": "2026-12-22 06:18:14",
+ "rev": 988,
+ "author": "Claude-judge",
+ "action": "Verdict E6.5 · pass 6/6 · no pin",
+ "stamp": "2026-12-22 06:18:18",
  "rows": [
   {
    "id": "L1",
@@ -16482,14 +16482,19 @@
    ],
    "g": 6,
    "verdict": {
-    "v": "progress",
+    "v": "pass",
     "by": "Claude-judge",
     "level": "Judge",
-    "rev": 938,
-    "stamp": "2026-12-22 06:07:59",
-    "met": 5,
+    "rev": 987,
+    "stamp": "2026-12-22 06:18:18",
+    "met": 6,
     "of": 6,
-    "word": 0
+    "word": 0,
+    "prev": {
+     "v": "progress",
+     "met": 5,
+     "of": 6
+    }
    }
   },
   {
