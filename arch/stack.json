@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 986,
- "author": "Claude-audit",
- "action": "Provenance E6.2#6",
- "stamp": "2026-12-22 06:18:12",
+ "rev": 987,
+ "author": "Claude-builder",
+ "action": "Code pin · app/api.ts:820–858 → E4.12 · in place of C135 (stale)",
+ "stamp": "2026-12-22 06:18:14",
  "rows": [
   {
    "id": "L1",
@@ -15528,7 +15528,8 @@
     "stamp": "2026-12-21 23:35:58",
     "met": 3,
     "of": 3,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -21106,20 +21107,6 @@
    "blob": "9bd9a7eb9e6e30627665b6e953cf6134a922ebefc230f8dc912f21e59e5a43f8"
   },
   {
-   "id": "C135",
-   "path": "app/api.ts",
-   "start": 794,
-   "end": 831,
-   "ids": [
-    "E4.12"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 22:46:21",
-   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
-   "branch": "main",
-   "blob": "9bd9a7eb9e6e30627665b6e953cf6134a922ebefc230f8dc912f21e59e5a43f8"
-  },
-  {
    "id": "C136",
    "path": "arch-reader/arch-read.mjs",
    "start": 1,
@@ -22574,6 +22561,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-22 06:18:11",
+   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
+   "branch": "main",
+   "blob": "527a4c964a0c02e72847acbca6efda3bfbb5c60f501cad929fa84702149b8dd6"
+  },
+  {
+   "id": "C267",
+   "path": "app/api.ts",
+   "start": 820,
+   "end": 858,
+   "ids": [
+    "E4.12"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 06:18:14",
    "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
    "branch": "main",
    "blob": "527a4c964a0c02e72847acbca6efda3bfbb5c60f501cad929fa84702149b8dd6"
