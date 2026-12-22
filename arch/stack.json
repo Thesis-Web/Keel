@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1242,
+ "rev": 1243,
  "author": "Claude-builder",
- "action": "Code pin · handlers/judge.md:220–243 → E7.18",
- "stamp": "2026-12-22 09:12:32",
+ "action": "Code pin · handlers/judge.md:245–251 → E7.19",
+ "stamp": "2026-12-22 09:12:37",
  "rows": [
   {
    "id": "L1",
@@ -23667,6 +23667,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-22 09:12:32",
+   "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
+   "branch": "main",
+   "blob": "8f75bdbee7b40ba22e70f1f5c962825ad991665a0673d4f6887592495df529d4"
+  },
+  {
+   "id": "C376",
+   "path": "handlers/judge.md",
+   "start": 245,
+   "end": 251,
+   "ids": [
+    "E7.19"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 09:12:37",
    "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
    "branch": "main",
    "blob": "8f75bdbee7b40ba22e70f1f5c962825ad991665a0673d4f6887592495df529d4"
