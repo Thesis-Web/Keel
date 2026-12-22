@@ -579,7 +579,7 @@ function sections(): Push {
 
 test("E1.10: a section whose turn tests have all gone green, and whose section test has not, has its section test named, and with it those that went green before", () => {
   const push = sections();
-  stackOf(push, ["E0.1", "E6.1", "E7.1", "E7.2", "E8.1"]);
+  stackOf(push, ["E0.1", "E6.1", "E7.1", "E7.2", "E8.1", "E8.2"]);
   push.note(push.base, [
     "turn E7.1: green",
     "turn E7.2: green",
@@ -590,6 +590,17 @@ test("E1.10: a section whose turn tests have all gone green, and whose section t
   });
   assert.equal(push.named("section", push.base), "6 7");
   assert.equal(push.named("turn", push.base), "E8.1");
+});
+
+test("E1.10: a section whose last turn tests are named in this push has its section test named in the same run", () => {
+  const push = sections();
+  stackOf(push, ["E7.1", "E7.2"]);
+  push.note(push.base, ["turn E7.1: green"]);
+  push.commit("work\n\nSpec: E7.2", {
+    "app/server.ts": "export const a = 1;\n",
+  });
+  assert.equal(push.named("turn", push.base), "E7.2");
+  assert.equal(push.named("section", push.base), "7");
 });
 
 test("E1.10: a section is not ready while a spec line of it has no turn test gone green", () => {

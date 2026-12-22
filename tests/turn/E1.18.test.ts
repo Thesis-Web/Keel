@@ -478,6 +478,29 @@ test("E1.18: orphans fail from the push at which the notes show the section test
   assert.notEqual(after.code, 0, after.out);
 });
 
+test("E1.18: inside a push, an orphan that holds code fails, and one of comments alone is printed and does not fail", () => {
+  const repo = new Repo();
+  const before = repo.git("rev-parse", "HEAD");
+  repo.commit("a file of comments alone", {
+    "mcp/adapter.ts": "// The adapter, which a later line fills.\n",
+  });
+  const comments = repo.catch(before);
+  assert.ok(caught(comments, "mcp/adapter.ts", "orphan"), comments.out);
+  assert.equal(comments.code, 0, comments.out);
+
+  const next = repo.git("rev-parse", "HEAD");
+  repo.commit("code that no started file reaches", {
+    "app/lonely.ts": "export const lonely = 1;\n",
+  });
+  const code = repo.catch(next);
+  assert.ok(caught(code, "app/lonely.ts", "orphan"), code.out);
+  assert.notEqual(code.code, 0, code.out);
+
+  const outside = repo.catch();
+  assert.ok(caught(outside, "app/lonely.ts", "orphan"), outside.out);
+  assert.equal(outside.code, 0, outside.out);
+});
+
 test("E1.18: a push with nothing to catch passes", () => {
   const repo = new Repo();
   repo.plan(["package.json", "app/server.ts", "app/router.ts", "app/more.ts"]);
