@@ -156,6 +156,8 @@ thing: the creds of an outside thing your role may use.
 curl -sS "$KEEL_URL/api/thing?name=<name>" -K - <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
+A worker that is not free to run commands uses the tools of these names in the place of the curl commands: `keel_login`, `keel_say`, `keel_wait`, `keel_workers`, `keel_tokens`, `keel_status`, `keel_said`, `keel_worker_start`, `keel_worker_kill`, `keel_sheet_new`, `keel_sheet_tick`, `keel_sheet`, `keel_sheet_commit`, `keel_git_push`, `keel_git_pushed`, `keel_git_pin`, `keel_git_pin_back` and `keel_thing`.
+
 ## Reaching Arch
 
 The build starts from the live spec stack, up in its environment, not from loose documents. You read it with the Arch reader, whose path is in KEEL_ARCH_READ, with the arch and the stack your hydration names and your own creds: the same user name and password as in Keel, unless your sign-in gives others for Arch. You put the password in the variable ARCH_PASS of your shell and never on a command line. You never use the creds of another role.

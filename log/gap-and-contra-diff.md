@@ -152,3 +152,17 @@ app/router.ts:33 holds waits, the requests held open by E4.6. It is not exported
 ### E5.7 and E3.14 · silent: the stored machine entries of an account
 
 The starting texts of app/typical.json changed in block 10 (the deny lists of E5.7). No line says what becomes of the entries an account already stores in its settings.json. Built: they are left as they are, as the user's data (E5.7: the user can switch or adjust them, role by role; E3.14). An account whose flow typical holds no machine entries gets the new texts through filled(), at read, without writing. Ruled: kept (the architect's ruling c).
+
+## Block 12 · builder · 2026-12-22
+
+### E7.2 · spoke, and the MCP docs differ: the package @modelcontextprotocol/sdk
+
+E7.2 names the npm package @modelcontextprotocol/sdk, and the locked test tests/turn/E7.2.test.ts asserts it. Checked at code time (07:5x UTC 12-22, the registry's README of the package, homepage modelcontextprotocol.io): @modelcontextprotocol/sdk is now "v1.x of the MCP TypeScript SDK, the maintenance line", latest 1.32.3; v2 is "the current stable release" (since 2026-07-27), published as @modelcontextprotocol/server 2.6.0 and its client package, and it alone has the 2026-07-28 MCP spec; v1.x gets bug fixes and security updates for at least six months after 2026-07-27. Built: the package the line names, at ^1.32.3, in dependencies. The SDK's own README asks for zod beside it: zod is not added to package.json (no line names it). So the adapter uses the low-level Server class of the SDK with plain JSON schemas of its tools, not McpServer with zod schemas (the SDK marks Server "@deprecated … Only use Server for advanced use cases"). Whether Keel moves to v2 (another package name, so a change of E7.2 and of its locked test) is the architect's or the owner's to rule.
+
+### E7.2 · spoke: the types of the tools' fields, and no time on a call
+
+The tools give each field the type its route reads (E4.1 to E4.18: tokens, after and turn numbers, the rest strings) and no required list: the web app refuses what is missing, and the adapter gives that error back as it came. A call is made with node:http or node:https and no time set, as the curl of the handlers: fetch of Node would end a held wait after 300 seconds.
+
+### E7.2 · a locked test is wrong under the ruling of 07:35: tests/section/7.test.ts, test 7
+
+The section test of section 7 (5c3b08a, 12-21, before the ruling) calls keel_login with the fields name and password (tests/section/7.test.ts:433-437) and asserts the token in its answer (`typeof signedIn.token` is "string"). The architect's ruling of 07:35 UTC 12-22 (option 2, under the owner's order of 06:15) and the locked turn test tests/turn/E7.2.test.ts say the opposite: keel_login takes no field, reads the creds of KEEL_ROLE from $KEEL_HANDLERS/$KEEL_ROLE.md, and gives back the answer with the token taken out. The section test starts the adapter with no KEEL_ROLE, so the adapter's read fails and its error text comes back (ENOENT), and with any KEEL_ROLE the token would still not come back. Built: the ruling and the turn test (13 of 13 green). Not changed: the section test (L329). Section 7, test 7 stays red until the architect rules on that test for the owner.
