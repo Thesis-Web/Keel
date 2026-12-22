@@ -636,6 +636,31 @@ test("E1.10: with no section newly ready, no section test is named", () => {
   assert.equal(push.named("section", push.base), "");
 });
 
+test("E1.10: a push that names a line of a section whose section test has gone green has that section test named, not its turn tests", () => {
+  const push = sections();
+  stackOf(push, ["E6.1", "E7.1", "E7.2"]);
+  push.note(push.base, [
+    "turn E6.1: green",
+    "turn E7.1: green",
+    "turn E7.2: green",
+    "section 6: green",
+    "section 7: green",
+  ]);
+  push.commit("a mend\n\nSpec: E7.2", {
+    "app/server.ts": "export const a = 1;\n",
+  });
+  assert.equal(push.named("turn", push.base), "");
+  assert.equal(push.named("section", push.base), "7");
+
+  const none = sections();
+  none.note(none.base, ["section 6: green", "section 7: green"]);
+  none.commit("a mend\n\nSpec: E7.1\nSpec: E8.1", {
+    "app/server.ts": "export const a = 1;\n",
+  });
+  assert.equal(none.named("turn", none.base), "E8.1");
+  assert.equal(none.named("section", none.base), "7");
+});
+
 test("E1.10: a section test that turned red is named again once the turn tests of its section have all gone green", () => {
   const push = sections();
   stackOf(push, ["E7.1", "E7.2"]);
