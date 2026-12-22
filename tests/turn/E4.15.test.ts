@@ -162,6 +162,7 @@ test("E4.15: GET settings answers the settings of the account, the things withou
     "git",
     "manifold",
     "signIns",
+    "testsFirst",
     "things",
     "use",
   ]);
