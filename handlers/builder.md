@@ -2,13 +2,30 @@
 
 ## Reaching Keel
 
-Your name is in KEEL_WORKER and your role in KEEL_ROLE. The web app is at KEEL_URL. Your creds are under the heading "Your sign-in" at the end of this document, and they are yours alone. You sign in once with login, giving your user name, your password and your worker name; you keep the token in the variable KEEL_TOKEN of your shell, and send it in the header of every call. You write the password and the token in no file, no saying and no log.
+Your name is in KEEL_WORKER and your role in KEEL_ROLE. The web app is at KEEL_URL. Your creds are under the heading "Your sign-in" at the end of this document, and they are yours alone. You sign in once in each command that calls Keel, with login, giving your user name, your password and your worker name; you keep the token in the variable KEEL_TOKEN of your shell, and send it in the header of every call. You write the password and the token in no file, no saying and no log.
 
-Put your user name from "Your sign-in" in the variable KEEL_USER of your shell, and your password in KEEL_PASS. Each call below is one curl command that uses those variables and nothing typed by hand; what stands between < and > is what you send.
+The orch writes your creds into the copy of this document you were handed, the file $KEEL_HANDLERS/$KEEL_ROLE.md: at its end the heading `## Your sign-in`, and under it one line for each cred, the value bare after the colon:
+
+- `<role> user: <user name>`
+- `<role> password: <password>`
+- and, only where your creds give others for Arch, `<role> arch user: <user name>` and `<role> arch password: <password>`.
+
+The copy of the orch holds the lines of every role; you read only the lines that start with your role.
+
+A variable of your shell does not live from one command to the next. So each command that calls Keel starts with the load and the login, and makes its calls in that same command. The load reads your user name into the variable KEEL_USER of your shell and your password into KEEL_PASS, from the lines of your role in $KEEL_HANDLERS/$KEEL_ROLE.md, with shell builtins only; login sends the body of the sign-in on standard input. So the password is in no command line and in no list of processes. The token goes in no file. Each call below is one curl command that uses those variables and nothing typed by hand; what stands between < and > is what you send.
 
 Keel checks your sign-in and your level on every call. A call your level may not make is refused with 403: it is not to be tried another way. A wait is held until somebody says something to you or your role.
 
-login: sign in once, and keep the token in KEEL_TOKEN. It prints nothing; a refusal prints its error.
+The load: your creds, read at the head of each command that calls Keel.
+
+    while IFS= read -r line || [ -n "$line" ]; do
+      case $line in
+        "$KEEL_ROLE user: "*) KEEL_USER=${line#"$KEEL_ROLE user: "} ;;
+        "$KEEL_ROLE password: "*) KEEL_PASS=${line#"$KEEL_ROLE password: "} ;;
+      esac
+    done < "$KEEL_HANDLERS/$KEEL_ROLE.md"
+
+login: sign in, after the load, and keep the token in KEEL_TOKEN. It prints nothing; a refusal prints its error.
 
 ```sh
 KEEL_TOKEN=$(printf '%s\n%s\n%s' "$KEEL_USER" "$KEEL_PASS" "$KEEL_WORKER" \
