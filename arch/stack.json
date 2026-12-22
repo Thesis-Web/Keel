@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1168,
- "author": "Claude-audit",
- "action": "Provenance E6.5#7",
- "stamp": "2026-12-22 08:34:53",
+ "rev": 1169,
+ "author": "Claude-builder",
+ "action": "Code pin removed · package.json:19–26 → E1.4",
+ "stamp": "2026-12-22 09:07:18",
  "rows": [
   {
    "id": "L1",
@@ -13355,7 +13355,8 @@
      "v": "pass",
      "met": 14,
      "of": 14
-    }
+    },
+    "stale": true
    }
   },
   {
@@ -19835,20 +19836,6 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-21 06:15:07",
-   "commit": "1380c29b3c6c5de9fe8cec9335a21825d09d23a65c51ae3041f177bad193d52b",
-   "branch": "main",
-   "blob": "f97fe7040affebdd8a6ea704108c1b26be18d0bd5bd20e63a62d4cb0b17bf3ab"
-  },
-  {
-   "id": "C6",
-   "path": "package.json",
-   "start": 19,
-   "end": 26,
-   "ids": [
-    "E1.4"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 06:15:15",
    "commit": "1380c29b3c6c5de9fe8cec9335a21825d09d23a65c51ae3041f177bad193d52b",
    "branch": "main",
    "blob": "f97fe7040affebdd8a6ea704108c1b26be18d0bd5bd20e63a62d4cb0b17bf3ab"
