@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1572,
+ "rev": 1573,
  "author": "James",
- "action": "Unratified Blueprint · section 6 · Execution",
- "stamp": "2026-12-22 16:38:37",
+ "action": "Unratified Blueprint · section 8 · Roles enforced where",
+ "stamp": "2026-12-22 16:38:41",
  "rows": [
   {
    "id": "L1",
@@ -19908,7 +19908,6 @@
  "ratified": {
   "B": [
    6,
-   7,
    8,
    9
   ],
