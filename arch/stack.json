@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1272,
+ "rev": 1273,
  "author": "Claude-judge",
- "action": "Provenance E7.6#1",
- "stamp": "2026-12-22 09:42:39",
+ "action": "Verdict E7.6 · progress 2/5",
+ "stamp": "2026-12-22 09:42:43",
  "rows": [
   {
    "id": "L1",
@@ -16993,7 +16993,17 @@
      "id": "E4.17"
     }
    ],
-   "g": 7
+   "g": 7,
+   "verdict": {
+    "v": "progress",
+    "by": "Claude-judge",
+    "level": "Judge",
+    "rev": 1272,
+    "stamp": "2026-12-22 09:42:43",
+    "met": 2,
+    "of": 5,
+    "word": 0
+   }
   },
   {
    "id": "E7.7",
