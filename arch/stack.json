@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1060,
+ "rev": 1061,
  "author": "Claude-builder",
- "action": "Code pin · app/typical.json:286–292 → E6.8",
- "stamp": "2026-12-22 06:31:26",
+ "action": "Code pin · local/headless.ts:49 → E6.8",
+ "stamp": "2026-12-22 06:31:30",
  "rows": [
   {
    "id": "L1",
@@ -22994,6 +22994,20 @@
    "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
    "branch": "main",
    "blob": "18998963931aa57248e631f6efd2552a5e279e5f4938cb997d70363b8e62379d"
+  },
+  {
+   "id": "C313",
+   "path": "local/headless.ts",
+   "start": 49,
+   "end": 49,
+   "ids": [
+    "E6.8"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 06:31:30",
+   "commit": "049c4e379258fa45afbbe06becde7942707926b83d2cf044bbef12243c6e4398",
+   "branch": "main",
+   "blob": "afef162b279269acd7b60bf9ccca706cacb52120cf7d1f6ec5b50331ee89ba1b"
   }
  ]
 }
