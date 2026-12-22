@@ -10,6 +10,7 @@ import { spawn, spawnSync } from "node:child_process";
 import {
   existsSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   statSync,
@@ -46,15 +47,10 @@ export type Start = {
 };
 
 // A headless this part started: the Worker, and how the system holds it,
-// its unit under systemd or its process group, its prompt file, its settings
-// file and, under systemd, the file of its environment; "" where it has none.
-type Started = Worker & {
-  unit: string | null;
-  group: number;
-  prompt: string;
-  settings: string;
-  environment: string;
-};
+// its unit under systemd or its process group, and its own folder, which
+// holds its prompt file, its settings file and, under systemd, the file of
+// its environment.
+type Started = Worker & { unit: string | null; group: number; folder: string };
 const started: Started[] = [];
 
 // How many headless this part has started.
@@ -148,14 +144,13 @@ export async function start(
 
   let unit: string | null = null;
   let group = 0;
-  let environment = "";
   try {
     if (underSystemd) {
       // The environment goes to the unit in the file <worker>.env of the
       // folder of the worker, and none of it on the command line, which any
       // user of the machine can read.
       unit = `keel-${worker}`;
-      environment = join(folder, `${worker}.env`);
+      const environment = join(folder, `${worker}.env`);
       writeFileSync(
         environment,
         Object.entries(env)
@@ -211,9 +206,7 @@ export async function start(
     what: order.what,
     unit,
     group,
-    prompt,
-    settings,
-    environment,
+    folder,
   });
   return { ok: true, worker };
 }
@@ -252,13 +245,11 @@ async function isAlive(one: Started): Promise<boolean> {
   }
 }
 
-// Forgets a headless, and removes its prompt file, its settings file and the
-// file of its environment.
+// Forgets a headless, and removes its own folder with its files: the prompt
+// file, the settings file and the file of its environment.
 function forget(one: Started): void {
   started.splice(started.indexOf(one), 1);
-  for (const file of [one.prompt, one.settings, one.environment]) {
-    if (file !== "") rmSync(file, { force: true });
-  }
+  rmSync(one.folder, { recursive: true, force: true });
 }
 
 const asWorker = ({
@@ -341,30 +332,68 @@ function descendants(one: Started, all: Process[]): number[] {
   return [...found];
 }
 
-// Ends a headless at once, and forgets it: nothing of it is saved. Under
-// systemd its unit, with every process of the unit; or else its whole process
-// group and every descendant of it, found before anything is ended.
-async function end(one: Started, all: Process[]): Promise<void> {
-  if (one.unit !== null) {
-    await ran("systemctl", ["--user", "kill", "--signal=SIGKILL", one.unit]);
-  } else {
-    const found = descendants(one, all);
-    for (const target of [-one.group, ...found]) {
-      try {
-        process.kill(target, "SIGKILL");
-      } catch {
-        // ended already
-      }
+// Whether the machine has /proc, where the environment of each process is
+// read.
+const proc = existsSync("/proc/self/environ");
+
+// The processes of this user, at this moment, whose environment holds
+// KEEL_PRIVATE=<the folder of a headless>: that headless and every process it
+// started, whatever their parent, but one that wiped its own environment.
+function marked(one: Started): number[] {
+  const mark = `KEEL_PRIVATE=${one.folder}`;
+  const user = process.getuid?.();
+  const found: number[] = [];
+  for (const name of readdirSync("/proc")) {
+    if (!/^\d+$/.test(name)) continue;
+    try {
+      if (statSync(`/proc/${name}`).uid !== user) continue;
+      const environment = readFileSync(`/proc/${name}/environ`, "utf8");
+      if (environment.split("\0").includes(mark)) found.push(Number(name));
+    } catch {
+      // ended, or not this user's to read
     }
   }
-  forget(one);
+  return found;
+}
+
+const killed = (targets: number[]): void => {
+  for (const target of targets) {
+    try {
+      process.kill(target, "SIGKILL");
+    } catch {
+      // ended already
+    }
+  }
+};
+
+// Ends headless at once, and forgets them: nothing of them is saved. Under
+// systemd, the unit of each, with every process of it. Or else the process
+// group of each and every process of it, all found before any is ended:
+// where the machine has /proc, every process of this user whose environment
+// holds KEEL_PRIVATE=<its folder>, looked for once more after, and what
+// appeared since ended too; where it has none, every descendant of its group,
+// found by parent PID.
+async function end(ones: Started[]): Promise<void> {
+  const grouped = ones.filter(({ unit }) => unit === null);
+  const all = proc ? [] : await processes();
+  const found = grouped.map((one) =>
+    proc ? marked(one) : descendants(one, all),
+  );
+  for (const { unit } of ones) {
+    if (unit !== null) {
+      await ran("systemctl", ["--user", "kill", "--signal=SIGKILL", unit]);
+    }
+  }
+  grouped.forEach((one, i) => killed([-one.group, ...found[i]]));
+  if (proc) for (const one of grouped) killed(marked(one));
+  for (const one of ones) forget(one);
 }
 
 // The event kill (E5.5).
 export async function kill(worker: unknown): Promise<Reply> {
   const one = await living(worker);
   if (!one) return fail(`No living worker named ${String(worker)}.`);
-  await end(one, await processes());
+  await end([one]);
   return { ok: true };
 }
 
@@ -372,7 +401,6 @@ export async function kill(worker: unknown): Promise<Reply> {
 export async function killAll(): Promise<Reply> {
   await list();
   const killed = started.map(({ worker }) => worker);
-  const all = await processes();
-  for (const one of [...started]) await end(one, all);
+  await end([...started]);
   return { ok: true, killed };
 }
