@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 718,
+ "rev": 719,
  "author": "Claude-builder",
- "action": "Code pin · local/headless.ts:145–192 → E4.11 · in place of C130 (stale)",
- "stamp": "2026-12-22 00:22:40",
+ "action": "Code pin · local/main.ts:118–158 → E5.1 · in place of C153 C154 (stale)",
+ "stamp": "2026-12-22 00:22:44",
  "rows": [
   {
    "id": "L1",
@@ -15850,7 +15850,8 @@
     "stamp": "2026-12-21 23:36:32",
     "met": 4,
     "of": 5,
-    "word": 0
+    "word": 0,
+    "stale": true
    }
   },
   {
@@ -21238,34 +21239,6 @@
    "blob": "311d0dd4d485beb21e1620f8bc889b0e34201dd05c697c75eeaa3887b457dab4"
   },
   {
-   "id": "C153",
-   "path": "local/main.ts",
-   "start": 118,
-   "end": 157,
-   "ids": [
-    "E5.1"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 22:47:58",
-   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
-   "branch": "main",
-   "blob": "311d0dd4d485beb21e1620f8bc889b0e34201dd05c697c75eeaa3887b457dab4"
-  },
-  {
-   "id": "C154",
-   "path": "local/main.ts",
-   "start": 313,
-   "end": 373,
-   "ids": [
-    "E5.1"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-21 22:48:02",
-   "commit": "4bf84f1072512b55672ace71731ab8710e67bb244e806a5aee7b7761918b5ad6",
-   "branch": "main",
-   "blob": "311d0dd4d485beb21e1620f8bc889b0e34201dd05c697c75eeaa3887b457dab4"
-  },
-  {
    "id": "C155",
    "path": "local/headless.ts",
    "start": 1,
@@ -21964,6 +21937,20 @@
    "commit": "fe3b6349cb3b161e1c28ffb986a6ad52bb4845f926569305246801eacff708f0",
    "branch": "main",
    "blob": "30a0a74b0097a848b46bb74454fbe3a2430b94f926ca189b215cac4033a3d65d"
+  },
+  {
+   "id": "C205",
+   "path": "local/main.ts",
+   "start": 118,
+   "end": 158,
+   "ids": [
+    "E5.1"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 00:22:44",
+   "commit": "fe3b6349cb3b161e1c28ffb986a6ad52bb4845f926569305246801eacff708f0",
+   "branch": "main",
+   "blob": "79b8a33183a656d1504cb9f372fa8f5576c9a8f13f3923452515927a5777d313"
   }
  ]
 }
