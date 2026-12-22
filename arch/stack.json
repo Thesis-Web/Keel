@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1366,
+ "rev": 1367,
  "author": "Claude-builder",
- "action": "Code pin · handlers/orch.md:295–301 → E7.7 · in place of C363 (stale)",
- "stamp": "2026-12-22 11:01:18",
+ "action": "Code pin · handlers/orch.md:301 → E3.8",
+ "stamp": "2026-12-22 11:01:23",
  "rows": [
   {
    "id": "L1",
@@ -14649,7 +14649,8 @@
      "v": "pass",
      "met": 3,
      "of": 3
-    }
+    },
+    "stale": true
    }
   },
   {
@@ -24300,6 +24301,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-22 11:01:18",
+   "commit": "e4a5377d609db43f936b20b3d40b6e4da6f2d82deff072418fd413141d5d9665",
+   "branch": "main",
+   "blob": "ad4b6646a22ab4d1c6fff5dab2b1406960c607a59d86953b6d9f4cc5e9e34cfc"
+  },
+  {
+   "id": "C412",
+   "path": "handlers/orch.md",
+   "start": 301,
+   "end": 301,
+   "ids": [
+    "E3.8"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 11:01:23",
    "commit": "e4a5377d609db43f936b20b3d40b6e4da6f2d82deff072418fd413141d5d9665",
    "branch": "main",
    "blob": "ad4b6646a22ab4d1c6fff5dab2b1406960c607a59d86953b6d9f4cc5e9e34cfc"
