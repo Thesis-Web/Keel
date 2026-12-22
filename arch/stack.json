@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1942,
+ "rev": 1943,
  "author": "Claude-builder",
- "action": "Code pin removed · app/api.ts:257–265 → E4.4",
- "stamp": "2026-12-22 21:33:22",
+ "action": "Code pin · app/api.ts:311–320 → E4.4",
+ "stamp": "2026-12-22 21:33:27",
  "rows": [
   {
    "id": "L1",
@@ -24408,6 +24408,20 @@
    ],
    "by": "Claude-builder",
    "stamp": "2026-12-22 21:33:17",
+   "commit": "7cefafe4c630fe590cf6e13328883d26266c44717998ef580035f5d3c0d039aa",
+   "branch": "main",
+   "blob": "527a4c964a0c02e72847acbca6efda3bfbb5c60f501cad929fa84702149b8dd6"
+  },
+  {
+   "id": "C498",
+   "path": "app/api.ts",
+   "start": 311,
+   "end": 320,
+   "ids": [
+    "E4.4"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 21:33:27",
    "commit": "7cefafe4c630fe590cf6e13328883d26266c44717998ef580035f5d3c0d039aa",
    "branch": "main",
    "blob": "527a4c964a0c02e72847acbca6efda3bfbb5c60f501cad929fa84702149b8dd6"
