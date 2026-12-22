@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1866,
- "author": "Claude-builder",
- "action": "Code pin removed · local/main.ts:326–387 → E5.1",
- "stamp": "2026-12-22 20:10:46",
+ "rev": 1867,
+ "author": "Claude-audit",
+ "action": "Provenance E1.10#30",
+ "stamp": "2026-12-22 20:11:44",
  "rows": [
   {
    "id": "L1",
