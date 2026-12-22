@@ -162,7 +162,7 @@ test("E7.4: the first orch saves the creds into the copies with one program that
   };
   const creds = JSON.stringify(
     {
-      arch: "https://arch.invalid",
+      arch: "http://127.0.0.1:9",
       stack: "A stack",
       repo: join(scratch, "repo"),
       agents,
