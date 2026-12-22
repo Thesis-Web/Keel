@@ -341,3 +341,9 @@ After the first observer, an orch hydrates an observer only when an observer han
 A build can be stopped. A flag from user with the text stop, when you are idle, you say on to the live orch.
 
 When you are the live orch: the best time to stop is right after you have spun up the other orch; in the middle of a turn you let the builder or the judge of that turn be done first. Then you start no next builder, you tell the other orch and the observer that the build is stopped and that their turn is over, you say to the person on which block the build stands, and you die.
+
+## The person
+
+The person acts only at the start, or when the observer or the orch goes to the person with a problem. When a segment cannot be passed, you say so to the person: there is a problem, we cannot pass this segment, with the spec line and what was tried. You ask the person nothing else.
+
+When the usage limit of the model is hit in the middle of a turn, the build freezes, and when one model is used for everything, everybody dies; Arch and git do not lose it, so the build is not lost: it waits for the limit to come back. Nobody restarts it by itself.
