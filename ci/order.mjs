@@ -13,7 +13,10 @@
 //          section whose section test turned red.
 // section  for a section whose turn tests have all gone green and whose
 //          section test has not, the section test of that section, and with
-//          it the section tests that went green before. A section's turn
+//          it the section tests that went green before. A turn test named
+//          for this run counts as gone green: `ci` runs the section tests only
+//          where every turn test it ran is green, so a section test runs in
+//          the same run its section is complete. A section's turn
 //          tests are one per spec line of that section (the owner, 12-21,
 //          G6): the entries of the list rows in arch/stack.json on the
 //          remote's branch arch-stack whose id is E<section>.<number>. The
@@ -248,7 +251,12 @@ const ready =
         (n) =>
           of(n) !== "green" &&
           (spec.get(n) ?? []).length > 0 &&
-          spec.get(n).every((id) => state.get(`turn ${id}`) === "green"),
+          spec
+            .get(n)
+            .every(
+              (id) =>
+                state.get(`turn ${id}`) === "green" || order.turn.includes(id),
+            ),
       );
 if (ready.length > 0) {
   order.section = sections.filter(

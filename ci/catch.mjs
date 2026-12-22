@@ -24,9 +24,10 @@
 //              that is not there: `planned tree: not here`.
 // orphan       a TypeScript file under app/, local/ or mcp/, not blank, that
 //              no file started by a script of package.json reaches through its
-//              imports. Printed in every report; it fails from the push at
-//              which the notes under refs/notes/ci show the section test of
-//              each of sections 2 to 8 green.
+//              imports. Printed in every report. Inside a push it fails where
+//              it holds code, a statement and not comments alone; and from the
+//              push at which the notes under refs/notes/ci show the section
+//              test of each of sections 2 to 8 green, it fails in any case.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join, normalize } from "node:path";
@@ -283,8 +284,23 @@ function everySectionGreen() {
   return ["2", "3", "4", "5", "6", "7", "8"].every((n) => green.has(n));
 }
 
+// Whether a file holds code: a statement, and not comments alone.
+const holdsCode = (file) =>
+  ts.createSourceFile(
+    file,
+    readFileSync(file, "utf8"),
+    ts.ScriptTarget.Latest,
+    true,
+  ).statements.length > 0;
+
 const failing = ["placeholder", "stub", "faked", "invented"];
-if (found.some(({ word }) => word === "orphan") && everySectionGreen()) {
+const orphans = found
+  .filter(({ word }) => word === "orphan")
+  .map(({ file }) => file);
+if (
+  orphans.length > 0 &&
+  ((commits.length > 0 && orphans.some(holdsCode)) || everySectionGreen())
+) {
   failing.push("orphan");
 }
 end(failing);
