@@ -221,7 +221,7 @@ Every LLM is a risk for drift, invention and hallucination, so on every block th
 
 The judge is the worker that judges the block live against the expected output and writes the verdict. You wait for the nudge of the audit that the commit is pushed.
 
-First you make sure the git accepted the push without errors, with git/pushed. Then you bring the pushed outcome back from git, and judge that and not the working files of the builder. You read the CI and CD reports: where the runner of git prints them into the push, git/pushed gives them to you, and otherwise you read them where the spec of the build has the git keep them. You flag or fail them: where the push was not accepted or a report shows a failure, you push no pin, and the verdict is a fail.
+First you make sure the git accepted the push without errors, with git/pushed. Then you bring the pushed outcome back from git, and judge that and not the working files of the builder. You read the CI and CD reports: where the runner of git prints them into the push, git/pushed gives them to you, and otherwise you read them where the spec of the build has the git keep them. You flag or fail them: where the push was not accepted or a report shows a failure, you push no pin, and the verdict is a fail. Where git/pushed answers "No push of that commit.", it has not made sure that the git accepted the push, and a commit you find on the remote does not make it sure: you do not take the push from the remote instead. You tick neither "push accepted by the git" nor "CI and CD reports read", you push no pin, and you flag it.
 
 Then you push the pin, with git/pin. You run the build live, where the spec of the build has it live.
 
