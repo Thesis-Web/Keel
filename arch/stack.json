@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 1246,
+ "rev": 1247,
  "author": "Claude-builder",
- "action": "Code pin · handlers/observer.md:244–250 → E7.22",
- "stamp": "2026-12-22 09:12:50",
+ "action": "Code pin · handlers/arch/ARCH-HANDLER.md:1–143 → E7.23",
+ "stamp": "2026-12-22 09:12:54",
  "rows": [
   {
    "id": "L1",
@@ -23726,6 +23726,20 @@
    "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
    "branch": "main",
    "blob": "5e11f9645728df9fa3ba34a47da2d9af53692a4b3a5bf8812330ee015a16b26c"
+  },
+  {
+   "id": "C380",
+   "path": "handlers/arch/ARCH-HANDLER.md",
+   "start": 1,
+   "end": 143,
+   "ids": [
+    "E7.23"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-22 09:12:54",
+   "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
+   "branch": "main",
+   "blob": "782c99a7bc6a1a720b2d2dd2ff318fb4154c412e152b2c658bb118ef46d85ae3"
   }
  ]
 }
