@@ -117,3 +117,44 @@ test('E7.18: "The verdict" says what the line says', () => {
     "A statement met only by reading counts as not yet judged live, and the line is judged live in full in the next live run",
   ]);
 });
+
+// By the judge's entry E7.18#11 (WHOSE build; RULINGS 18:29 (ii), 18:44 (3)):
+// judge-6 got "No push of that commit." from git/pushed, then ticked "push
+// accepted by the git" and "CI and CD reports read" and called git/pin,
+// "taking the push from the remote instead". Every word asserted here is
+// taken from the line E7.18 and the entry E7.18#11. The paragraph of the part
+// that says "No push of that commit." says with it git/pushed, the two tasks,
+// the remote, "you push no pin" and flag, after git/pushed comes first and
+// before the pin.
+test('E7.18: "The verdict" says what follows "No push of that commit." from git/pushed: the two tasks, the remote, no pin, flag (E7.18#11)', () => {
+  const path = "handlers/judge.md";
+  const title = "The verdict";
+  const text = plain(section(path, title));
+  const key = plain("No push of that commit.");
+  const paragraph = section(path, title)
+    .split(/\n\s*\n/)
+    .map(plain)
+    .find((one) => one.includes(key));
+  assert.ok(paragraph, `"${title}" of ${path} does not say: ${key}`);
+  for (const one of [
+    "git/pushed",
+    "push accepted by the git",
+    "CI and CD reports read",
+    "the remote",
+    "you push no pin",
+    "flag",
+  ])
+    assert.ok(
+      paragraph.includes(plain(one)),
+      `the paragraph of "${title}" that says "${key}" does not say: ${one}`,
+    );
+  const at = text.indexOf(key);
+  assert.ok(
+    text.indexOf(
+      plain(
+        "First you make sure the git accepted the push without errors, with git/pushed",
+      ),
+    ) < at && at < text.indexOf(plain("Then you push the pin, with git/pin")),
+    `"${title}" of ${path} does not say it after git/pushed and before the pin`,
+  );
+});

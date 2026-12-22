@@ -96,3 +96,37 @@ test('E7.16: "The commit" says what the line says', () => {
     "You can nudge the builder, the judge and the orch, and flag",
   ]);
 });
+
+// By the judge's entry E7.16#6 (WHOSE build): "audit-7 ... ran the turn tests
+// of the block as well as the Prettier, lint and type checks"; the line says
+// "not the tests". Every word asserted here is taken from the line E7.16 and
+// the entry E7.16#6. The paragraph of the part that says "the turn tests of
+// the block" says with them "not the tests" and "the Prettier, lint and type
+// checks", after the form checks and before the push.
+test('E7.16: "The commit" says "not the tests" of the turn tests of the block, after the form checks and before the push (E7.16#6)', () => {
+  const path = "handlers/audit.md";
+  const title = "The commit";
+  const text = plain(section(path, title));
+  const key = plain("the turn tests of the block");
+  const paragraph = section(path, title)
+    .split(/\n\s*\n/)
+    .map(plain)
+    .find((one) => one.includes(key));
+  assert.ok(paragraph, `"${title}" of ${path} does not say: ${key}`);
+  for (const one of ["not the tests", "the Prettier, lint and type checks"])
+    assert.ok(
+      paragraph.includes(plain(one)),
+      `the paragraph of "${title}" that says "${key}" does not say: ${one}`,
+    );
+  const at = text.indexOf(key);
+  assert.ok(
+    text.indexOf(
+      plain("you just make sure the commit will go in in the correct form"),
+    ) < at &&
+      at <
+        text.indexOf(
+          plain("If you pass the commit, you push it, with git/push"),
+        ),
+    `"${title}" of ${path} does not say it after the form checks and before the push`,
+  );
+});
