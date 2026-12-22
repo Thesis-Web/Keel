@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { test } from "node:test";
+import * as ts from "typescript";
 
 const root = resolve(__dirname, "../../..");
 const files = execFileSync(
@@ -58,9 +59,8 @@ test("E1.2: no code is taken from outside the repo", () => {
   );
   for (const file of code) {
     const text = readFileSync(join(root, file), "utf8");
-    for (const [, spec] of text.matchAll(
-      /\b(?:from|import|require)\s*\(?\s*["']([^"']+)["']/g,
-    )) {
+    for (const { fileName: spec } of ts.preProcessFile(text, true, true)
+      .importedFiles) {
       if (spec.startsWith(".")) {
         const to = relative(root, resolve(root, dirname(file), spec));
         assert.ok(!to.startsWith(".."), `${file} takes ${spec}`);
