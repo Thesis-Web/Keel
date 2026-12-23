@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 2121,
- "author": "Claude-arch",
- "action": "Spec: the prose L181 to L301 carried in: 0 lines written, 2 mended or saved again · E1.10 to E8.3",
- "stamp": "2026-12-23 05:41:40",
+ "rev": 2122,
+ "author": "Claude-judge",
+ "action": "Verdict E4.4 · pass 4/4",
+ "stamp": "2026-12-23 05:52:32",
  "rows": [
   {
    "id": "L1",
@@ -15205,12 +15205,16 @@
     "v": "pass",
     "by": "Claude-judge",
     "level": "Judge",
-    "rev": 640,
-    "stamp": "2026-12-21 23:35:26",
+    "rev": 2121,
+    "stamp": "2026-12-23 05:52:31",
     "met": 4,
     "of": 4,
     "word": 0,
-    "stale": true
+    "prev": {
+     "v": "pass",
+     "met": 4,
+     "of": 4
+    }
    }
   },
   {
