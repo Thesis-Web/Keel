@@ -261,9 +261,14 @@ async function isAlive(one: Started): Promise<boolean> {
 }
 
 // Forgets a headless, and removes its own folder with its files: the prompt
-// file, the settings file and the file of its environment.
+// file, the settings file and the file of its environment. The part carries
+// each order the moment it comes, so two lists can find the same headless
+// dead; the one that comes second finds it forgotten already, and forgets
+// nothing in its place.
 function forget(one: Started): void {
-  started.splice(started.indexOf(one), 1);
+  const at = started.indexOf(one);
+  if (at === -1) return;
+  started.splice(at, 1);
   rmSync(one.folder, { recursive: true, force: true });
 }
 
