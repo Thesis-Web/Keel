@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 2117,
+ "rev": 2118,
  "author": "Claude-builder",
- "action": "Code pin · handlers/orch.md:37–46 → E6.2 · in place of C332 (stale)",
- "stamp": "2026-12-23 04:12:00",
+ "action": "Code pin · local/headless.ts:295–312 → E5.4",
+ "stamp": "2026-12-23 04:12:13",
  "rows": [
   {
    "id": "L1",
@@ -24445,6 +24445,20 @@
    "commit": "57119b8152596eb8c304d6dcb2c35747e340e883b5bbe55e820b187d9bb62963",
    "branch": "main",
    "blob": "e0e74eba59ba263d5427c069ed63a2032b45736661f58dd6fd81970c92525cf1"
+  },
+  {
+   "id": "C560",
+   "path": "local/headless.ts",
+   "start": 295,
+   "end": 312,
+   "ids": [
+    "E5.4"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-23 04:12:13",
+   "commit": "57119b8152596eb8c304d6dcb2c35747e340e883b5bbe55e820b187d9bb62963",
+   "branch": "main",
+   "blob": "cdfb4528f957fd044475259e5b66745dc92d17ca230a2a9feba839dd7bdda46d"
   }
  ]
 }
