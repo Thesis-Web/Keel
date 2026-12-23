@@ -293,3 +293,58 @@ test("E6.2: the curl commands, run as written, sign in once and send the token i
   }
   assert.match(answers.get("wait") ?? "", /"E6\.2"/, "wait took no saying");
 });
+
+test("E6.2: say, run as written, carries a text with quotes, apostrophes, signs of the shell and lines, whole", async () => {
+  // Hot fix of 12-23 (the Malbolge live test, fault F5): a worker that had
+  // to say a text with quotes in it wrote a say of its own, which broke.
+  const text = `The builder's hand-off: "ready for review".\nIt costs $5 \`and\` a back\\slash; {not} a 'quote'.`;
+  const say = commands(section("handlers/orch.md", "Reaching Keel")).find(
+    (command) => routeOf(command) === "say",
+  );
+  assert.ok(say, "Reaching Keel has no say");
+  assert.ok(say.includes("<text>"), "say has no place for the text");
+  const login = commands(section("handlers/orch.md", "Reaching Keel")).find(
+    (command) => routeOf(command) === "login",
+  );
+  assert.ok(login);
+  const filled = say
+    .replace("<flag or nudge>", "nudge")
+    .replace("<to>", "person")
+    .replace("<text>", text);
+  const ran = spawnSync("bash", ["-c", `set -u\n${login}\n${filled}`], {
+    cwd: scratch,
+    env: {
+      PATH: process.env.PATH,
+      HOME: scratch,
+      KEEL_URL: url,
+      KEEL_USER: user,
+      KEEL_PASS: password,
+      KEEL_WORKER: "orch-1",
+      KEEL_ROLE: "orch",
+    },
+    encoding: "utf8",
+    timeout: 60_000,
+  });
+  assert.equal(ran.status, 0, `${ran.stdout}${ran.stderr}`);
+  const { n } = JSON.parse(ran.stdout.trim()) as { n: number };
+  assert.equal(typeof n, "number", ran.stdout);
+
+  const signedIn = await fetch(`${url}/api/login`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name: user, password }),
+  });
+  const { token } = (await signedIn.json()) as { token: string };
+  const said = await fetch(`${url}/api/said?after=${n - 1}`, {
+    headers: { authorization: `Bearer ${token}` },
+  });
+  const { sayings } = (await said.json()) as {
+    sayings: { n: number; kind: string; to: string; text: string }[];
+  };
+  const mine = sayings.find((saying) => saying.n === n);
+  assert.deepEqual(mine && { kind: mine.kind, to: mine.to, text: mine.text }, {
+    kind: "nudge",
+    to: "person",
+    text,
+  });
+});

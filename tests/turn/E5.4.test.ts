@@ -3,6 +3,13 @@
 // or ok false with its text where it is not. No headless is started here, so
 // the list is empty, which is so; a worker named alive, forgotten dead, and a
 // count noted on it are left to live judging.
+// Hot fix of 12-23 (the Malbolge live test, fault 2 and its addendum): the
+// part carries each order the moment it comes, so lists can run at the same
+// moment; one that found a worker dead that another had already forgotten
+// forgot a living worker in its place (observer-13 was dropped while its
+// unit ran, and its folder was left). Here headless that live and one that
+// ends are started by the part's own start, with a command made for it, and
+// three lists are asked at the same moment.
 import { strict as assert } from "node:assert";
 import {
   type ChildProcess,
@@ -11,10 +18,17 @@ import {
   spawnSync,
 } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { after, before, test } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
 
@@ -241,4 +255,73 @@ test("E5.4: tokens for a worker that is not alive is refused with its text", asy
   const answer = await call("POST", "/tokens", { tokens: 100 });
   assert.equal(answer.status, 502);
   assert.match(answer.body.error as string, /^No living worker named \S+\.$/);
+});
+
+test("E5.4: lists asked at the same moment forget only the headless that died, and never one that lives", async () => {
+  type Part = {
+    start: (
+      setup: Record<string, unknown>,
+      order: Record<string, unknown>,
+      after: string,
+    ) => Promise<{ ok: boolean; worker?: string; error?: string }>;
+    list: () => Promise<{ worker: string }[]>;
+    killAll: () => Promise<unknown>;
+  };
+  const part = (await import(
+    pathToFileURL(join(root, "dist/local/headless.js")).href
+  )) as Part;
+  const runs = folder("runs");
+  const lived = folder("lived");
+  const previous = process.env.XDG_RUNTIME_DIR;
+  process.env.XDG_RUNTIME_DIR = runs;
+  const setup = {
+    url: "http://127.0.0.1:9",
+    handlers,
+    headless:
+      ": {settings}; if grep -q ends {prompt}; then exit 0; fi; exec sleep 300",
+    systemd: "no",
+    repo: lived,
+  };
+  const order = {
+    role: "builder",
+    handler: "builder",
+    what: "",
+    by: "user",
+    machine: { on: false, settings: "" },
+    model: null,
+  };
+  try {
+    const names: string[] = [];
+    for (const what of ["lives", "lives", "ends"]) {
+      const started = await part.start(setup, order, what);
+      assert.equal(started.ok, true, started.error);
+      names.push(started.worker as string);
+    }
+    const [first, second, third] = names;
+    for (let i = 0; i < 100; i += 1) {
+      const alive = await part.list();
+      if (!alive.some(({ worker }) => worker === third)) break;
+      await sleep(50);
+    }
+    // The list just made forgot the third; the part is started again with
+    // one that ends, and the lists race on it.
+    const again = await part.start(setup, order, "ends");
+    assert.equal(again.ok, true, again.error);
+    await sleep(500);
+    const lists = await Promise.all([part.list(), part.list(), part.list()]);
+    for (const listed of lists) {
+      const living = listed.map(({ worker }) => worker);
+      assert.ok(living.includes(first), `${first} forgotten: ${living}`);
+      assert.ok(living.includes(second), `${second} forgotten: ${living}`);
+    }
+    const living = (await part.list()).map(({ worker }) => worker);
+    assert.deepEqual(living, [first, second]);
+    const folders = readdirSync(runs);
+    assert.equal(folders.length, 2, `folders: ${folders}`);
+    assert.ok(folders.every((name) => /^keel-builder-[12]-/.test(name)));
+  } finally {
+    await part.killAll();
+    if (previous === undefined) delete process.env.XDG_RUNTIME_DIR;
+    else process.env.XDG_RUNTIME_DIR = previous;
+  }
 });

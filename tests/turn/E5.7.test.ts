@@ -8,6 +8,19 @@
 // machine of the flow in force is refused, and the refusal names the role
 // (the ruling of B42: fail closed). A settings file written and handed to a
 // living headless is left to live judging.
+// Hot fix of 12-23 (the Malbolge live test, faults C5, C4, R9): every role
+// runs the calls to Keel and the Arch reader as its handler writes them, on
+// the variables of its environment, which the headless of the owner refuses
+// in any command it cannot check unless the shell is let run whole. So the
+// text lets the shell run, and for every role but the judge only inside the
+// sandbox of that headless, which keeps every write of the shell inside the
+// folder of the build, and out of it for each role that changes no file of
+// the build. The judge runs the build live on its host, by ssh, which the
+// sandbox cannot reach: its shell runs outside it, held by its deny list and
+// its Edit rule. No rule of allow is undone by a rule of deny: a deny wins,
+// so the audit and the judge, which write their log file in a standalone
+// build, are denied no Edit and no Write; an Edit rule covers every tool
+// that edits a file, Write too.
 import { strict as assert } from "node:assert";
 import {
   type ChildProcess,
@@ -338,5 +351,85 @@ test("E5.7: a role with no entry in machine of the flow in force is refused, nam
     );
   } finally {
     ok(await call("POST", "/settings/use", { name: "typical" }));
+  }
+});
+
+type Sandboxed = Text & {
+  sandbox?: {
+    enabled?: boolean;
+    autoAllowBashIfSandboxed?: boolean;
+    allowUnsandboxedCommands?: boolean;
+    network?: { allowedDomains?: string[] };
+    filesystem?: { allowWrite?: string[]; denyWrite?: string[] };
+  };
+  env?: Record<string, string>;
+};
+
+async function typicalTexts(): Promise<Record<string, Sandboxed>> {
+  const flow = (
+    ok(await call("GET", "/settings")).flows as {
+      name: string;
+      levels: { name: string; handler: string | null }[];
+      machine: Record<string, Entry>;
+    }[]
+  ).find(({ name }) => name === "typical");
+  assert.ok(flow);
+  return Object.fromEntries(
+    flow.levels
+      .filter(({ handler }) => handler !== null)
+      .map(({ name }) => [
+        name,
+        JSON.parse(flow.machine[name].settings) as Sandboxed,
+      ]),
+  );
+}
+
+test("E5.7: every role may run its shell; every role but the judge runs it inside the sandbox of the headless, and only the builder writes in the build", async () => {
+  const texts = await typicalTexts();
+  assert.ok(Object.keys(texts).length > 0);
+  for (const [role, text] of Object.entries(texts)) {
+    assert.ok(text.permissions.allow.includes("Bash"), `${role}: no shell`);
+    if (role === "judge") {
+      assert.notEqual(text.sandbox?.enabled, true, "the judge cannot ssh");
+      continue;
+    }
+    assert.equal(text.sandbox?.enabled, true, `${role}: no sandbox`);
+    assert.equal(text.sandbox?.autoAllowBashIfSandboxed, true, role);
+    assert.equal(text.sandbox?.allowUnsandboxedCommands, false, role);
+    // The network is let out as it was before the sandbox: the calls to
+    // Keel and Arch, and what a build fetches.
+    assert.deepEqual(text.sandbox?.network?.allowedDomains, ["*"], role);
+    // The Arch reader is Node: its fetch goes by the proxy of the sandbox
+    // only where it is told to.
+    assert.equal(text.env?.NODE_USE_ENV_PROXY, "1", role);
+    const fenced = text.sandbox?.filesystem?.denyWrite ?? [];
+    if (role === "builder") {
+      assert.ok(!fenced.includes("{repo}"), "the builder cannot build");
+    } else {
+      assert.ok(fenced.includes("{repo}"), `${role} can write in the build`);
+    }
+  }
+});
+
+test("E5.7: no rule of allow is undone by a rule of deny, and the audit and the judge may edit their log file and no other", async () => {
+  const texts = await typicalTexts();
+  const tool = (rule: string): string => /^[A-Za-z]+/.exec(rule)?.[0] ?? "";
+  for (const [role, text] of Object.entries(texts)) {
+    for (const rule of text.permissions.allow) {
+      assert.ok(
+        !text.permissions.deny.includes(rule) &&
+          !text.permissions.deny.includes(tool(rule)),
+        `${role}: the allow ${rule} is undone by a deny`,
+      );
+    }
+  }
+  const log = "Edit(/{repo}/log/verdicts-and-provenance.md)";
+  for (const role of ["audit", "judge"]) {
+    const { allow } = texts[role].permissions;
+    assert.deepEqual(
+      allow.filter((rule) => ["Edit", "Write"].includes(tool(rule))),
+      [log],
+      `${role} may edit another file, or not its log file`,
+    );
   }
 });
