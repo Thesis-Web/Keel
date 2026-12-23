@@ -249,9 +249,13 @@ async function sheet(
   remote: string,
   branch: string,
 ): Promise<Reply> {
-  const there = async (name: string): Promise<boolean> =>
-    existsSync(join(setup.repo, name)) ||
-    (await git("ls-files", "--", name)).output.trim() !== "";
+  // Where git cannot say, the name counts as not there: the add that
+  // follows fails, and the reply carries the words of git.
+  const there = async (name: string): Promise<boolean> => {
+    if (existsSync(join(setup.repo, name))) return true;
+    const index = await git("ls-files", "--", name);
+    return index.code === 0 && index.output.trim() !== "";
+  };
   let file = `log/turns/turn-${turn.turn}.md`;
   for (let k = 2; await there(file); k += 1) {
     file = `log/turns/turn-${turn.turn}-${k}.md`;
@@ -281,8 +285,9 @@ async function sheet(
   ]) {
     const run = await git(...step);
     if (run.code !== 0) {
-      // Where the commit fails, the part takes back its own add and its own
-      // file, so that the index and the folder are as it found them.
+      // Where the add or the commit fails, the part takes back its own add
+      // and its own file, so that the index and the folder are as it found
+      // them.
       if (step[0] === "commit") await git("rm", "--cached", "-q", "--", file);
       unlinkSync(join(setup.repo, file));
       return { ok: false, error: run.output.trim() };
