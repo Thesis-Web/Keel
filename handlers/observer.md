@@ -34,11 +34,14 @@ KEEL_TOKEN=$(printf '%s\n%s\n%s' "$KEEL_USER" "$KEEL_PASS" "$KEEL_WORKER" \
   | node -e 'const answer = JSON.parse(require("fs").readFileSync(0, "utf8")); if (!answer.token) { console.error(answer.error); process.exit(1); } process.stdout.write(answer.token)')
 ```
 
-say: a flag or a nudge, to a role, a worker or the person.
+say: a flag or a nudge, to a role, a worker or the person. The text goes between the two lines that end the here-document, as it is: the shell reads no sign of it, so quotes, apostrophes and lines go whole.
 
 ```sh
+IFS= read -r -d '' KEEL_TEXT <<'KEEL_TEXT_END' || true
+<text>
+KEEL_TEXT_END
 curl -sS -X POST "$KEEL_URL/api/say" -K - \
-  -H 'content-type: application/json' -d '{"kind": "<flag or nudge>", "to": "<to>", "text": "<text>"}' \
+  -H 'content-type: application/json' --data-binary "$(node -e 'process.stdout.write(JSON.stringify({ kind: process.argv[1], to: process.argv[2], text: process.argv[3].replace(/\n$/, "") }))' '<flag or nudge>' '<to>' "$KEEL_TEXT")" \
   <<< "header = \"Authorization: Bearer $KEEL_TOKEN"\"
 ```
 
