@@ -1,0 +1,235 @@
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 187 packages, and audited 188 packages in 3s
+
+68 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ node ci/lock.mjs
+lock held
+$ npm run ci
+
+> ci
+> c() { npm run gate && node ci/catch.mjs && t=$(node ci/order.mjs turn) && s=$(node ci/order.mjs section) || return 1; g=; x=0; for i in $t; do v turn $i; done; [ $x != 0 ] || for i in $s; do v section $i; done; [ -z "$g" ] || printf 'tests:%b\n' "$g"; return $x; }; v() { k=green; npm run test:$1 -- $2 >"$r" 2>&1 || k=red; cat "$r"; node ci/catch.mjs ran "$r" "tests/$1/$2.test.ts" || k=red; [ $k = green ] || x=1; g="$g\n$1 $2: $k"; }; r=$(mktemp) || exit 1; if c; then rm -f "$r"; echo 'ci passed'; else rm -f "$r"; echo 'ci failed'; exit 1; fi
+
+> gate
+> npm run lint && npm run typecheck && npm run build
+
+> lint
+> eslint . && npm run format:check
+
+> format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> typecheck
+> tsc --noEmit
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+planned tree: not here
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 5
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 5: npm run local refuses to start without its sign-in, its creds file or its headless command
+ok 1 - section 5: npm run local refuses to start without its sign-in, its creds file or its headless command
+  ---
+  duration_ms: 1723.456084
+  ...
+# Subtest: section 5: npm run local signs in, opens the stream and says so, and starts no headless
+ok 2 - section 5: npm run local signs in, opens the stream and says so, and starts no headless
+  ---
+  duration_ms: 314.342877
+  ...
+# Subtest: section 5: when the stream ends the part opens it again, signing in again where its token is refused
+ok 3 - section 5: when the stream ends the part opens it again, signing in again where its token is refused
+  ---
+  duration_ms: 306.021726
+  ...
+# Subtest: section 5: the part refuses a role or a handler not named in small letters, digits and hyphens, and a handler it does not have
+ok 4 - section 5: the part refuses a role or a handler not named in small letters, digits and hyphens, and a handler it does not have
+  ---
+  duration_ms: 26.161582
+  ...
+# Subtest: section 5: with the machine settings of a role on, the part asks for {settings} in KEEL_HEADLESS
+ok 5 - section 5: with the machine settings of a role on, the part asks for {settings} in KEEL_HEADLESS
+  ---
+  duration_ms: 7.626207
+  ...
+# Subtest: section 5: kill of a worker that is not alive is refused, and killall kills none
+ok 6 - section 5: kill of a worker that is not alive is refused, and killall kills none
+  ---
+  duration_ms: 7.980009
+  ...
+# Subtest: section 5: begin makes the copies of the handlers of this build, open to this user only, and writes over earlier ones
+ok 7 - section 5: begin makes the copies of the handlers of this build, open to this user only, and writes over earlier ones
+  ---
+  duration_ms: 17.117736
+  ...
+# Subtest: section 5: push runs git push in the repo of the creds file, and answers whether git accepted it
+ok 8 - section 5: push runs git push in the repo of the creds file, and answers whether git accepted it
+  ---
+  duration_ms: 89.900254
+  ...
+# Subtest: section 5: pin without KEEL_PIN is refused with its text
+ok 9 - section 5: pin without KEEL_PIN is refused with its text
+  ---
+  duration_ms: 7.139157
+  ...
+# Subtest: section 5: sheet writes the turn check list into log/turns/, commits that one file, and pushes it only where the remote has the commit it is on
+ok 10 - section 5: sheet writes the turn check list into log/turns/, commits that one file, and pushes it only where the remote has the commit it is on
+  ---
+  duration_ms: 133.269093
+  ...
+# Subtest: section 5: pin and pinback run KEEL_PIN and KEEL_PIN_BACK in the repo, with the creds of live-host in their environment
+ok 11 - section 5: pin and pinback run KEEL_PIN and KEEL_PIN_BACK in the repo, with the creds of live-host in their environment
+  ---
+  duration_ms: 339.456135
+  ...
+# Subtest: section 5: with KEEL_SYSTEMD=yes where systemd does not answer, the part refuses to start a headless
+ok 12 - section 5: with KEEL_SYSTEMD=yes where systemd does not answer, the part refuses to start a headless
+  ---
+  duration_ms: 6.63041
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3338.534451
+
+> test:section
+> t() { [ $# -gt 0 ] || { echo 'test:section: give the numbers of sections'; return 1; }; f=; m=; for i; do if [ -f "tests/section/$i.test.ts" ]; then f="$f dist/tests/section/$i.test.js"; else m="$m $i"; fi; done; [ -z "$m" ] || { echo "test:section: no section test for$m"; return 1; }; npm run build && node --test $f; }; t 6
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+TAP version 13
+# Subtest: section 6: each handler document opens with Reaching Keel, Reaching Arch and Reaching git, under the heading of its role
+ok 1 - section 6: each handler document opens with Reaching Keel, Reaching Arch and Reaching git, under the heading of its role
+  ---
+  duration_ms: 284.193526
+  ...
+# Subtest: section 6: the three sections are the same, word for word, in the five documents
+ok 2 - section 6: the three sections are the same, word for word, in the five documents
+  ---
+  duration_ms: 3.288487
+  ...
+# Subtest: section 6: Reaching Keel gives the sign-in and each call a worker makes as one curl command on its variables
+ok 3 - section 6: Reaching Keel gives the sign-in and each call a worker makes as one curl command on its variables
+  ---
+  duration_ms: 3.373166
+  ...
+# Subtest: section 6: Reaching Arch gives the reader of KEEL_ARCH_READ, its password in ARCH_PASS, and its commands
+ok 4 - section 6: Reaching Arch gives the reader of KEEL_ARCH_READ, its password in ARCH_PASS, and its commands
+  ---
+  duration_ms: 0.644103
+  ...
+# Subtest: section 6: Reaching git asks Keel for the push and the pin
+ok 5 - section 6: Reaching git asks Keel for the push and the pin
+  ---
+  duration_ms: 0.474414
+  ...
+# Subtest: section 6: no handler document of the repo holds a sign-in
+ok 6 - section 6: no handler document of the repo holds a sign-in
+  ---
+  duration_ms: 2.629355
+  ...
+# Subtest: section 6: the page signs in, keeps the token in memory, and calls the routes of its buttons, its sayings, its Settings and its sheet
+ok 7 - section 6: the page signs in, keeps the token in memory, and calls the routes of its buttons, its sayings, its Settings and its sheet
+  ---
+  duration_ms: 263.118787
+  ...
+# Subtest: section 6: the type Flow has models, keyed by role
+ok 8 - section 6: the type Flow has models, keyed by role
+  ---
+  duration_ms: 525.249113
+  ...
+# Subtest: section 6: the first flow gives each role its model, and start carries the model of the flow in force
+ok 9 - section 6: the first flow gives each role its model, and start carries the model of the flow in force
+  ---
+  duration_ms: 43.983674
+  ...
+# Subtest: section 6: the switch tests-first is on from the start, saved by its route, and carried by push
+ok 10 - section 6: the switch tests-first is on from the start, saved by its route, and carried by push
+  ---
+  duration_ms: 22.598127
+  ...
+# Subtest: section 6: with tests-first off, the part pushes the commit to refs/keel/tests-first-off/<the full commit> as well as the branch
+ok 11 - section 6: with tests-first off, the part pushes the commit to refs/keel/tests-first-off/<the full commit> as well as the branch
+  ---
+  duration_ms: 431.997201
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2103.240697
+tests:
+section 5: green
+section 6: green
+ci passed
+$ npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hashery@3.0.6',
+npm warn EBADENGINE   required: { node: '>=22.18' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'hookified@3.3.0',
+npm warn EBADENGINE   required: { node: '>=22.18.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'qified@0.13.4',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 187 packages, and audited 188 packages in 1s
+
+68 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ deploy/ship.sh release
+release of 57119b8152596eb8c304d6dcb2c35747e340e883b5bbe55e820b187d9bb62963, on main, nothing uncommitted
+
+> build
+> tsc && git rev-parse HEAD > dist/commit
+
+built 57119b8152596eb8c304d6dcb2c35747e340e883b5bbe55e820b187d9bb62963
+copying package.json dist/app/ dist/commit app/page/index.html app/typical.json to ***@***:/home/deploy/keel/releases/57119b8152596eb8c304d6dcb2c35747e340e883b5bbe55e820b187d9bb62963/
+copied into /home/deploy/keel/releases/57119b8152596eb8c304d6dcb2c35747e340e883b5bbe55e820b187d9bb62963/
+cd passed
