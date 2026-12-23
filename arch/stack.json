@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 2109,
+ "rev": 2110,
  "author": "Claude-builder",
- "action": "Code pin · local/main.ts:210–304 → E5.8 · in place of C482 (stale)",
- "stamp": "2026-12-23 01:18:24",
+ "action": "Code pin · handlers/observer.md:232 → E8.2",
+ "stamp": "2026-12-23 01:18:37",
  "rows": [
   {
    "id": "L1",
@@ -24430,6 +24430,20 @@
    "commit": "a91275d2fa9789c9f0919e8f2c2b16588ecb9d1ce9813900d9d437063b0bc4e4",
    "branch": "main",
    "blob": "af92e665ae9772b467921cb75353ab6a5fda3a134e806492f04105fb4ecf636c"
+  },
+  {
+   "id": "C552",
+   "path": "handlers/observer.md",
+   "start": 232,
+   "end": 232,
+   "ids": [
+    "E8.2"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-23 01:18:37",
+   "commit": "a91275d2fa9789c9f0919e8f2c2b16588ecb9d1ce9813900d9d437063b0bc4e4",
+   "branch": "main",
+   "blob": "be9826f0afe00438257005b4ca8542dc1964d40ce7eec744d24b4420b62da4c4"
   }
  ]
 }
