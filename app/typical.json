@@ -190,27 +190,27 @@
   "machine": {
     "arch": {
       "on": true,
-      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\"], \"deny\": [\"Edit\", \"Write\", \"NotebookEdit\", \"Bash(git:*)\"]}}"
+      "settings": "{\"permissions\": {\"allow\": [\"Bash\", \"Bash(curl:*)\", \"Bash(node:*)\"], \"deny\": [\"Edit\", \"Write\", \"NotebookEdit\", \"Bash(git:*)\"]}, \"sandbox\": {\"enabled\": true, \"autoAllowBashIfSandboxed\": true, \"allowUnsandboxedCommands\": false, \"network\": {\"allowedDomains\": [\"*\"]}, \"filesystem\": {\"denyWrite\": [\"{repo}\"]}}, \"env\": {\"NODE_USE_ENV_PROXY\": \"1\"}}"
     },
     "orch": {
       "on": true,
-      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Read(~/.local/state/keel/**)\", \"Edit(~/.local/state/keel/**)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\"], \"deny\": [\"Bash(git commit:*)\", \"Bash(git push:*)\"]}}"
+      "settings": "{\"permissions\": {\"allow\": [\"Bash\", \"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Read(~/.local/state/keel/**)\", \"Edit(~/.local/state/keel/**)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\"], \"deny\": [\"Bash(git commit:*)\", \"Bash(git push:*)\"]}, \"sandbox\": {\"enabled\": true, \"autoAllowBashIfSandboxed\": true, \"allowUnsandboxedCommands\": false, \"network\": {\"allowedDomains\": [\"*\"]}, \"filesystem\": {\"denyWrite\": [\"{repo}\"]}}, \"env\": {\"NODE_USE_ENV_PROXY\": \"1\"}}"
     },
     "builder": {
       "on": true,
-      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Edit(/{repo}/**)\", \"Bash(npm:*)\", \"Bash(npx:*)\", \"Bash(git add:*)\", \"Bash(git commit:*)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\"], \"deny\": [\"Bash(git push:*)\"]}}"
+      "settings": "{\"permissions\": {\"allow\": [\"Bash\", \"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Edit(/{repo}/**)\", \"Bash(npm:*)\", \"Bash(npx:*)\", \"Bash(git add:*)\", \"Bash(git commit:*)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\"], \"deny\": [\"Bash(git push:*)\"]}, \"sandbox\": {\"enabled\": true, \"autoAllowBashIfSandboxed\": true, \"allowUnsandboxedCommands\": false, \"network\": {\"allowedDomains\": [\"*\"]}, \"filesystem\": {\"allowWrite\": [\"~/.npm\"]}}, \"env\": {\"NODE_USE_ENV_PROXY\": \"1\"}}"
     },
     "audit": {
       "on": true,
-      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\", \"Bash(npx prettier --check:*)\", \"Bash(npx eslint:*)\", \"Bash(npx tsc --noEmit:*)\", \"Bash(npm run lint:*)\", \"Bash(npm run typecheck:*)\", \"Bash(npm run format:check:*)\", \"Edit(/{repo}/log/verdicts-and-provenance.md)\"], \"deny\": [\"Edit\", \"Write\", \"NotebookEdit\", \"Bash(git commit:*)\", \"Bash(git push:*)\"]}}"
+      "settings": "{\"permissions\": {\"allow\": [\"Bash\", \"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\", \"Bash(npx prettier --check:*)\", \"Bash(npx eslint:*)\", \"Bash(npx tsc --noEmit:*)\", \"Bash(npm run lint:*)\", \"Bash(npm run typecheck:*)\", \"Bash(npm run format:check:*)\", \"Edit(/{repo}/log/verdicts-and-provenance.md)\"], \"deny\": [\"NotebookEdit\", \"Bash(git commit:*)\", \"Bash(git push:*)\"]}, \"sandbox\": {\"enabled\": true, \"autoAllowBashIfSandboxed\": true, \"allowUnsandboxedCommands\": false, \"network\": {\"allowedDomains\": [\"*\"]}, \"filesystem\": {\"allowWrite\": [\"~/.npm\"], \"denyWrite\": [\"{repo}\"]}}, \"env\": {\"NODE_USE_ENV_PROXY\": \"1\"}}"
     },
     "judge": {
       "on": true,
-      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\", \"Bash(npm run build:*)\", \"Bash(npm start:*)\", \"Bash(npm test:*)\", \"Bash(npm run test:*)\", \"Bash(ssh:*)\", \"Edit(/{repo}/log/verdicts-and-provenance.md)\"], \"deny\": [\"Edit\", \"Write\", \"NotebookEdit\", \"Bash(git commit:*)\", \"Bash(git push:*)\"]}}"
+      "settings": "{\"permissions\": {\"allow\": [\"Bash\", \"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\", \"Bash(npm run build:*)\", \"Bash(npm start:*)\", \"Bash(npm test:*)\", \"Bash(npm run test:*)\", \"Bash(ssh:*)\", \"Edit(/{repo}/log/verdicts-and-provenance.md)\"], \"deny\": [\"NotebookEdit\", \"Bash(git commit:*)\", \"Bash(git push:*)\"]}}"
     },
     "observer": {
       "on": true,
-      "settings": "{\"permissions\": {\"allow\": [\"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\"], \"deny\": [\"Edit\", \"Write\", \"NotebookEdit\", \"Bash(git commit:*)\", \"Bash(git push:*)\"]}}"
+      "settings": "{\"permissions\": {\"allow\": [\"Bash\", \"Bash(curl:*)\", \"Bash(node:*)\", \"Read(/{repo}/**)\", \"Bash(git log:*)\", \"Bash(git show:*)\", \"Bash(git diff:*)\", \"Bash(git status:*)\"], \"deny\": [\"Edit\", \"Write\", \"NotebookEdit\", \"Bash(git commit:*)\", \"Bash(git push:*)\"]}, \"sandbox\": {\"enabled\": true, \"autoAllowBashIfSandboxed\": true, \"allowUnsandboxedCommands\": false, \"network\": {\"allowedDomains\": [\"*\"]}, \"filesystem\": {\"denyWrite\": [\"{repo}\"]}}, \"env\": {\"NODE_USE_ENV_PROXY\": \"1\"}}"
     }
   },
   "tasks": [
