@@ -240,13 +240,22 @@ const git = (...args: string[]): ReturnType<typeof ran> =>
 
 // sheet (E5.8): the turn check list written as text to log/turns/, that one
 // file committed, and pushed only where the remote's branch is the commit
-// it was committed on.
+// it was committed on. The count of turns starts at 1 again when Keel
+// restarts: where turn-<n>.md is already there, in the folder or in the
+// index of the git, the sheet goes to turn-<n>-<k>.md with the lowest k from
+// 2 that is not there, so that no committed check list is written over.
 async function sheet(
   turn: Sheet,
   remote: string,
   branch: string,
 ): Promise<Reply> {
-  const file = `log/turns/turn-${turn.turn}.md`;
+  const there = async (name: string): Promise<boolean> =>
+    existsSync(join(setup.repo, name)) ||
+    (await git("ls-files", "--", name)).output.trim() !== "";
+  let file = `log/turns/turn-${turn.turn}.md`;
+  for (let k = 2; await there(file); k += 1) {
+    file = `log/turns/turn-${turn.turn}-${k}.md`;
+  }
   const lines = [`# Turn ${turn.turn} check list: ${turn.block}`, ""];
   for (const { role, task, ticked, by } of turn.tasks) {
     lines.push(
@@ -258,8 +267,6 @@ async function sheet(
   mkdirSync(join(setup.repo, "log", "turns"), { recursive: true });
   writeFileSync(join(setup.repo, file), `${lines.join("\n")}\n`);
   const base = await git("rev-parse", "HEAD");
-  // The entry of that file in the index as the part found it.
-  const found = (await git("ls-files", "--stage", "--", file)).output.trim();
   for (const step of [
     ["add", "--", file],
     [
@@ -274,21 +281,17 @@ async function sheet(
   ]) {
     const run = await git(...step);
     if (run.code !== 0) {
-      // Where the commit fails, the part takes back its own add of that one
-      // file, so that the index is as it found it.
-      if (step[0] === "commit") {
-        const [mode, id] = found.split(/\s+/);
-        await (found === ""
-          ? git("rm", "--cached", "-q", "--", file)
-          : git("update-index", "--cacheinfo", `${mode},${id},${file}`));
-      }
+      // Where the commit fails, the part takes back its own add and its own
+      // file, so that the index and the folder are as it found them.
+      if (step[0] === "commit") await git("rm", "--cached", "-q", "--", file);
+      unlinkSync(join(setup.repo, file));
       return { ok: false, error: run.output.trim() };
     }
   }
   const commit = (await git("rev-parse", "HEAD")).output.trim();
-  const there = await git("ls-remote", remote, `refs/heads/${branch}`);
+  const held = await git("ls-remote", remote, `refs/heads/${branch}`);
   let pushed = false;
-  if (there.code === 0 && there.output.split(/\s/)[0] === base.output.trim()) {
+  if (held.code === 0 && held.output.split(/\s/)[0] === base.output.trim()) {
     const push = await git("push", remote, `${commit}:refs/heads/${branch}`);
     pushed = push.code === 0;
   }
