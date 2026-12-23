@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 2111,
+ "rev": 2112,
  "author": "Claude-builder",
- "action": "Code pin · local/headless.ts:263–273 → E5.4 · in place of C526 (stale)",
- "stamp": "2026-12-23 04:11:10",
+ "action": "Code pin · app/typical.json:190–215 → E5.7 · in place of C224 (stale)",
+ "stamp": "2026-12-23 04:11:36",
  "rows": [
   {
    "id": "L1",
@@ -21223,20 +21223,6 @@
    "blob": "a9029a096f9daa9665ba21a42d08961fecc0aecb9c4b6ca9539c9cfb4190bda8"
   },
   {
-   "id": "C224",
-   "path": "app/typical.json",
-   "start": 190,
-   "end": 215,
-   "ids": [
-    "E5.7"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-22 00:24:02",
-   "commit": "fe3b6349cb3b161e1c28ffb986a6ad52bb4845f926569305246801eacff708f0",
-   "branch": "main",
-   "blob": "c6bbbb5b38c1abd9099ad270b5ab4c7ba17e4b12ecea4b73fdbea09d8a316635"
-  },
-  {
    "id": "C229",
    "repo": "Thesis-Web/Keel",
    "path": "",
@@ -24444,6 +24430,20 @@
    "commit": "57119b8152596eb8c304d6dcb2c35747e340e883b5bbe55e820b187d9bb62963",
    "branch": "main",
    "blob": "cdfb4528f957fd044475259e5b66745dc92d17ca230a2a9feba839dd7bdda46d"
+  },
+  {
+   "id": "C554",
+   "path": "app/typical.json",
+   "start": 190,
+   "end": 215,
+   "ids": [
+    "E5.7"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-23 04:11:36",
+   "commit": "57119b8152596eb8c304d6dcb2c35747e340e883b5bbe55e820b187d9bb62963",
+   "branch": "main",
+   "blob": "a68cae89cbcfb4b2992bc1e447e33323ef946a036e1027b6527f9d217a2b5a63"
   }
  ]
 }
