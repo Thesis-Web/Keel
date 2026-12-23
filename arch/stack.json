@@ -1,10 +1,10 @@
 {
  "arch": "stack",
  "title": "Keel",
- "rev": 2113,
+ "rev": 2114,
  "author": "Claude-builder",
- "action": "Code pin · handlers/audit.md:37–46 → E6.2 · in place of C328 (stale)",
- "stamp": "2026-12-23 04:11:41",
+ "action": "Code pin · handlers/builder.md:37–46 → E6.2 · in place of C329 (stale)",
+ "stamp": "2026-12-23 04:11:46",
  "rows": [
   {
    "id": "L1",
@@ -21954,20 +21954,6 @@
    "blob": "144a7e6000089d415928c411a91da569b6d9258e38d08a8e12f11eb5b387c222"
   },
   {
-   "id": "C329",
-   "path": "handlers/builder.md",
-   "start": 3,
-   "end": 157,
-   "ids": [
-    "E6.2"
-   ],
-   "by": "Claude-builder",
-   "stamp": "2026-12-22 09:09:05",
-   "commit": "dd9f770c1375e9ae6747ed0d4b60aba9a79e9f698cb9c3eba2217681ef4b09d7",
-   "branch": "main",
-   "blob": "2be405ff7512e03a7628583beaade884f9ee1b3b9b543c9f313eaac4405be979"
-  },
-  {
    "id": "C330",
    "path": "handlers/judge.md",
    "start": 3,
@@ -24445,6 +24431,20 @@
    "commit": "57119b8152596eb8c304d6dcb2c35747e340e883b5bbe55e820b187d9bb62963",
    "branch": "main",
    "blob": "faf7be731fbd8961e1a321bc6e7bea3e29e332873e032c1cf06419f2b80c2781"
+  },
+  {
+   "id": "C556",
+   "path": "handlers/builder.md",
+   "start": 37,
+   "end": 46,
+   "ids": [
+    "E6.2"
+   ],
+   "by": "Claude-builder",
+   "stamp": "2026-12-23 04:11:46",
+   "commit": "57119b8152596eb8c304d6dcb2c35747e340e883b5bbe55e820b187d9bb62963",
+   "branch": "main",
+   "blob": "25de2197f5e628bc5a1ae3dc1ccad2b027ad33bb3c27534e9f54b82098c57cb1"
   }
  ]
 }
