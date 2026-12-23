@@ -6,6 +6,10 @@
 // writes log/turns/turn-<n>.md, commits that one file and nothing else that
 // is changed or staged, with the message "Turn <n> check list", and pushes it
 // only where the branch of the remote is the commit it was committed on.
+// Where log/turns/turn-<n>.md is already there, as it is when the count of
+// turns starts at 1 again after Keel restarts, sheet writes
+// log/turns/turn-<n>-<k>.md with the lowest k from 2 that is not there, so
+// that no committed check list is written over.
 import { strict as assert } from "node:assert";
 import {
   type ChildProcess,
@@ -318,6 +322,62 @@ test("E5.8: sheet commits log/turns/turn-<n>.md alone, and pushes it only on the
     unpushed,
   );
   assert.equal(git(remote, "rev-parse", "refs/heads/main"), commit);
+});
+
+// Whether the part holds its stream with the web app, asked through status.
+async function connected(): Promise<boolean> {
+  for (let i = 0; i < 300; i += 1) {
+    const status = await call("GET", "/status");
+    if (status.status === 401) await signIn();
+    else if (status.body.connected === true) return true;
+    await sleep(100);
+  }
+  return false;
+}
+
+test("E5.8: where log/turns/turn-<n>.md is already there, sheet writes turn-<n>-<k>.md with the lowest k from 2 that is not there, and writes over no committed check list", async () => {
+  // The count of turns starts at 1 again when Keel restarts: the web app is
+  // started again, and the part opens its stream and signs in again.
+  await stop(app);
+  await startApp();
+  await signIn();
+  assert.ok(await connected(), "the part did not connect again");
+
+  const first = "log/turns/turn-1.md";
+  const before = readFileSync(join(repo, first), "utf8");
+  const held = git(repo, "rev-parse", `HEAD:${first}`);
+
+  const sheet = ok(await call("POST", "/sheet/new", { block: "E5.8 anew" }));
+  assert.equal(sheet.turn, 1);
+  for (const k of [2, 3]) {
+    const file = `log/turns/turn-1-${k}.md`;
+    const base = git(repo, "rev-parse", "HEAD");
+    const committed = ok(await call("POST", "/sheet/commit", { turn: 1 }));
+    const commit = committed.commit as string;
+    assert.equal(git(repo, "rev-parse", "HEAD"), commit);
+    assert.equal(git(repo, "rev-parse", `${commit}^`), base);
+    assert.equal(
+      git(repo, "log", "-1", "--format=%s", commit),
+      "Turn 1 check list",
+    );
+    assert.equal(
+      git(repo, "diff-tree", "--no-commit-id", "-r", "--name-only", commit),
+      file,
+    );
+    const lines = readFileSync(join(repo, file), "utf8").split("\n");
+    for (const { role, task } of sheet.tasks as {
+      role: string;
+      task: string;
+    }[]) {
+      assert.ok(
+        lines.some((line) => line.includes(role) && line.includes(task)),
+      );
+    }
+    // The check list committed before is as it was, on the machine and in
+    // the commit.
+    assert.equal(readFileSync(join(repo, first), "utf8"), before);
+    assert.equal(git(repo, "rev-parse", `HEAD:${first}`), held);
+  }
 });
 
 test("E5.8: pin and pinback run KEEL_PIN and KEEL_PIN_BACK in the repo, with the creds of live-host", async () => {
